@@ -60,6 +60,7 @@
   <dependency id="ws_2042901274" optional="false" name="SirNukes Mod Support APIs" version="195"></dependency>
   <dependency id="ws_3715253556" optional="false" name="Options Helper" version="110"></dependency>
   <dependency id="ws_3770927339" optional="false" name="Print Extension List" version="100"></dependency>
+  <dependency id="ws_3823580916" optional="false" name="Lua Log API" version="100"></dependency>
   <dependency id="ws_3588643062" optional="false" name="Gate Manage API" version="101"></dependency>
   <dependency id="superhighway_api" optional="false" name="Superhighway API" version="100"></dependency>
   <dependency id="ego_dlc_boron" optional="true" name="Kingdom End"></dependency>
