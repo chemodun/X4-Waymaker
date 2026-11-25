@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<macros>
+  <macro name="wm_frame_gate_ter_macro" class="connectionmodule">
+    <component ref="wm_frame_gate_ter" />
+    <properties>
+      <identification name="{1972092452,1041}" shortname="{1972092452,1041}" makerrace="terran" description="{1972092452,1042}" />
+      <build>
+        <sets>
+          <set ref="waymaker_site" />
+        </sets>
+      </build>
+      <hull max="1000000" />
+    </properties>
+  </macro>
+  <macro name="wm_frame_accelerator_ter_macro" class="connectionmodule">
+    <component ref="wm_frame_accelerator_ter" />
+    <properties>
+      <identification name="{1972092452,1071}" shortname="{1972092452,1071}" makerrace="terran" description="{1972092452,1072}" />
+      <build>
+        <sets>
+          <set ref="waymaker_site" />
+        </sets>
+      </build>
+      <hull max="600000" />
+    </properties>
+  </macro>
+</macros>

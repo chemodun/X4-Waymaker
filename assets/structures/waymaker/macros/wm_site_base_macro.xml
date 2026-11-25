@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<macros>
+  <!-- the factory base under an own module set: frames are offered at a site only, and a site offers frames only -->
+  <macro name="wm_site_base_macro" class="station">
+    <component ref="station_gen_factory_base_01" />
+    <properties>
+      <identification name="{20102,1001}" unique="0" />
+      <build>
+        <sets>
+          <set ref="waymaker_site" />
+        </sets>
+      </build>
+    </properties>
+    <connections>
+      <connection ref="controlroom">
+        <macro ref="control_room_macro" connection="Connection01" />
+      </connection>
+    </connections>
+  </macro>
+</macros>

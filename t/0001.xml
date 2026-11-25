@@ -15,6 +15,14 @@
       <t id="1022">The frame of a superhighway entrance. Once built, it becomes an inactive superhighway entrance.</t>
       <t id="1031">Superhighway Exit Frame</t>
       <t id="1032">The frame of a superhighway exit. Once built, it becomes an inactive superhighway exit.</t>
+      <t id="1041">Terran Jump Gate Frame</t>
+      <t id="1042">The frame of a Terran jump gate. Once built, it becomes an inactive jump gate.</t>
+      <t id="1051">Terran Jump Gate Frame II</t>
+      <t id="1052">The frame of a Terran jump gate of the later design. Once built, it becomes an inactive jump gate.</t>
+      <t id="1061">Accelerator Frame II</t>
+      <t id="1062">The frame of an accelerator of the second design. Once built, it becomes an inactive accelerator.</t>
+      <t id="1071">Terran Accelerator Frame</t>
+      <t id="1072">The frame of a Terran accelerator. Once built, it becomes an inactive accelerator.</t>
 
       <!-- Section: Research (2000) -->
       <t id="2001">Jump Gate Charge</t>
@@ -44,6 +52,14 @@
       <t id="2112">Allows the construction of accelerator frames.</t>
       <t id="2121">Superhighway Construction</t>
       <t id="2122">Allows the construction of superhighway entrance and exit frames.</t>
+      <t id="2131">Terran Jump Gate Construction</t>
+      <t id="2132">Allows the construction of Terran jump gate frames.</t>
+      <t id="2141">Terran Jump Gate II Construction</t>
+      <t id="2142">Allows the construction of Terran jump gate frames of the later design.</t>
+      <t id="2151">Accelerator II Construction</t>
+      <t id="2152">Allows the construction of accelerator frames of the second design.</t>
+      <t id="2161">Terran Accelerator Construction</t>
+      <t id="2162">Allows the construction of Terran accelerator frames.</t>
       <t id="2201">Gateway Interface</t>
       <t id="2202">How the constructs of the Ancients are addressed and woken. Opens the search for dormant connections.</t>
       <t id="2301">Jump Gate Analysis</t>

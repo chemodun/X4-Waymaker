@@ -16,9 +16,16 @@
           ]" />
         </do_if>
         <set_value name="$st" exact="player.entity.$WaymakerState" />
-        <set_value name="$typeOfKind" exact="table[$gate = 'gate', $accelerator = 'accelerator', $shw_entrance = 'shw', $shw_exit = 'shw']" />
-        <set_value name="$kindOfSiteId" exact="table[$wm_site_gate = 'gate', $wm_site_accelerator = 'accelerator',
-          $wm_site_shw_entrance = 'shw_entrance', $wm_site_shw_exit = 'shw_exit']" />
+        <!-- a kind is one gate model; the wares of a DLC model exist only with its DLC -->
+        <set_value name="$kinds" exact="['gate', 'gate_ter', 'gate_ter2', 'accelerator', 'accelerator_orb2', 'accelerator_ter', 'shw_entrance', 'shw_exit']" />
+        <set_value name="$typeOfKind" exact="table[$gate = 'gate', $gate_ter = 'gate', $gate_ter2 = 'gate',
+          $accelerator = 'accelerator', $accelerator_orb2 = 'accelerator', $accelerator_ter = 'accelerator', $shw_entrance = 'shw', $shw_exit = 'shw']" />
+        <set_value name="$macroOfKind" exact="table[$gate = 'props_gates_anc_gate_macro', $gate_ter = 'props_ter_gate_01_macro', $gate_ter2 = 'props_ter_gate_02_macro',
+          $accelerator = 'props_gates_orb_accelerator_01_macro', $accelerator_orb2 = 'props_gates_orb_accelerator_02_macro',
+          $accelerator_ter = 'props_ter_accelerator_01_macro']" />
+        <set_value name="$researchOfKind" exact="table[$gate = 'research_wm_build_gate', $gate_ter = 'research_wm_build_gate_ter', $gate_ter2 = 'research_wm_build_gate_ter2',
+          $accelerator = 'research_wm_build_accelerator', $accelerator_orb2 = 'research_wm_build_accelerator_orb2',
+          $accelerator_ter = 'research_wm_build_accelerator_ter', $shw_entrance = 'research_wm_build_shw', $shw_exit = 'research_wm_build_shw']" />
       </actions>
     </library>
 
@@ -108,12 +115,15 @@
       <actions>
         <set_value name="$canPair" exact="false" />
         <do_if value="$endA.$id != $endB.$id and not $endA.$pairId and not $endB.$pairId and not $endA.$active and not $endB.$active">
-          <do_if value="$endA.$kind == $endB.$kind">
-            <set_value name="$canPair" exact="$endA.$kind == 'gate' or $endA.$kind == 'accelerator'" />
+          <!-- models of one type pair freely; a superhighway needs an entrance and an exit in one cluster -->
+          <do_if value="$typeOfKind.{'$' + $endA.$kind} == $typeOfKind.{'$' + $endB.$kind}">
+            <do_if value="$typeOfKind.{'$' + $endA.$kind} == 'shw'">
+              <set_value name="$canPair" exact="$endA.$kind != $endB.$kind and $endA.$object.cluster == $endB.$object.cluster" />
+            </do_if>
+            <do_else>
+              <set_value name="$canPair" exact="true" />
+            </do_else>
           </do_if>
-          <do_elseif value="$typeOfKind.{'$' + $endA.$kind} == 'shw' and $typeOfKind.{'$' + $endB.$kind} == 'shw'">
-            <set_value name="$canPair" exact="$endA.$object.cluster == $endB.$object.cluster" />
-          </do_elseif>
         </do_if>
       </actions>
     </library>
@@ -174,6 +184,20 @@
       </actions>
     </library>
 
+    <!-- in: $modelType; puts the construction researches of the further models of a type into the research tree -->
+    <library name="Show_Models" purpose="include_actions">
+      <actions>
+        <do_for_each name="$modelKind" in="$kinds">
+          <set_value name="$modelResearch" exact="$researchOfKind.{'$' + $modelKind}" />
+          <do_if value="$typeOfKind.{'$' + $modelKind} == $modelType and $modelResearch != 'research_wm_build_' + $modelType and @ware.{$modelResearch} != null">
+            <add_encyclopedia_entry type="researchables" item="$modelResearch" />
+          </do_if>
+        </do_for_each>
+        <remove_value name="$modelKind" />
+        <remove_value name="$modelResearch" />
+      </actions>
+    </library>
+
     <!-- in: $note -->
     <library name="Notify" purpose="include_actions">
       <actions>
@@ -225,8 +249,8 @@
             <set_value name="$section" exact="if $uix then 'waymaker_group' else 'interaction'" />
             <do_if value="$params.$object.isclass.{class.sector}">
               <do_if value="@$params.$offsetcomponent == $params.$object and $params.$offset?">
-                <do_for_each name="$kind" in="['gate', 'accelerator', 'shw_entrance', 'shw_exit']">
-                  <do_if value="ware.{'research_wm_build_' + $typeOfKind.{'$' + $kind}}.research.unlocked">
+                <do_for_each name="$kind" in="$kinds">
+                  <do_if value="@ware.{$researchOfKind.{'$' + $kind}}.research.unlocked">
                     <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
                       $id       = 'wm_site_' + $kind,
                       $section  = $section,
@@ -300,12 +324,18 @@
           </conditions>
           <actions>
             <include_actions ref="Ensure_State" />
-            <set_value name="$kind" exact="@$kindOfSiteId.{'$' + event.param.$id}" />
+            <set_value name="$kind" exact="null" />
+            <do_for_each name="$candidate" in="$kinds">
+              <do_if value="'wm_site_' + $candidate == @event.param.$id">
+                <set_value name="$kind" exact="$candidate" />
+              </do_if>
+            </do_for_each>
+            <remove_value name="$candidate" />
             <set_value name="$sector" exact="@event.param.$object" />
             <set_value name="$offset" exact="@event.param.$offset" />
             <do_if value="$kind != null and $offset != null and @$sector.isclass.{class.sector}">
               <add_blueprints wares="[ware.{'module_wm_frame_' + $kind}]" />
-              <create_station name="$site" macro="macro.station_gen_factory_base_01_macro" constructionplan="'wm_site_' + $kind"
+              <create_station name="$site" macro="macro.wm_site_base_macro" constructionplan="'wm_site_' + $kind"
                 owner="faction.player" sector="$sector" state="componentstate.construction" rawname="ware.{'module_wm_frame_' + $kind}.name">
                 <position x="$offset.x" y="$offset.y" z="$offset.z" />
               </create_station>
@@ -384,7 +414,7 @@
               <set_value name="$request" exact="table[
                 $command  = 'build_gate',
                 $sector   = $sector,
-                $macroId  = if $kind == 'gate' then 'props_gates_anc_gate_macro' else 'props_gates_orb_accelerator_01_macro',
+                $macroId  = $macroOfKind.{'$' + $kind},
                 $offset   = $offset,
                 $rotation = table[$yaw = ($rot.yaw)f * 57.29578, $pitch = ($rot.pitch)f * 57.29578, $roll = ($rot.roll)f * 57.29578],
                 $callback = Gma_Result,
@@ -646,14 +676,15 @@
                 </do_else>
               </do_if>
               <do_elseif value="$ware == ware.{'research_wm_build_' + $type}">
-                <do_if value="$type == 'shw'">
-                  <add_blueprints wares="[ware.module_wm_frame_shw_entrance, ware.module_wm_frame_shw_exit]" />
-                </do_if>
-                <do_else>
-                  <add_blueprints wares="[ware.{'module_wm_frame_' + $type}]" />
-                </do_else>
                 <include_actions ref="Show_Charges" />
+                <set_value name="$modelType" exact="$type" />
+                <include_actions ref="Show_Models" />
               </do_elseif>
+            </do_for_each>
+            <do_for_each name="$kind" in="$kinds">
+              <do_if value="$ware == @ware.{$researchOfKind.{'$' + $kind}}">
+                <add_blueprints wares="[ware.{'module_wm_frame_' + $kind}]" />
+              </do_if>
             </do_for_each>
           </actions>
         </cue>
@@ -677,6 +708,7 @@
             <event_cue_signalled />
           </conditions>
           <actions>
+            <include_actions ref="Ensure_State" />
             <do_for_each name="$type" in="['gate', 'accelerator', 'shw']">
               <do_for_each name="$step" in="['analysis', 'build']">
                 <add_encyclopedia_entry type="researchables" item="'research_wm_%s_%s'.[$step, $type]" />
@@ -686,6 +718,14 @@
               </do_for_each>
               <set_value name="$chargeType" exact="$type" />
               <include_actions ref="Show_Charges" />
+              <set_value name="$modelType" exact="$type" />
+              <include_actions ref="Show_Models" />
+            </do_for_each>
+            <do_for_each name="$kind" in="$kinds">
+              <set_value name="$research" exact="@ware.{$researchOfKind.{'$' + $kind}}" />
+              <do_if value="$research != null and not $research.research.unlocked">
+                <add_research ware="$research" />
+              </do_if>
             </do_for_each>
           </actions>
         </cue>
