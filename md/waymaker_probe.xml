@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TEMP: test helper, removed before the first release -->
+<mdscript name="Waymaker_Probe" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+  <cues>
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "fill", ConvertStringToLuaID("<station>")); "fillmore" adds 100 energy cells on top -->
+    <cue name="Fill" instantiate="true">
+      <conditions>
+        <check_any>
+          <event_ui_triggered screen="'WaymakerProbe'" control="'fill'" />
+          <event_ui_triggered screen="'WaymakerProbe'" control="'fillmore'" />
+        </check_any>
+      </conditions>
+      <actions>
+        <set_value name="$storage" exact="@event.param3.buildstorage" />
+        <set_value name="$kind" exact="@player.entity.$WaymakerState.$sites.{event.param3}" />
+        <do_for_each name="$ware" valuename="$amount" in="ware.{'module_wm_frame_' + $kind}.resources.table">
+          <add_cargo object="$storage" ware="$ware" exact="$amount" />
+        </do_for_each>
+        <do_if value="event.param2 == 'fillmore'">
+          <add_cargo object="$storage" ware="ware.energycells" exact="100" />
+        </do_if>
+        <debug_text text="'Waymaker probe: storage %s cargo %s'.[@$storage.debugname, @$storage.cargo.table]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "root") -->
+    <cue name="Root" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'root'" />
+      </conditions>
+      <actions>
+        <signal_cue_instantly cue="md.Waymaker_Story.Boron_Root" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "warp", "<type>") puts the player ship 3 km from the branch target -->
+    <cue name="Warp" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'warp'" />
+      </conditions>
+      <actions>
+        <set_value name="$target" exact="@player.entity.$WaymakerState.$story.$branches.{'$' + event.param3}.$target" />
+        <set_value name="$ship" exact="if player.occupiedship then player.occupiedship else player.ship" />
+        <do_if value="@$target.exists and @$ship.exists">
+          <warp object="$ship" zone="$target.zone">
+            <safepos object="$target" x="3km" />
+          </warp>
+        </do_if>
+        <debug_text text="'Waymaker probe: warp to %s, ship %s'.[@$target.debugname, @$ship.debugname]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "warpto", { object = ConvertStringToLuaID("<id>"), km = 100 }) puts the player ship that far from any object -->
+    <cue name="Warp_To" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'warpto'" />
+      </conditions>
+      <actions>
+        <set_value name="$target" exact="@event.param3.$object" />
+        <set_value name="$ship" exact="if player.occupiedship then player.occupiedship else player.ship" />
+        <do_if value="@$target.exists and @$ship.exists">
+          <warp object="$ship" zone="$target.zone">
+            <safepos object="$target" x="(event.param3.$km)km" />
+          </warp>
+        </do_if>
+        <debug_text text="'Waymaker probe: warp %s km from %s, ship %s'.[@event.param3.$km, @$target.debugname, @$ship.debugname]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "scan", "<type>") stands in for a long range scan of the player -->
+    <cue name="Scan" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'scan'" />
+      </conditions>
+      <actions>
+        <signal_cue_instantly cue="md.Waymaker_Story.Branch_Event" param="table[$type = event.param3, $event = 'scan']" />
+      </actions>
+    </cue>
+
+    <!-- logs every real long range scan of the player -->
+    <cue name="Scan_Seen" instantiate="true">
+      <conditions>
+        <event_long_range_scan_sent object="player.entity" />
+      </conditions>
+      <actions>
+        <debug_text text="'Waymaker probe: long range scan sent, charge %s, sector %s'.[event.param, player.sector.debugname]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "branch", "<type>") starts a branch as if its conditions were met -->
+    <cue name="Branch" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'branch'" />
+      </conditions>
+      <actions>
+        <include_actions ref="md.Waymaker_Story.Ensure_Story" />
+        <set_value name="$startType" exact="event.param3" />
+        <!-- a failed or finished branch starts over -->
+        <do_if value="$story.$branches.{'$' + $startType}.$state != 'none'">
+          <set_value name="$story.$branches.{'$' + $startType}" exact="table[$state = 'none', $endA = 0, $endB = 0, $progress = 0]" />
+          <reset_cue cue="if $startType == 'gate' then md.Waymaker_Story.Branch_Gate
+            else if $startType == 'accelerator' then md.Waymaker_Story.Branch_Accelerator else md.Waymaker_Story.Branch_Shw" />
+        </do_if>
+        <include_actions ref="md.Waymaker_Story.Start_Branch" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "analysed", "<type>") moves a branch that waits for a known analysis -->
+    <cue name="Analysed" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'analysed'" />
+      </conditions>
+      <actions>
+        <signal_cue_instantly cue="md.Waymaker_Story.Branch_Event" param="table[$type = event.param3, $event = 'analysed']" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "purge") drops dead site keys -->
+    <cue name="Purge" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'purge'" />
+      </conditions>
+      <actions>
+        <set_value name="$st" exact="player.entity.$WaymakerState" />
+        <debug_text text="'Waymaker probe: sites before %s'.[$st.$sites]" chance="100" filter="general" />
+        <set_value name="$clean" exact="table[]" />
+        <do_for_each name="$siteKey" valuename="$siteKind" in="$st.$sites">
+          <do_if value="@$siteKey.exists">
+            <set_value name="$clean.{$siteKey}" exact="$siteKind" />
+          </do_if>
+        </do_for_each>
+        <set_value name="$st.$sites" exact="$clean" />
+        <debug_text text="'Waymaker probe: sites after %s'.[$st.$sites]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "seat",ConvertStringToLuaID("<ship>")) frees the pilot post and seats the player -->
+    <cue name="Seat" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'seat'" />
+      </conditions>
+      <actions>
+        <set_value name="$ship" exact="event.param3" />
+        <do_if value="@$ship.pilot.exists">
+          <destroy_object object="$ship.pilot" />
+        </do_if>
+      </actions>
+      <cues>
+        <cue name="Seat_Go">
+          <delay exact="1s" />
+          <actions>
+            <teleport_player object="$ship" control="true" force="true" instant="true" />
+            <debug_text text="'Waymaker probe: seat in %s, pilot %s'.[@$ship.debugname, @$ship.pilot.debugname]" chance="100" filter="general" />
+          </actions>
+        </cue>
+      </cues>
+    </cue>
+  </cues>
+</mdscript>

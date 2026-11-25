@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<index>
+  <entry name="wm_frame_gate" value="extensions\waymaker\assets\structures\waymaker\wm_frame_gate" />
+  <entry name="wm_frame_accelerator" value="extensions\waymaker\assets\structures\waymaker\wm_frame_accelerator" />
+  <entry name="wm_frame_shw_entrance" value="extensions\waymaker\assets\structures\waymaker\wm_frame_shw_entrance" />
+  <entry name="wm_frame_shw_exit" value="extensions\waymaker\assets\structures\waymaker\wm_frame_shw_exit" />
+</index>

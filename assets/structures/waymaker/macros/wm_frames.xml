@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<macros>
+  <macro name="wm_frame_gate_macro" class="connectionmodule">
+    <component ref="wm_frame_gate" />
+    <properties>
+      <identification name="{1972092452,1001}" shortname="{1972092452,1001}" makerrace="argon" description="{1972092452,1002}" />
+      <build>
+        <sets>
+          <set ref="factory" />
+          <set ref="headquarters_player" />
+        </sets>
+      </build>
+      <hull max="1000000" />
+    </properties>
+  </macro>
+  <macro name="wm_frame_accelerator_macro" class="connectionmodule">
+    <component ref="wm_frame_accelerator" />
+    <properties>
+      <identification name="{1972092452,1011}" shortname="{1972092452,1011}" makerrace="argon" description="{1972092452,1012}" />
+      <build>
+        <sets>
+          <set ref="factory" />
+          <set ref="headquarters_player" />
+        </sets>
+      </build>
+      <hull max="600000" />
+    </properties>
+  </macro>
+  <macro name="wm_frame_shw_entrance_macro" class="connectionmodule">
+    <component ref="wm_frame_shw_entrance" />
+    <properties>
+      <identification name="{1972092452,1021}" shortname="{1972092452,1021}" makerrace="argon" description="{1972092452,1022}" />
+      <build>
+        <sets>
+          <set ref="factory" />
+          <set ref="headquarters_player" />
+        </sets>
+      </build>
+      <hull max="400000" />
+    </properties>
+  </macro>
+  <macro name="wm_frame_shw_exit_macro" class="connectionmodule">
+    <component ref="wm_frame_shw_exit" />
+    <properties>
+      <identification name="{1972092452,1031}" shortname="{1972092452,1031}" makerrace="argon" description="{1972092452,1032}" />
+      <build>
+        <sets>
+          <set ref="factory" />
+          <set ref="headquarters_player" />
+        </sets>
+      </build>
+      <hull max="400000" />
+    </properties>
+  </macro>
+</macros>

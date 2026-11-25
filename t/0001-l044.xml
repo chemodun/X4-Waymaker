@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Waymaker - English text, page 1972092452 -->
+<diff>
+  <add sel="/language">
+    <page id="1972092452" title="Waymaker" descr="" voice="no">
+      <t id="1">Waymaker</t>
+      <t id="2">Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits.</t>
+
+      <!-- Section: Frame modules (1000) -->
+      <t id="1001">Jump Gate Frame</t>
+      <t id="1002">The frame of a jump gate. Once built, it becomes an inactive jump gate.</t>
+      <t id="1011">Accelerator Frame</t>
+      <t id="1012">The frame of an accelerator. Once built, it becomes an inactive accelerator.</t>
+      <t id="1021">Superhighway Entrance Frame</t>
+      <t id="1022">The frame of a superhighway entrance. Once built, it becomes an inactive superhighway entrance.</t>
+      <t id="1031">Superhighway Exit Frame</t>
+      <t id="1032">The frame of a superhighway exit. Once built, it becomes an inactive superhighway exit.</t>
+
+      <!-- Section: Research (2000) -->
+      <t id="2001">Jump Gate Charge</t>
+      <t id="2002">Stores the energy that activates one pair of jump gates. Can be repeated.</t>
+      <t id="2011">Accelerator Charge</t>
+      <t id="2012">Stores the energy that activates one pair of accelerators. Can be repeated.</t>
+      <t id="2021">Superhighway Charge</t>
+      <t id="2022">Stores the energy that activates one superhighway. Can be repeated.</t>
+      <t id="2101">Jump Gate Construction</t>
+      <t id="2102">Allows the construction of jump gate frames.</t>
+      <t id="2111">Accelerator Construction</t>
+      <t id="2112">Allows the construction of accelerator frames.</t>
+      <t id="2121">Superhighway Construction</t>
+      <t id="2122">Allows the construction of superhighway entrance and exit frames.</t>
+      <t id="2201">Gateway Interface</t>
+      <t id="2202">How the constructs of the Ancients are addressed and woken. Opens the search for dormant connections.</t>
+      <t id="2301">Jump Gate Analysis</t>
+      <t id="2302">Evaluates the data read from a dormant pair of jump gates. Required to store the first charge.</t>
+      <t id="2311">Accelerator Analysis</t>
+      <t id="2312">Evaluates the data read from a dormant pair of accelerators. Required to store the first charge.</t>
+      <t id="2321">Superhighway Analysis</t>
+      <t id="2322">Evaluates the data read from a dormant superhighway. Required to store the first charge.</t>
+
+      <!-- Section: Map actions (3000) -->
+      <t id="3001">Place construction site: %s</t>
+      <t id="3002">Select for pairing</t>
+      <t id="3003">Pair with %s</t>
+      <t id="3004">Activate connection, charges: %s</t>
+      <t id="3005">Switch off connection</t>
+      <t id="3006">Dismantle</t>
+      <t id="3007">Unpair</t>
+      <t id="3008">Deselect</t>
+
+      <!-- Section: Notifications (4000) -->
+      <t id="4001">%s is in place.</t>
+      <t id="4002">Charge stored: %s. Available: %s.</t>
+      <t id="4003">Connection activated: %s and %s.</t>
+      <t id="4004">Activation failed: %s. The charge was returned.</t>
+      <t id="4005">Connection switched off: %s and %s.</t>
+      <t id="4006">%s dismantled.</t>
+      <t id="4007">Unused wares refunded: %s Cr.</t>
+      <t id="4008">Paired: %s and %s.</t>
+      <t id="4009">%s could not be put in place: %s.</t>
+      <t id="4010">Unpaired: %s and %s.</t>
+      <t id="4011">Interface breakthrough. The search for dormant connections can begin.</t>
+      <t id="4012">Data recovered. The other end lies in %s.</t>
+      <t id="4013">All data recovered. %s is ready for research.</t>
+      <t id="4014">The dormant connection is alive. %s is ready for research.</t>
+      <t id="4015">%s is ready for research.</t>
+      <t id="4016">Bearing taken. The echo comes from %s.</t>
+      <t id="4017">The search area is narrowed to %s km.</t>
+      <t id="4018">No reading. The scan was sent outside the search area.</t>
+      <t id="4019">Contact: %s.</t>
+
+      <!-- Section: Missions (5000) -->
+      <t id="5001">Dormant Jump Gates</t>
+      <t id="5002">Traders passing through %s tell of a jump gate that answers no signal and leads nowhere. Send a long range scan there to take a bearing, then narrow the search down scan by scan. Read the data caches of the gate in scan mode, follow the data to its counterpart, then analyse the findings at your headquarters and wake the pair with a stored charge.</t>
+      <t id="5011">Dormant Accelerators</t>
+      <t id="5012">Traders passing through %s tell of an accelerator that answers no signal and leads nowhere. Send a long range scan there to take a bearing, then narrow the search down scan by scan. Read the data caches of the accelerator in scan mode, follow the data to its counterpart, then analyse the findings at your headquarters and wake the pair with a stored charge.</t>
+      <t id="5021">Dormant Superhighway</t>
+      <t id="5022">Traders passing through %s tell of a superhighway entrance that answers no signal and leads nowhere. Send a long range scan there to take a bearing, then narrow the search down scan by scan. Read the data caches of the entrance in scan mode, follow the data to its exit, then analyse the findings at your headquarters and wake the connection with a stored charge.</t>
+      <t id="5101">Dormant structure</t>
+      <t id="5102">Reading the data cache</t>
+      <t id="5103">Store a charge and activate the connection</t>
+      <t id="5104">Knowledge of the Ancients</t>
+      <t id="5105">Send a long range scan</t>
+
+      <!-- Section: Options (90100) -->
+      <t id="90100">Testing</t>
+      <t id="90101">Unlock all research and blueprints</t>
+
+      <!-- Section: Debug (90900) -->
+      <t id="90900">Debug</t>
+      <t id="90910">Debug Level</t>
+      <t id="90911">None</t>
+      <t id="90912">Debug</t>
+      <t id="90913">Trace</t>
+    </page>
+  </add>
+</diff>

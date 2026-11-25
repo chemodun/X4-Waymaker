@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<components>
+  <component name="wm_frame_gate" class="connectionmodule">
+    <source geometry="assets\props\gates\props_anc_gate_01_data" />
+    <layers>
+      <layer>
+        <lights>
+          <omni name="xu_omni_01" shadow="0" r="109" g="202" b="255" intensity="1" specularintensity="1" range="3000" shadowrange="3000" lighteffect="1" trigger="0" />
+          <omni name="xu_omni_02_01" shadow="0" r="109" g="202" b="255" intensity="3" specularintensity="1" range="200" shadowrange="200" lighteffect="1" trigger="0">
+            <offset>
+              <position x="0" y="-1694.089" z="438.232" />
+            </offset>
+          </omni>
+          <omni name="xu_omni_02_02" shadow="0" r="109" g="202" b="255" intensity="3" specularintensity="1" range="200" shadowrange="200" lighteffect="1" trigger="0">
+            <offset>
+              <position x="0" y="-1694.089" z="236.926" />
+            </offset>
+          </omni>
+          <omni name="xu_omni_02_03" shadow="0" r="109" g="202" b="255" intensity="3" specularintensity="1" range="200" shadowrange="200" lighteffect="1" trigger="0">
+            <offset>
+              <position x="0" y="-1694.089" z="-432.8821" />
+            </offset>
+          </omni>
+          <omni name="xu_omni_02_04" shadow="0" r="109" g="202" b="255" intensity="3" specularintensity="1" range="200" shadowrange="200" lighteffect="1" trigger="0">
+            <offset>
+              <position x="0" y="-1694.089" z="-231.5761" />
+            </offset>
+          </omni>
+          <omni name="xu_omni_02_05" shadow="0" r="109" g="202" b="255" intensity="3" specularintensity="1" range="200" shadowrange="200" lighteffect="1" trigger="0">
+            <offset>
+              <position x="0" y="1688.985" z="-432.8821" />
+            </offset>
+          </omni>
+          <omni name="xu_omni_02_06" shadow="0" r="109" g="202" b="255" intensity="3" specularintensity="1" range="200" shadowrange="200" lighteffect="1" trigger="0">
+            <offset>
+              <position x="0" y="1688.985" z="-231.5761" />
+            </offset>
+          </omni>
+          <omni name="xu_omni_02_07" shadow="0" r="109" g="202" b="255" intensity="3" specularintensity="1" range="200" shadowrange="200" lighteffect="1" trigger="0">
+            <offset>
+              <position x="0" y="1688.985" z="438.232" />
+            </offset>
+          </omni>
+          <omni name="xu_omni_02_08" shadow="0" r="109" g="202" b="255" intensity="3" specularintensity="1" range="200" shadowrange="200" lighteffect="1" trigger="0">
+            <offset>
+              <position x="0" y="1688.985" z="236.926" />
+            </offset>
+          </omni>
+          <omni name="xu_omni_03_01" shadow="0" r="109" g="202" b="255" intensity="5" specularintensity="1" range="100" shadowrange="100" lighteffect="1" trigger="0">
+            <offset>
+              <position x="1903.55" y="2.243813" z="851.4976" />
+            </offset>
+          </omni>
+          <omni name="xu_omni_03_02" shadow="0" r="109" g="202" b="255" intensity="5" specularintensity="1" range="100" shadowrange="100" lighteffect="1" trigger="0">
+            <offset>
+              <position x="1903.55" y="2.243813" z="123.9395" />
+            </offset>
+          </omni>
+          <omni name="xu_omni_03_03" shadow="0" r="109" g="202" b="255" intensity="5" specularintensity="1" range="100" shadowrange="100" lighteffect="1" trigger="0">
+            <offset>
+              <position x="1903.55" y="2.243813" z="-830.171" />
+            </offset>
+          </omni>
+          <omni name="xu_omni_03_04" shadow="0" r="109" g="202" b="255" intensity="5" specularintensity="1" range="100" shadowrange="100" lighteffect="1" trigger="0">
+            <offset>
+              <position x="1903.55" y="2.243813" z="-102.6129" />
+            </offset>
+          </omni>
+          <omni name="xu_omni_03_05" shadow="0" r="109" g="202" b="255" intensity="5" specularintensity="1" range="100" shadowrange="100" lighteffect="1" trigger="0">
+            <offset>
+              <position x="-1903.762" y="2.243813" z="-830.171" />
+            </offset>
+          </omni>
+          <omni name="xu_omni_03_06" shadow="0" r="109" g="202" b="255" intensity="5" specularintensity="1" range="100" shadowrange="100" lighteffect="1" trigger="0">
+            <offset>
+              <position x="-1903.762" y="2.243813" z="-102.6129" />
+            </offset>
+          </omni>
+          <omni name="xu_omni_03_07" shadow="0" r="109" g="202" b="255" intensity="5" specularintensity="1" range="100" shadowrange="100" lighteffect="1" trigger="0">
+            <offset>
+              <position x="-1903.762" y="2.243813" z="123.9395" />
+            </offset>
+          </omni>
+          <omni name="xu_omni_03_08" shadow="0" r="109" g="202" b="255" intensity="5" specularintensity="1" range="100" shadowrange="100" lighteffect="1" trigger="0">
+            <offset>
+              <position x="-1903.762" y="2.243813" z="851.4976" />
+            </offset>
+          </omni>
+        </lights>
+      </layer>
+    </layers>
+    <connections>
+      <connection name="container" tags="contents" value="0" />
+      <connection name="space" tags="connectionmodule" />
+      <connection name="position" tags="position" value="1" />
+      <connection name="ConnectionFordetail_m_main" tags="detail_m forceoutline nocollision part ">
+        <parts>
+          <part name="detail_m_main">
+            <lods>
+              <lod index="0">
+                <materials>
+                  <material id="1" ref="p2argon.arg_p2_enginetrim_01_a" />
+                  <material id="2" ref="p2generic.gen_p2_hulltexture_01" />
+                </materials>
+              </lod>
+            </lods>
+            <size>
+              <max x="2010.862" y="1830.699" z="1088.135" />
+              <center x="-3.05176e-05" y="0" z="0" />
+            </size>
+          </part>
+        </parts>
+      </connection>
+      <connection name="ConnectionForfx_decals" tags="detail_xs forceoutline nocollision part ">
+        <parts>
+          <part name="fx_decals">
+            <lods>
+              <lod index="0">
+                <materials>
+                  <material id="1" ref="p2argon.arg_p2_decal_01" />
+                </materials>
+              </lod>
+            </lods>
+            <size>
+              <max x="1994.008" y="1902.892" z="886.8645" />
+              <center x="-3.05176e-05" y="0" z="0" />
+            </size>
+          </part>
+        </parts>
+      </connection>
+      <connection name="ConnectionForfx_lights" tags="detail_xl nocollision part ">
+        <parts>
+          <part name="fx_lights">
+            <lods>
+              <lod index="0">
+                <materials>
+                  <material id="1" ref="p2fx.fx_p2_lightcones_01" />
+                </materials>
+              </lod>
+            </lods>
+            <size>
+              <max x="1709.84" y="216.2482" z="1921.161" />
+              <center x="0" y="0" z="0" />
+            </size>
+          </part>
+        </parts>
+      </connection>
+      <connection name="ConnectionForpart_main" tags="part ">
+        <parts>
+          <part name="part_main" wreck="part_main_wreck">
+            <lods>
+              <lod index="0">
+                <materials>
+                  <material id="1" ref="p2generic.gen_p2_hulltexture_01" />
+                  <material id="2" ref="p2generic.gen_p2_fx_01" />
+                  <material id="3" ref="p2argon.arg_p2_enginetrim_01_a" />
+                </materials>
+              </lod>
+              <lod index="1">
+                <materials>
+                  <material id="1" ref="p2generic.gen_p2_hulltexture_01" />
+                  <material id="2" ref="p2generic.gen_p2_fx_01" />
+                  <material id="3" ref="p2argon.arg_p2_enginetrim_01_a" />
+                </materials>
+              </lod>
+              <lod index="2">
+                <materials>
+                  <material id="1" ref="p2generic.gen_p2_hulltexture_01" />
+                  <material id="2" ref="p2generic.gen_p2_fx_01" />
+                  <material id="3" ref="p2argon.arg_p2_enginetrim_01_a" />
+                </materials>
+              </lod>
+              <lod index="3">
+                <materials>
+                  <material id="1" ref="p2generic.gen_p2_hulltexture_01" />
+                </materials>
+              </lod>
+            </lods>
+            <size>
+              <max x="2013.804" y="1902.792" z="888.8564" />
+              <center x="-3.05176e-05" y="0" z="0" />
+            </size>
+          </part>
+        </parts>
+      </connection>
+    </connections>
+  </component>
+</components>

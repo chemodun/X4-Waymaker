@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <add sel="/wares">
+    <ware id="module_wm_frame_gate" name="{1972092452,1001}" description="{1972092452,1002}" transport="container" volume="1" tags="module">
+      <price min="1" average="1" max="1" />
+      <production time="240" amount="1" method="default" name="{20206,101}">
+        <primary>
+          <ware ware="advancedelectronics" amount="15000" />
+          <ware ware="claytronics" amount="40000" />
+          <ware ware="energycells" amount="200000" />
+          <ware ware="fieldcoils" amount="30000" />
+          <ware ware="hullparts" amount="150000" />
+          <ware ware="nividium" amount="40000" />
+        </primary>
+      </production>
+      <component ref="wm_frame_gate_macro" />
+    </ware>
+    <ware id="module_wm_frame_accelerator" name="{1972092452,1011}" description="{1972092452,1012}" transport="container" volume="1" tags="module">
+      <price min="1" average="1" max="1" />
+      <production time="180" amount="1" method="default" name="{20206,101}">
+        <primary>
+          <ware ware="advancedelectronics" amount="8000" />
+          <ware ware="claytronics" amount="25000" />
+          <ware ware="energycells" amount="120000" />
+          <ware ware="fieldcoils" amount="20000" />
+          <ware ware="hullparts" amount="90000" />
+          <ware ware="nividium" amount="25000" />
+        </primary>
+      </production>
+      <component ref="wm_frame_accelerator_macro" />
+    </ware>
+    <ware id="module_wm_frame_shw_entrance" name="{1972092452,1021}" description="{1972092452,1022}" transport="container" volume="1" tags="module">
+      <price min="1" average="1" max="1" />
+      <production time="120" amount="1" method="default" name="{20206,101}">
+        <primary>
+          <ware ware="advancedelectronics" amount="4000" />
+          <ware ware="claytronics" amount="15000" />
+          <ware ware="energycells" amount="80000" />
+          <ware ware="fieldcoils" amount="12000" />
+          <ware ware="hullparts" amount="60000" />
+          <ware ware="nividium" amount="15000" />
+        </primary>
+      </production>
+      <component ref="wm_frame_shw_entrance_macro" />
+    </ware>
+    <ware id="module_wm_frame_shw_exit" name="{1972092452,1031}" description="{1972092452,1032}" transport="container" volume="1" tags="module">
+      <price min="1" average="1" max="1" />
+      <production time="120" amount="1" method="default" name="{20206,101}">
+        <primary>
+          <ware ware="advancedelectronics" amount="4000" />
+          <ware ware="claytronics" amount="15000" />
+          <ware ware="energycells" amount="80000" />
+          <ware ware="fieldcoils" amount="12000" />
+          <ware ware="hullparts" amount="60000" />
+          <ware ware="nividium" amount="15000" />
+        </primary>
+      </production>
+      <component ref="wm_frame_shw_exit_macro" />
+    </ware>
+    <ware id="research_wm_root" name="{1972092452,2201}" description="{1972092452,2202}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="10" />
+    </ware>
+    <ware id="research_wm_analysis_gate" name="{1972092452,2301}" description="{1972092452,2302}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="600">
+        <primary>
+          <ware ware="advancedelectronics" amount="15000" />
+          <ware ware="energycells" amount="15000" />
+          <ware ware="fieldcoils" amount="15000" />
+          <ware ware="nividium" amount="2400" />
+          <ware ware="superfluidcoolant" amount="9000" />
+        </primary>
+      </research>
+    </ware>
+    <ware id="research_wm_build_gate" name="{1972092452,2101}" description="{1972092452,2102}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="600">
+        <primary>
+          <ware ware="advancedelectronics" amount="25000" />
+          <ware ware="energycells" amount="25000" />
+          <ware ware="fieldcoils" amount="25000" />
+          <ware ware="nividium" amount="4000" />
+          <ware ware="superfluidcoolant" amount="15000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_analysis_gate" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_charge_gate" name="{1972092452,2001}" description="{1972092452,2002}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="300">
+        <primary>
+          <ware ware="energycells" amount="100000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_analysis_gate" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_analysis_accelerator" name="{1972092452,2311}" description="{1972092452,2312}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="600">
+        <primary>
+          <ware ware="advancedelectronics" amount="9000" />
+          <ware ware="energycells" amount="9000" />
+          <ware ware="fieldcoils" amount="9000" />
+          <ware ware="nividium" amount="1200" />
+          <ware ware="superfluidcoolant" amount="6000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_root" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_build_accelerator" name="{1972092452,2111}" description="{1972092452,2112}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="600">
+        <primary>
+          <ware ware="advancedelectronics" amount="15000" />
+          <ware ware="energycells" amount="15000" />
+          <ware ware="fieldcoils" amount="15000" />
+          <ware ware="nividium" amount="2000" />
+          <ware ware="superfluidcoolant" amount="10000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_analysis_accelerator" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_charge_accelerator" name="{1972092452,2011}" description="{1972092452,2012}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="180">
+        <primary>
+          <ware ware="energycells" amount="50000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_analysis_accelerator" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_analysis_shw" name="{1972092452,2321}" description="{1972092452,2322}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="600">
+        <primary>
+          <ware ware="advancedelectronics" amount="6000" />
+          <ware ware="energycells" amount="6000" />
+          <ware ware="fieldcoils" amount="6000" />
+          <ware ware="nividium" amount="600" />
+          <ware ware="superfluidcoolant" amount="3600" />
+        </primary>
+        <research>
+          <ware ware="research_wm_root" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_build_shw" name="{1972092452,2121}" description="{1972092452,2122}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="600">
+        <primary>
+          <ware ware="advancedelectronics" amount="10000" />
+          <ware ware="energycells" amount="10000" />
+          <ware ware="fieldcoils" amount="10000" />
+          <ware ware="nividium" amount="1000" />
+          <ware ware="superfluidcoolant" amount="6000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_analysis_shw" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_charge_shw" name="{1972092452,2021}" description="{1972092452,2022}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="120">
+        <primary>
+          <ware ware="energycells" amount="25000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_analysis_shw" />
+        </research>
+      </research>
+    </ware>
+  </add>
+</diff>

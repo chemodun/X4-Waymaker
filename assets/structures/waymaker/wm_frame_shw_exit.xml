@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<components>
+  <component name="wm_frame_shw_exit" class="connectionmodule">
+    <source geometry="assets\props\HighwayElements\he_gen_superhighway_exit_01_data" />
+    <layers>
+      <layer>
+        <waypoints />
+        <lights />
+      </layer>
+    </layers>
+    <connections>
+      <connection name="position" tags="position" value="1" />
+      <connection name="container" tags="contents" value="0" />
+      <connection name="space" tags="connectionmodule" />
+      <connection name="Connection07" tags="part detail_s nocollision forceoutline ">
+        <offset />
+        <parts>
+          <part name="detail_s_alpha">
+            <lods>
+              <lod index="0">
+                <materials>
+                  <material id="1" ref="generic.generic_p1_alphatexture" />
+                </materials>
+              </lod>
+            </lods>
+            <size>
+              <max x="1954.47" y="1969.052" z="3063.908" />
+              <center x="-1.831055E-04" y="173.3715" z="-2.581421" />
+            </size>
+          </part>
+        </parts>
+      </connection>
+      <connection name="Connection08" tags="part detail_xs nocollision forceoutline ">
+        <offset />
+        <parts>
+          <part name="detail_xs_main">
+            <lods>
+              <lod index="0">
+                <materials>
+                  <material id="1" ref="generic.generic_p1_hulltexture" />
+                </materials>
+              </lod>
+            </lods>
+            <size>
+              <max x="1988.076" y="1900.173" z="2971.967" />
+              <center x="0" y="260.0833" z="-60.75818" />
+            </size>
+          </part>
+        </parts>
+      </connection>
+      <connection name="Connection09" tags="part ">
+        <offset />
+        <parts>
+          <part name="part_main" wreck="part_main_wreck">
+            <lods>
+              <lod index="0">
+                <materials>
+                  <material id="1" ref="generic.generic_p1_hulltexture" />
+                  <material id="2" ref="generic.generic_p1_fx" />
+                </materials>
+              </lod>
+              <lod index="1">
+                <materials>
+                  <material id="1" ref="generic.generic_p1_hulltexture" />
+                  <material id="2" ref="generic.generic_p1_fx" />
+                </materials>
+              </lod>
+              <lod index="2">
+                <materials>
+                  <material id="1" ref="generic.generic_p1_hulltexture" />
+                  <material id="2" ref="generic.generic_p1_fx" />
+                </materials>
+              </lod>
+              <lod index="3">
+                <materials>
+                  <material id="1" ref="generic.generic_p1_hulltexture" />
+                </materials>
+              </lod>
+            </lods>
+            <size>
+              <max x="2018.673" y="2011.372" z="3067" />
+              <center x="0" y="172.3638" z="-14.81995" />
+            </size>
+          </part>
+        </parts>
+      </connection>
+    </connections>
+  </component>
+</components>

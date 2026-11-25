@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <add sel="//cue[@name='Boron_Gates_Open_KingdomEnd']/actions">
+    <signal_cue_instantly cue="md.Waymaker_Build.Boron_Gate_Opened" />
+  </add>
+</diff>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <add sel="/plans">
+    <plan id="wm_site_gate" name="{1972092452,1001}">
+      <entry index="1" macro="wm_frame_gate_macro">
+        <offset />
+      </entry>
+    </plan>
+    <plan id="wm_site_accelerator" name="{1972092452,1011}">
+      <entry index="1" macro="wm_frame_accelerator_macro">
+        <offset />
+      </entry>
+    </plan>
+    <plan id="wm_site_shw_entrance" name="{1972092452,1021}">
+      <entry index="1" macro="wm_frame_shw_entrance_macro">
+        <offset />
+      </entry>
+    </plan>
+    <plan id="wm_site_shw_exit" name="{1972092452,1031}">
+      <entry index="1" macro="wm_frame_shw_exit_macro">
+        <offset />
+      </entry>
+    </plan>
+  </add>
+</diff>
