@@ -72,11 +72,15 @@
           <do_for_each name="$slot" in="['a', 'b']">
             <set_value name="$spot" exact="$picked.{'$' + $slot}" />
             <set_value name="$spotSector" exact="if $slot == 'a' then $sectorA else $sectorB" />
+            <!-- the hand-picked spot may be taken in this game -->
+            <get_safe_pos result="$spotPos" sector="$spotSector" value="position.[$spot.{2}, $spot.{3}, $spot.{4}]" radius="10km" allowyaxis="false" includeplotbox="true" />
+            <set_value name="$spotOffset" exact="table[$x = $spotPos.x / 1m, $y = $spotPos.y / 1m, $z = $spotPos.z / 1m]" />
+            <debug_text text="'Waymaker: branch %s, end %s in %s at %s'.[$startType, $slot, $spotSector.debugname, $spotOffset]" chance="$debugChance" />
             <do_if value="$startType == 'shw'">
               <signal_cue_instantly cue="md.Superhighway_API.Request" param="table[
                 $command  = 'place_placeholder',
                 $sector   = $spotSector,
-                $offset   = table[$x = $spot.{2}, $y = $spot.{3}, $z = $spot.{4}],
+                $offset   = $spotOffset,
                 $kind     = if $slot == 'a' then 'entrance' else 'exit',
                 $callback = md.Waymaker_Build.Shw_Result,
                 $wmAction = 'dormant',
@@ -90,7 +94,7 @@
                 $command  = 'build_gate',
                 $sector   = $spotSector,
                 $macroId  = if $startType == 'gate' then 'props_gates_anc_gate_macro' else 'props_gates_orb_accelerator_01_macro',
-                $offset   = table[$x = $spot.{2}, $y = $spot.{3}, $z = $spot.{4}],
+                $offset   = $spotOffset,
                 $rotation = table[$yaw = 0.0, $pitch = 0.0, $roll = 0.0],
                 $callback = md.Waymaker_Build.Gma_Result,
                 $wmAction = 'dormant',
@@ -138,9 +142,11 @@
               <do_if value="not ware.research_wm_analysis_gate.research.unlocked">
                 <add_research ware="ware.research_wm_analysis_gate" />
               </do_if>
-              <do_for_each name="$item" in="['research_wm_analysis_gate', 'research_wm_build_gate', 'research_wm_charge_gate']">
+              <do_for_each name="$item" in="['research_wm_analysis_gate', 'research_wm_build_gate']">
                 <add_encyclopedia_entry type="researchables" item="$item" />
               </do_for_each>
+              <set_value name="$chargeType" exact="'gate'" />
+              <include_actions ref="md.Waymaker_Build.Show_Charges" />
               <set_value name="$note" exact="{1972092452, 4015}.[ware.research_wm_build_gate.name]" />
               <include_actions ref="md.Waymaker_Build.Notify" />
             </do_if>
@@ -492,8 +498,9 @@
           <actions>
             <set_value name="$branch" exact="player.entity.$WaymakerState.$story.$branches.{$key}" />
             <set_value name="$branch.$state" exact="'experiment'" />
-            <set_value name="$research" exact="ware.{'research_wm_charge_' + $type}" />
-            <add_encyclopedia_entry type="researchables" item="$research.id" />
+            <set_value name="$research" exact="ware.{'research_wm_charge_%s_1'.[$type]}" />
+            <set_value name="$chargeType" exact="$type" />
+            <include_actions ref="md.Waymaker_Build.Show_Charges" />
             <set_objective cue="$missionCue" action="objective.custom" customaction="{1972092452, 5103}" object="$branch.$target"
               text="$branch.$target.knownname" />
             <set_value name="$note" exact="{1972092452, 4015}.[$research.name]" />

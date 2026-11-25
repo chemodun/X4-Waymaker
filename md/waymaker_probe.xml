@@ -155,5 +155,23 @@
         </cue>
       </cues>
     </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "refuse", <end id>) answers as a refused activation of that end -->
+    <cue name="Refuse" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'refuse'" />
+      </conditions>
+      <actions>
+        <set_value name="$pairId" exact="0" />
+        <do_for_each name="$candidate" in="player.entity.$WaymakerState.$ends">
+          <do_if value="$candidate.$id == event.param3">
+            <set_value name="$pairId" exact="$candidate.$pairId" />
+          </do_if>
+        </do_for_each>
+        <debug_text text="'Waymaker probe: refused activation of end %s, pair %s'.[event.param3, $pairId]" chance="100" filter="general" />
+        <signal_cue_instantly cue="md.Waymaker_Build.Gma_Result" param="table[
+          $result = 'failed', $info = 'probe', $wmAction = 'activate', $wmEndId = event.param3, $wmPairId = $pairId]" />
+      </actions>
+    </cue>
   </cues>
 </mdscript>

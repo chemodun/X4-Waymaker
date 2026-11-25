@@ -6,7 +6,6 @@
       <actions>
         <do_if value="@player.entity.$WaymakerState == null">
           <set_value name="player.entity.$WaymakerState" exact="table[
-            $charges    = table[$gate = 0, $accelerator = 0, $shw = 0],
             $sites      = table[],
             $ends       = [],
             $nextId     = 1,
@@ -143,6 +142,38 @@
       </actions>
     </library>
 
+    <!-- A stored charge is a researched charge ware, five per type.
+         in: $chargeType; out: $chargeWares, $chargeCount, $chargeStored (one researched) and $chargeFree (one not researched), or null -->
+    <library name="Count_Charges" purpose="include_actions">
+      <actions>
+        <set_value name="$chargeWares" exact="[]" />
+        <set_value name="$chargeCount" exact="0" />
+        <set_value name="$chargeStored" exact="null" />
+        <set_value name="$chargeFree" exact="null" />
+        <do_all exact="5" counter="$chargeIndex">
+          <set_value name="$chargeWare" exact="ware.{'research_wm_charge_%s_%s'.[$chargeType, $chargeIndex]}" />
+          <append_to_list name="$chargeWares" exact="$chargeWare" />
+          <do_if value="$chargeWare.research.unlocked">
+            <set_value name="$chargeCount" operation="add" />
+            <set_value name="$chargeStored" exact="$chargeWare" />
+          </do_if>
+          <do_elseif value="$chargeFree == null">
+            <set_value name="$chargeFree" exact="$chargeWare" />
+          </do_elseif>
+        </do_all>
+        <remove_value name="$chargeWare" />
+      </actions>
+    </library>
+
+    <!-- in: $chargeType; puts the charge researches of a type into the research tree -->
+    <library name="Show_Charges" purpose="include_actions">
+      <actions>
+        <do_all exact="5" counter="$chargeIndex">
+          <add_encyclopedia_entry type="researchables" item="'research_wm_charge_%s_%s'.[$chargeType, $chargeIndex]" />
+        </do_all>
+      </actions>
+    </library>
+
     <!-- in: $note -->
     <library name="Notify" purpose="include_actions">
       <actions>
@@ -212,10 +243,11 @@
               <include_actions ref="Find_End" />
               <do_if value="$end != null and $end.$quest?">
                 <do_if value="@$st.$story.$branches.{'$' + $end.$quest}.$state == 'experiment'">
-                  <set_value name="$charges" exact="$st.$charges.{'$' + $end.$quest}" />
+                  <set_value name="$chargeType" exact="$end.$quest" />
+                  <include_actions ref="Count_Charges" />
                   <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
-                    $id = 'wm_activate', $section = $section, $text = {1972092452, 3004}.[$charges], $icon = 'poi_gate_active',
-                    $active = $charges gt 0, $callback = On_End_Action]" />
+                    $id = 'wm_activate', $section = $section, $text = {1972092452, 3004}.[$chargeCount], $icon = 'poi_gate_active',
+                    $active = $chargeCount gt 0, $callback = On_End_Action]" />
                 </do_if>
               </do_if>
               <do_elseif value="$end != null">
@@ -225,10 +257,11 @@
                 </do_if>
                 <do_else>
                   <do_if value="$end.$pairId">
-                    <set_value name="$charges" exact="$st.$charges.{'$' + $typeOfKind.{'$' + $end.$kind}}" />
+                    <set_value name="$chargeType" exact="$typeOfKind.{'$' + $end.$kind}" />
+                    <include_actions ref="Count_Charges" />
                     <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
-                      $id = 'wm_activate', $section = $section, $text = {1972092452, 3004}.[$charges], $icon = 'poi_gate_active',
-                      $active = $charges gt 0, $callback = On_End_Action]" />
+                      $id = 'wm_activate', $section = $section, $text = {1972092452, 3004}.[$chargeCount], $icon = 'poi_gate_active',
+                      $active = $chargeCount gt 0, $callback = On_End_Action]" />
                     <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
                       $id = 'wm_unpair', $section = $section, $text = {1972092452, 3007}, $icon = 'poi_gate_active', $callback = On_End_Action]" />
                   </do_if>
@@ -378,6 +411,8 @@
             </do_if>
             <do_if value="$end != null">
               <set_value name="$type" exact="$typeOfKind.{'$' + $end.$kind}" />
+              <set_value name="$chargeType" exact="$type" />
+              <include_actions ref="Count_Charges" />
               <set_value name="$label" exact="'%s (%s)'.[$end.$object.knownname, $end.$object.idcode]" />
               <set_value name="$findId" exact="$end.$pairId" />
               <include_actions ref="Find_End_By_Id" />
@@ -412,8 +447,8 @@
                 <set_value name="$note" exact="{1972092452, 4010}.[$label, $pairLabel]" />
                 <include_actions ref="Notify" />
               </do_elseif>
-              <do_elseif value="$action == 'wm_activate' and $pair != null and not $end.$active and $st.$charges.{'$' + $type} gt 0">
-                <set_value name="$st.$charges.{'$' + $type}" operation="subtract" />
+              <do_elseif value="$action == 'wm_activate' and $pair != null and not $end.$active and $chargeStored != null">
+                <remove_research ware="$chargeStored" />
                 <do_if value="$type == 'shw'">
                   <set_value name="$entrance" exact="if $end.$kind == 'shw_entrance' then $end else $pair" />
                   <set_value name="$exit" exact="if $end.$kind == 'shw_entrance' then $pair else $end" />
@@ -589,7 +624,7 @@
           </actions>
         </cue>
 
-        <!-- The repeatable charge researches and the blueprints of the construction researches -->
+        <!-- The charge researches and the blueprints of the construction researches -->
         <cue name="On_Research" instantiate="true">
           <conditions>
             <event_player_research_unlocked />
@@ -598,11 +633,17 @@
             <include_actions ref="Ensure_State" />
             <set_value name="$ware" exact="event.param" />
             <do_for_each name="$type" in="['gate', 'accelerator', 'shw']">
-              <do_if value="$ware == ware.{'research_wm_charge_' + $type}">
-                <set_value name="$st.$charges.{'$' + $type}" operation="add" />
-                <remove_research ware="$ware" />
-                <set_value name="$note" exact="{1972092452, 4002}.[$ware.name, $st.$charges.{'$' + $type}]" />
-                <include_actions ref="Notify" />
+              <set_value name="$chargeType" exact="$type" />
+              <include_actions ref="Count_Charges" />
+              <do_if value="$chargeWares.indexof.{$ware}">
+                <!-- a charge handed back by a failed activation has its own note -->
+                <do_if value="@$st.$chargeReturned == $ware">
+                  <remove_value name="$st.$chargeReturned" />
+                </do_if>
+                <do_else>
+                  <set_value name="$note" exact="{1972092452, 4002}.[$ware.name, $chargeCount]" />
+                  <include_actions ref="Notify" />
+                </do_else>
               </do_if>
               <do_elseif value="$ware == ware.{'research_wm_build_' + $type}">
                 <do_if value="$type == 'shw'">
@@ -611,7 +652,7 @@
                 <do_else>
                   <add_blueprints wares="[ware.{'module_wm_frame_' + $type}]" />
                 </do_else>
-                <add_encyclopedia_entry type="researchables" item="'research_wm_charge_' + $type" />
+                <include_actions ref="Show_Charges" />
               </do_elseif>
             </do_for_each>
           </actions>
@@ -643,7 +684,8 @@
                   <add_research ware="ware.{'research_wm_%s_%s'.[$step, $type]}" />
                 </do_if>
               </do_for_each>
-              <add_encyclopedia_entry type="researchables" item="'research_wm_charge_' + $type" />
+              <set_value name="$chargeType" exact="$type" />
+              <include_actions ref="Show_Charges" />
             </do_for_each>
           </actions>
         </cue>
@@ -667,7 +709,12 @@
               </do_if>
             </do_if>
             <do_else>
-              <set_value name="$st.$charges.{'$' + $type}" operation="add" />
+              <set_value name="$chargeType" exact="$type" />
+              <include_actions ref="Count_Charges" />
+              <do_if value="$chargeFree != null">
+                <set_value name="$st.$chargeReturned" exact="$chargeFree" />
+                <add_research ware="$chargeFree" />
+              </do_if>
               <set_value name="$note" exact="{1972092452, 4004}.[@$res.$info]" />
             </do_else>
             <include_actions ref="Notify" />

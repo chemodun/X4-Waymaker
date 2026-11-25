@@ -88,7 +88,51 @@
         </research>
       </research>
     </ware>
-    <ware id="research_wm_charge_gate" name="{1972092452,2001}" description="{1972092452,2002}" transport="research" volume="1" tags="research" sortorder="901">
+    <ware id="research_wm_charge_gate_1" name="{1972092452,2003}" description="{1972092452,2002}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="300">
+        <primary>
+          <ware ware="energycells" amount="100000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_analysis_gate" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_charge_gate_2" name="{1972092452,2004}" description="{1972092452,2002}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="300">
+        <primary>
+          <ware ware="energycells" amount="100000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_analysis_gate" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_charge_gate_3" name="{1972092452,2005}" description="{1972092452,2002}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="300">
+        <primary>
+          <ware ware="energycells" amount="100000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_analysis_gate" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_charge_gate_4" name="{1972092452,2006}" description="{1972092452,2002}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="300">
+        <primary>
+          <ware ware="energycells" amount="100000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_analysis_gate" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_charge_gate_5" name="{1972092452,2007}" description="{1972092452,2002}" transport="research" volume="1" tags="research" sortorder="901">
       <price min="1" average="1" max="1" />
       <research time="300">
         <primary>
@@ -129,7 +173,51 @@
         </research>
       </research>
     </ware>
-    <ware id="research_wm_charge_accelerator" name="{1972092452,2011}" description="{1972092452,2012}" transport="research" volume="1" tags="research" sortorder="901">
+    <ware id="research_wm_charge_accelerator_1" name="{1972092452,2013}" description="{1972092452,2012}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="180">
+        <primary>
+          <ware ware="energycells" amount="50000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_analysis_accelerator" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_charge_accelerator_2" name="{1972092452,2014}" description="{1972092452,2012}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="180">
+        <primary>
+          <ware ware="energycells" amount="50000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_analysis_accelerator" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_charge_accelerator_3" name="{1972092452,2015}" description="{1972092452,2012}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="180">
+        <primary>
+          <ware ware="energycells" amount="50000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_analysis_accelerator" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_charge_accelerator_4" name="{1972092452,2016}" description="{1972092452,2012}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="180">
+        <primary>
+          <ware ware="energycells" amount="50000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_analysis_accelerator" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_charge_accelerator_5" name="{1972092452,2017}" description="{1972092452,2012}" transport="research" volume="1" tags="research" sortorder="901">
       <price min="1" average="1" max="1" />
       <research time="180">
         <primary>
@@ -170,7 +258,51 @@
         </research>
       </research>
     </ware>
-    <ware id="research_wm_charge_shw" name="{1972092452,2021}" description="{1972092452,2022}" transport="research" volume="1" tags="research" sortorder="901">
+    <ware id="research_wm_charge_shw_1" name="{1972092452,2023}" description="{1972092452,2022}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="120">
+        <primary>
+          <ware ware="energycells" amount="25000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_analysis_shw" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_charge_shw_2" name="{1972092452,2024}" description="{1972092452,2022}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="120">
+        <primary>
+          <ware ware="energycells" amount="25000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_analysis_shw" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_charge_shw_3" name="{1972092452,2025}" description="{1972092452,2022}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="120">
+        <primary>
+          <ware ware="energycells" amount="25000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_analysis_shw" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_charge_shw_4" name="{1972092452,2026}" description="{1972092452,2022}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="120">
+        <primary>
+          <ware ware="energycells" amount="25000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_analysis_shw" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_charge_shw_5" name="{1972092452,2027}" description="{1972092452,2022}" transport="research" volume="1" tags="research" sortorder="901">
       <price min="1" average="1" max="1" />
       <research time="120">
         <primary>

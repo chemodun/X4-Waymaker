@@ -18,11 +18,26 @@
 
       <!-- Section: Research (2000) -->
       <t id="2001">Jump Gate Charge</t>
-      <t id="2002">Stores the energy that activates one pair of jump gates. Can be repeated.</t>
+      <t id="2002">Stores the energy that activates one pair of jump gates. Five charges can be held at once, a spent charge can be researched again.</t>
+      <t id="2003">{1972092452,2001} {20402,1}</t>
+      <t id="2004">{1972092452,2001} {20402,2}</t>
+      <t id="2005">{1972092452,2001} {20402,3}</t>
+      <t id="2006">{1972092452,2001} {20402,4}</t>
+      <t id="2007">{1972092452,2001} {20402,5}</t>
       <t id="2011">Accelerator Charge</t>
-      <t id="2012">Stores the energy that activates one pair of accelerators. Can be repeated.</t>
+      <t id="2012">Stores the energy that activates one pair of accelerators. Five charges can be held at once, a spent charge can be researched again.</t>
+      <t id="2013">{1972092452,2011} {20402,1}</t>
+      <t id="2014">{1972092452,2011} {20402,2}</t>
+      <t id="2015">{1972092452,2011} {20402,3}</t>
+      <t id="2016">{1972092452,2011} {20402,4}</t>
+      <t id="2017">{1972092452,2011} {20402,5}</t>
       <t id="2021">Superhighway Charge</t>
-      <t id="2022">Stores the energy that activates one superhighway. Can be repeated.</t>
+      <t id="2022">Stores the energy that activates one superhighway. Five charges can be held at once, a spent charge can be researched again.</t>
+      <t id="2023">{1972092452,2021} {20402,1}</t>
+      <t id="2024">{1972092452,2021} {20402,2}</t>
+      <t id="2025">{1972092452,2021} {20402,3}</t>
+      <t id="2026">{1972092452,2021} {20402,4}</t>
+      <t id="2027">{1972092452,2021} {20402,5}</t>
       <t id="2101">Jump Gate Construction</t>
       <t id="2102">Allows the construction of jump gate frames.</t>
       <t id="2111">Accelerator Construction</t>
