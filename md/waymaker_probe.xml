@@ -49,6 +49,61 @@
       </actions>
     </cue>
 
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "rotsite", { kind = "gate", plan = "<plan id>", sector = ConvertStringToLuaID("<id>"), x = 0, y = 0, z = 0 }) places a site of that kind from any plan -->
+    <cue name="Rot_Site" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'rotsite'" />
+      </conditions>
+      <actions>
+        <include_actions ref="md.Waymaker_Build.Ensure_State" />
+        <set_value name="$kind" exact="event.param3.$kind" />
+        <add_blueprints wares="[ware.{'module_wm_frame_' + $kind}]" />
+        <create_station name="$site" macro="macro.wm_site_base_macro" constructionplan="event.param3.$plan"
+          owner="faction.player" sector="event.param3.$sector" state="componentstate.construction" rawname="ware.{'module_wm_frame_' + $kind}.name">
+          <position x="(event.param3.$x)m" y="(event.param3.$y)m" z="(event.param3.$z)m" />
+        </create_station>
+        <set_build_plot object="$site" x="5km" y="5km" z="5km" paid="false" />
+        <set_build_plot object="$site" x="5km" y="5km" z="5km" paid="true" />
+        <set_value name="$st.$sites.{$site}" exact="$kind" />
+        <debug_text text="'Waymaker probe: rotsite %s of kind %s from plan %s, id %s'.[$site.debugname, $kind, event.param3.$plan, $site]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "rot", ConvertStringToLuaID("<id>")) logs position and rotation in sector space (degrees), and of each module of a station -->
+    <cue name="Rot" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'rot'" />
+      </conditions>
+      <actions>
+        <set_value name="$objects" exact="[event.param3]" />
+        <do_if value="event.param3.isclass.station">
+          <do_for_each name="$module" in="event.param3.modules.all.list">
+            <append_to_list name="$objects" exact="$module" />
+          </do_for_each>
+        </do_if>
+        <do_for_each name="$obj" in="$objects">
+          <create_position name="$pos" space="$obj.sector" object="$obj" />
+          <set_value name="$r" exact="$obj.relativerotation.{$obj.sector}" />
+          <debug_text text="'Waymaker probe: rot %s | %s | pos %s | yaw %s pitch %s roll %s | parent-relative %s'.[$obj.debugname, $obj.macro.id, $pos,
+            ($r.yaw)f * 57.29578, ($r.pitch)f * 57.29578, ($r.roll)f * 57.29578, $obj.rotation]" chance="100" filter="general" />
+        </do_for_each>
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "gates") logs every inactive gate and accelerator of the galaxy -->
+    <cue name="Gates" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'gates'" />
+      </conditions>
+      <actions>
+        <find_gate name="$gates" space="player.galaxy" active="false" multiple="true" />
+        <do_for_each name="$gate" in="$gates">
+          <debug_text text="'Waymaker probe: inactive %s | %s | %s | known %s | %s'.[$gate.debugname, @$gate.sector.knownname, $gate.macro.id, $gate.isknown, $gate]" chance="100" filter="general" />
+        </do_for_each>
+        <debug_text text="'Waymaker probe: %s inactive gates'.[$gates.count]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
     <!-- eval: AddUITriggeredEvent("WaymakerProbe", "show", { key = "Waymaker_Activation_Accelerator", gate = ConvertStringToLuaID("<id>"), pair = ConvertStringToLuaID("<id>") }) plays a scene's cutscene on any two objects -->
     <cue name="Show" instantiate="true">
       <conditions>

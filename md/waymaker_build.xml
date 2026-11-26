@@ -20,7 +20,7 @@
         <set_value name="$kinds" exact="['gate', 'gate_ter', 'gate_ter2', 'accelerator', 'accelerator_ter', 'shw_entrance', 'shw_exit']" />
         <set_value name="$typeOfKind" exact="table[$gate = 'gate', $gate_ter = 'gate', $gate_ter2 = 'gate',
           $accelerator = 'accelerator', $accelerator_ter = 'accelerator', $shw_entrance = 'shw', $shw_exit = 'shw']" />
-        <set_value name="$macroOfKind" exact="table[$gate = 'props_gates_anc_gate_anim_macro', $gate_ter = 'props_ter_gate_01_macro', $gate_ter2 = 'props_ter_gate_02_macro',
+        <set_value name="$macroOfKind" exact="table[$gate = 'props_gates_anc_gate_anim_macro', $gate_ter = 'props_ter_gate_01_macro', $gate_ter2 = 'wm_ter_gate_02_macro',
           $accelerator = 'props_gates_orb_accelerator_02_macro',
           $accelerator_ter = 'props_ter_accelerator_01_macro']" />
         <set_value name="$researchOfKind" exact="table[$gate = 'research_wm_build_gate', $gate_ter = 'research_wm_build_gate_ter', $gate_ter2 = 'research_wm_build_gate_ter2',
@@ -239,6 +239,72 @@
       </actions>
     </library>
 
+    <!-- in: $site (a registered, built site), after Ensure_State -->
+    <library name="Convert_Built_Site" purpose="include_actions">
+      <actions>
+        <set_value name="$kind" exact="$st.$sites.{$site}" />
+        <set_value name="$sector" exact="$site.sector" />
+        <!-- the end takes the place and facing the player gave the frame in the station editor -->
+        <set_value name="$frame" exact="$site" />
+        <do_for_each name="$module" in="$site.modules.all.list">
+          <do_if value="$module.macro == macro.{'wm_frame_' + $kind + '_macro'}">
+            <set_value name="$frame" exact="$module" />
+            <break />
+          </do_if>
+        </do_for_each>
+        <create_position name="$pos" space="$sector" object="$frame" />
+        <set_value name="$rot" exact="$frame.relativerotation.{$sector}" />
+        <set_value name="$offset" exact="table[$x = ($pos.x)f, $y = ($pos.y)f, $z = ($pos.z)f]" />
+        <set_value name="$frameName" exact="ware.{'module_wm_frame_' + $kind}.name" />
+        <include_actions ref="md.Waymaker.ReadDebugChances" />
+        <debug_text text="'Waymaker: site %s of kind %s built, converting at %s, rotation %s (frame %s)'.[$site.debugname, $kind, $pos, $rot, $frame.debugname]" chance="$debugChance" />
+        <include_actions ref="md.Waymaker.ClearDebugChances" />
+
+        <set_value name="$storage" exact="@$site.buildstorage" />
+        <do_if value="@$storage.exists">
+          <set_value name="$refund" exact="0Cr" />
+          <do_for_each name="$ware" valuename="$amount" in="$storage.cargo.table">
+            <set_value name="$refund" operation="add" exact="$ware.averageprice * $amount" />
+          </do_for_each>
+          <do_if value="$refund gt 0Cr">
+            <reward_player money="$refund" />
+            <set_value name="$note" exact="{1972092452, 4007}.[$refund.formatted.default]" />
+            <include_actions ref="Notify" />
+          </do_if>
+          <destroy_object object="$storage" explosion="false" />
+        </do_if>
+        <remove_value name="$st.$sites.{$site}" />
+        <destroy_object object="$site" explosion="false" />
+
+        <do_if value="$typeOfKind.{'$' + $kind} == 'shw'">
+          <signal_cue_instantly cue="md.Superhighway_API.Request" param="table[
+            $command  = 'place_placeholder',
+            $sector   = $sector,
+            $offset   = $offset,
+            $kind     = if $kind == 'shw_entrance' then 'entrance' else 'exit',
+            $callback = Shw_Result,
+            $wmAction = 'convert',
+            $wmKind   = $kind,
+            $wmName   = $frameName,
+          ]" />
+        </do_if>
+        <do_else>
+          <set_value name="$request" exact="table[
+            $command  = 'build_gate',
+            $sector   = $sector,
+            $macroId  = $macroOfKind.{'$' + $kind},
+            $offset   = $offset,
+            $rotation = table[$yaw = ($rot.yaw)f * 57.29578, $pitch = ($rot.pitch)f * 57.29578, $roll = ($rot.roll)f * 57.29578],
+            $callback = Gma_Result,
+            $wmAction = 'convert',
+            $wmKind   = $kind,
+            $wmName   = $frameName,
+          ]" />
+          <include_actions ref="Gma_Send" />
+        </do_else>
+      </actions>
+    </library>
+
     <cue name="Main" namespace="this">
       <actions>
         <set_value name="$uix" exact="false" />
@@ -370,6 +436,7 @@
               <set_build_plot object="$site" x="5km" y="5km" z="5km" paid="false" />
               <set_build_plot object="$site" x="5km" y="5km" z="5km" paid="true" />
               <set_value name="$st.$sites.{$site}" exact="$kind" />
+              <set_value name="this.$site" exact="$site" />
               <include_actions ref="md.Waymaker.ReadDebugChances" />
               <debug_text text="'Waymaker: site %s of kind %s placed in %s'.[$site.debugname, $kind, $sector.debugname]" chance="$debugChance" />
               <include_actions ref="md.Waymaker.ClearDebugChances" />
@@ -382,10 +449,10 @@
             <!-- A site removed by the player, or converted, leaves the list -->
             <cue name="Site_Removed">
               <conditions>
-                <event_object_destroyed object="$site" />
+                <event_object_destroyed object="parent.$site" />
               </conditions>
               <actions>
-                <remove_value name="player.entity.$WaymakerState.$sites.{$site}" />
+                <remove_value name="player.entity.$WaymakerState.$sites.{parent.$site}" />
               </actions>
             </cue>
           </cues>
@@ -398,68 +465,18 @@
             <check_value value="player.entity.$WaymakerState.$sites.{event.param}?" />
           </conditions>
           <actions>
-            <set_value name="$site" exact="event.param" />
+            <set_value name="this.$site" exact="event.param" />
             <!-- a build editor open on a station that is removed takes the game down -->
-            <raise_lua_event name="'Waymaker.SiteConverting'" param="$site" />
+            <raise_lua_event name="'Waymaker.SiteConverting'" param="this.$site" />
           </actions>
           <cues>
             <cue name="Convert_Site">
               <delay exact="1s" />
               <actions>
                 <include_actions ref="Ensure_State" />
+                <set_value name="$site" exact="parent.$site" />
                 <do_if value="@$site.exists and $st.$sites.{$site}?">
-                  <set_value name="$kind" exact="$st.$sites.{$site}" />
-                  <set_value name="$sector" exact="$site.sector" />
-                  <create_position name="$pos" space="$sector" object="$site" />
-                  <set_value name="$rot" exact="$site.rotation" />
-                  <set_value name="$offset" exact="table[$x = ($pos.x)f, $y = ($pos.y)f, $z = ($pos.z)f]" />
-                  <set_value name="$frameName" exact="ware.{'module_wm_frame_' + $kind}.name" />
-                  <include_actions ref="md.Waymaker.ReadDebugChances" />
-                  <debug_text text="'Waymaker: site %s of kind %s built, converting at %s'.[$site.debugname, $kind, $pos]" chance="$debugChance" />
-                  <include_actions ref="md.Waymaker.ClearDebugChances" />
-
-                  <set_value name="$storage" exact="@$site.buildstorage" />
-                  <do_if value="@$storage.exists">
-                    <set_value name="$refund" exact="0Cr" />
-                    <do_for_each name="$ware" valuename="$amount" in="$storage.cargo.table">
-                      <set_value name="$refund" operation="add" exact="$ware.averageprice * $amount" />
-                    </do_for_each>
-                    <do_if value="$refund gt 0Cr">
-                      <reward_player money="$refund" />
-                      <set_value name="$note" exact="{1972092452, 4007}.[$refund.formatted.default]" />
-                      <include_actions ref="Notify" />
-                    </do_if>
-                    <destroy_object object="$storage" explosion="false" />
-                  </do_if>
-                  <remove_value name="$st.$sites.{$site}" />
-                  <destroy_object object="$site" explosion="false" />
-
-                  <do_if value="$typeOfKind.{'$' + $kind} == 'shw'">
-                    <signal_cue_instantly cue="md.Superhighway_API.Request" param="table[
-                      $command  = 'place_placeholder',
-                      $sector   = $sector,
-                      $offset   = $offset,
-                      $kind     = if $kind == 'shw_entrance' then 'entrance' else 'exit',
-                      $callback = Shw_Result,
-                      $wmAction = 'convert',
-                      $wmKind   = $kind,
-                      $wmName   = $frameName,
-                    ]" />
-                  </do_if>
-                  <do_else>
-                    <set_value name="$request" exact="table[
-                      $command  = 'build_gate',
-                      $sector   = $sector,
-                      $macroId  = $macroOfKind.{'$' + $kind},
-                      $offset   = $offset,
-                      $rotation = table[$yaw = ($rot.yaw)f * 57.29578, $pitch = ($rot.pitch)f * 57.29578, $roll = ($rot.roll)f * 57.29578],
-                      $callback = Gma_Result,
-                      $wmAction = 'convert',
-                      $wmKind   = $kind,
-                      $wmName   = $frameName,
-                    ]" />
-                    <include_actions ref="Gma_Send" />
-                  </do_else>
+                  <include_actions ref="Convert_Built_Site" />
                 </do_if>
               </actions>
             </cue>
