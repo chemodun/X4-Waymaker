@@ -24,6 +24,7 @@
         <set_value name="$cfg" exact="table[
           $debugLevel = 'none',
           $debugUnlock = false,
+          $scene = true,
         ]" />
         <do_if value="@player.entity.$WaymakerConfig == null">
           <set_value name="player.entity.$WaymakerConfig" exact="$cfg" />
@@ -89,6 +90,18 @@
               <param name="text" value="{1972092452, 90910}" />
               <param name="dropdownColSpan" value="6" />
               <param name="handle" value="Handle_Dropdown_Changed" />
+            </run_actions>
+
+            <run_actions ref="md.Options_Helper.Add_Title_Row">
+              <param name="title" value="{1972092452, 90200}" />
+            </run_actions>
+            <run_actions ref="md.Options_Helper.Add_Checkbox">
+              <param name="id" value="'scene'" />
+              <param name="col" value="1" />
+              <param name="textColSpan" value="11" />
+              <param name="text" value="{1972092452, 90201}" />
+              <param name="data" value="$cfg" />
+              <param name="handle" value="Handle_Checkbox_Changed" />
             </run_actions>
 
             <run_actions ref="md.Options_Helper.Add_Title_Row">

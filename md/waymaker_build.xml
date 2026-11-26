@@ -17,14 +17,14 @@
         </do_if>
         <set_value name="$st" exact="player.entity.$WaymakerState" />
         <!-- a kind is one gate model; the wares of a DLC model exist only with its DLC -->
-        <set_value name="$kinds" exact="['gate', 'gate_ter', 'gate_ter2', 'accelerator', 'accelerator_orb2', 'accelerator_ter', 'shw_entrance', 'shw_exit']" />
+        <set_value name="$kinds" exact="['gate', 'gate_ter', 'gate_ter2', 'accelerator', 'accelerator_ter', 'shw_entrance', 'shw_exit']" />
         <set_value name="$typeOfKind" exact="table[$gate = 'gate', $gate_ter = 'gate', $gate_ter2 = 'gate',
-          $accelerator = 'accelerator', $accelerator_orb2 = 'accelerator', $accelerator_ter = 'accelerator', $shw_entrance = 'shw', $shw_exit = 'shw']" />
-        <set_value name="$macroOfKind" exact="table[$gate = 'props_gates_anc_gate_macro', $gate_ter = 'props_ter_gate_01_macro', $gate_ter2 = 'props_ter_gate_02_macro',
-          $accelerator = 'props_gates_orb_accelerator_01_macro', $accelerator_orb2 = 'props_gates_orb_accelerator_02_macro',
+          $accelerator = 'accelerator', $accelerator_ter = 'accelerator', $shw_entrance = 'shw', $shw_exit = 'shw']" />
+        <set_value name="$macroOfKind" exact="table[$gate = 'props_gates_anc_gate_anim_macro', $gate_ter = 'props_ter_gate_01_macro', $gate_ter2 = 'props_ter_gate_02_macro',
+          $accelerator = 'props_gates_orb_accelerator_02_macro',
           $accelerator_ter = 'props_ter_accelerator_01_macro']" />
         <set_value name="$researchOfKind" exact="table[$gate = 'research_wm_build_gate', $gate_ter = 'research_wm_build_gate_ter', $gate_ter2 = 'research_wm_build_gate_ter2',
-          $accelerator = 'research_wm_build_accelerator', $accelerator_orb2 = 'research_wm_build_accelerator_orb2',
+          $accelerator = 'research_wm_build_accelerator',
           $accelerator_ter = 'research_wm_build_accelerator_ter', $shw_entrance = 'research_wm_build_shw', $shw_exit = 'research_wm_build_shw']" />
       </actions>
     </library>
@@ -152,6 +152,37 @@
       </actions>
     </library>
 
+    <!-- in: $request, a connect_gates or a build_superhighway -->
+    <library name="Send_Activation" purpose="include_actions">
+      <actions>
+        <do_if value="$request.$command == 'build_superhighway'">
+          <signal_cue_instantly cue="md.Superhighway_API.Request" param="$request" />
+        </do_if>
+        <do_else>
+          <include_actions ref="md.Waymaker_Build.Ensure_State" />
+          <include_actions ref="md.Waymaker_Build.Gma_Send" />
+        </do_else>
+      </actions>
+    </library>
+
+    <!-- Sends the request a running scene still holds, once -->
+    <library name="Scene_Send" purpose="include_actions">
+      <actions>
+        <do_if value="@md.Waymaker_Build.Scene.$scene != null and not md.Waymaker_Build.Scene.$scene.$sent">
+          <set_value name="md.Waymaker_Build.Scene.$scene.$sent" exact="true" />
+          <do_for_each name="$sceneGate" in="md.Waymaker_Build.Scene.$scene.$animated">
+            <do_if value="$sceneGate.exists">
+              <trigger_animation object="$sceneGate" trigger="chargeoff" />
+            </do_if>
+          </do_for_each>
+          <set_value name="$request" exact="md.Waymaker_Build.Scene.$scene.$request" />
+          <include_actions ref="md.Waymaker_Build.Send_Activation" />
+          <remove_value name="$sceneGate" />
+          <remove_value name="$request" />
+        </do_if>
+      </actions>
+    </library>
+
     <!-- A stored charge is a researched charge ware, five per type.
          in: $chargeType; out: $chargeWares, $chargeCount, $chargeStored (one researched) and $chargeFree (one not researched), or null -->
     <library name="Count_Charges" purpose="include_actions">
@@ -269,8 +300,11 @@
                 <do_if value="@$st.$story.$branches.{'$' + $end.$quest}.$state == 'experiment'">
                   <set_value name="$chargeType" exact="$end.$quest" />
                   <include_actions ref="Count_Charges" />
+                  <set_value name="$findId" exact="$end.$pairId" />
+                  <include_actions ref="Find_End_By_Id" />
                   <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
-                    $id = 'wm_activate', $section = $section, $text = {1972092452, 3004}.[$chargeCount], $icon = 'poi_gate_active',
+                    $id = 'wm_activate', $section = $section, $icon = 'poi_gate_active',
+                    $text = {1972092452, 3004}.[if $endById != null then '%s (%s)'.[$endById.$object.knownname, $endById.$object.sector.knownname] else '', $chargeCount],
                     $active = $chargeCount gt 0, $callback = On_End_Action]" />
                 </do_if>
               </do_if>
@@ -280,20 +314,12 @@
                     $id = 'wm_disconnect', $section = $section, $text = {1972092452, 3005}, $icon = 'poi_gate_active', $callback = On_End_Action]" />
                 </do_if>
                 <do_else>
-                  <do_if value="$end.$pairId">
-                    <set_value name="$chargeType" exact="$typeOfKind.{'$' + $end.$kind}" />
-                    <include_actions ref="Count_Charges" />
-                    <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
-                      $id = 'wm_activate', $section = $section, $text = {1972092452, 3004}.[$chargeCount], $icon = 'poi_gate_active',
-                      $active = $chargeCount gt 0, $callback = On_End_Action]" />
-                    <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
-                      $id = 'wm_unpair', $section = $section, $text = {1972092452, 3007}, $icon = 'poi_gate_active', $callback = On_End_Action]" />
-                  </do_if>
-                  <do_elseif value="$st.$selectedId == $end.$id">
+                  <!-- an inactive end with a partner is an activation under way: only Dismantle -->
+                  <do_if value="$end.$pairId == 0 and $st.$selectedId == $end.$id">
                     <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
                       $id = 'wm_deselect', $section = $section, $text = {1972092452, 3008}, $icon = 'poi_gate_active', $callback = On_End_Action]" />
-                  </do_elseif>
-                  <do_else>
+                  </do_if>
+                  <do_elseif value="$end.$pairId == 0">
                     <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
                       $id = 'wm_select', $section = $section, $text = {1972092452, 3002}, $icon = 'poi_gate_active', $callback = On_End_Action]" />
                     <set_value name="$findId" exact="$st.$selectedId" />
@@ -303,13 +329,15 @@
                       <set_value name="$endB" exact="$end" />
                       <include_actions ref="Check_Pair" />
                       <do_if value="$canPair">
+                        <set_value name="$chargeType" exact="$typeOfKind.{'$' + $end.$kind}" />
+                        <include_actions ref="Count_Charges" />
                         <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
-                          $id = 'wm_pair', $section = $section,
-                          $text = {1972092452, 3003}.['%s (%s)'.[$endById.$object.knownname, $endById.$object.idcode]],
-                          $icon = 'poi_gate_active', $callback = On_End_Action]" />
+                          $id = 'wm_connect', $section = $section, $icon = 'poi_gate_active',
+                          $text = {1972092452, 3003}.['%s (%s)'.[$endById.$object.knownname, $endById.$object.sector.knownname], $chargeCount],
+                          $active = $chargeCount gt 0, $callback = On_End_Action]" />
                       </do_if>
                     </do_if>
-                  </do_else>
+                  </do_elseif>
                   <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
                     $id = 'wm_dismantle', $section = $section, $text = {1972092452, 3006}, $icon = 'poi_gate_active', $callback = On_End_Action]" />
                 </do_else>
@@ -454,19 +482,12 @@
               <set_value name="$type" exact="$typeOfKind.{'$' + $end.$kind}" />
               <set_value name="$chargeType" exact="$type" />
               <include_actions ref="Count_Charges" />
-              <set_value name="$label" exact="'%s (%s)'.[$end.$object.knownname, $end.$object.idcode]" />
+              <set_value name="$label" exact="'%s (%s)'.[$end.$object.knownname, $end.$object.sector.knownname]" />
               <set_value name="$findId" exact="$end.$pairId" />
               <include_actions ref="Find_End_By_Id" />
               <set_value name="$pair" exact="$endById" />
-              <set_value name="$pairLabel" exact="if $pair != null then '%s (%s)'.[$pair.$object.knownname, $pair.$object.idcode] else ''" />
-
-              <do_if value="$action == 'wm_select'">
-                <set_value name="$st.$selectedId" exact="$end.$id" />
-              </do_if>
-              <do_elseif value="$action == 'wm_deselect'">
-                <set_value name="$st.$selectedId" exact="0" />
-              </do_elseif>
-              <do_elseif value="$action == 'wm_pair'">
+              <!-- connect = pair with the selected end, then activate as a pair does -->
+              <do_if value="$action == 'wm_connect' and $chargeStored != null">
                 <set_value name="$findId" exact="$st.$selectedId" />
                 <include_actions ref="Find_End_By_Id" />
                 <do_if value="$endById != null">
@@ -477,23 +498,24 @@
                     <set_value name="$endA.$pairId" exact="$endB.$id" />
                     <set_value name="$endB.$pairId" exact="$endA.$id" />
                     <set_value name="$st.$selectedId" exact="0" />
-                    <set_value name="$note" exact="{1972092452, 4008}.['%s (%s)'.[$endA.$object.knownname, $endA.$object.idcode], $label]" />
-                    <include_actions ref="Notify" />
+                    <set_value name="$pair" exact="$endA" />
+                    <set_value name="$action" exact="'wm_activate'" />
                   </do_if>
                 </do_if>
-              </do_elseif>
-              <do_elseif value="$action == 'wm_unpair' and $pair != null and not $end.$active">
-                <set_value name="$end.$pairId" exact="0" />
-                <set_value name="$pair.$pairId" exact="0" />
-                <set_value name="$note" exact="{1972092452, 4010}.[$label, $pairLabel]" />
-                <include_actions ref="Notify" />
+              </do_if>
+
+              <do_if value="$action == 'wm_select'">
+                <set_value name="$st.$selectedId" exact="$end.$id" />
+              </do_if>
+              <do_elseif value="$action == 'wm_deselect'">
+                <set_value name="$st.$selectedId" exact="0" />
               </do_elseif>
               <do_elseif value="$action == 'wm_activate' and $pair != null and not $end.$active and $chargeStored != null">
                 <remove_research ware="$chargeStored" />
                 <do_if value="$type == 'shw'">
                   <set_value name="$entrance" exact="if $end.$kind == 'shw_entrance' then $end else $pair" />
                   <set_value name="$exit" exact="if $end.$kind == 'shw_entrance' then $pair else $end" />
-                  <signal_cue_instantly cue="md.Superhighway_API.Request" param="table[
+                  <set_value name="$request" exact="table[
                     $command  = 'build_superhighway',
                     $entrance = $entrance.$object,
                     $exit     = $exit.$object,
@@ -513,7 +535,13 @@
                     $wmEndId    = $end.$id,
                     $wmPairId   = $pair.$id,
                   ]" />
-                  <include_actions ref="Gma_Send" />
+                </do_else>
+                <include_actions ref="md.Waymaker.Ensure_Config" />
+                <do_if value="player.entity.$WaymakerConfig.$scene and Scene.state == cuestate.waiting">
+                  <signal_cue_instantly cue="Scene" param="table[$request = $request, $type = $type, $gate = $end.$object, $pair = $pair.$object]" />
+                </do_if>
+                <do_else>
+                  <include_actions ref="Send_Activation" />
                 </do_else>
               </do_elseif>
               <do_elseif value="$action == 'wm_disconnect' and $pair != null and $end.$active">
@@ -589,7 +617,7 @@
                 <set_value name="$newObject" exact="$res.$gate" />
                 <set_value name="$newKind" exact="$res.$wmKind" />
                 <include_actions ref="Register_End" />
-                <set_value name="$note" exact="{1972092452, 4001}.['%s (%s)'.[$newObject.knownname, $newObject.idcode]]" />
+                <set_value name="$note" exact="{1972092452, 4001}.['%s (%s)'.[$newObject.knownname, $newObject.sector.knownname]]" />
               </do_if>
               <do_else>
                 <set_value name="$note" exact="{1972092452, 4009}.[@$res.$wmName, @$res.$info]" />
@@ -645,7 +673,7 @@
                 <set_value name="$newObject" exact="$res.$placeholder" />
                 <set_value name="$newKind" exact="$res.$wmKind" />
                 <include_actions ref="Register_End" />
-                <set_value name="$note" exact="{1972092452, 4001}.['%s (%s)'.[$newObject.knownname, $newObject.idcode]]" />
+                <set_value name="$note" exact="{1972092452, 4001}.['%s (%s)'.[$newObject.knownname, $newObject.sector.knownname]]" />
               </do_if>
               <do_else>
                 <set_value name="$note" exact="{1972092452, 4009}.[@$res.$wmName, @$res.$info]" />
@@ -662,6 +690,118 @@
               <signal_cue_instantly cue="md.Waymaker_Story.Dormant_Placed" param="table[
                 $object = if $ok then @$res.$placeholder else null, $type = $res.$wmType, $slot = $res.$wmSlot, $kind = $res.$wmKind, $info = @$res.$info]" />
             </do_elseif>
+          </actions>
+        </cue>
+
+        <!-- The activation scene; in: table[$request, $type, $gate, $pair]. One at a time, a second activation goes without it -->
+        <cue name="Scene">
+          <conditions>
+            <event_cue_signalled />
+          </conditions>
+          <actions>
+            <set_value name="this.$scene" exact="event.param" />
+            <set_value name="this.$scene.$sent" exact="false" />
+            <set_value name="this.$scene.$key" exact="'Waymaker_Activation_' + table[$gate = 'Gate', $accelerator = 'Accelerator', $shw = 'Shw'].{'$' + this.$scene.$type}" />
+            <!-- only the animated gate model charges and ignites; any other end just comes alive -->
+            <set_value name="this.$scene.$animated" exact="[]" />
+            <do_for_each name="$sceneGate" in="[this.$scene.$gate, this.$scene.$pair]">
+              <do_if value="$sceneGate.macro.ismacro.{macro.props_gates_anc_gate_anim_macro}">
+                <append_to_list name="this.$scene.$animated" exact="$sceneGate" />
+              </do_if>
+            </do_for_each>
+            <remove_value name="$sceneGate" />
+            <!-- child cue delays count from the signal, the cutscene starts 1s after it -->
+            <set_value name="this.$scene.$connectAfter" exact="if this.$scene.$animated.count then 18.2s else 3.5s" />
+            <fade_screen fadeout="1s" fadein="1s" realtime="true" />
+            <raise_lua_event name="'Waymaker.SceneStarting'" />
+          </actions>
+          <delay exact="1s" />
+          <actions>
+            <do_if value="player.occupiedship and not player.autopilottarget">
+              <force_player_speed speed="0" />
+            </do_if>
+            <play_music music="'music_hq_reveal'" />
+            <!-- a superhighway is built first: its gates replace the placeholders and the result starts the cutscene -->
+            <do_if value="this.$scene.$type == 'shw'">
+              <include_actions ref="Scene_Send" />
+            </do_if>
+            <do_else>
+              <play_cutscene key="this.$scene.$key" letterbox="true" movesoundcamera="true">
+                <param name="target_gate" object="this.$scene.$gate" />
+                <param name="target_pair" object="this.$scene.$pair" />
+              </play_cutscene>
+              <do_if value="this.$scene.$animated.indexof.{this.$scene.$gate}">
+                <trigger_animation object="this.$scene.$gate" trigger="chargeon" />
+              </do_if>
+            </do_else>
+          </actions>
+          <cues>
+            <!-- a trigger takes only on an end the running shot renders: each one follows its shot's start -->
+            <cue name="Scene_Pair">
+              <delay exact="6.2s" />
+              <actions>
+                <do_if value="parent.$scene.$animated.indexof.{parent.$scene.$pair} and parent.$scene.$pair.exists">
+                  <trigger_animation object="parent.$scene.$pair" trigger="chargeon" />
+                  <trigger_animation object="parent.$scene.$pair" trigger="gateon" />
+                </do_if>
+              </actions>
+            </cue>
+
+            <cue name="Scene_Ignite">
+              <delay exact="10.7s" />
+              <actions>
+                <do_if value="parent.$scene.$animated.indexof.{parent.$scene.$gate} and parent.$scene.$gate.exists">
+                  <trigger_animation object="parent.$scene.$gate" trigger="gateon" />
+                </do_if>
+              </actions>
+            </cue>
+
+            <cue name="Scene_Connect">
+              <delay exact="parent.$scene.$connectAfter" />
+              <actions>
+                <include_actions ref="Scene_Send" />
+              </actions>
+            </cue>
+
+            <!-- the end of the cutscene, also when the player skips it -->
+            <cue name="Scene_Ended">
+              <conditions>
+                <event_cutscene_stopped key="parent.$scene.$key" />
+              </conditions>
+              <actions>
+                <include_actions ref="Scene_Send" />
+                <reset_cue cue="parent" />
+              </actions>
+            </cue>
+
+            <!-- a cutscene does not survive a load -->
+            <cue name="Scene_Timeout">
+              <delay exact="60s" />
+              <actions>
+                <include_actions ref="Scene_Send" />
+                <reset_cue cue="parent" />
+              </actions>
+            </cue>
+          </cues>
+        </cue>
+
+        <!-- in: table[$ok, $gate, $pair], the outcome of an activation -->
+        <cue name="Scene_Result" instantiate="true">
+          <conditions>
+            <event_cue_signalled />
+            <check_value value="@Scene.$scene != null and Scene.$scene.$type == 'shw' and not Scene.$scene.$played?" />
+          </conditions>
+          <actions>
+            <do_if value="event.param.$ok">
+              <set_value name="Scene.$scene.$played" exact="true" />
+              <play_cutscene key="Scene.$scene.$key" letterbox="true" movesoundcamera="true">
+                <param name="target_gate" object="event.param.$gate" />
+                <param name="target_pair" object="event.param.$pair" />
+              </play_cutscene>
+            </do_if>
+            <do_else>
+              <reset_cue cue="Scene" />
+            </do_else>
           </actions>
         </cue>
 
@@ -748,8 +888,8 @@
       <actions>
         <do_if value="$end != null and $pair != null and (@$res.$wmAction == 'activate' or @$res.$wmAction == 'disconnect')">
           <set_value name="$type" exact="$typeOfKind.{'$' + $end.$kind}" />
-          <set_value name="$label" exact="'%s (%s)'.[@$end.$object.knownname, @$end.$object.idcode]" />
-          <set_value name="$pairLabel" exact="'%s (%s)'.[@$pair.$object.knownname, @$pair.$object.idcode]" />
+          <set_value name="$label" exact="'%s (%s)'.[@$end.$object.knownname, @$end.$object.sector.knownname]" />
+          <set_value name="$pairLabel" exact="'%s (%s)'.[@$pair.$object.knownname, @$pair.$object.sector.knownname]" />
           <do_if value="$res.$wmAction == 'activate'">
             <do_if value="$ok">
               <set_value name="$end.$active" exact="true" />
@@ -766,13 +906,21 @@
                 <set_value name="$st.$chargeReturned" exact="$chargeFree" />
                 <add_research ware="$chargeFree" />
               </do_if>
+              <!-- a quest pair stays paired for the next try; any other pair is freed -->
+              <do_if value="not $end.$quest?">
+                <set_value name="$end.$pairId" exact="0" />
+                <set_value name="$pair.$pairId" exact="0" />
+              </do_if>
               <set_value name="$note" exact="{1972092452, 4004}.[@$res.$info]" />
             </do_else>
+            <signal_cue_instantly cue="md.Waymaker_Build.Scene_Result" param="table[$ok = $ok, $gate = @$end.$object, $pair = @$pair.$object]" />
             <include_actions ref="Notify" />
           </do_if>
           <do_elseif value="$ok">
             <set_value name="$end.$active" exact="false" />
             <set_value name="$pair.$active" exact="false" />
+            <set_value name="$end.$pairId" exact="0" />
+            <set_value name="$pair.$pairId" exact="0" />
             <set_value name="$note" exact="{1972092452, 4005}.[$label, $pairLabel]" />
             <include_actions ref="Notify" />
           </do_elseif>

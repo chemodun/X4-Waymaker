@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The energy effects follow the event horizon part, as in props_gates_anc_gate: none while inactive -->
+<diff>
+  <!-- fx_bluehaze -->
+  <add sel="//component[@name='props_ter_accelerator_01']/connections/connection[@name='Connection03']" type="@parent">triggerpart_eventhorizon</add>
+  <!-- anim_fx_electroswirl -->
+  <add sel="//component[@name='props_ter_accelerator_01']/connections/connection[@name='Connection04']" type="@parent">triggerpart_eventhorizon</add>
+  <!-- anim_fx_electrostorm -->
+  <add sel="//component[@name='props_ter_accelerator_01']/connections/connection[@name='Connection05']" type="@parent">triggerpart_eventhorizon</add>
+  <!-- anim_fx_electro_ring -->
+  <add sel="//component[@name='props_ter_accelerator_01']/connections/connection[@name='Connection06']" type="@parent">triggerpart_eventhorizon</add>
+  <!-- anim_fx_bluesmoke -->
+  <add sel="//component[@name='props_ter_accelerator_01']/connections/connection[@name='Connection07']" type="@parent">triggerpart_eventhorizon</add>
+</diff>

@@ -19,8 +19,6 @@
       <t id="1042">The frame of a Terran jump gate. Once built, it becomes an inactive jump gate.</t>
       <t id="1051">Terran Jump Gate Frame II</t>
       <t id="1052">The frame of a Terran jump gate of the later design. Once built, it becomes an inactive jump gate.</t>
-      <t id="1061">Accelerator Frame II</t>
-      <t id="1062">The frame of an accelerator of the second design. Once built, it becomes an inactive accelerator.</t>
       <t id="1071">Terran Accelerator Frame</t>
       <t id="1072">The frame of a Terran accelerator. Once built, it becomes an inactive accelerator.</t>
 
@@ -56,8 +54,6 @@
       <t id="2132">Allows the construction of Terran jump gate frames.</t>
       <t id="2141">Terran Jump Gate II Construction</t>
       <t id="2142">Allows the construction of Terran jump gate frames of the later design.</t>
-      <t id="2151">Accelerator II Construction</t>
-      <t id="2152">Allows the construction of accelerator frames of the second design.</t>
       <t id="2161">Terran Accelerator Construction</t>
       <t id="2162">Allows the construction of Terran accelerator frames.</t>
       <t id="2201">Gateway Interface</t>
@@ -71,12 +67,11 @@
 
       <!-- Section: Map actions (3000) -->
       <t id="3001">Place construction site: %s</t>
-      <t id="3002">Select for pairing</t>
-      <t id="3003">Pair with %s</t>
-      <t id="3004">Activate connection, charges: %s</t>
+      <t id="3002">Select for connection</t>
+      <t id="3003">Connect to %s, charges: %s</t>
+      <t id="3004">Activate connection to %s, charges: %s</t>
       <t id="3005">Switch off connection</t>
       <t id="3006">Dismantle</t>
-      <t id="3007">Unpair</t>
       <t id="3008">Deselect</t>
 
       <!-- Section: Notifications (4000) -->
@@ -87,9 +82,7 @@
       <t id="4005">Connection switched off: %s and %s.</t>
       <t id="4006">%s dismantled.</t>
       <t id="4007">Unused wares refunded: %s Cr.</t>
-      <t id="4008">Paired: %s and %s.</t>
       <t id="4009">%s could not be put in place: %s.</t>
-      <t id="4010">Unpaired: %s and %s.</t>
       <t id="4011">Interface breakthrough. The search for dormant connections can begin.</t>
       <t id="4012">Data recovered. The other end lies in %s.</t>
       <t id="4013">All data recovered. %s is ready for research.</t>
@@ -116,6 +109,8 @@
       <!-- Section: Options (90100) -->
       <t id="90100">Testing</t>
       <t id="90101">Unlock all research and blueprints</t>
+      <t id="90200">Scenes</t>
+      <t id="90201">Play the activation scene</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Debug</t>

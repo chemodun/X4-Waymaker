@@ -93,7 +93,7 @@
               <set_value name="$request" exact="table[
                 $command  = 'build_gate',
                 $sector   = $spotSector,
-                $macroId  = if $startType == 'gate' then 'props_gates_anc_gate_macro' else 'props_gates_orb_accelerator_01_macro',
+                $macroId  = if $startType == 'gate' then 'props_gates_anc_gate_anim_macro' else 'props_gates_orb_accelerator_02_macro',
                 $offset   = $spotOffset,
                 $rotation = table[$yaw = 0.0, $pitch = 0.0, $roll = 0.0],
                 $callback = md.Waymaker_Build.Gma_Result,
@@ -387,7 +387,7 @@
               </do_if>
               <do_elseif value="@$branch.$step ge $radiiKm.count">
                 <include_actions ref="md.Waymaker_Story.Mark_Found" />
-                <set_value name="$note" exact="{1972092452, 4019}.['%s (%s)'.[$target.knownname, $target.idcode]]" />
+                <set_value name="$note" exact="{1972092452, 4019}.['%s (%s)'.[$target.knownname, $target.sector.knownname]]" />
               </do_elseif>
               <do_else>
                 <set_value name="$branch.$step" exact="@$branch.$step + 1" />

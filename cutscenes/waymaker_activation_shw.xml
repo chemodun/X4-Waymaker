@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cutscene xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="cutscenes.xsd">
+
+  <director key="Waymaker_Activation_Shw" />
+
+  <environments>
+    <environment_implicit name="zone_gate" zone="@auto:target_gate" />
+    <environment_implicit name="zone_pair" zone="@auto:target_pair" />
+    <object_group name="target_group">
+      <reference object="target_gate" />
+      <reference object="target_pair" />
+    </object_group>
+  </environments>
+
+  <presentation>
+    <actions>
+
+      <sequence name="Sequence01" start="0">
+        <shot name="EntranceOrbit" environment="zone_gate" duration="6000">
+          <camera_orbit reference="target_gate" orient_to="object">
+            <begin angle="-140" distance="9500" elevation="1200" />
+            <end angle="-115" distance="8000" elevation="600" />
+          </camera_orbit>
+        </shot>
+
+        <shot name="ExitOrbit" environment="zone_pair" duration="5000">
+          <camera_orbit reference="target_pair" orient_to="object">
+            <begin angle="-65" distance="8000" elevation="600" />
+            <end angle="-40" distance="9000" elevation="1200" />
+          </camera_orbit>
+        </shot>
+      </sequence>
+
+    </actions>
+  </presentation>
+
+</cutscene>

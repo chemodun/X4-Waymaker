@@ -28,8 +28,17 @@ function wm.OnSiteConverting(_, site)
   end
 end
 
+-- A map left open under the cutscene can come back without its holomap.
+function wm.OnSceneStarting()
+  local menu = Helper.getMenu("MapMenu")
+  if menu and menu.shown then
+    menu.onCloseElement("close")
+  end
+end
+
 local function init()
   RegisterEvent("Waymaker.SiteConverting", wm.OnSiteConverting)
+  RegisterEvent("Waymaker.SceneStarting", wm.OnSceneStarting)
 end
 
 Register_OnLoad_Init(init)

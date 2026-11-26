@@ -21,11 +21,6 @@
         <offset />
       </entry>
     </plan>
-    <plan id="wm_site_accelerator_orb2" name="{1972092452,1061}">
-      <entry index="1" macro="wm_frame_accelerator_orb2_macro">
-        <offset />
-      </entry>
-    </plan>
   </add>
   <add sel="/plans" if="/plans/plan[@id='story_terran_outpost']">
     <plan id="wm_site_gate_ter" name="{1972092452,1041}">

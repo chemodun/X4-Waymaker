@@ -2,7 +2,6 @@
 <index>
   <entry name="wm_frame_gate" value="extensions\waymaker\assets\structures\waymaker\wm_frame_gate" />
   <entry name="wm_frame_accelerator" value="extensions\waymaker\assets\structures\waymaker\wm_frame_accelerator" />
-  <entry name="wm_frame_accelerator_orb2" value="extensions\waymaker\assets\structures\waymaker\wm_frame_accelerator_orb2" />
   <entry name="wm_frame_gate_ter" value="extensions\waymaker\assets\structures\waymaker\wm_frame_gate_ter" />
   <entry name="wm_frame_accelerator_ter" value="extensions\waymaker\assets\structures\waymaker\wm_frame_accelerator_ter" />
   <entry name="wm_frame_gate_ter2" value="extensions\waymaker\assets\structures\waymaker\wm_frame_gate_ter2" />

@@ -24,18 +24,6 @@
       <hull max="600000" />
     </properties>
   </macro>
-  <macro name="wm_frame_accelerator_orb2_macro" class="connectionmodule">
-    <component ref="wm_frame_accelerator_orb2" />
-    <properties>
-      <identification name="{1972092452,1061}" shortname="{1972092452,1061}" makerrace="argon" description="{1972092452,1062}" />
-      <build>
-        <sets>
-          <set ref="waymaker_site" />
-        </sets>
-      </build>
-      <hull max="600000" />
-    </properties>
-  </macro>
   <macro name="wm_frame_shw_entrance_macro" class="connectionmodule">
     <component ref="wm_frame_shw_entrance" />
     <properties>

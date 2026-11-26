@@ -23,6 +23,112 @@
       </actions>
     </cue>
 
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "end", { kind = "gate", sector = ConvertStringToLuaID("<id>"), x = 0, y = 0, z = 0 }) puts an end in place without a site -->
+    <cue name="End" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'end'" />
+      </conditions>
+      <actions>
+        <include_actions ref="md.Waymaker_Build.Ensure_State" />
+        <set_value name="$kind" exact="event.param3.$kind" />
+        <set_value name="$offset" exact="table[$x = (event.param3.$x)f, $y = (event.param3.$y)f, $z = (event.param3.$z)f]" />
+        <do_if value="$typeOfKind.{'$' + $kind} == 'shw'">
+          <signal_cue_instantly cue="md.Superhighway_API.Request" param="table[
+            $command = 'place_placeholder', $sector = event.param3.$sector, $offset = $offset,
+            $kind = if $kind == 'shw_entrance' then 'entrance' else 'exit',
+            $callback = md.Waymaker_Build.Shw_Result, $wmAction = 'convert', $wmKind = $kind, $wmName = $kind]" />
+        </do_if>
+        <do_else>
+          <set_value name="$request" exact="table[
+            $command = 'build_gate', $sector = event.param3.$sector, $macroId = $macroOfKind.{'$' + $kind}, $offset = $offset,
+            $rotation = table[$yaw = 0, $pitch = 0, $roll = 0],
+            $callback = md.Waymaker_Build.Gma_Result, $wmAction = 'convert', $wmKind = $kind, $wmName = $kind]" />
+          <include_actions ref="md.Waymaker_Build.Gma_Send" />
+        </do_else>
+        <debug_text text="'Waymaker probe: end %s in %s at %s'.[$kind, @event.param3.$sector.debugname, $offset]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "show", { key = "Waymaker_Activation_Accelerator", gate = ConvertStringToLuaID("<id>"), pair = ConvertStringToLuaID("<id>") }) plays a scene's cutscene on any two objects -->
+    <cue name="Show" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'show'" />
+      </conditions>
+      <actions>
+        <play_cutscene key="event.param3.$key" letterbox="true">
+          <param name="target_gate" object="event.param3.$gate" />
+          <param name="target_pair" object="event.param3.$pair" />
+        </play_cutscene>
+      </actions>
+    </cue>
+
+    <!-- in: $demoA, $demoB (end ids); selects A for connection, hands B to the eval-registered Lua event "WaymakerDemo.Show" (map on B) -->
+    <library name="Demo_Connect" purpose="include_actions">
+      <actions>
+        <include_actions ref="md.Waymaker_Build.Ensure_State" />
+        <set_value name="$findId" exact="$demoA" />
+        <include_actions ref="md.Waymaker_Build.Find_End_By_Id" />
+        <set_value name="$demoObjA" exact="@$endById.$object" />
+        <set_value name="$findId" exact="$demoB" />
+        <include_actions ref="md.Waymaker_Build.Find_End_By_Id" />
+        <set_value name="$demoObjB" exact="@$endById.$object" />
+        <signal_cue_instantly cue="md.Waymaker_Build.On_End_Action" param="table[$id = 'wm_select', $object = $demoObjA]" />
+        <raise_lua_event name="'WaymakerDemo.Show'" param="$demoObjB" />
+        <debug_text text="'Waymaker probe: demo selected %s, map on %s'.[@$demoObjA.debugname, @$demoObjB.debugname]" chance="100" filter="general" />
+      </actions>
+    </library>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "demo", { gateA = 16, gateB = 17, accA = 18, accB = 19, shwA = 1, shwB = 3, lead = 0 }) (end ids):
+         prepares the gate pair for the player's "Connect to", then 2 s after each scene ends the accelerator pair, then the superhighway -->
+    <cue name="Demo">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'demo'" />
+      </conditions>
+      <actions>
+        <set_value name="this.$demo" exact="event.param3" />
+      </actions>
+      <cues>
+        <cue name="Demo_Gate">
+          <delay exact="parent.$demo.$lead * 1s" />
+          <actions>
+            <set_value name="$demoA" exact="parent.$demo.$gateA" />
+            <set_value name="$demoB" exact="parent.$demo.$gateB" />
+            <include_actions ref="Demo_Connect" />
+          </actions>
+        </cue>
+        <cue name="Demo_Accelerator">
+          <conditions>
+            <event_cutscene_stopped key="'Waymaker_Activation_Gate'" />
+          </conditions>
+          <delay exact="2s" />
+          <actions>
+            <set_value name="$demoA" exact="parent.$demo.$accA" />
+            <set_value name="$demoB" exact="parent.$demo.$accB" />
+            <include_actions ref="Demo_Connect" />
+          </actions>
+        </cue>
+        <cue name="Demo_Shw">
+          <conditions>
+            <event_cutscene_stopped key="'Waymaker_Activation_Accelerator'" />
+          </conditions>
+          <delay exact="2s" />
+          <actions>
+            <set_value name="$demoA" exact="parent.$demo.$shwA" />
+            <set_value name="$demoB" exact="parent.$demo.$shwB" />
+            <include_actions ref="Demo_Connect" />
+          </actions>
+        </cue>
+        <cue name="Demo_Done">
+          <conditions>
+            <event_cutscene_stopped key="'Waymaker_Activation_Shw'" />
+          </conditions>
+          <actions>
+            <reset_cue cue="parent" />
+          </actions>
+        </cue>
+      </cues>
+    </cue>
+
     <!-- eval: AddUITriggeredEvent("WaymakerProbe", "root") -->
     <cue name="Root" instantiate="true">
       <conditions>

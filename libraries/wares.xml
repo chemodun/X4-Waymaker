@@ -313,35 +313,6 @@
         </research>
       </research>
     </ware>
-    <ware id="module_wm_frame_accelerator_orb2" name="{1972092452,1061}" description="{1972092452,1062}" transport="container" volume="1" tags="module">
-      <price min="1" average="1" max="1" />
-      <production time="180" amount="1" method="default" name="{20206,101}">
-        <primary>
-          <ware ware="advancedelectronics" amount="8000" />
-          <ware ware="claytronics" amount="25000" />
-          <ware ware="energycells" amount="120000" />
-          <ware ware="fieldcoils" amount="20000" />
-          <ware ware="hullparts" amount="90000" />
-          <ware ware="nividium" amount="25000" />
-        </primary>
-      </production>
-      <component ref="wm_frame_accelerator_orb2_macro" />
-    </ware>
-    <ware id="research_wm_build_accelerator_orb2" name="{1972092452,2151}" description="{1972092452,2152}" transport="research" volume="1" tags="research" sortorder="901">
-      <price min="1" average="1" max="1" />
-      <research time="180">
-        <primary>
-          <ware ware="advancedelectronics" amount="4500" />
-          <ware ware="energycells" amount="4500" />
-          <ware ware="fieldcoils" amount="4500" />
-          <ware ware="nividium" amount="600" />
-          <ware ware="superfluidcoolant" amount="3000" />
-        </primary>
-        <research>
-          <ware ware="research_wm_build_accelerator" />
-        </research>
-      </research>
-    </ware>
   </add>
   <add sel="/wares" if="/wares/ware[@id='computronicsubstrate']">
     <ware id="module_wm_frame_gate_ter" name="{1972092452,1041}" description="{1972092452,1042}" transport="container" volume="1" tags="module">
