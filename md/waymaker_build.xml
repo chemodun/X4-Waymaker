@@ -183,6 +183,17 @@
       </actions>
     </library>
 
+    <!-- in: $actionText, $chargeType, $chargeCount; out: $mouseover, the full text plus the reason when no charge is stored -->
+    <library name="Charge_Mouseover" purpose="include_actions">
+      <actions>
+        <set_value name="$mouseover" exact="$actionText" />
+        <do_if value="$chargeCount == 0">
+          <set_value name="$mouseover" exact="$actionText + '\n' + {1972092452, 3009}.[if $chargeType == 'gate' then {1972092452, 2001}
+            else if $chargeType == 'accelerator' then {1972092452, 2011} else {1972092452, 2021}]" />
+        </do_if>
+      </actions>
+    </library>
+
     <!-- A stored charge is a researched charge ware, five per type.
          in: $chargeType; out: $chargeWares, $chargeCount, $chargeStored (one researched) and $chargeFree (one not researched), or null -->
     <library name="Count_Charges" purpose="include_actions">
@@ -368,9 +379,10 @@
                   <include_actions ref="Count_Charges" />
                   <set_value name="$findId" exact="$end.$pairId" />
                   <include_actions ref="Find_End_By_Id" />
+                  <set_value name="$actionText" exact="{1972092452, 3004}.[if $endById != null then '%s (%s)'.[$endById.$object.knownname, $endById.$object.sector.knownname] else '', $chargeCount]" />
+                  <include_actions ref="Charge_Mouseover" />
                   <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
-                    $id = 'wm_activate', $section = $section, $icon = 'poi_gate_active',
-                    $text = {1972092452, 3004}.[if $endById != null then '%s (%s)'.[$endById.$object.knownname, $endById.$object.sector.knownname] else '', $chargeCount],
+                    $id = 'wm_activate', $section = $section, $icon = 'poi_gate_active', $text = $actionText, $mouseover = $mouseover,
                     $active = $chargeCount gt 0, $callback = On_End_Action]" />
                 </do_if>
               </do_if>
@@ -397,9 +409,10 @@
                       <do_if value="$canPair">
                         <set_value name="$chargeType" exact="$typeOfKind.{'$' + $end.$kind}" />
                         <include_actions ref="Count_Charges" />
+                        <set_value name="$actionText" exact="{1972092452, 3003}.['%s (%s)'.[$endById.$object.knownname, $endById.$object.sector.knownname], $chargeCount]" />
+                        <include_actions ref="Charge_Mouseover" />
                         <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
-                          $id = 'wm_connect', $section = $section, $icon = 'poi_gate_active',
-                          $text = {1972092452, 3003}.['%s (%s)'.[$endById.$object.knownname, $endById.$object.sector.knownname], $chargeCount],
+                          $id = 'wm_connect', $section = $section, $icon = 'poi_gate_active', $text = $actionText, $mouseover = $mouseover,
                           $active = $chargeCount gt 0, $callback = On_End_Action]" />
                       </do_if>
                     </do_if>

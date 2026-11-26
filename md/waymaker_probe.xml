@@ -334,5 +334,61 @@
           $result = 'failed', $info = 'probe', $wmAction = 'activate', $wmEndId = event.param3, $wmPairId = $pairId]" />
       </actions>
     </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "nullq") runs Run_Monitor's DLC test against a script that does not exist -->
+    <cue name="Null_Q" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'nullq'" />
+      </conditions>
+      <actions>
+        <set_value name="$probeState" exact="@md.Setup_DLC_No_Such_Script.No_Such_Cue.state" />
+        <set_value name="$probeHas" exact="$probeState?" />
+        <set_value name="$probeExists" exact="@md.Setup_DLC_No_Such_Script.No_Such_Cue.exists == true" />
+        <debug_text text="'Waymaker probe: nullq state %s, has %s, exists %s; real Boron cue state %s, exists %s'.[$probeState, $probeHas, $probeExists, @md.Setup_DLC_Boron.Boron_Gates_Open_KingdomEnd.state, @md.Setup_DLC_Boron.Boron_Gates_Open_KingdomEnd.exists == true]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "boroncue") fires the Boron DLC's Kingdom End gate cue as its story does -->
+    <cue name="Boron_Cue" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'boroncue'" />
+      </conditions>
+      <actions>
+        <debug_text text="'Waymaker probe: boroncue before: cue %s, root %s, branches %s'.[@md.Setup_DLC_Boron.Boron_Gates_Open_KingdomEnd.state, @player.entity.$WaymakerState.$story.$root, @player.entity.$WaymakerState.$story.$branches]" chance="100" filter="general" />
+        <signal_cue_instantly cue="md.Setup_DLC_Boron.Boron_Gates_Open_KingdomEnd" check="false" />
+        <debug_text text="'Waymaker probe: boroncue after: cue %s'.[@md.Setup_DLC_Boron.Boron_Gates_Open_KingdomEnd.state]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "known", "<research ware id>") makes a research known as the quest's analysis stage does -->
+    <cue name="Known" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'known'" />
+      </conditions>
+      <actions>
+        <add_encyclopedia_entry type="researchables" item="event.param3" />
+        <debug_text text="'Waymaker probe: known %s, unlocked %s'.[event.param3, ware.{event.param3}.research.unlocked]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "queue", <same table as "end">) queues an end behind a request that never answers -->
+    <cue name="Queue" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'queue'" />
+      </conditions>
+      <actions>
+        <include_actions ref="md.Waymaker_Build.Ensure_State" />
+        <set_value name="$kind" exact="event.param3.$kind" />
+        <set_value name="$st.$gmaBusy" exact="true" />
+        <set_value name="$st.$gmaSentAt" exact="player.age" />
+        <set_value name="$request" exact="table[
+          $command = 'build_gate', $sector = event.param3.$sector, $macroId = $macroOfKind.{'$' + $kind},
+          $offset = table[$x = (event.param3.$x)f, $y = (event.param3.$y)f, $z = (event.param3.$z)f],
+          $rotation = table[$yaw = 0, $pitch = 0, $roll = 0],
+          $callback = md.Waymaker_Build.Gma_Result, $wmAction = 'convert', $wmKind = $kind, $wmName = $kind]" />
+        <include_actions ref="md.Waymaker_Build.Gma_Send" />
+        <debug_text text="'Waymaker probe: queue busy %s since %s, queued %s'.[$st.$gmaBusy, $st.$gmaSentAt, $st.$gmaQueue.count]" chance="100" filter="general" />
+      </actions>
+    </cue>
   </cues>
 </mdscript>
