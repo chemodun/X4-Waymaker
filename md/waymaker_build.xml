@@ -240,6 +240,17 @@
       </actions>
     </library>
 
+    <!-- frames need nividium gems and only the player makes them -->
+    <library name="Grant_Gems_Blueprint" purpose="include_actions">
+      <actions>
+        <do_if value="not player.blueprints.{ware.module_wm_prod_nividiumgems}.any.exists">
+          <add_blueprints wares="[ware.module_wm_prod_nividiumgems]" />
+          <set_value name="$note" exact="{1015, 103}.[ware.module_wm_prod_nividiumgems.name]" />
+          <include_actions ref="Notify" />
+        </do_if>
+      </actions>
+    </library>
+
     <!-- in: $note -->
     <library name="Notify" purpose="include_actions">
       <actions>
@@ -861,6 +872,9 @@
                 <set_value name="$modelType" exact="$type" />
                 <include_actions ref="Show_Models" />
               </do_elseif>
+              <do_elseif value="$ware == ware.{'research_wm_analysis_' + $type}">
+                <include_actions ref="Grant_Gems_Blueprint" />
+              </do_elseif>
             </do_for_each>
             <do_for_each name="$kind" in="$kinds">
               <do_if value="$ware == @ware.{$researchOfKind.{'$' + $kind}}">
@@ -902,6 +916,7 @@
               <set_value name="$modelType" exact="$type" />
               <include_actions ref="Show_Models" />
             </do_for_each>
+            <include_actions ref="Grant_Gems_Blueprint" />
             <do_for_each name="$kind" in="$kinds">
               <set_value name="$research" exact="@ware.{$researchOfKind.{'$' + $kind}}" />
               <do_if value="$research != null and not $research.research.unlocked">

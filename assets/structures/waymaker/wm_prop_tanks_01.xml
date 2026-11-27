@@ -1,0 +1,266 @@
+<?xml version="1.0"?>
+<components>
+	<component name="wm_prop_tanks_01" class="destructible">
+		<properties>
+			<hull max="0"/>
+		</properties>
+		<source geometry="assets\structures\storage\storage_arg_m_liquid_01_data"/>
+		<layers>
+			<layer>
+				<waypoints/>
+				<lights>
+					<box name="XU BoxLight01" shadow="0" r="208" g="238" b="255" lighteffect="1" trigger="1" intensity="1.5" specularintensity="1">
+						<size x="491.6" y="150" z="150"/>
+						<lightanimations/>
+						<offset>
+							<position x="175.6498" y="0" z="1.697906"/>
+							<quaternion qx="0.5" qy="-0.5" qz="-0.5000001" qw="-0.4999999"/>
+						</offset>
+					</box>
+					<box name="XU BoxLight002" shadow="0" r="208" g="238" b="255" lighteffect="1" trigger="1" intensity="1.2" specularintensity="1">
+						<size x="220" y="67" z="67"/>
+						<lightanimations/>
+						<offset>
+							<position x="-114.628" y="17.89058" z="-292.3166"/>
+							<quaternion qx="0.5" qy="-0.5" qz="-0.5000001" qw="-0.4999999"/>
+						</offset>
+					</box>
+					<box name="XU BoxLight003" shadow="0" r="208" g="238" b="255" lighteffect="1" trigger="1" intensity="1.2" specularintensity="1">
+						<size x="220" y="67" z="67"/>
+						<lightanimations/>
+						<offset>
+							<position x="-114.628" y="-14.35294" z="-292.3166"/>
+							<quaternion qx="0.5" qy="-0.5" qz="-0.5000001" qw="-0.4999999"/>
+						</offset>
+					</box>
+					<box name="XU BoxLight004" shadow="0" r="208" g="238" b="255" lighteffect="1" trigger="1" intensity="1.2" specularintensity="1">
+						<size x="220" y="67" z="67"/>
+						<lightanimations/>
+						<offset>
+							<position x="-114.628" y="-14.35294" z="295.1134"/>
+							<quaternion qx="0.5" qy="-0.5" qz="-0.5000001" qw="-0.4999999"/>
+						</offset>
+					</box>
+					<box name="XU BoxLight005" shadow="0" r="208" g="238" b="255" lighteffect="1" trigger="1" intensity="1.2" specularintensity="1">
+						<size x="220" y="67" z="67"/>
+						<lightanimations/>
+						<offset>
+							<position x="-114.628" y="17.89058" z="295.1134"/>
+							<quaternion qx="0.5" qy="-0.5" qz="-0.5000001" qw="-0.4999999"/>
+						</offset>
+					</box>
+					<omni name="XU Omni01" shadow="0" r="208" g="238" b="255" range="50" shadowrange="50" lighteffect="1" trigger="1" intensity="1.4" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="-98.92566" y="0" z="-193.5197"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni002" shadow="0" r="208" g="238" b="255" range="50" shadowrange="50" lighteffect="1" trigger="1" intensity="1.4" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="-98.92566" y="0" z="191.5296"/>
+						</offset>
+					</omni>
+					<box name="XU BoxLight006" shadow="0" r="208" g="238" b="255" lighteffect="1" trigger="1" intensity="1.5" specularintensity="1">
+						<size x="307.5" y="100" z="100"/>
+						<lightanimations/>
+						<offset>
+							<position x="-271.7507" y="1.015724" z="146.0761"/>
+							<quaternion qx="0.7071068" qy="-0" qz="-0" qw="-0.7071067"/>
+						</offset>
+					</box>
+					<box name="XU BoxLight007" shadow="0" r="208" g="238" b="255" lighteffect="1" trigger="1" intensity="1.5" specularintensity="1">
+						<size x="307.5" y="100" z="100"/>
+						<lightanimations/>
+						<offset>
+							<position x="-271.7507" y="1.015724" z="-146.1616"/>
+							<quaternion qx="0.7071068" qy="-0" qz="-0" qw="-0.7071067"/>
+						</offset>
+					</box>
+					<omni name="XU Omni133" shadow="0" r="255" g="0" b="0" range="80" shadowrange="80" lighteffect="1" trigger="1" intensity="1" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="49.20684" y="41.24669" z="-146.2598"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni134" shadow="0" r="255" g="0" b="0" range="80" shadowrange="80" lighteffect="1" trigger="1" intensity="1" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="49.20684" y="41.24669" z="147.766"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni135" shadow="0" r="255" g="0" b="0" range="80" shadowrange="80" lighteffect="1" trigger="1" intensity="1" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="49.20684" y="-49.8896" z="147.766"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni136" shadow="0" r="255" g="0" b="0" range="80" shadowrange="80" lighteffect="1" trigger="1" intensity="1" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="49.20684" y="-49.8896" z="-146.2598"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni189" shadow="0" r="255" g="0" b="0" range="40" shadowrange="40" lighteffect="1" trigger="1" intensity="0.8000001" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="-127.8678" y="20.59429" z="-148.7658"/>
+							<quaternion qx="-0" qy="-0.7071068" qz="-0" qw="-0.7071067"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni190" shadow="0" r="180" g="255" b="0" range="40" shadowrange="40" lighteffect="1" trigger="1" intensity="0.8000001" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="-96.46404" y="20.44044" z="146.5131"/>
+							<quaternion qx="-0" qy="0.7071066" qz="-0" qw="-0.7071069"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni193" shadow="0" r="180" g="255" b="0" range="60" shadowrange="60" lighteffect="1" trigger="1" intensity="1.2" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="188.7399" y="-1.634598" z="-219.2045"/>
+							<quaternion qx="-0" qy="-0.7071068" qz="-0" qw="-0.7071067"/>
+						</offset>
+					</omni>
+					<box name="XU BoxLight08" shadow="0" r="255" g="124" b="0" lighteffect="1" trigger="1" intensity="0.6" specularintensity="1">
+						<size x="100" y="50" z="50"/>
+						<lightanimations/>
+						<offset>
+							<position x="-106.8371" y="18.98212" z="-150.515"/>
+							<quaternion qx="-0" qy="-1" qz="-0" qw="2.8213E-07"/>
+						</offset>
+					</box>
+					<box name="XU BoxLight009" shadow="0" r="180" g="255" b="0" lighteffect="1" trigger="1" intensity="0.6" specularintensity="1">
+						<size x="100" y="50" z="50"/>
+						<lightanimations/>
+						<offset>
+							<position x="-117.4948" y="18.82826" z="148.2623"/>
+						</offset>
+					</box>
+				</lights>
+			</layer>
+		</layers>
+		<connections>
+			<connection name="container" tags="contents" value="0"/>
+			<connection name="position" tags="position" value="1"/>
+			<connection name="space" tags="destructible">
+				<offset/>
+			</connection>
+			<connection name="Connection001" tags="part detail_m nocollision forceoutline  ">
+				<offset>
+					<position x="16.72591" y="0" z="0"/>
+				</offset>
+				<parts>
+					<part name="fx_decals">
+						<lods>
+							<lod index="0">
+								<materials>
+									<material id="1" ref="p1paint.paint_p1_decal_01"/>
+								</materials>
+							</lod>
+						</lods>
+						<size>
+							<max x="269.88" y="115.9772" z="392.6146"/>
+							<center x="-121.289" y="41.49353" z="0"/>
+						</size>
+					</part>
+				</parts>
+			</connection>
+			<connection name="Connection004" tags="part detail_m nocollision animation textureanimation forceoutline  ">
+				<offset/>
+				<animations>
+					<animation name="loop" start="1" end="100"/>
+				</animations>
+				<parts>
+					<part name="anim_poslights">
+						<lods>
+							<lod index="0">
+								<materials>
+									<material id="1" ref="p1effects.p1_gradient_colour"/>
+								</materials>
+							</lod>
+						</lods>
+						<size>
+							<max x="278.2462" y="222.3883" z="398.2172"/>
+							<center x="-107.2198" y="-0.0647583" z="-5.004883E-03"/>
+						</size>
+						<size_raw>
+							<max x="278.2462" y="222.3883" z="398.2172"/>
+							<center x="-107.2198" y="-6.476593E-02" z="-4.989624E-03"/>
+						</size_raw>
+						<uv_animations>
+							<uv_animation mapchannel="1">
+								<uv_property name="u_offset" controller="bezier_float">
+									<key frame="0" value="0" in_tangent_type="auto" out_tangent_type="auto"/>
+									<key frame="100" value="-1" in_tangent_type="auto" out_tangent_type="auto"/>
+								</uv_property>
+							</uv_animation>
+						</uv_animations>
+					</part>
+				</parts>
+			</connection>
+			<connection name="Connection005" tags="part  ">
+				<offset/>
+				<parts>
+					<part name="part_main" wreck="part_main_wreck">
+						<lods>
+							<lod index="0">
+								<materials>
+									<material id="1" ref="generic.generic_p1_hulltexture"/>
+									<material id="2" ref="generic.generic_p1_fx"/>
+									<material id="3" ref="p1.multimat"/>
+								</materials>
+							</lod>
+							<lod index="1">
+								<materials>
+									<material id="1" ref="generic.generic_p1_hulltexture"/>
+									<material id="2" ref="generic.generic_p1_fx"/>
+									<material id="3" ref="p1.multimat"/>
+								</materials>
+							</lod>
+							<lod index="2">
+								<materials>
+									<material id="1" ref="generic.generic_p1_hulltexture"/>
+									<material id="2" ref="generic.generic_p1_fx"/>
+									<material id="3" ref="p1.multimat"/>
+								</materials>
+							</lod>
+							<lod index="3">
+								<materials>
+									<material id="1" ref="generic.generic_p1_hulltexture"/>
+								</materials>
+							</lod>
+						</lods>
+						<size>
+							<max x="284.528" y="217" z="400"/>
+							<center x="-115.4724" y="-7.629395E-06" z="0"/>
+						</size>
+					</part>
+				</parts>
+			</connection>
+			<connection name="Connection006" tags="part detail_s nocollision forceoutline ">
+				<offset>
+					<position x="41.11669" y="-3.814697E-06" z="-1.525879E-05"/>
+				</offset>
+				<parts>
+					<part name="detail_s_main">
+						<lods>
+							<lod index="0">
+								<materials>
+									<material id="1" ref="generic.generic_p1_hulltexture"/>
+									<material id="2" ref="generic.generic_p1_fx"/>
+									<material id="3" ref="generic.generic_p1_alphatexture"/>
+									<material id="4" ref="p1effects.p1_lightcone_soft"/>
+								</materials>
+							</lod>
+						</lods>
+						<size>
+							<max x="276.9257" y="222.0382" z="360.9007"/>
+							<center x="-146.2015" y="3.814697E-06" z="1.525879E-05"/>
+						</size>
+					</part>
+				</parts>
+			</connection>
+		</connections>
+	</component>
+</components>

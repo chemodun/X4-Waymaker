@@ -21,6 +21,20 @@
         <offset />
       </entry>
     </plan>
+    <plan id="wm_test_gems" name="{1972092452,6011}">
+      <entry index="1" macro="struct_par_cross_01_macro">
+        <offset>
+          <rotation yaw="0.340361" />
+        </offset>
+      </entry>
+      <entry index="2" macro="wm_prod_nividiumgems_macro" connection="connectionsnap001">
+        <predecessor index="1" connection="connectionsnap003" />
+        <offset>
+          <position x="-600.319" y="600" z="-199.041" />
+          <rotation yaw="-89.90836" />
+        </offset>
+      </entry>
+    </plan>
   </add>
   <add sel="/plans" if="/plans/plan[@id='story_terran_outpost']">
     <plan id="wm_site_gate_ter" name="{1972092452,1041}">

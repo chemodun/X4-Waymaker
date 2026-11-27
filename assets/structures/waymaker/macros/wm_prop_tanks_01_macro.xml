@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<macros>
+  <macro name="wm_prop_tanks_01_macro" class="destructible">
+    <component ref="wm_prop_tanks_01" />
+    <properties>
+      <identification name="{1972092452,6011}" description="{1972092452,6012}" />
+      <build>
+        <sets>
+          <set ref="factory" />
+          <set ref="headquarters_player" />
+        </sets>
+      </build>
+      <explosiondamage value="1000" shield="5000" />
+      <hull max="100000" />
+    </properties>
+  </macro>
+</macros>

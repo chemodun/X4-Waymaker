@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <diff>
+  <replace sel="/wares/ware[@id='nividiumgems']/@name">{1972092452,6001}</replace>
+  <add sel="/wares/ware[@id='nividiumgems']" type="@description">{1972092452,6002}</add>
+  <add sel="/wares/ware[@id='nividiumgems']" type="@factoryname">{1972092452,6004}</add>
+  <add sel="/wares/ware[@id='nividiumgems']" type="@group">refined</add>
+  <add sel="/wares/ware[@id='nividiumgems']" type="@tags">container economy stationbuilding</add>
+  <replace sel="/wares/ware[@id='nividiumgems']/icon/@video">ware_nividiumgems_macro</replace>
+  <replace sel="/wares/ware[@id='nividiumgems']/production">
+    <production time="300" amount="285" method="default" name="{20206,101}">
+      <primary>
+        <ware ware="energycells" amount="450" />
+        <ware ware="nividium" amount="600" />
+      </primary>
+    </production>
+  </replace>
   <add sel="/wares">
     <ware id="module_wm_frame_gate" name="{1972092452,1001}" description="{1972092452,1002}" transport="container" volume="1" tags="module">
       <price min="1" average="1" max="1" />
@@ -10,7 +24,7 @@
           <ware ware="energycells" amount="200000" />
           <ware ware="fieldcoils" amount="30000" />
           <ware ware="hullparts" amount="150000" />
-          <ware ware="nividium" amount="40000" />
+          <ware ware="nividiumgems" amount="19000" />
         </primary>
       </production>
       <component ref="wm_frame_gate_macro" />
@@ -24,7 +38,7 @@
           <ware ware="energycells" amount="120000" />
           <ware ware="fieldcoils" amount="20000" />
           <ware ware="hullparts" amount="90000" />
-          <ware ware="nividium" amount="25000" />
+          <ware ware="nividiumgems" amount="12000" />
         </primary>
       </production>
       <component ref="wm_frame_accelerator_macro" />
@@ -38,7 +52,7 @@
           <ware ware="energycells" amount="80000" />
           <ware ware="fieldcoils" amount="12000" />
           <ware ware="hullparts" amount="60000" />
-          <ware ware="nividium" amount="15000" />
+          <ware ware="nividiumgems" amount="7000" />
         </primary>
       </production>
       <component ref="wm_frame_shw_entrance_macro" />
@@ -52,10 +66,21 @@
           <ware ware="energycells" amount="80000" />
           <ware ware="fieldcoils" amount="12000" />
           <ware ware="hullparts" amount="60000" />
-          <ware ware="nividium" amount="15000" />
+          <ware ware="nividiumgems" amount="7000" />
         </primary>
       </production>
       <component ref="wm_frame_shw_exit_macro" />
+    </ware>
+    <ware id="module_wm_prod_nividiumgems" name="{1972092452,6011}" description="{1972092452,6012}" transport="container" volume="1" tags="module">
+      <price min="197231" average="232036" max="266841" />
+      <production time="514" amount="1" method="default" name="{20206,101}">
+        <primary>
+          <ware ware="claytronics" amount="36" />
+          <ware ware="energycells" amount="73" />
+          <ware ware="hullparts" amount="135" />
+        </primary>
+      </production>
+      <component ref="wm_prod_nividiumgems_macro" />
     </ware>
     <ware id="research_wm_root" name="{1972092452,2201}" description="{1972092452,2202}" transport="research" volume="1" tags="research" sortorder="901">
       <price min="1" average="1" max="1" />
@@ -319,12 +344,10 @@
       <price min="1" average="1" max="1" />
       <production time="240" amount="1" method="default" name="{20206,101}">
         <primary>
-          <ware ware="advancedelectronics" amount="15000" />
-          <ware ware="claytronics" amount="40000" />
+          <ware ware="computronicsubstrate" amount="13200" />
           <ware ware="energycells" amount="200000" />
-          <ware ware="fieldcoils" amount="30000" />
-          <ware ware="hullparts" amount="150000" />
-          <ware ware="nividium" amount="40000" />
+          <ware ware="nividiumgems" amount="19000" />
+          <ware ware="siliconcarbide" amount="22200" />
         </primary>
       </production>
       <component ref="wm_frame_gate_ter_macro" />
@@ -333,11 +356,9 @@
       <price min="1" average="1" max="1" />
       <research time="180">
         <primary>
-          <ware ware="advancedelectronics" amount="7500" />
+          <ware ware="computronicsubstrate" amount="1400" />
           <ware ware="energycells" amount="7500" />
-          <ware ware="fieldcoils" amount="7500" />
           <ware ware="nividium" amount="1200" />
-          <ware ware="superfluidcoolant" amount="4500" />
         </primary>
         <research>
           <ware ware="research_wm_build_gate" />
@@ -348,12 +369,10 @@
       <price min="1" average="1" max="1" />
       <production time="180" amount="1" method="default" name="{20206,101}">
         <primary>
-          <ware ware="advancedelectronics" amount="8000" />
-          <ware ware="claytronics" amount="25000" />
+          <ware ware="computronicsubstrate" amount="8100" />
           <ware ware="energycells" amount="120000" />
-          <ware ware="fieldcoils" amount="20000" />
-          <ware ware="hullparts" amount="90000" />
-          <ware ware="nividium" amount="25000" />
+          <ware ware="nividiumgems" amount="12000" />
+          <ware ware="siliconcarbide" amount="13300" />
         </primary>
       </production>
       <component ref="wm_frame_accelerator_ter_macro" />
@@ -362,11 +381,9 @@
       <price min="1" average="1" max="1" />
       <research time="180">
         <primary>
-          <ware ware="advancedelectronics" amount="4500" />
+          <ware ware="computronicsubstrate" amount="800" />
           <ware ware="energycells" amount="4500" />
-          <ware ware="fieldcoils" amount="4500" />
           <ware ware="nividium" amount="600" />
-          <ware ware="superfluidcoolant" amount="3000" />
         </primary>
         <research>
           <ware ware="research_wm_build_accelerator" />
@@ -384,7 +401,7 @@
           <ware ware="energycells" amount="200000" />
           <ware ware="fieldcoils" amount="30000" />
           <ware ware="hullparts" amount="150000" />
-          <ware ware="nividium" amount="40000" />
+          <ware ware="nividiumgems" amount="19000" />
         </primary>
       </production>
       <component ref="wm_frame_gate_ter2_macro" />
@@ -405,4 +422,19 @@
       </research>
     </ware>
   </add>
+  <replace sel="/wares/ware[@id='module_wm_frame_gate_ter2']/production/primary" if="/wares/ware[@id='computronicsubstrate']" silent="1">
+    <primary>
+      <ware ware="computronicsubstrate" amount="13200" />
+      <ware ware="energycells" amount="200000" />
+      <ware ware="nividiumgems" amount="19000" />
+      <ware ware="siliconcarbide" amount="22200" />
+    </primary>
+  </replace>
+  <replace sel="/wares/ware[@id='research_wm_build_gate_ter2']/research/primary" if="/wares/ware[@id='computronicsubstrate']" silent="1">
+    <primary>
+      <ware ware="computronicsubstrate" amount="1400" />
+      <ware ware="energycells" amount="7500" />
+      <ware ware="nividium" amount="1200" />
+    </primary>
+  </replace>
 </diff>

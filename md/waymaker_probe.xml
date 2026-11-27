@@ -360,6 +360,40 @@
       </actions>
     </cue>
 
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "station", { plan = "wm_test_gems", sector = ConvertStringToLuaID("<id>"), x = 0, y = 0, z = 0 }) places a player station in construction from that plan -->
+    <cue name="Test_Station" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'station'" />
+      </conditions>
+      <actions>
+        <create_station name="$station" macro="macro.station_gen_factory_base_01_macro" constructionplan="event.param3.$plan"
+          owner="faction.player" sector="event.param3.$sector" state="componentstate.construction">
+          <position x="(event.param3.$x)m" y="(event.param3.$y)m" z="(event.param3.$z)m" />
+        </create_station>
+        <set_build_plot object="$station" x="5km" y="5km" z="5km" paid="false" />
+        <set_build_plot object="$station" x="5km" y="5km" z="5km" paid="true" />
+        <debug_text text="'Waymaker probe: station %s from plan %s, id %s'.[@$station.debugname, event.param3.$plan, @$station]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "view", { object = ConvertStringToLuaID("<id>"), x = 0, y = 0, z = 3000 }) puts the player ship at that offset (metres, sector axes) from an object, looking at it -->
+    <cue name="View" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'view'" />
+      </conditions>
+      <actions>
+        <set_value name="$target" exact="@event.param3.$object" />
+        <set_value name="$ship" exact="if player.occupiedship then player.occupiedship else player.ship" />
+        <do_if value="@$target.exists and @$ship.exists">
+          <warp object="$ship" sector="$target.sector">
+            <position object="$target" x="(event.param3.$x)m" y="(event.param3.$y)m" z="(event.param3.$z)m" />
+            <orientation orientation="look_at" refobject="$target" />
+          </warp>
+        </do_if>
+        <debug_text text="'Waymaker probe: view of %s from %s, ship %s'.[@$target.debugname, [@event.param3.$x, @event.param3.$y, @event.param3.$z], @$ship.debugname]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
     <!-- eval: AddUITriggeredEvent("WaymakerProbe", "known", "<research ware id>") makes a research known as the quest's analysis stage does -->
     <cue name="Known" instantiate="true">
       <conditions>
@@ -388,6 +422,34 @@
           $callback = md.Waymaker_Build.Gma_Result, $wmAction = 'convert', $wmKind = $kind, $wmName = $kind]" />
         <include_actions ref="md.Waymaker_Build.Gma_Send" />
         <debug_text text="'Waymaker probe: queue busy %s since %s, queued %s'.[$st.$gmaBusy, $st.$gmaSentAt, $st.$gmaQueue.count]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "recipes") logs the frame recipes, the gem recipe, the gem blueprint and the analyses -->
+    <cue name="Recipes" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'recipes'" />
+      </conditions>
+      <actions>
+        <include_actions ref="md.Waymaker_Build.Ensure_State" />
+        <do_for_each name="$kind" in="$kinds">
+          <debug_text text="'Waymaker probe: frame %s needs %s'.[$kind, @ware.{'module_wm_frame_' + $kind}.resources.table]" chance="100" filter="general" />
+          <debug_text text="'Waymaker probe: research %s needs %s'.[$kind, @ware.{$researchOfKind.{'$' + $kind}}.research.resources.table]" chance="100" filter="general" />
+        </do_for_each>
+        <debug_text text="'Waymaker probe: gems need %s, blueprint %s'.[ware.nividiumgems.resources.table, player.blueprints.{ware.module_wm_prod_nividiumgems}.any.exists]" chance="100" filter="general" />
+        <do_for_each name="$type" in="['gate', 'accelerator', 'shw']">
+          <debug_text text="'Waymaker probe: analysis %s unlocked %s'.[$type, ware.{'research_wm_analysis_' + $type}.research.unlocked]" chance="100" filter="general" />
+        </do_for_each>
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "research", "<research ware id>") completes that research -->
+    <cue name="Research" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'research'" />
+      </conditions>
+      <actions>
+        <add_research ware="ware.{event.param3}" />
       </actions>
     </cue>
   </cues>

@@ -107,6 +107,14 @@
       <t id="5104">Knowledge of the Ancients</t>
       <t id="5105">Send a long range scan</t>
 
+      <!-- Section: Nividium gems and their production module (6000) -->
+      <t id="6001">Nividium Gems</t>
+      <t id="6002">Nividium refined under heat and energy into flawless gems, prized for the structures of jump gates, accelerators and superhighways.</t>
+      <t id="6004">Nividium Gem Works</t>
+      <t id="6011">Nividium Gem Production</t>
+      <t id="6012">Turns nividium and energy cells into nividium gems.</t>
+      <t id="6013">Nividium Gems</t>
+
       <!-- Section: Options (90100) -->
       <t id="90100">Testing</t>
       <t id="90101">Unlock all research and blueprints</t>

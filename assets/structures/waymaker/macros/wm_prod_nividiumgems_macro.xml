@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<macros>
+  <macro name="wm_prod_nividiumgems_macro" class="production">
+    <component ref="wm_prod_nividiumgems" />
+    <properties>
+      <identification name="{1972092452,6011}" shortname="{1972092452,6013}" description="{1972092452,6012}" />
+      <build>
+        <sets>
+          <set ref="factory" />
+          <set ref="headquarters_player" />
+        </sets>
+      </build>
+      <explosiondamage value="1000" shield="5000" />
+      <hull max="210000" />
+      <secrecy level="2" />
+      <production wares="nividiumgems">
+        <queue ware="nividiumgems" />
+      </production>
+      <workforce max="225" />
+    </properties>
+    <connections>
+      <connection ref="con_piece_01">
+        <macro ref="wm_prop_tanks_01_macro" connection="position" />
+      </connection>
+    </connections>
+  </macro>
+</macros>

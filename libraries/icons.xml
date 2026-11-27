@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <add sel="/icons">
+    <icon name="ware_nividiumgems" texture="assets\textures\ui\wares\ware_nividiumgems.tga" height="128" width="128" />
+    <icon name="module_wm_prod_nividiumgems_macro" texture="assets\textures\ui\stationmodules\prod_gen_refinedmetals_macro.tga" height="256" width="256" />
+  </add>
+</diff>
