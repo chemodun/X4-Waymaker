@@ -182,6 +182,9 @@
             <do_if value="$checkedA == null or $endById == null">
               <set_value name="$checked.$state" exact="'failed'" />
               <remove_value name="$checked.$target" />
+              <set_value name="$branch" exact="$checked" />
+              <include_actions ref="Remove_Rigs" />
+              <remove_value name="$branch" />
               <do_for_each name="$candidate" in="$st.$ends">
                 <do_if value="@$candidate.$quest == $checkType">
                   <remove_value name="$candidate.$quest" />
@@ -213,6 +216,63 @@
         <include_actions ref="md.Waymaker.ReadDebugChances" />
         <debug_text text="'Waymaker: branch %s, found %s, state %s'.[$type, $branch.$target.debugname, $branch.$state]" chance="$debugChance" />
         <include_actions ref="md.Waymaker.ClearDebugChances" />
+      </actions>
+    </library>
+
+    <!-- in: $branch; an experiment rig around each dormant end while the experiment runs -->
+    <library name="Place_Rigs" purpose="include_actions">
+      <actions>
+        <include_actions ref="md.Waymaker_Build.Ensure_State" />
+        <set_value name="$branch.$rigs" exact="[]" />
+        <set_value name="$rigLabels" exact="[]" />
+        <include_actions ref="md.Waymaker.ReadDebugChances" />
+        <do_for_each name="$findId" in="[$branch.$endA, $branch.$endB]">
+          <include_actions ref="md.Waymaker_Build.Find_End_By_Id" />
+          <set_value name="$rigEnd" exact="@$endById.$object" />
+          <do_if value="@$rigEnd.exists">
+            <set_value name="$rigKind" exact="if $typeOfKind.{'$' + $endById.$kind} == 'shw' then $endById.$kind else $typeOfKind.{'$' + $endById.$kind}" />
+            <create_object name="$rig" macro="macro.{'wm_rig_%s_macro'.[$rigKind]}" zone="$rigEnd.zone" owner="faction.ownerless">
+              <position object="$rigEnd" x="0m" y="0m" z="0m" />
+              <rotation value="$rigEnd.rotation" />
+            </create_object>
+            <do_if value="@$rig.exists">
+              <set_object_min_hull object="$rig" exact="100" />
+              <append_to_list name="$branch.$rigs" exact="$rig" />
+              <append_to_list name="$rigLabels" exact="'%s (%s)'.[$rigEnd.knownname, $rigEnd.sector.knownname]" />
+              <debug_text text="'Waymaker: experiment rig %s placed at %s'.[$rig.debugname, $rigEnd.debugname]" chance="$debugChance" />
+            </do_if>
+            <do_else>
+              <debug_text text="'Waymaker: experiment rig %s could not be placed at %s'.[$rigKind, $rigEnd.debugname]" filter="error" />
+            </do_else>
+          </do_if>
+        </do_for_each>
+        <include_actions ref="md.Waymaker.ClearDebugChances" />
+        <do_if value="$rigLabels.count == 2">
+          <set_value name="$note" exact="{1972092452, 4023}.[$rigLabels.{1}, $rigLabels.{2}]" />
+          <include_actions ref="md.Waymaker_Build.Notify" />
+        </do_if>
+        <remove_value name="$rigLabels" />
+        <remove_value name="$rigEnd" />
+        <remove_value name="$rigKind" />
+        <remove_value name="$rig" />
+      </actions>
+    </library>
+
+    <!-- in: $branch -->
+    <library name="Remove_Rigs" purpose="include_actions">
+      <actions>
+        <do_if value="$branch.$rigs?">
+          <do_for_each name="$rig" in="$branch.$rigs">
+            <do_if value="$rig.exists">
+              <destroy_object object="$rig" explosion="false" />
+            </do_if>
+          </do_for_each>
+          <include_actions ref="md.Waymaker.ReadDebugChances" />
+          <debug_text text="'Waymaker: %s experiment rig(s) removed'.[$branch.$rigs.count]" chance="$debugChance" />
+          <include_actions ref="md.Waymaker.ClearDebugChances" />
+          <remove_value name="$branch.$rigs" />
+          <remove_value name="$rig" />
+        </do_if>
       </actions>
     </library>
 
@@ -513,6 +573,7 @@
               text="$branch.$target.knownname" />
             <set_value name="$note" exact="{1972092452, 4015}.[$research.name]" />
             <include_actions ref="md.Waymaker_Build.Notify" />
+            <include_actions ref="md.Waymaker_Story.Place_Rigs" />
           </actions>
         </cue>
 
@@ -551,6 +612,18 @@
               <include_actions ref="md.Waymaker_Story.Run_Monitor" />
             </do_if>
           </actions>
+          <cues>
+            <!-- the rigs stay through the activation scene -->
+            <cue name="Rigs_Off" checkinterval="1s">
+              <conditions>
+                <check_value value="md.Waymaker_Build.Scene.state == cuestate.waiting" />
+              </conditions>
+              <actions>
+                <set_value name="$branch" exact="player.entity.$WaymakerState.$story.$branches.{$key}" />
+                <include_actions ref="md.Waymaker_Story.Remove_Rigs" />
+              </actions>
+            </cue>
+          </cues>
         </cue>
       </cues>
     </library>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<components>
+	<component name="wm_rig_gate" class="object">
+		<source geometry="assets\structures\landmarks\landmarks_par_monument_01_data"/>
+		<layers>
+			<layer>
+				<waypoints/>
+				<lights/>
+			</layer>
+		</layers>
+		<connections>
+			<connection name="container" tags="contents" value="0"/>
+			<connection name="position" tags="position" value="1"/>
+			<connection name="space" tags="object">
+				<offset/>
+			</connection>
+			<connection name="con_piece_01" tags="destructible">
+				<offset>
+					<position x="2333.4524" y="2333.4524" z="0"/>
+					<quaternion qx="0" qy="0" qz="-0.3827" qw="0.9239"/>
+				</offset>
+			</connection>
+			<connection name="con_piece_02" tags="destructible">
+				<offset>
+					<position x="-2333.4524" y="2333.4524" z="0"/>
+					<quaternion qx="0" qy="0" qz="0.3827" qw="0.9239"/>
+				</offset>
+			</connection>
+			<connection name="con_piece_03" tags="destructible">
+				<offset>
+					<position x="-2333.4524" y="-2333.4524" z="0"/>
+					<quaternion qx="0" qy="0" qz="0.9239" qw="0.3827"/>
+				</offset>
+			</connection>
+			<connection name="con_piece_04" tags="destructible">
+				<offset>
+					<position x="2333.4524" y="-2333.4524" z="0"/>
+					<quaternion qx="0" qy="0" qz="0.9239" qw="-0.3827"/>
+				</offset>
+			</connection>
+			<connection name="con_piece_05" tags="destructible">
+				<offset>
+					<position x="3600" y="0" z="0"/>
+					<quaternion qx="0" qy="0" qz="-0.7071" qw="0.7071"/>
+				</offset>
+			</connection>
+			<connection name="con_piece_06" tags="destructible">
+				<offset>
+					<position x="0" y="3600" z="0"/>
+					<quaternion qx="0" qy="0" qz="-0" qw="1"/>
+				</offset>
+			</connection>
+			<connection name="con_piece_07" tags="destructible">
+				<offset>
+					<position x="-3600" y="0" z="0"/>
+					<quaternion qx="0" qy="0" qz="0.7071" qw="0.7071"/>
+				</offset>
+			</connection>
+			<connection name="con_piece_08" tags="destructible">
+				<offset>
+					<position x="-0" y="-3600" z="0"/>
+					<quaternion qx="0" qy="0" qz="1" qw="0"/>
+				</offset>
+			</connection>
+		</connections>
+	</component>
+</components>

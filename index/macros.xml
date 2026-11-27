@@ -11,4 +11,8 @@
   <entry name="wm_ter_gate_02_macro" value="extensions\waymaker\assets\props\gates\macros\wm_ter_gate_02_macro" />
   <entry name="wm_prod_nividiumgems_macro" value="extensions\waymaker\assets\structures\waymaker\macros\wm_prod_nividiumgems_macro" />
   <entry name="wm_prop_tanks_01_macro" value="extensions\waymaker\assets\structures\waymaker\macros\wm_prop_tanks_01_macro" />
+  <entry name="wm_rig_gate_macro" value="extensions\waymaker\assets\structures\waymaker\macros\wm_rig_gate_macro" />
+  <entry name="wm_rig_accelerator_macro" value="extensions\waymaker\assets\structures\waymaker\macros\wm_rig_accelerator_macro" />
+  <entry name="wm_rig_shw_entrance_macro" value="extensions\waymaker\assets\structures\waymaker\macros\wm_rig_shw_entrance_macro" />
+  <entry name="wm_rig_shw_exit_macro" value="extensions\waymaker\assets\structures\waymaker\macros\wm_rig_shw_exit_macro" />
 </index>

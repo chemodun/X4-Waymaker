@@ -10,4 +10,8 @@
   <entry name="wm_ter_gate_02" value="extensions\waymaker\assets\props\gates\wm_ter_gate_02" />
   <entry name="wm_prod_nividiumgems" value="extensions\waymaker\assets\structures\waymaker\wm_prod_nividiumgems" />
   <entry name="wm_prop_tanks_01" value="extensions\waymaker\assets\structures\waymaker\wm_prop_tanks_01" />
+  <entry name="wm_rig_gate" value="extensions\waymaker\assets\structures\waymaker\wm_rig_gate" />
+  <entry name="wm_rig_accelerator" value="extensions\waymaker\assets\structures\waymaker\wm_rig_accelerator" />
+  <entry name="wm_rig_shw_entrance" value="extensions\waymaker\assets\structures\waymaker\wm_rig_shw_entrance" />
+  <entry name="wm_rig_shw_exit" value="extensions\waymaker\assets\structures\waymaker\wm_rig_shw_exit" />
 </index>

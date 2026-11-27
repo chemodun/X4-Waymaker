@@ -93,6 +93,10 @@
       <t id="4017">The search area is narrowed to %s km.</t>
       <t id="4018">No reading. The scan was sent outside the search area.</t>
       <t id="4019">Contact: %s.</t>
+      <t id="4020">%s connection activated in %s.</t>
+      <t id="4021">%s connection switched off in %s.</t>
+      <t id="4022">No room for %s here: it needs %s km of open space around it.</t>
+      <t id="4023">Experiment rigs set up at %s and %s.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Dormant Jump Gates</t>
@@ -114,6 +118,9 @@
       <t id="6011">Nividium Gem Production</t>
       <t id="6012">Turns nividium and energy cells into nividium gems.</t>
       <t id="6013">Nividium Gems</t>
+
+      <!-- Section: Experiment site (7000) -->
+      <t id="7001">Experiment Rig</t>
 
       <!-- Section: Options (90100) -->
       <t id="90100">Testing</t>

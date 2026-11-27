@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<macros>
+  <macro name="wm_rig_accelerator_macro" class="object">
+    <component ref="wm_rig_accelerator" />
+    <properties>
+      <identification name="{1972092452,7001}" />
+      <hull min="100" max="10000" />
+      <map visible="0" />
+    </properties>
+    <connections>
+      <connection ref="con_piece_01">
+        <macro ref="props_gen_floodlightrig_01_macro" connection="position" />
+      </connection>
+      <connection ref="con_piece_02">
+        <macro ref="props_gen_floodlightrig_01_macro" connection="position" />
+      </connection>
+      <connection ref="con_piece_03">
+        <macro ref="props_gen_floodlightrig_01_macro" connection="position" />
+      </connection>
+      <connection ref="con_piece_04">
+        <macro ref="props_gen_floodlightrig_01_macro" connection="position" />
+      </connection>
+      <connection ref="con_piece_05">
+        <macro ref="landmarks_par_tradestation_stor_container_l_01_macro" connection="position" />
+      </connection>
+      <connection ref="con_piece_06">
+        <macro ref="landmarks_par_tradestation_stor_container_l_01_macro" connection="position" />
+      </connection>
+      <connection ref="con_piece_07">
+        <macro ref="landmarks_par_tradestation_stor_container_l_01_macro" connection="position" />
+      </connection>
+      <connection ref="con_piece_08">
+        <macro ref="landmarks_par_tradestation_stor_container_l_01_macro" connection="position" />
+      </connection>
+    </connections>
+  </macro>
+</macros>

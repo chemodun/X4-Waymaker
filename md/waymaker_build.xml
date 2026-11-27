@@ -390,7 +390,10 @@
                   <include_actions ref="Count_Charges" />
                   <set_value name="$findId" exact="$end.$pairId" />
                   <include_actions ref="Find_End_By_Id" />
-                  <set_value name="$actionText" exact="{1972092452, 3004}.[if $endById != null then '%s (%s)'.[$endById.$object.knownname, $endById.$object.sector.knownname] else '', $chargeCount]" />
+                  <set_value name="$labelEnd" exact="@$endById.$object" />
+                  <set_value name="$labelOther" exact="$end.$object" />
+                  <include_actions ref="End_Label" />
+                  <set_value name="$actionText" exact="{1972092452, 3004}.[if $endById != null then $label else '', $chargeCount]" />
                   <include_actions ref="Charge_Mouseover" />
                   <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
                     $id = 'wm_activate', $section = $section, $icon = 'poi_gate_active', $text = $actionText, $mouseover = $mouseover,
@@ -420,7 +423,10 @@
                       <do_if value="$canPair">
                         <set_value name="$chargeType" exact="$typeOfKind.{'$' + $end.$kind}" />
                         <include_actions ref="Count_Charges" />
-                        <set_value name="$actionText" exact="{1972092452, 3003}.['%s (%s)'.[$endById.$object.knownname, $endById.$object.sector.knownname], $chargeCount]" />
+                        <set_value name="$labelEnd" exact="$endById.$object" />
+                        <set_value name="$labelOther" exact="$end.$object" />
+                        <include_actions ref="End_Label" />
+                        <set_value name="$actionText" exact="{1972092452, 3003}.[$label, $chargeCount]" />
                         <include_actions ref="Charge_Mouseover" />
                         <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
                           $id = 'wm_connect', $section = $section, $icon = 'poi_gate_active', $text = $actionText, $mouseover = $mouseover,
@@ -451,14 +457,44 @@
             <remove_value name="$candidate" />
             <set_value name="$sector" exact="@event.param.$object" />
             <set_value name="$offset" exact="@event.param.$offset" />
+            <set_value name="$free" exact="false" />
+            <!-- set_build_plot takes half sizes: the plot is 10 km a side -->
+            <set_value name="$plotHalf" exact="5km" />
             <do_if value="$kind != null and $offset != null and @$sector.isclass.{class.sector}">
+              <!-- open space for the end's whole size in any facing, wherever the frame sits in the plot -->
+              <set_value name="$endMacro" exact="if $kind == 'shw_entrance' then macro.shw_gate_entrance_placeholder_macro
+                else if $kind == 'shw_exit' then macro.shw_gate_exit_placeholder_macro else macro.{$macroOfKind.{'$' + $kind}}" />
+              <set_value name="$freeRadius" exact="$endMacro.boundingbox.max.length + $endMacro.boundingbox.center.length
+                + position.[$plotHalf, $plotHalf, $plotHalf].length" />
+              <set_value name="$spot" exact="position.[$offset.x, $offset.y, $offset.z]" />
+              <get_safe_pos result="$freePos" sector="$sector" value="$spot" radius="$freeRadius" allowyaxis="false" includeplotbox="true" />
+              <set_value name="$free" exact="$freePos != null and $freePos.distanceto.{$spot} le 10m" />
+              <!-- the safe position does not see superhighway ends -->
+              <find_gate name="$nearGates" space="$sector" multiple="true" />
+              <set_value name="$blocker" exact="null" />
+              <do_for_each name="$nearGate" in="$nearGates">
+                <create_position name="$nearPos" space="$sector" object="$nearGate" />
+                <do_if value="$nearPos.distanceto.{$spot} lt $freeRadius + $nearGate.size / 2">
+                  <set_value name="$free" exact="false" />
+                  <set_value name="$blocker" exact="$nearGate" />
+                </do_if>
+              </do_for_each>
+              <include_actions ref="md.Waymaker.ReadDebugChances" />
+              <debug_text text="'Waymaker: site %s in %s at %s, free radius %s, safe position %s, gate in the way %s, free %s'.[$kind, $sector.debugname, $spot, $freeRadius, @$freePos, @$blocker.debugname, $free]" chance="$traceChance" />
+              <include_actions ref="md.Waymaker.ClearDebugChances" />
+              <do_if value="not $free">
+                <set_value name="$note" exact="{1972092452, 4022}.[ware.{'module_wm_frame_' + $kind}.name, ($freeRadius / 1km)i + 1]" />
+                <include_actions ref="Notify" />
+              </do_if>
+            </do_if>
+            <do_if value="$free">
               <add_blueprints wares="[ware.{'module_wm_frame_' + $kind}]" />
               <create_station name="$site" macro="macro.wm_site_base_macro" constructionplan="'wm_site_' + $kind"
                 owner="faction.player" sector="$sector" state="componentstate.construction" rawname="ware.{'module_wm_frame_' + $kind}.name">
                 <position x="$offset.x" y="$offset.y" z="$offset.z" />
               </create_station>
-              <set_build_plot object="$site" x="5km" y="5km" z="5km" paid="false" />
-              <set_build_plot object="$site" x="5km" y="5km" z="5km" paid="true" />
+              <set_build_plot object="$site" x="$plotHalf" y="$plotHalf" z="$plotHalf" paid="false" />
+              <set_build_plot object="$site" x="$plotHalf" y="$plotHalf" z="$plotHalf" paid="true" />
               <set_value name="$st.$sites.{$site}" exact="$kind" />
               <set_value name="this.$site" exact="$site" />
               <include_actions ref="md.Waymaker.ReadDebugChances" />
@@ -928,6 +964,18 @@
       </cues>
     </cue>
 
+    <!-- in: $labelEnd, $labelOther (either may be null); out: $label, 'Name (Sector)', with the distance when both ends share a sector -->
+    <library name="End_Label" purpose="include_actions">
+      <actions>
+        <set_value name="$label" exact="'%s (%s)'.[@$labelEnd.knownname, @$labelEnd.sector.knownname]" />
+        <do_if value="@$labelEnd.exists and @$labelOther.exists and $labelEnd.sector == $labelOther.sector">
+          <set_value name="$label" exact="'%s (%s, %s)'.[$labelEnd.knownname, $labelEnd.sector.knownname, {1003, 1004}.[(($labelEnd.distanceto.{$labelOther} + 500m) / 1km)i]]" />
+        </do_if>
+        <remove_value name="$labelEnd" />
+        <remove_value name="$labelOther" />
+      </actions>
+    </library>
+
     <!-- in: $res, $ok, $end, $pair; the activation and disconnect outcome, same for both APIs -->
     <library name="Apply_Result" purpose="include_actions">
       <actions>
@@ -935,11 +983,13 @@
           <set_value name="$type" exact="$typeOfKind.{'$' + $end.$kind}" />
           <set_value name="$label" exact="'%s (%s)'.[@$end.$object.knownname, @$end.$object.sector.knownname]" />
           <set_value name="$pairLabel" exact="'%s (%s)'.[@$pair.$object.knownname, @$pair.$object.sector.knownname]" />
+          <set_value name="$sameSector" exact="@$end.$object.sector != null and @$end.$object.sector == @$pair.$object.sector" />
+          <set_value name="$typeName" exact="if $type == 'gate' then {20001, 701} else if $type == 'accelerator' then {20001, 1001} else {20001, 601}" />
           <do_if value="$res.$wmAction == 'activate'">
             <do_if value="$ok">
               <set_value name="$end.$active" exact="true" />
               <set_value name="$pair.$active" exact="true" />
-              <set_value name="$note" exact="{1972092452, 4003}.[$label, $pairLabel]" />
+              <set_value name="$note" exact="if $sameSector then {1972092452, 4020}.[$typeName, $end.$object.sector.knownname] else {1972092452, 4003}.[$label, $pairLabel]" />
               <do_if value="$end.$quest?">
                 <signal_cue_instantly cue="md.Waymaker_Story.Branch_Event" param="table[$type = $end.$quest, $event = 'activated']" />
               </do_if>
@@ -966,7 +1016,7 @@
             <set_value name="$pair.$active" exact="false" />
             <set_value name="$end.$pairId" exact="0" />
             <set_value name="$pair.$pairId" exact="0" />
-            <set_value name="$note" exact="{1972092452, 4005}.[$label, $pairLabel]" />
+            <set_value name="$note" exact="if $sameSector then {1972092452, 4021}.[$typeName, $end.$object.sector.knownname] else {1972092452, 4005}.[$label, $pairLabel]" />
             <include_actions ref="Notify" />
           </do_elseif>
         </do_if>

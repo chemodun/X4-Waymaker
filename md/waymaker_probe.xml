@@ -276,6 +276,32 @@
       </actions>
     </cue>
 
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "experiment", "<type>") moves a branch with both ends placed through the analysis to the experiment;
+         "<type>" "" only logs every branch -->
+    <cue name="Experiment" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'experiment'" />
+      </conditions>
+      <actions>
+        <include_actions ref="md.Waymaker_Story.Ensure_Story" />
+        <do_for_each name="$t" in="['gate', 'accelerator', 'shw']">
+          <set_value name="$b" exact="$story.$branches.{'$' + $t}" />
+          <debug_text text="'Waymaker probe: branch %s state %s ends %s / %s rigs %s'.[$t, $b.$state, $b.$endA, $b.$endB, @$b.$rigs]" chance="100" filter="general" />
+        </do_for_each>
+        <do_if value="event.param3 != ''">
+          <set_value name="$branch" exact="$story.$branches.{'$' + event.param3}" />
+          <do_if value="$branch.$endA and $branch.$endB">
+            <set_value name="$findId" exact="$branch.$endA" />
+            <include_actions ref="md.Waymaker_Build.Find_End_By_Id" />
+            <set_value name="$branch.$target" exact="@$endById.$object" />
+            <set_value name="$branch.$state" exact="'analysis'" />
+            <signal_cue_instantly cue="md.Waymaker_Story.Branch_Event" param="table[$type = event.param3, $event = 'analysed']" />
+          </do_if>
+          <debug_text text="'Waymaker probe: experiment %s, state %s, rigs %s'.[event.param3, $branch.$state, @$branch.$rigs]" chance="100" filter="general" />
+        </do_if>
+      </actions>
+    </cue>
+
     <!-- eval: AddUITriggeredEvent("WaymakerProbe", "purge") drops dead site keys -->
     <cue name="Purge" instantiate="true">
       <conditions>
@@ -385,10 +411,19 @@
         <set_value name="$target" exact="@event.param3.$object" />
         <set_value name="$ship" exact="if player.occupiedship then player.occupiedship else player.ship" />
         <do_if value="@$target.exists and @$ship.exists">
-          <warp object="$ship" sector="$target.sector">
-            <position object="$target" x="(event.param3.$x)m" y="(event.param3.$y)m" z="(event.param3.$z)m" />
-            <orientation orientation="look_at" refobject="$target" />
-          </warp>
+          <do_if value="event.param3.$look?">
+            <!-- look at an offset from the object instead of its centre -->
+            <warp object="$ship" sector="$target.sector">
+              <position object="$target" x="(event.param3.$x)m" y="(event.param3.$y)m" z="(event.param3.$z)m" />
+              <orientation orientation="look_at" refposition="position.[(event.param3.$look.$x - event.param3.$x)m, (event.param3.$look.$y - event.param3.$y)m, (event.param3.$look.$z - event.param3.$z)m]" />
+            </warp>
+          </do_if>
+          <do_else>
+            <warp object="$ship" sector="$target.sector">
+              <position object="$target" x="(event.param3.$x)m" y="(event.param3.$y)m" z="(event.param3.$z)m" />
+              <orientation orientation="look_at" refobject="$target" />
+            </warp>
+          </do_else>
         </do_if>
         <debug_text text="'Waymaker probe: view of %s from %s, ship %s'.[@$target.debugname, [@event.param3.$x, @event.param3.$y, @event.param3.$z], @$ship.debugname]" chance="100" filter="general" />
       </actions>
@@ -441,6 +476,67 @@
           <debug_text text="'Waymaker probe: analysis %s unlocked %s'.[$type, ware.{'research_wm_analysis_' + $type}.research.unlocked]" chance="100" filter="general" />
           <debug_text text="'Waymaker probe: charge %s needs %s'.[$type, ware.{'research_wm_charge_' + $type + '_1'}.research.resources.table]" chance="100" filter="general" />
         </do_for_each>
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "rig", { object = ConvertStringToLuaID("<id>"), pieces = { { macro = "<macro id>", x = 0, y = 0, z = 0, yaw = 0, pitch = 0, roll = 0 }, ... } })
+         adds props at offsets (metres, sector axes, angles in degrees) from an object; "rigclear" removes them; "size" logs an object's size -->
+    <cue name="Rig" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'rig'" />
+      </conditions>
+      <actions>
+        <set_value name="$target" exact="event.param3.$object" />
+        <do_if value="not player.entity.$wmProbeRig?">
+          <set_value name="player.entity.$wmProbeRig" exact="[]" />
+        </do_if>
+        <do_for_each name="$p" in="event.param3.$pieces">
+          <create_object name="$piece" macro="macro.{$p.$macro}" sector="$target.sector" owner="faction.ownerless">
+            <position object="$target" x="($p.$x)m" y="($p.$y)m" z="($p.$z)m" />
+            <rotation yaw="($p.$yaw)deg" pitch="($p.$pitch)deg" roll="($p.$roll)deg" />
+          </create_object>
+          <do_if value="@$piece.exists">
+            <append_to_list name="player.entity.$wmProbeRig" exact="$piece" />
+          </do_if>
+          <debug_text text="'Waymaker probe: rig %s at %s -> %s'.[$p.$macro, [$p.$x, $p.$y, $p.$z], @$piece.debugname]" chance="100" filter="general" />
+        </do_for_each>
+        <debug_text text="'Waymaker probe: rig around %s (size %s), %s pieces'.[$target.debugname, $target.size, player.entity.$wmProbeRig.count]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
+    <cue name="Rig_Clear" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'rigclear'" />
+      </conditions>
+      <actions>
+        <do_for_each name="$piece" in="@player.entity.$wmProbeRig">
+          <do_if value="$piece.exists">
+            <destroy_object object="$piece" explosion="false" />
+          </do_if>
+        </do_for_each>
+        <remove_value name="player.entity.$wmProbeRig" />
+        <debug_text text="'Waymaker probe: rig cleared'" chance="100" filter="general" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "site", { kind = "gate", sector = ConvertStringToLuaID("<id>"), x = 0, y = 0, z = 0 }) asks for a site as the map action does -->
+    <cue name="Site" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'site'" />
+      </conditions>
+      <actions>
+        <signal_cue_instantly cue="md.Waymaker_Build.On_Place_Site" param="table[$id = 'wm_site_' + event.param3.$kind, $object = event.param3.$sector,
+          $offset = position.[(event.param3.$x)m, (event.param3.$y)m, (event.param3.$z)m]]" />
+      </actions>
+    </cue>
+
+    <cue name="Size" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'size'" />
+      </conditions>
+      <actions>
+        <create_position name="$pos" space="event.param3.sector" object="event.param3" />
+        <debug_text text="'Waymaker probe: size %s | %s | %s | pos %s | rot %s'.[event.param3.debugname, event.param3.macro.id, event.param3.size, $pos, event.param3.relativerotation.{event.param3.sector}]" chance="100" filter="general" />
       </actions>
     </cue>
 
