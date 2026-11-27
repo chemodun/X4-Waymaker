@@ -439,6 +439,7 @@
         <debug_text text="'Waymaker probe: gems need %s, blueprint %s'.[ware.nividiumgems.resources.table, player.blueprints.{ware.module_wm_prod_nividiumgems}.any.exists]" chance="100" filter="general" />
         <do_for_each name="$type" in="['gate', 'accelerator', 'shw']">
           <debug_text text="'Waymaker probe: analysis %s unlocked %s'.[$type, ware.{'research_wm_analysis_' + $type}.research.unlocked]" chance="100" filter="general" />
+          <debug_text text="'Waymaker probe: charge %s needs %s'.[$type, ware.{'research_wm_charge_' + $type + '_1'}.research.resources.table]" chance="100" filter="general" />
         </do_for_each>
       </actions>
     </cue>
