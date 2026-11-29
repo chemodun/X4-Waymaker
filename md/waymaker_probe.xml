@@ -392,13 +392,14 @@
         <event_ui_triggered screen="'WaymakerProbe'" control="'station'" />
       </conditions>
       <actions>
-        <create_station name="$station" macro="macro.station_gen_factory_base_01_macro" constructionplan="event.param3.$plan"
+        <create_station name="$station" macro="macro.station_gen_factory_base_01_macro"
           owner="faction.player" sector="event.param3.$sector" state="componentstate.construction">
           <position x="(event.param3.$x)m" y="(event.param3.$y)m" z="(event.param3.$z)m" />
         </create_station>
         <set_build_plot object="$station" x="5km" y="5km" z="5km" paid="false" />
         <set_build_plot object="$station" x="5km" y="5km" z="5km" paid="true" />
-        <debug_text text="'Waymaker probe: station %s from plan %s, id %s'.[@$station.debugname, event.param3.$plan, @$station]" chance="100" filter="general" />
+        <add_build_to_expand_station object="$station.buildstorage" buildobject="$station" constructionplan="event.param3.$plan" result="$build" />
+        <debug_text text="'Waymaker probe: station %s from plan %s, id %s, build %s'.[@$station.debugname, event.param3.$plan, @$station, $build]" chance="100" filter="general" />
       </actions>
     </cue>
 

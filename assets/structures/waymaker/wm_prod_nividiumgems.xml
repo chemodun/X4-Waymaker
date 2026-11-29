@@ -916,7 +916,26 @@
 			</connection>
 			<connection name="con_piece_01" tags="destructible">
 				<offset>
-					<position x="227" y="230" z="-38"/>
+					<position x="132" y="230" z="-38"/>
+					<quaternion qx="0" qy="0.7071068" qz="0" qw="0.7071068"/>
+				</offset>
+			</connection>
+			<connection name="ConnectionSnap003" tags="snap ">
+				<offset>
+					<position x="532" y="230" z="-38"/>
+					<quaternion qx="0" qy="0.7071" qz="0" qw="0.7071"/>
+				</offset>
+			</connection>
+			<connection name="ConnectionSnap004" tags="snap ">
+				<offset>
+					<position x="-268" y="230" z="-37.9999"/>
+					<quaternion qx="0" qy="-0.7071" qz="0" qw="0.7071"/>
+				</offset>
+			</connection>
+			<connection name="ConnectionSnap005" tags="snap ">
+				<offset>
+					<position x="132" y="230" z="362"/>
+					<quaternion qx="0" qy="0" qz="0" qw="-1"/>
 				</offset>
 			</connection>
 		</connections>
