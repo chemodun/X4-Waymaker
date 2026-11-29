@@ -489,16 +489,18 @@
             </do_if>
             <do_if value="$free">
               <add_blueprints wares="[ware.{'module_wm_frame_' + $kind}]" />
-              <create_station name="$site" macro="macro.wm_site_base_macro" constructionplan="'wm_site_' + $kind"
+              <create_station name="$site" macro="macro.wm_site_base_macro"
                 owner="faction.player" sector="$sector" state="componentstate.construction" rawname="ware.{'module_wm_frame_' + $kind}.name">
                 <position x="$offset.x" y="$offset.y" z="$offset.z" />
               </create_station>
               <set_build_plot object="$site" x="$plotHalf" y="$plotHalf" z="$plotHalf" paid="false" />
               <set_build_plot object="$site" x="$plotHalf" y="$plotHalf" z="$plotHalf" paid="true" />
+              <!-- the build is queued explicitly: a plan given to create_station starts none on 8.00 -->
+              <add_build_to_expand_station object="$site.buildstorage" buildobject="$site" constructionplan="'wm_site_' + $kind" result="$build" />
               <set_value name="$st.$sites.{$site}" exact="$kind" />
               <set_value name="this.$site" exact="$site" />
               <include_actions ref="md.Waymaker.ReadDebugChances" />
-              <debug_text text="'Waymaker: site %s of kind %s placed in %s'.[$site.debugname, $kind, $sector.debugname]" chance="$debugChance" />
+              <debug_text text="'Waymaker: site %s of kind %s placed in %s, build %s'.[$site.debugname, $kind, $sector.debugname, $build]" chance="$debugChance" />
               <include_actions ref="md.Waymaker.ClearDebugChances" />
             </do_if>
             <do_else>

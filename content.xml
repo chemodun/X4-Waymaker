@@ -56,7 +56,7 @@
   <!-- Ukrainian -->
   <text language="380"
     description="Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits."></text>
-  <dependency version="900"></dependency>
+  <dependency version="800"></dependency>
   <dependency id="ws_2042901274" optional="false" name="SirNukes Mod Support APIs" version="195"></dependency>
   <dependency id="ws_3715253556" optional="false" name="Options Helper" version="110"></dependency>
   <dependency id="ws_3770927339" optional="false" name="Print Extension List" version="100"></dependency>
