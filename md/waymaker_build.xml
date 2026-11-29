@@ -932,35 +932,6 @@
             <signal_cue_instantly cue="md.Waymaker_Story.Boron_Root" />
           </actions>
         </cue>
-
-        <!-- Options: Testing -->
-        <cue name="Unlock_All" instantiate="true">
-          <conditions>
-            <event_cue_signalled />
-          </conditions>
-          <actions>
-            <include_actions ref="Ensure_State" />
-            <do_for_each name="$type" in="['gate', 'accelerator', 'shw']">
-              <do_for_each name="$step" in="['analysis', 'build']">
-                <add_encyclopedia_entry type="researchables" item="'research_wm_%s_%s'.[$step, $type]" />
-                <do_if value="not ware.{'research_wm_%s_%s'.[$step, $type]}.research.unlocked">
-                  <add_research ware="ware.{'research_wm_%s_%s'.[$step, $type]}" />
-                </do_if>
-              </do_for_each>
-              <set_value name="$chargeType" exact="$type" />
-              <include_actions ref="Show_Charges" />
-              <set_value name="$modelType" exact="$type" />
-              <include_actions ref="Show_Models" />
-            </do_for_each>
-            <include_actions ref="Grant_Gems_Blueprint" />
-            <do_for_each name="$kind" in="$kinds">
-              <set_value name="$research" exact="@ware.{$researchOfKind.{'$' + $kind}}" />
-              <do_if value="$research != null and not $research.research.unlocked">
-                <add_research ware="$research" />
-              </do_if>
-            </do_for_each>
-          </actions>
-        </cue>
       </cues>
     </cue>
 

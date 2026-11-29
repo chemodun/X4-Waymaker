@@ -17,7 +17,7 @@
 					<position x="0" y="-0.2033539" z="0"/>
 				</offset>
 				<parts>
-					<part name="part_middle">
+					<part name="part_middle" wreck="part_middle">
 						<lods>
 							<lod index="0">
 								<materials>
@@ -58,7 +58,7 @@
 					<position x="1.220703E-04" y="2.441406E-04" z="508.2584"/>
 				</offset>
 				<parts>
-					<part name="part_back">
+					<part name="part_back" wreck="part_back">
 						<lods>
 							<lod index="0">
 								<materials>
@@ -120,7 +120,7 @@
 					<position x="0" y="0" z="-6166.292"/>
 				</offset>
 				<parts>
-					<part name="part_front">
+					<part name="part_front" wreck="part_front">
 						<lods>
 							<lod index="0">
 								<materials>

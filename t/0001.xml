@@ -122,9 +122,7 @@
       <!-- Section: Experiment site (7000) -->
       <t id="7001">Experiment Rig</t>
 
-      <!-- Section: Options (90100) -->
-      <t id="90100">Testing</t>
-      <t id="90101">Unlock all research and blueprints</t>
+      <!-- Section: Options (90200) -->
       <t id="90200">Scenes</t>
       <t id="90201">Play the activation scene</t>
 

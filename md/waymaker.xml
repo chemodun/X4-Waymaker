@@ -23,7 +23,6 @@
       <actions>
         <set_value name="$cfg" exact="table[
           $debugLevel = 'none',
-          $debugUnlock = false,
           $scene = true,
         ]" />
         <do_if value="@player.entity.$WaymakerConfig == null">
@@ -104,18 +103,6 @@
               <param name="handle" value="Handle_Checkbox_Changed" />
             </run_actions>
 
-            <run_actions ref="md.Options_Helper.Add_Title_Row">
-              <param name="title" value="{1972092452, 90100}" />
-            </run_actions>
-            <run_actions ref="md.Options_Helper.Add_Checkbox">
-              <param name="id" value="'debugUnlock'" />
-              <param name="col" value="1" />
-              <param name="textColSpan" value="11" />
-              <param name="text" value="{1972092452, 90101}" />
-              <param name="data" value="$cfg" />
-              <param name="handle" value="Handle_Checkbox_Changed" />
-            </run_actions>
-
             <remove_value name="$debugLevelOptions" />
             <remove_value name="$debugLevelIndexes" />
             <remove_value name="$debugLevelCurrentIndex" />
@@ -148,9 +135,6 @@
             <include_actions ref="ReadDebugChances" />
             <debug_text text="'Waymaker: Options: %s changed'.[event.param.$echo.$valueId]" chance="$debugChance" />
             <include_actions ref="ClearDebugChances" />
-            <do_if value="event.param.$echo.$valueId == '$debugUnlock' and player.entity.$WaymakerConfig.$debugUnlock">
-              <signal_cue_instantly cue="md.Waymaker_Build.Unlock_All" />
-            </do_if>
           </actions>
         </cue>
       </cues>
