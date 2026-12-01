@@ -574,6 +574,69 @@
       </actions>
     </cue>
 
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "unknown") logs the reachable sectors the player does not know -->
+    <cue name="Unknown" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'unknown'" />
+      </conditions>
+      <actions>
+        <find_sector name="$all" space="player.galaxy" reachablefrom="player.entity" multiple="true" />
+        <find_sector name="$unknown" space="player.galaxy" reachablefrom="player.entity" known="false" multiple="true" />
+        <debug_text text="'Waymaker probe: %s reachable sectors, %s unknown'.[$all.count, $unknown.count]" chance="100" filter="general" />
+        <do_for_each name="$s" in="$unknown">
+          <debug_text text="'Waymaker probe: unknown %s, cluster %s, owner %s'.[$s.debugname, $s.cluster.debugname, @$s.owner.id]" chance="100" filter="general" />
+        </do_for_each>
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "pair", { type = "accelerator", a = ConvertStringToLuaID("<sector>"), b = ConvertStringToLuaID("<sector>") }) starts a branch over with its pair in those sectors -->
+    <cue name="Pair" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'pair'" />
+      </conditions>
+      <actions>
+        <include_actions ref="md.Waymaker_Story.Ensure_Story" />
+        <set_value name="$startType" exact="event.param3.$type" />
+        <set_value name="$missionCue" exact="if $startType == 'gate' then md.Waymaker_Story.Branch_Gate
+          else if $startType == 'accelerator' then md.Waymaker_Story.Branch_Accelerator else md.Waymaker_Story.Branch_Shw" />
+        <do_if value="$missionCue.hasmission">
+          <remove_mission cue="$missionCue" type="failed" />
+        </do_if>
+        <set_value name="$story.$branches.{'$' + $startType}" exact="table[$state = 'none', $endA = 0, $endB = 0, $progress = 0]" />
+        <reset_cue cue="$missionCue" />
+        <set_value name="$sectorA" exact="event.param3.$a" />
+        <set_value name="$sectorB" exact="event.param3.$b" />
+        <set_value name="$spotSector" exact="$sectorA" />
+        <include_actions ref="md.Waymaker_Story.Random_Spot" />
+        <set_value name="$posA" exact="$spotPos" />
+        <set_value name="$spotSector" exact="$sectorB" />
+        <include_actions ref="md.Waymaker_Story.Random_Spot" />
+        <set_value name="$posB" exact="$spotPos" />
+        <debug_text text="'Waymaker probe: pair %s in %s (known %s) and %s (known %s)'.[$startType, @$sectorA.debugname, @$sectorA.isknown, @$sectorB.debugname, @$sectorB.isknown]" chance="100" filter="general" />
+        <include_actions ref="md.Waymaker.ReadDebugChances" />
+        <include_actions ref="md.Waymaker_Story.Place_Pair" />
+        <include_actions ref="md.Waymaker.ClearDebugChances" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "tr3wait") removes Teleportation Range III, the root and the accelerator branch; "root" next must start nothing -->
+    <cue name="Tr3_Wait" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'tr3wait'" />
+      </conditions>
+      <actions>
+        <include_actions ref="md.Waymaker_Story.Ensure_Story" />
+        <remove_research ware="ware.research_teleportation_range_03" />
+        <set_value name="$story.$root" exact="false" />
+        <do_if value="md.Waymaker_Story.Branch_Accelerator.hasmission">
+          <remove_mission cue="md.Waymaker_Story.Branch_Accelerator" type="failed" />
+        </do_if>
+        <set_value name="$story.$branches.$accelerator" exact="table[$state = 'none', $endA = 0, $endB = 0, $progress = 0]" />
+        <reset_cue cue="md.Waymaker_Story.Branch_Accelerator" />
+        <debug_text text="'Waymaker probe: tr3wait, %s unlocked %s, root %s, accelerator %s'.[ware.research_teleportation_range_03.name, ware.research_teleportation_range_03.research.unlocked, $story.$root, $story.$branches.$accelerator.$state]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
     <!-- eval: AddUITriggeredEvent("WaymakerProbe", "research", "<research ware id>") completes that research -->
     <cue name="Research" instantiate="true">
       <conditions>

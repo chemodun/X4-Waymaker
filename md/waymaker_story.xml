@@ -173,6 +173,18 @@
       <actions>
         <include_actions ref="md.Waymaker.ReadDebugChances" />
         <include_actions ref="md.Waymaker_Story.Pick_Sectors" />
+        <include_actions ref="md.Waymaker_Story.Place_Pair" />
+        <include_actions ref="md.Waymaker.ClearDebugChances" />
+        <remove_value name="$sectorA" />
+        <remove_value name="$sectorB" />
+        <remove_value name="$posA" />
+        <remove_value name="$posB" />
+      </actions>
+    </library>
+
+    <!-- in: $startType, $sectorA, $sectorB, $posA, $posB, $debugChance -->
+    <library name="Place_Pair" purpose="include_actions">
+      <actions>
         <do_if value="$sectorA and $sectorB">
           <set_value name="$story.$branches.{'$' + $startType}.$state" exact="'placing'" />
           <debug_text text="'Waymaker: branch %s, placing the dormant pair in %s and %s, %s jumps apart'.[$startType, $sectorA.debugname, $sectorB.debugname, $sectorA.gatedistance.{$sectorB}]" chance="$debugChance" />
@@ -214,11 +226,6 @@
         <do_else>
           <debug_text text="'Waymaker: branch %s has no dormant pair candidate in this galaxy'.[$startType]" chance="$debugChance" />
         </do_else>
-        <include_actions ref="md.Waymaker.ClearDebugChances" />
-        <remove_value name="$sectorA" />
-        <remove_value name="$sectorB" />
-        <remove_value name="$posA" />
-        <remove_value name="$posB" />
       </actions>
     </library>
 
