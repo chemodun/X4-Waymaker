@@ -600,20 +600,20 @@
         <set_value name="$missionCue" exact="if $startType == 'gate' then md.Waymaker_Story.Branch_Gate
           else if $startType == 'accelerator' then md.Waymaker_Story.Branch_Accelerator else md.Waymaker_Story.Branch_Shw" />
         <do_if value="$missionCue.hasmission">
-          <remove_mission cue="$missionCue" type="failed" />
+          <remove_mission cue="$missionCue" />
         </do_if>
         <set_value name="$story.$branches.{'$' + $startType}" exact="table[$state = 'none', $endA = 0, $endB = 0, $progress = 0]" />
         <reset_cue cue="$missionCue" />
         <set_value name="$sectorA" exact="event.param3.$a" />
         <set_value name="$sectorB" exact="event.param3.$b" />
+        <debug_text text="'Waymaker probe: pair %s in %s (known %s) and %s (known %s)'.[$startType, @$sectorA.debugname, @$sectorA.isknown, @$sectorB.debugname, @$sectorB.isknown]" chance="100" filter="general" />
+        <include_actions ref="md.Waymaker.ReadDebugChances" />
         <set_value name="$spotSector" exact="$sectorA" />
         <include_actions ref="md.Waymaker_Story.Random_Spot" />
         <set_value name="$posA" exact="$spotPos" />
         <set_value name="$spotSector" exact="$sectorB" />
         <include_actions ref="md.Waymaker_Story.Random_Spot" />
         <set_value name="$posB" exact="$spotPos" />
-        <debug_text text="'Waymaker probe: pair %s in %s (known %s) and %s (known %s)'.[$startType, @$sectorA.debugname, @$sectorA.isknown, @$sectorB.debugname, @$sectorB.isknown]" chance="100" filter="general" />
-        <include_actions ref="md.Waymaker.ReadDebugChances" />
         <include_actions ref="md.Waymaker_Story.Place_Pair" />
         <include_actions ref="md.Waymaker.ClearDebugChances" />
       </actions>
@@ -629,7 +629,7 @@
         <remove_research ware="ware.research_teleportation_range_03" />
         <set_value name="$story.$root" exact="false" />
         <do_if value="md.Waymaker_Story.Branch_Accelerator.hasmission">
-          <remove_mission cue="md.Waymaker_Story.Branch_Accelerator" type="failed" />
+          <remove_mission cue="md.Waymaker_Story.Branch_Accelerator" />
         </do_if>
         <set_value name="$story.$branches.$accelerator" exact="table[$state = 'none', $endA = 0, $endB = 0, $progress = 0]" />
         <reset_cue cue="md.Waymaker_Story.Branch_Accelerator" />

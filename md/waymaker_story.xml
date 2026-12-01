@@ -119,7 +119,8 @@
     <!-- in: $spotSector; out: $spotPos, inside the core but off its centre -->
     <library name="Random_Spot" purpose="include_actions">
       <actions>
-        <set_value name="$coreR" exact="$spotSector.coresize / 2m" />
+        <!-- a few sectors have a core of over 1,000 km -->
+        <set_value name="$coreR" exact="[$spotSector.coresize / 2m, 450000].min" />
         <set_value name="$spotTries" exact="0" />
         <do_while value="$spotTries lt 12">
           <set_value name="$spotTries" operation="add" />
@@ -143,7 +144,7 @@
       <actions>
         <create_position name="$toward" object="$awayFrom" space="$spotSector" />
         <set_value name="$towardLen" exact="$spotSector.distanceto.{$awayFrom} / 1m" />
-        <set_value name="$sideM" exact="0.4 * $spotSector.coresize / 1m" />
+        <set_value name="$sideM" exact="0.8 * [$spotSector.coresize / 2m, 450000].min" />
         <create_position name="$spotPos"
           x="$spotSector.coreposition.x - ($toward.x / 1m * $sideM / $towardLen)m" y="0m"
           z="$spotSector.coreposition.z - ($toward.z / 1m * $sideM / $towardLen)m" />
@@ -164,7 +165,22 @@
           </do_if>
           <set_value name="$note" exact="{1972092452, 4011}" />
           <include_actions ref="md.Waymaker_Build.Notify" />
+          <set_value name="$mailTitle" exact="{1972092452, 8011}" />
+          <set_value name="$mailText" exact="{1972092452, 8012}" />
+          <include_actions ref="md.Waymaker_Story.Mail" />
         </do_if>
+      </actions>
+    </library>
+
+    <!-- in: $mailTitle, $mailText; an inbox message from the research team -->
+    <library name="Mail" purpose="include_actions">
+      <actions>
+        <write_incoming_message source="{1972092452, 8000}" title="$mailTitle" text="$mailText" highpriority="true" />
+        <include_actions ref="md.Waymaker.ReadDebugChances" />
+        <debug_text text="'Waymaker: inbox message: %s'.[$mailTitle]" chance="$debugChance" />
+        <include_actions ref="md.Waymaker.ClearDebugChances" />
+        <remove_value name="$mailTitle" />
+        <remove_value name="$mailText" />
       </actions>
     </library>
 
@@ -243,6 +259,12 @@
           <include_actions ref="md.Waymaker.ReadDebugChances" />
           <debug_text text="'Waymaker: waiting for %s'.[ware.research_teleportation_range_03.name]" chance="if $story.$root then 0 else $debugChance" />
           <include_actions ref="md.Waymaker.ClearDebugChances" />
+          <do_if value="not $story.$root and not $story.$waitMail?">
+            <set_value name="$story.$waitMail" exact="true" />
+            <set_value name="$mailTitle" exact="{1972092452, 8001}" />
+            <set_value name="$mailText" exact="{1972092452, 8002}" />
+            <include_actions ref="md.Waymaker_Story.Mail" />
+          </do_if>
         </do_if>
         <do_else>
           <do_if value="not $story.$root">
