@@ -369,7 +369,7 @@
         <set_value name="$branch.$state" exact="'rumour'" />
         <set_value name="$branch.$step" exact="0" />
         <include_actions ref="md.Waymaker_Story.Rumour_Guide" />
-        <create_mission cue="$missionCue" name="$missionName" description="$missionText.[$branch.$target.cluster.name]" rewardtext="{1972092452, 5104}"
+        <create_mission cue="$missionCue" name="$missionName" description="$missionText.[$branch.$target.cluster.name]" rewardtext="if $type == 'gate' then {1972092452, 5104} else {1972092452, 5107}"
           faction="faction.player" difficulty="level.medium" type="missiontype.plot" abortable="false">
           <briefing>
             <objective step="1" action="objective.custom" customaction="{1972092452, 5105}" text="$branch.$target.cluster.name" object="$guideSector" />

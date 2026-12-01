@@ -111,7 +111,7 @@ An options page is available via the `Extension Options` menu:
 
 ## Changelog
 
-### [1.00] - 2026-11-??
+### [1.00] - 2026-12-??
 
 - **Added**
   - Initial public version

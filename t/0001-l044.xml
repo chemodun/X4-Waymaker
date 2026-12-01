@@ -57,7 +57,7 @@
       <t id="2161">Terran Accelerator Construction</t>
       <t id="2162">Allows the construction of Terran accelerator frames.</t>
       <t id="2201">Gateway Interface</t>
-      <t id="2202">How the constructs of the Ancients are addressed and woken. Opens the search for dormant connections.</t>
+      <t id="2202">How dormant jump gates, the constructs of the Ancients, are addressed and woken. The accelerators and superhighways built on Terran technology during the Jump Gate shutdown answer to the same signals. Opens the search for dormant connections.</t>
       <t id="2301">Jump Gate Analysis</t>
       <t id="2302">Evaluates the data read from a dormant pair of jump gates. Required to store the first charge.</t>
       <t id="2311">Accelerator Analysis</t>
@@ -112,6 +112,7 @@
       <t id="5104">Knowledge of the Ancients</t>
       <t id="5105">Send a long range scan</t>
       <t id="5106">Find the way into unknown space from</t>
+      <t id="5107">Forgotten technology of the Jump Gate shutdown</t>
 
       <!-- Section: Nividium gems and their production module (6000) -->
       <t id="6001">Nividium Gems</t>
