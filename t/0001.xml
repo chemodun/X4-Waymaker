@@ -30,6 +30,8 @@
       <t id="2005">{1972092452,2001} {20402,3}</t>
       <t id="2006">{1972092452,2001} {20402,4}</t>
       <t id="2007">{1972092452,2001} {20402,5}</t>
+      <t id="2008">Jump Gate Charging</t>
+      <t id="2009">How a pair of jump gates takes the energy that wakes it, learned from the analysis of a dormant pair. Opens the jump gate charges.</t>
       <t id="2011">Accelerator Charge</t>
       <t id="2012">Stores the energy that activates one pair of accelerators. Five charges can be held at once, a spent charge can be researched again.</t>
       <t id="2013">{1972092452,2011} {20402,1}</t>
@@ -37,6 +39,8 @@
       <t id="2015">{1972092452,2011} {20402,3}</t>
       <t id="2016">{1972092452,2011} {20402,4}</t>
       <t id="2017">{1972092452,2011} {20402,5}</t>
+      <t id="2018">Accelerator Charging</t>
+      <t id="2019">How a pair of accelerators takes the energy that wakes it, learned from the analysis of a dormant pair. Opens the accelerator charges.</t>
       <t id="2021">Superhighway Charge</t>
       <t id="2022">Stores the energy that activates one superhighway. Five charges can be held at once, a spent charge can be researched again.</t>
       <t id="2023">{1972092452,2021} {20402,1}</t>
@@ -44,6 +48,8 @@
       <t id="2025">{1972092452,2021} {20402,3}</t>
       <t id="2026">{1972092452,2021} {20402,4}</t>
       <t id="2027">{1972092452,2021} {20402,5}</t>
+      <t id="2028">Superhighway Charging</t>
+      <t id="2029">How a superhighway takes the energy that wakes it, learned from the analysis of a dormant one. Opens the superhighway charges.</t>
       <t id="2101">Jump Gate Construction</t>
       <t id="2102">Allows the construction of jump gate frames.</t>
       <t id="2111">Accelerator Construction</t>

@@ -217,9 +217,13 @@
       </actions>
     </library>
 
-    <!-- in: $chargeType; puts the charge researches of a type into the research tree -->
+    <!-- in: $chargeType; puts the charging research (granted) and the charge researches of a type into the research tree -->
     <library name="Show_Charges" purpose="include_actions">
       <actions>
+        <do_if value="not ware.{'research_wm_charging_' + $chargeType}.research.unlocked">
+          <add_research ware="ware.{'research_wm_charging_' + $chargeType}" />
+        </do_if>
+        <add_encyclopedia_entry type="researchables" item="'research_wm_charging_' + $chargeType" />
         <do_all exact="5" counter="$chargeIndex">
           <add_encyclopedia_entry type="researchables" item="'research_wm_charge_%s_%s'.[$chargeType, $chargeIndex]" />
         </do_all>
@@ -909,8 +913,6 @@
                 <include_actions ref="Show_Charges" />
                 <set_value name="$modelType" exact="$type" />
                 <include_actions ref="Show_Models" />
-              </do_elseif>
-              <do_elseif value="$ware == ware.{'research_wm_analysis_' + $type}">
                 <include_actions ref="Grant_Gems_Blueprint" />
               </do_elseif>
             </do_for_each>

@@ -508,6 +508,12 @@
             <do_if value="player.blueprints.{ware.module_wm_prod_nividiumgems}.any.exists">
               <add_encyclopedia_entry type="wares" item="ware.nividiumgems.id" />
             </do_if>
+            <!-- charges shown before their charging research existed -->
+            <do_for_each name="$chargeType" in="['gate', 'accelerator', 'shw']">
+              <do_if value="ware.{'research_wm_analysis_' + $chargeType}.research.unlocked and not ware.{'research_wm_charging_' + $chargeType}.research.unlocked">
+                <include_actions ref="md.Waymaker_Build.Show_Charges" />
+              </do_if>
+            </do_for_each>
           </actions>
         </cue>
 

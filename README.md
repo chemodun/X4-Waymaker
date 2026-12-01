@@ -10,7 +10,7 @@ Unlock, build and activate jump gates, accelerators and superhighways through re
 - **Models by DLC**: the base game jump gate, accelerator, superhighway entrance and exit; with **Cradle of Humanity** the Terran jump gate and the Terran accelerator; with **Timelines** the Terran jump gate II. A further model of a type needs the type's first construction research and costs a fraction of it. Models of one type connect with each other.
 - **Charges**: a stored charge is a finished charge research, up to five per type at a time. A connection spends one, and its research can be done again.
 - **Activation scene**: a short cutscene shows both ends charging and the connection coming alive. It can be skipped, or turned off in the options.
-- **Nividium Gems**: frames are built from them, and no faction makes them. The **Nividium Gem Production** module turns nividium and energy cells into gems; its blueprint comes with your first finished analysis.
+- **Nividium Gems**: frames are built from them, and no faction makes them. The **Nividium Gem Production** module turns nividium and energy cells into gems; its blueprint comes with your first finished construction research.
 - **Kingdom End**: with the DLC, the Boron story's gate opening unlocks jump gate construction in place of the jump gate mission.
 - **Kept apart from normal stations**: frames are offered only on a Waymaker site, and a site offers nothing but frames.
 
@@ -70,7 +70,7 @@ The mission starts with a rumour: traders tell of a dormant end somewhere in a c
 
 Fly to the end, switch to scan mode within 5 km of it and stay there until its data caches are read. The data holds the coordinates of the other end: fly there and read it the same way. When the other end lies in a sector you have not discovered, the guidance leads to the nearest sector you know; find the way on from there, and the guidance moves on with each closer sector you discover.
 
-Then the analysis of the type shows in the research of your headquarters: **Jump Gate Analysis**, **Accelerator Analysis** or **Superhighway Analysis**. When it is done, experiment rigs go up at both dormant ends and the charge research of the type shows. Store one charge, right-click either dormant end on the map and choose **Activate connection to Name (Sector), charges: n**. The scene plays, the pair connects and the construction research of the type shows.
+Then the analysis of the type shows in the research of your headquarters: **Jump Gate Analysis**, **Accelerator Analysis** or **Superhighway Analysis**. When it is done, experiment rigs go up at both dormant ends, and **Jump Gate Charging**, **Accelerator Charging** or **Superhighway Charging** shows as researched, with the charges of the type under it. Store one charge, right-click either dormant end on the map and choose **Activate connection to Name (Sector), charges: n**. The scene plays, the pair connects and the construction research of the type shows.
 
 The end of the jump gate mission, or the Boron gate opening, brings the **Gateway Interface** breakthrough: it starts the **Dormant Accelerators** and **Dormant Superhighway** missions.
 

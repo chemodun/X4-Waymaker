@@ -113,6 +113,10 @@
         </research>
       </research>
     </ware>
+    <ware id="research_wm_charging_gate" name="{1972092452,2008}" description="{1972092452,2009}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="10" />
+    </ware>
     <ware id="research_wm_charge_gate_1" name="{1972092452,2003}" description="{1972092452,2002}" transport="research" volume="1" tags="research" sortorder="901">
       <price min="1" average="1" max="1" />
       <research time="300">
@@ -121,7 +125,7 @@
           <ware ware="energycells" amount="100000" />
         </primary>
         <research>
-          <ware ware="research_wm_analysis_gate" />
+          <ware ware="research_wm_charging_gate" />
         </research>
       </research>
     </ware>
@@ -133,7 +137,7 @@
           <ware ware="energycells" amount="100000" />
         </primary>
         <research>
-          <ware ware="research_wm_analysis_gate" />
+          <ware ware="research_wm_charging_gate" />
         </research>
       </research>
     </ware>
@@ -145,7 +149,7 @@
           <ware ware="energycells" amount="100000" />
         </primary>
         <research>
-          <ware ware="research_wm_analysis_gate" />
+          <ware ware="research_wm_charging_gate" />
         </research>
       </research>
     </ware>
@@ -157,7 +161,7 @@
           <ware ware="energycells" amount="100000" />
         </primary>
         <research>
-          <ware ware="research_wm_analysis_gate" />
+          <ware ware="research_wm_charging_gate" />
         </research>
       </research>
     </ware>
@@ -169,7 +173,7 @@
           <ware ware="energycells" amount="100000" />
         </primary>
         <research>
-          <ware ware="research_wm_analysis_gate" />
+          <ware ware="research_wm_charging_gate" />
         </research>
       </research>
     </ware>
@@ -183,9 +187,6 @@
           <ware ware="nividium" amount="1200" />
           <ware ware="superfluidcoolant" amount="6000" />
         </primary>
-        <research>
-          <ware ware="research_wm_root" />
-        </research>
       </research>
     </ware>
     <ware id="research_wm_build_accelerator" name="{1972092452,2111}" description="{1972092452,2112}" transport="research" volume="1" tags="research" sortorder="901">
@@ -203,6 +204,10 @@
         </research>
       </research>
     </ware>
+    <ware id="research_wm_charging_accelerator" name="{1972092452,2018}" description="{1972092452,2019}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="10" />
+    </ware>
     <ware id="research_wm_charge_accelerator_1" name="{1972092452,2013}" description="{1972092452,2012}" transport="research" volume="1" tags="research" sortorder="901">
       <price min="1" average="1" max="1" />
       <research time="180">
@@ -211,7 +216,7 @@
           <ware ware="energycells" amount="50000" />
         </primary>
         <research>
-          <ware ware="research_wm_analysis_accelerator" />
+          <ware ware="research_wm_charging_accelerator" />
         </research>
       </research>
     </ware>
@@ -223,7 +228,7 @@
           <ware ware="energycells" amount="50000" />
         </primary>
         <research>
-          <ware ware="research_wm_analysis_accelerator" />
+          <ware ware="research_wm_charging_accelerator" />
         </research>
       </research>
     </ware>
@@ -235,7 +240,7 @@
           <ware ware="energycells" amount="50000" />
         </primary>
         <research>
-          <ware ware="research_wm_analysis_accelerator" />
+          <ware ware="research_wm_charging_accelerator" />
         </research>
       </research>
     </ware>
@@ -247,7 +252,7 @@
           <ware ware="energycells" amount="50000" />
         </primary>
         <research>
-          <ware ware="research_wm_analysis_accelerator" />
+          <ware ware="research_wm_charging_accelerator" />
         </research>
       </research>
     </ware>
@@ -259,7 +264,7 @@
           <ware ware="energycells" amount="50000" />
         </primary>
         <research>
-          <ware ware="research_wm_analysis_accelerator" />
+          <ware ware="research_wm_charging_accelerator" />
         </research>
       </research>
     </ware>
@@ -273,9 +278,6 @@
           <ware ware="nividium" amount="600" />
           <ware ware="superfluidcoolant" amount="3600" />
         </primary>
-        <research>
-          <ware ware="research_wm_root" />
-        </research>
       </research>
     </ware>
     <ware id="research_wm_build_shw" name="{1972092452,2121}" description="{1972092452,2122}" transport="research" volume="1" tags="research" sortorder="901">
@@ -293,6 +295,10 @@
         </research>
       </research>
     </ware>
+    <ware id="research_wm_charging_shw" name="{1972092452,2028}" description="{1972092452,2029}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="10" />
+    </ware>
     <ware id="research_wm_charge_shw_1" name="{1972092452,2023}" description="{1972092452,2022}" transport="research" volume="1" tags="research" sortorder="901">
       <price min="1" average="1" max="1" />
       <research time="120">
@@ -301,7 +307,7 @@
           <ware ware="energycells" amount="25000" />
         </primary>
         <research>
-          <ware ware="research_wm_analysis_shw" />
+          <ware ware="research_wm_charging_shw" />
         </research>
       </research>
     </ware>
@@ -313,7 +319,7 @@
           <ware ware="energycells" amount="25000" />
         </primary>
         <research>
-          <ware ware="research_wm_analysis_shw" />
+          <ware ware="research_wm_charging_shw" />
         </research>
       </research>
     </ware>
@@ -325,7 +331,7 @@
           <ware ware="energycells" amount="25000" />
         </primary>
         <research>
-          <ware ware="research_wm_analysis_shw" />
+          <ware ware="research_wm_charging_shw" />
         </research>
       </research>
     </ware>
@@ -337,7 +343,7 @@
           <ware ware="energycells" amount="25000" />
         </primary>
         <research>
-          <ware ware="research_wm_analysis_shw" />
+          <ware ware="research_wm_charging_shw" />
         </research>
       </research>
     </ware>
@@ -349,7 +355,7 @@
           <ware ware="energycells" amount="25000" />
         </primary>
         <research>
-          <ware ware="research_wm_analysis_shw" />
+          <ware ware="research_wm_charging_shw" />
         </research>
       </research>
     </ware>
