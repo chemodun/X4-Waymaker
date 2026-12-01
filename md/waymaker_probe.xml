@@ -23,6 +23,28 @@
       </actions>
     </cue>
 
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "guide") gives every mission in the rumour stage its guided sector -->
+    <cue name="Guide" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'guide'" />
+      </conditions>
+      <actions>
+        <set_value name="$missionCues" exact="table[$gate = md.Waymaker_Story.Branch_Gate, $accelerator = md.Waymaker_Story.Branch_Accelerator, $shw = md.Waymaker_Story.Branch_Shw]" />
+        <do_for_each name="$key" valuename="$missionCue" in="$missionCues">
+          <set_value name="$branch" exact="player.entity.$WaymakerState.$story.$branches.{$key}" />
+          <do_if value="$branch.$state == 'rumour'">
+            <include_actions ref="md.Waymaker_Story.Rumour_Guide" />
+            <set_objective cue="$missionCue" action="objective.custom" customaction="{1972092452, 5105}" text="$branch.$target.cluster.name" object="$guideSector" />
+            <debug_text text="'Waymaker probe: %s guided to %s'.[$key, $guideSector.debugname]" chance="100" filter="general" />
+          </do_if>
+          <do_elseif value="$branch.$state == 'search_b'">
+            <remove_value name="$branch.$via" />
+            <include_actions ref="md.Waymaker_Story.Guide_Target" />
+          </do_elseif>
+        </do_for_each>
+      </actions>
+    </cue>
+
     <!-- eval: AddUITriggeredEvent("WaymakerProbe", "end", { kind = "gate", sector = ConvertStringToLuaID("<id>"), x = 0, y = 0, z = 0 }) puts an end in place without a site -->
     <cue name="End" instantiate="true">
       <conditions>

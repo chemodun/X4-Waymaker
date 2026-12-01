@@ -360,7 +360,6 @@
         <cue name="Get_Actions" instantiate="true">
           <conditions>
             <event_cue_signalled cue="md.Interact_Menu_API.Get_Actions" />
-            <check_value value="player.holomap.isopen" />
             <check_value value="@event.param.$object" />
           </conditions>
           <actions>

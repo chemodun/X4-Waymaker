@@ -97,19 +97,21 @@
       <t id="4021">%s connection switched off in %s.</t>
       <t id="4022">No room for %s here: it needs %s km of open space around it.</t>
       <t id="4023">Experiment rigs set up at %s and %s.</t>
+      <t id="4024">Data recovered. The other end lies in unknown space. Head for %s, the nearest known sector, and find the way on from there.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Dormant Jump Gates</t>
-      <t id="5002">Traders passing through %s tell of a jump gate that answers no signal and leads nowhere. Send a long range scan there to take a bearing, then narrow the search down scan by scan. Read the data caches of the gate in scan mode, follow the data to its counterpart, then analyse the findings at your headquarters and wake the pair with a stored charge.</t>
+      <t id="5002">Traders passing through %s tell of a jump gate that answers no signal and leads nowhere. Send a long range scan from any sector of that cluster to take a bearing: the guidance marks only one of them, and the echo may come from another. Then narrow the search down scan by scan. Read the data caches of the gate in scan mode, follow the data to its counterpart, then analyse the findings at your headquarters and wake the pair with a stored charge.</t>
       <t id="5011">Dormant Accelerators</t>
-      <t id="5012">Traders passing through %s tell of an accelerator that answers no signal and leads nowhere. Send a long range scan there to take a bearing, then narrow the search down scan by scan. Read the data caches of the accelerator in scan mode, follow the data to its counterpart, then analyse the findings at your headquarters and wake the pair with a stored charge.</t>
+      <t id="5012">Traders passing through %s tell of an accelerator that answers no signal and leads nowhere. Send a long range scan from any sector of that cluster to take a bearing: the guidance marks only one of them, and the echo may come from another. Then narrow the search down scan by scan. Read the data caches of the accelerator in scan mode, follow the data to its counterpart, then analyse the findings at your headquarters and wake the pair with a stored charge.</t>
       <t id="5021">Dormant Superhighway</t>
-      <t id="5022">Traders passing through %s tell of a superhighway entrance that answers no signal and leads nowhere. Send a long range scan there to take a bearing, then narrow the search down scan by scan. Read the data caches of the entrance in scan mode, follow the data to its exit, then analyse the findings at your headquarters and wake the connection with a stored charge.</t>
+      <t id="5022">Traders passing through %s tell of a superhighway entrance that answers no signal and leads nowhere. Send a long range scan from any sector of that cluster to take a bearing: the guidance marks only one of them, and the echo may come from another. Then narrow the search down scan by scan. Read the data caches of the entrance in scan mode, follow the data to its exit, then analyse the findings at your headquarters and wake the connection with a stored charge.</t>
       <t id="5101">Dormant structure</t>
       <t id="5102">Reading the data cache</t>
       <t id="5103">Store a charge and activate the connection</t>
       <t id="5104">Knowledge of the Ancients</t>
       <t id="5105">Send a long range scan</t>
+      <t id="5106">Find the way into unknown space from</t>
 
       <!-- Section: Nividium gems and their production module (6000) -->
       <t id="6001">Nividium Gems</t>

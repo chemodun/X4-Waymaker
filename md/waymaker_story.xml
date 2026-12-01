@@ -19,20 +19,138 @@
       </actions>
     </library>
 
-    <!-- Dormant pairs per type, first one whose sectors exist wins: [sector macro, x, y, z] in metres -->
-    <library name="Set_Candidates" purpose="include_actions">
+    <!-- in: $startType; out: $sectorA, $sectorB (null when none fit), $posA, $posB in their sectors -->
+    <library name="Pick_Sectors" purpose="include_actions">
       <actions>
-        <set_value name="$candidates" exact="table[
-          $gate = [
-            table[$a = ['Cluster_29_Sector002_macro', 150000.0, 0.0, -140000.0], $b = ['Cluster_50_Sector002_macro', -140000.0, 0.0, 150000.0]],
-          ],
-          $accelerator = [
-            table[$a = ['Cluster_04_Sector001_macro', 140000.0, 0.0, 150000.0], $b = ['Cluster_04_Sector002_macro', -150000.0, 0.0, 140000.0]],
-          ],
-          $shw = [
-            table[$a = ['Cluster_01_Sector001_macro', -140000.0, 0.0, -150000.0], $b = ['Cluster_01_Sector003_macro', 150000.0, 0.0, -140000.0]],
-          ],
-        ]" />
+        <set_value name="$sectorA" exact="null" />
+        <set_value name="$sectorB" exact="null" />
+        <find_sector name="$reachable" space="player.galaxy" reachablefrom="player.entity" multiple="true" />
+        <set_value name="$okSectors" exact="[]" />
+        <set_value name="$byCluster" exact="table[]" />
+        <do_for_each name="$s" in="$reachable">
+          <do_if value="not $s.owner or faction.player.relation.{faction.player.relationto.{$s.owner}}.uivalue ge -10">
+            <append_to_list name="$okSectors" exact="$s" />
+            <do_if value="not $byCluster.{$s.cluster}?">
+              <set_value name="$byCluster.{$s.cluster}" exact="[]" />
+            </do_if>
+            <append_to_list name="$byCluster.{$s.cluster}" exact="$s" />
+          </do_if>
+        </do_for_each>
+        <set_value name="$multiSectors" exact="[]" />
+        <do_for_each name="$s" in="$okSectors">
+          <find_sector name="$siblings" space="$s.cluster" multiple="true" />
+          <do_if value="$siblings.count gt 1">
+            <append_to_list name="$multiSectors" exact="$s" />
+          </do_if>
+        </do_for_each>
+
+        <do_if value="$startType == 'shw'">
+          <!-- Savage Spur's lost lane belongs to a vanilla mission -->
+          <set_value name="$shwClusters" exact="[]" />
+          <do_for_each name="$c" valuename="$list" in="$byCluster">
+            <do_if value="$list.count ge 2 and $c.macro != @macro.cluster_112_macro">
+              <append_to_list name="$shwClusters" exact="$c" />
+            </do_if>
+          </do_for_each>
+          <do_if value="$shwClusters.count gt 0">
+            <set_value name="$list" exact="$byCluster.{$shwClusters.random}" />
+            <set_value name="$sectorA" exact="$list.random" />
+            <do_while value="not $sectorB or $sectorB == $sectorA">
+              <set_value name="$sectorB" exact="$list.random" />
+            </do_while>
+            <!-- far sides: each end faces away from the other sector -->
+            <set_value name="$spotSector" exact="$sectorA" />
+            <set_value name="$awayFrom" exact="$sectorB" />
+            <include_actions ref="md.Waymaker_Story.Far_Side" />
+            <set_value name="$posA" exact="$spotPos" />
+            <set_value name="$spotSector" exact="$sectorB" />
+            <set_value name="$awayFrom" exact="$sectorA" />
+            <include_actions ref="md.Waymaker_Story.Far_Side" />
+            <set_value name="$posB" exact="$spotPos" />
+          </do_if>
+          <remove_value name="$shwClusters" />
+        </do_if>
+        <do_else>
+          <set_value name="$poolA" exact="if $multiSectors.count gt 0 then $multiSectors else $okSectors" />
+          <set_value name="$tries" exact="0" />
+          <do_while value="not $sectorB and $tries lt 20 and $poolA.count gt 0">
+            <set_value name="$tries" operation="add" />
+            <set_value name="$candA" exact="$poolA.random" />
+            <set_value name="$poolB" exact="[]" />
+            <do_for_each name="$pool" in="[$multiSectors, $okSectors]">
+              <do_if value="$poolB.count == 0">
+                <do_for_each name="$s" in="$pool">
+                  <do_if value="$s.cluster != $candA.cluster and $candA.gatedistance.{$s} ge 3">
+                    <append_to_list name="$poolB" exact="$s" />
+                  </do_if>
+                </do_for_each>
+              </do_if>
+            </do_for_each>
+            <do_if value="$poolB.count gt 0">
+              <set_value name="$sectorA" exact="$candA" />
+              <set_value name="$sectorB" exact="$poolB.random" />
+            </do_if>
+          </do_while>
+          <do_if value="$sectorB">
+            <set_value name="$spotSector" exact="$sectorA" />
+            <include_actions ref="md.Waymaker_Story.Random_Spot" />
+            <set_value name="$posA" exact="$spotPos" />
+            <set_value name="$spotSector" exact="$sectorB" />
+            <include_actions ref="md.Waymaker_Story.Random_Spot" />
+            <set_value name="$posB" exact="$spotPos" />
+          </do_if>
+          <remove_value name="$poolA" />
+          <remove_value name="$poolB" />
+          <remove_value name="$candA" />
+          <remove_value name="$tries" />
+          <remove_value name="$pool" />
+        </do_else>
+        <remove_value name="$reachable" />
+        <remove_value name="$okSectors" />
+        <remove_value name="$byCluster" />
+        <remove_value name="$multiSectors" />
+        <remove_value name="$siblings" />
+        <remove_value name="$list" />
+        <remove_value name="$s" />
+        <remove_value name="$c" />
+      </actions>
+    </library>
+
+    <!-- in: $spotSector; out: $spotPos, inside the core but off its centre -->
+    <library name="Random_Spot" purpose="include_actions">
+      <actions>
+        <set_value name="$coreR" exact="$spotSector.coresize / 2m" />
+        <set_value name="$spotTries" exact="0" />
+        <do_while value="$spotTries lt 12">
+          <set_value name="$spotTries" operation="add" />
+          <set_value name="$dx" min="-0.9 * $coreR" max="0.9 * $coreR" />
+          <set_value name="$dz" min="-0.9 * $coreR" max="0.9 * $coreR" />
+          <do_if value="$dx * $dx + $dz * $dz ge 0.25 * $coreR * $coreR and $dx * $dx + $dz * $dz le 0.81 * $coreR * $coreR">
+            <break />
+          </do_if>
+        </do_while>
+        <create_position name="$spotPos" x="$spotSector.coreposition.x + ($dx)m" y="0m" z="$spotSector.coreposition.z + ($dz)m" />
+        <debug_text text="'Waymaker: spot in %s: core %s at %s, spot %s'.[$spotSector.debugname, $spotSector.coresize, $spotSector.coreposition, $spotPos]" chance="@$traceChance" />
+        <remove_value name="$coreR" />
+        <remove_value name="$spotTries" />
+        <remove_value name="$dx" />
+        <remove_value name="$dz" />
+      </actions>
+    </library>
+
+    <!-- in: $spotSector, $awayFrom (a sector of the same cluster); out: $spotPos on the side facing away from it -->
+    <library name="Far_Side" purpose="include_actions">
+      <actions>
+        <create_position name="$toward" object="$awayFrom" space="$spotSector" />
+        <set_value name="$towardLen" exact="$spotSector.distanceto.{$awayFrom} / 1m" />
+        <set_value name="$sideM" exact="0.4 * $spotSector.coresize / 1m" />
+        <create_position name="$spotPos"
+          x="$spotSector.coreposition.x - ($toward.x / 1m * $sideM / $towardLen)m" y="0m"
+          z="$spotSector.coreposition.z - ($toward.z / 1m * $sideM / $towardLen)m" />
+        <debug_text text="'Waymaker: far side of %s from %s: toward %s, length %s, core %s at %s, spot %s'.[$spotSector.debugname, $awayFrom.debugname, $toward, $towardLen, $spotSector.coresize, $spotSector.coreposition, $spotPos]" chance="@$traceChance" />
+        <remove_value name="$toward" />
+        <remove_value name="$towardLen" />
+        <remove_value name="$sideM" />
       </actions>
     </library>
 
@@ -50,30 +168,17 @@
       </actions>
     </library>
 
-    <!-- in: $startType; places the dormant pair of a branch -->
+    <!-- in: $startType; places the dormant pair of a branch in sectors picked at random -->
     <library name="Start_Branch" purpose="include_actions">
       <actions>
-        <include_actions ref="md.Waymaker_Story.Set_Candidates" />
-        <set_value name="$picked" exact="null" />
-        <do_for_each name="$candidate" in="$candidates.{'$' + $startType}">
-          <do_if value="@macro.{$candidate.$a.{1}} != null and @macro.{$candidate.$b.{1}} != null">
-            <find_sector name="$sectorA" macro="macro.{$candidate.$a.{1}}" />
-            <find_sector name="$sectorB" macro="macro.{$candidate.$b.{1}}" />
-            <do_if value="@$sectorA.exists and @$sectorB.exists">
-              <set_value name="$picked" exact="$candidate" />
-              <break />
-            </do_if>
-          </do_if>
-        </do_for_each>
         <include_actions ref="md.Waymaker.ReadDebugChances" />
-        <do_if value="$picked != null">
+        <include_actions ref="md.Waymaker_Story.Pick_Sectors" />
+        <do_if value="$sectorA and $sectorB">
           <set_value name="$story.$branches.{'$' + $startType}.$state" exact="'placing'" />
-          <debug_text text="'Waymaker: branch %s, placing the dormant pair in %s and %s'.[$startType, $sectorA.debugname, $sectorB.debugname]" chance="$debugChance" />
+          <debug_text text="'Waymaker: branch %s, placing the dormant pair in %s and %s, %s jumps apart'.[$startType, $sectorA.debugname, $sectorB.debugname, $sectorA.gatedistance.{$sectorB}]" chance="$debugChance" />
           <do_for_each name="$slot" in="['a', 'b']">
-            <set_value name="$spot" exact="$picked.{'$' + $slot}" />
             <set_value name="$spotSector" exact="if $slot == 'a' then $sectorA else $sectorB" />
-            <!-- the hand-picked spot may be taken in this game -->
-            <get_safe_pos result="$spotPos" sector="$spotSector" value="position.[$spot.{2}, $spot.{3}, $spot.{4}]" radius="10km" allowyaxis="false" includeplotbox="true" />
+            <get_safe_pos result="$spotPos" sector="$spotSector" value="if $slot == 'a' then $posA else $posB" radius="10km" allowyaxis="false" includeplotbox="true" />
             <set_value name="$spotOffset" exact="table[$x = $spotPos.x / 1m, $y = $spotPos.y / 1m, $z = $spotPos.z / 1m]" />
             <debug_text text="'Waymaker: branch %s, end %s in %s at %s'.[$startType, $slot, $spotSector.debugname, $spotOffset]" chance="$debugChance" />
             <do_if value="$startType == 'shw'">
@@ -110,9 +215,10 @@
           <debug_text text="'Waymaker: branch %s has no dormant pair candidate in this galaxy'.[$startType]" chance="$debugChance" />
         </do_else>
         <include_actions ref="md.Waymaker.ClearDebugChances" />
-        <remove_value name="$candidates" />
-        <remove_value name="$candidate" />
-        <remove_value name="$picked" />
+        <remove_value name="$sectorA" />
+        <remove_value name="$sectorB" />
+        <remove_value name="$posA" />
+        <remove_value name="$posB" />
       </actions>
     </library>
 
@@ -125,44 +231,52 @@
         <set_value name="$boronState" exact="@md.Setup_DLC_Boron.Boron_Gates_Open_KingdomEnd.state" />
         <!-- `$boronState?` is true for a null, so the cue is asked as vanilla asks a DLC -->
         <set_value name="$hasBoron" exact="@md.Setup_DLC_Boron.Boron_Gates_Open_KingdomEnd.exists == true" />
-        <do_if value="not $story.$root">
-          <do_if value="$hasBoron">
-            <do_if value="$boronState == cuestate.complete">
-              <include_actions ref="Grant_Root" />
-            </do_if>
-          </do_if>
-          <do_elseif value="$story.$branches.$gate.$state == 'none'">
-            <set_value name="$startType" exact="'gate'" />
-            <include_actions ref="Start_Branch" />
-          </do_elseif>
+        <!-- nothing starts before the player can teleport far -->
+        <do_if value="not ware.research_teleportation_range_03.research.unlocked">
+          <include_actions ref="md.Waymaker.ReadDebugChances" />
+          <debug_text text="'Waymaker: waiting for %s'.[ware.research_teleportation_range_03.name]" chance="if $story.$root then 0 else $debugChance" />
+          <include_actions ref="md.Waymaker.ClearDebugChances" />
         </do_if>
-        <do_if value="$story.$root">
-          <do_if value="$story.$branches.$gate.$state == 'none'">
+        <do_else>
+          <do_if value="not $story.$root">
             <do_if value="$hasBoron">
-              <set_value name="$story.$branches.$gate.$state" exact="'done'" />
-              <do_if value="not ware.research_wm_analysis_gate.research.unlocked">
-                <add_research ware="ware.research_wm_analysis_gate" />
+              <do_if value="$boronState == cuestate.complete">
+                <include_actions ref="Grant_Root" />
               </do_if>
-              <do_for_each name="$item" in="['research_wm_analysis_gate', 'research_wm_build_gate']">
-                <add_encyclopedia_entry type="researchables" item="$item" />
-              </do_for_each>
-              <set_value name="$chargeType" exact="'gate'" />
-              <include_actions ref="md.Waymaker_Build.Show_Charges" />
-              <set_value name="$note" exact="{1972092452, 4015}.[ware.research_wm_build_gate.name]" />
-              <include_actions ref="md.Waymaker_Build.Notify" />
             </do_if>
-            <do_else>
+            <do_elseif value="$story.$branches.$gate.$state == 'none'">
               <set_value name="$startType" exact="'gate'" />
               <include_actions ref="Start_Branch" />
-            </do_else>
+            </do_elseif>
           </do_if>
-          <do_for_each name="$monitorType" in="['accelerator', 'shw']">
-            <do_if value="$story.$branches.{'$' + $monitorType}.$state == 'none'">
-              <set_value name="$startType" exact="$monitorType" />
-              <include_actions ref="Start_Branch" />
+          <do_if value="$story.$root">
+            <do_if value="$story.$branches.$gate.$state == 'none'">
+              <do_if value="$hasBoron">
+                <set_value name="$story.$branches.$gate.$state" exact="'done'" />
+                <do_if value="not ware.research_wm_analysis_gate.research.unlocked">
+                  <add_research ware="ware.research_wm_analysis_gate" />
+                </do_if>
+                <do_for_each name="$item" in="['research_wm_analysis_gate', 'research_wm_build_gate']">
+                  <add_encyclopedia_entry type="researchables" item="$item" />
+                </do_for_each>
+                <set_value name="$chargeType" exact="'gate'" />
+                <include_actions ref="md.Waymaker_Build.Show_Charges" />
+                <set_value name="$note" exact="{1972092452, 4015}.[ware.research_wm_build_gate.name]" />
+                <include_actions ref="md.Waymaker_Build.Notify" />
+              </do_if>
+              <do_else>
+                <set_value name="$startType" exact="'gate'" />
+                <include_actions ref="Start_Branch" />
+              </do_else>
             </do_if>
-          </do_for_each>
-        </do_if>
+            <do_for_each name="$monitorType" in="['accelerator', 'shw']">
+              <do_if value="$story.$branches.{'$' + $monitorType}.$state == 'none'">
+                <set_value name="$startType" exact="$monitorType" />
+                <include_actions ref="Start_Branch" />
+              </do_if>
+            </do_for_each>
+          </do_if>
+        </do_else>
         <remove_value name="$boronState" />
         <remove_value name="$hasBoron" />
       </actions>
@@ -173,7 +287,7 @@
       <actions>
         <do_for_each name="$checkType" in="['gate', 'accelerator', 'shw']">
           <set_value name="$checked" exact="$story.$branches.{'$' + $checkType}" />
-          <do_if value="['placed', 'rumour', 'search_a', 'scan_a', 'search_b', 'scan_b', 'analysis', 'experiment'].indexof.{$checked.$state}">
+          <do_if value="['placed', 'hidden', 'rumour', 'search_a', 'scan_a', 'search_b', 'scan_b', 'analysis', 'experiment'].indexof.{$checked.$state}">
             <set_value name="$findId" exact="$checked.$endA" />
             <include_actions ref="md.Waymaker_Build.Find_End_By_Id" />
             <set_value name="$checkedA" exact="$endById" />
@@ -211,11 +325,66 @@
         <set_value name="$branch.$step" exact="0" />
         <remove_value name="$branch.$area" />
         <remove_value name="$branch.$radius" />
+        <remove_value name="$branch.$via" />
         <set_known object="$branch.$target" known="true" />
         <set_objective cue="$missionCue" action="objective.scan" object="$branch.$target" text="$branch.$target.knownname" />
         <include_actions ref="md.Waymaker.ReadDebugChances" />
         <debug_text text="'Waymaker: branch %s, found %s, state %s'.[$type, $branch.$target.debugname, $branch.$state]" chance="$debugChance" />
         <include_actions ref="md.Waymaker.ClearDebugChances" />
+      </actions>
+    </library>
+
+    <!-- in: $branch, $type, $missionCue, $missionName, $missionText; the rumour reaches the player -->
+    <library name="Open_Mission" purpose="include_actions">
+      <actions>
+        <set_value name="$branch.$state" exact="'rumour'" />
+        <set_value name="$branch.$step" exact="0" />
+        <include_actions ref="md.Waymaker_Story.Rumour_Guide" />
+        <create_mission cue="$missionCue" name="$missionName" description="$missionText.[$branch.$target.cluster.name]" rewardtext="{1972092452, 5104}"
+          faction="faction.player" difficulty="level.medium" type="missiontype.plot" abortable="false">
+          <briefing>
+            <objective step="1" action="objective.custom" customaction="{1972092452, 5105}" text="$branch.$target.cluster.name" object="$guideSector" />
+          </briefing>
+        </create_mission>
+        <set_objective_from_briefing cue="$missionCue" step="1" />
+        <include_actions ref="md.Waymaker.ReadDebugChances" />
+        <debug_text text="'Waymaker: branch %s, mission started, rumour names %s, guidance to %s, end A is %s'.[$type, $branch.$target.cluster.debugname, $guideSector.debugname, $branch.$target.debugname]" chance="$debugChance" />
+        <include_actions ref="md.Waymaker.ClearDebugChances" />
+      </actions>
+    </library>
+
+    <!-- in: $branch; out: $guideSector, a random known sector of the target's cluster for the rumour's guidance -->
+    <library name="Rumour_Guide" purpose="include_actions">
+      <actions>
+        <find_sector name="$guideSectors" space="$branch.$target.cluster" known="true" multiple="true" />
+        <set_value name="$guideSector" exact="if $guideSectors.count gt 0 then $guideSectors.random else $branch.$target.sector" />
+        <remove_value name="$guideSectors" />
+      </actions>
+    </library>
+
+    <!-- in: $branch, $missionCue; fly to the target, or to the known sector nearest to it while its sector is unknown -->
+    <library name="Guide_Target" purpose="include_actions">
+      <actions>
+        <set_value name="$via" exact="null" />
+        <do_if value="not $branch.$target.sector.isknown">
+          <find_sector name="$nearest" space="player.galaxy" known="true" sortbygatedistanceto="$branch.$target.sector" multiple="true" sortlimit="1" />
+          <set_value name="$via" exact="if $nearest.count gt 0 then $nearest.{1} else null" />
+          <remove_value name="$nearest" />
+        </do_if>
+        <do_if value="not $branch.$via? or $branch.$via != $via">
+          <do_if value="$via">
+            <set_objective cue="$missionCue" action="objective.custom" customaction="{1972092452, 5106}" object="$via" text="$via.knownname" />
+            <set_value name="$branch.$via" exact="$via" />
+          </do_if>
+          <do_else>
+            <set_objective cue="$missionCue" action="objective.flyto" object="$branch.$target" text="$branch.$target.knownname" />
+            <set_value name="$branch.$via" exact="null" />
+          </do_else>
+          <include_actions ref="md.Waymaker.ReadDebugChances" />
+          <debug_text text="'Waymaker: guidance to %s'.[if $via then $via.debugname else $branch.$target.debugname]" chance="$debugChance" />
+          <include_actions ref="md.Waymaker.ClearDebugChances" />
+        </do_if>
+        <remove_value name="$via" />
       </actions>
     </library>
 
@@ -320,8 +489,22 @@
           </conditions>
           <actions>
             <include_actions ref="Ensure_Story" />
-            <include_actions ref="Grant_Root" />
+            <!-- the Boron cue is still running here, so Run_Monitor cannot see it complete -->
+            <do_if value="ware.research_teleportation_range_03.research.unlocked">
+              <include_actions ref="Grant_Root" />
+            </do_if>
             <include_actions ref="Run_Monitor" />
+          </actions>
+        </cue>
+
+        <cue name="Teleport_Ready" instantiate="true">
+          <conditions>
+            <event_player_research_unlocked />
+            <check_value value="event.param == ware.research_teleportation_range_03" />
+          </conditions>
+          <actions>
+            <include_actions ref="Run_Monitor" />
+            <include_actions ref="Check_Branches" />
           </actions>
         </cue>
 
@@ -408,19 +591,36 @@
           </conditions>
           <actions>
             <set_value name="$branch" exact="player.entity.$WaymakerState.$story.$branches.{$key}" />
-            <set_value name="$branch.$state" exact="'rumour'" />
-            <set_value name="$branch.$step" exact="0" />
-            <create_mission cue="$missionCue" name="$missionName" description="$missionText.[$branch.$target.cluster.name]" rewardtext="{1972092452, 5104}"
-              faction="faction.player" difficulty="level.medium" type="missiontype.plot" abortable="false">
-              <briefing>
-                <objective step="1" action="objective.custom" customaction="{1972092452, 5105}" text="$branch.$target.cluster.name" />
-              </briefing>
-            </create_mission>
-            <set_objective_from_briefing cue="$missionCue" step="1" />
-            <include_actions ref="md.Waymaker.ReadDebugChances" />
-            <debug_text text="'Waymaker: branch %s, mission started, rumour names %s, end A is %s'.[$type, $branch.$target.cluster.debugname, $branch.$target.debugname]" chance="$debugChance" />
-            <include_actions ref="md.Waymaker.ClearDebugChances" />
+            <do_if value="$branch.$target.sector.isknown">
+              <include_actions ref="md.Waymaker_Story.Open_Mission" />
+            </do_if>
+            <do_else>
+              <set_value name="$branch.$state" exact="'hidden'" />
+              <include_actions ref="md.Waymaker.ReadDebugChances" />
+              <debug_text text="'Waymaker: branch %s, the mission waits until %s is known'.[$type, $branch.$target.sector.debugname]" chance="$debugChance" />
+              <include_actions ref="md.Waymaker.ClearDebugChances" />
+            </do_else>
           </actions>
+          <cues>
+            <!-- the listener lives only while the mission waits -->
+            <cue name="Hidden" onfail="cancel">
+              <conditions>
+                <check_value value="@player.entity.$WaymakerState.$story.$branches.{$key}.$state == 'hidden'" />
+              </conditions>
+              <cues>
+                <cue name="Reveal">
+                  <conditions>
+                    <event_object_known_to_player object="player.entity.$WaymakerState.$story.$branches.{$key}.$target.sector" />
+                    <check_value value="player.entity.$WaymakerState.$story.$branches.{$key}.$state == 'hidden'" />
+                  </conditions>
+                  <actions>
+                    <set_value name="$branch" exact="player.entity.$WaymakerState.$story.$branches.{$key}" />
+                    <include_actions ref="md.Waymaker_Story.Open_Mission" />
+                  </actions>
+                </cue>
+              </cues>
+            </cue>
+          </cues>
         </cue>
 
         <!-- One long range scan is one step: cluster to sector, then a smaller search area each time, then the contact -->
@@ -505,6 +705,18 @@
           </actions>
         </cue>
 
+        <!-- guidance through unknown space moves on as sectors become known -->
+        <cue name="Guide_Watch" checkinterval="5s" instantiate="true">
+          <conditions>
+            <check_value value="@player.entity.$WaymakerState.$story.$branches.{$key}.$state == 'search_b'" />
+            <check_value value="@player.entity.$WaymakerState.$story.$branches.{$key}.$via" />
+          </conditions>
+          <actions>
+            <set_value name="$branch" exact="player.entity.$WaymakerState.$story.$branches.{$key}" />
+            <include_actions ref="md.Waymaker_Story.Guide_Target" />
+          </actions>
+        </cue>
+
         <cue name="Download" checkinterval="1s" instantiate="true">
           <conditions>
             <check_value value="['scan_a', 'scan_b'].indexof.{@player.entity.$WaymakerState.$story.$branches.{$key}.$state}" />
@@ -530,8 +742,8 @@
                 <set_value name="$branch.$state" exact="'search_b'" />
                 <!-- the data holds the coordinates of the other end -->
                 <set_known object="$branch.$target" known="true" />
-                <set_objective cue="$missionCue" action="objective.flyto" object="$branch.$target" text="$branch.$target.knownname" />
-                <set_value name="$note" exact="{1972092452, 4012}.[$branch.$target.sector.knownname]" />
+                <include_actions ref="md.Waymaker_Story.Guide_Target" />
+                <set_value name="$note" exact="if $branch.$via then {1972092452, 4024}.[$branch.$via.knownname] else {1972092452, 4012}.[$branch.$target.sector.knownname]" />
               </do_if>
               <do_else>
                 <set_value name="$findId" exact="$branch.$endA" />
@@ -586,7 +798,10 @@
             <check_value value="event.param.$type == $type and event.param.$event == 'lost'" />
           </conditions>
           <actions>
-            <remove_mission cue="$missionCue" type="failed" />
+            <cancel_cue cue="Hidden" />
+            <do_if value="$missionCue.hasmission">
+              <remove_mission cue="$missionCue" type="failed" />
+            </do_if>
           </actions>
         </cue>
 
