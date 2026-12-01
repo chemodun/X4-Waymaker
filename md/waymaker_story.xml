@@ -307,6 +307,9 @@
             <include_actions ref="md.Waymaker_Build.Prune_Ends" />
             <include_actions ref="Run_Monitor" />
             <include_actions ref="Check_Branches" />
+            <do_if value="player.blueprints.{ware.module_wm_prod_nividiumgems}.any.exists">
+              <add_encyclopedia_entry type="wares" item="ware.nividiumgems.id" />
+            </do_if>
           </actions>
         </cue>
 

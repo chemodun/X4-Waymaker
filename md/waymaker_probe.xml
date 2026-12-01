@@ -441,6 +441,17 @@
       </actions>
     </cue>
 
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "gems") runs the gem blueprint grant (encyclopedia entry included) -->
+    <cue name="Gems" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'gems'" />
+      </conditions>
+      <actions>
+        <include_actions ref="md.Waymaker_Build.Grant_Gems_Blueprint" />
+        <debug_text text="'Waymaker probe: gems blueprint %s'.[player.blueprints.{ware.module_wm_prod_nividiumgems}.any.exists]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
     <!-- eval: AddUITriggeredEvent("WaymakerProbe", "queue", <same table as "end">) queues an end behind a request that never answers -->
     <cue name="Queue" instantiate="true">
       <conditions>

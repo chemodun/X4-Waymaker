@@ -243,6 +243,7 @@
     <!-- frames need nividium gems and only the player makes them -->
     <library name="Grant_Gems_Blueprint" purpose="include_actions">
       <actions>
+        <add_encyclopedia_entry type="wares" item="ware.nividiumgems.id" />
         <do_if value="not player.blueprints.{ware.module_wm_prod_nividiumgems}.any.exists">
           <add_blueprints wares="[ware.module_wm_prod_nividiumgems]" />
           <set_value name="$note" exact="{1015, 103}.[ware.module_wm_prod_nividiumgems.name]" />
