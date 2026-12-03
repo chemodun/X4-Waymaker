@@ -259,7 +259,8 @@
           <include_actions ref="md.Waymaker.ReadDebugChances" />
           <debug_text text="'Waymaker: waiting for %s'.[ware.research_teleportation_range_03.name]" chance="if $story.$root then 0 else $debugChance" />
           <include_actions ref="md.Waymaker.ClearDebugChances" />
-          <do_if value="not $story.$root and not $story.$waitMail?">
+          <!-- the research team writes once vanilla has opened research at the HQ -->
+          <do_if value="not $story.$root and not $story.$waitMail? and md.X4Ep1_Mentor_Subscriptions.UnlockResearch.state == cuestate.complete">
             <set_value name="$story.$waitMail" exact="true" />
             <set_value name="$mailTitle" exact="{1972092452, 8001}" />
             <set_value name="$mailText" exact="{1972092452, 8002}" />
@@ -543,6 +544,15 @@
           </actions>
         </cue>
 
+        <cue name="Research_Open" instantiate="true">
+          <conditions>
+            <event_cue_completed cue="md.X4Ep1_Mentor_Subscriptions.UnlockResearch" />
+          </conditions>
+          <actions>
+            <include_actions ref="Run_Monitor" />
+          </actions>
+        </cue>
+
         <!-- param: table[$object, $type, $slot, $kind, $info] from the placement results -->
         <cue name="Dormant_Placed" instantiate="true">
           <conditions>
@@ -634,6 +644,12 @@
               <include_actions ref="md.Waymaker.ReadDebugChances" />
               <debug_text text="'Waymaker: branch %s, the mission waits until %s is known'.[$type, $branch.$target.sector.debugname]" chance="$debugChance" />
               <include_actions ref="md.Waymaker.ClearDebugChances" />
+              <!-- the gate search opens the story: its silent wait gets a word from the research team -->
+              <do_if value="$type == 'gate'">
+                <set_value name="$mailTitle" exact="{1972092452, 8005}" />
+                <set_value name="$mailText" exact="{1972092452, 8006}" />
+                <include_actions ref="md.Waymaker_Story.Mail" />
+              </do_if>
             </do_else>
           </actions>
           <cues>
@@ -737,6 +753,8 @@
           <actions>
             <set_value name="$branch" exact="player.entity.$WaymakerState.$story.$branches.{$key}" />
             <include_actions ref="md.Waymaker_Story.Mark_Found" />
+            <set_value name="$note" exact="{1972092452, 4019}.['%s (%s)'.[$branch.$target.knownname, $branch.$target.sector.knownname]]" />
+            <include_actions ref="md.Waymaker_Build.Notify" />
           </actions>
         </cue>
 

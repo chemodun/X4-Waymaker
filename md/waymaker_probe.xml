@@ -216,6 +216,17 @@
       </actions>
     </cue>
 
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "waitmail") forgets that the Teleportation Range III message was sent -->
+    <cue name="Wait_Mail" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'waitmail'" />
+      </conditions>
+      <actions>
+        <remove_value name="player.entity.$WaymakerState.$story.$waitMail" />
+        <debug_text text="'Waymaker probe: waitMail cleared, research open %s'.[md.X4Ep1_Mentor_Subscriptions.UnlockResearch.state == cuestate.complete]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
     <!-- eval: AddUITriggeredEvent("WaymakerProbe", "warp", "<type>") puts the player ship 3 km from the branch target -->
     <cue name="Warp" instantiate="true">
       <conditions>
@@ -247,6 +258,172 @@
           </warp>
         </do_if>
         <debug_text text="'Waymaker probe: warp %s km from %s, ship %s'.[@event.param3.$km, @$target.debugname, @$ship.debugname]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "plotwarp", { obj = "$LeakStation", km = 1 }) or { sector = "$HQSector", pos = "$HQPosition" }: a spot the HQ plot stored -->
+    <cue name="Plot_Warp" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'plotwarp'" />
+      </conditions>
+      <actions>
+        <set_value name="$plot" exact="md.X4Ep1_Mentor_Subscriptions.Start" />
+        <set_value name="$ship" exact="if player.occupiedship then player.occupiedship else player.ship" />
+        <!-- { point = true }: the HQ fly-to point the plot waits at -->
+        <do_if value="@event.param3.$point">
+          <do_if value="@$plot.$HQ.exists and @$ship.exists and @$plot.$PositionList.count">
+            <warp object="$ship" zone="$plot.$HQ.zone">
+              <position object="$plot.$HQ" value="$plot.$PositionList.{$plot.$Idx}" />
+              <orientation orientation="look_at" refobject="$plot.$HQ" />
+            </warp>
+          </do_if>
+          <debug_text text="'Waymaker probe: plotwarp point %s of %s, bbox distance %s'.[@$plot.$Idx, @$plot.$PositionList, @$ship.bboxdistanceto.[$plot.$HQ, $plot.$PositionList.{$plot.$Idx}]]" chance="100" filter="general" />
+        </do_if>
+        <do_elseif value="@event.param3.$obj">
+          <set_value name="$target" exact="@$plot.{event.param3.$obj}" />
+          <do_if value="@$target.exists and @$ship.exists">
+            <warp object="$ship" zone="$target.zone">
+              <safepos object="$target" x="(event.param3.$km)km" />
+            </warp>
+          </do_if>
+          <debug_text text="'Waymaker probe: plotwarp %s km from %s %s, ship %s'.[@event.param3.$km, event.param3.$obj, @$target.debugname, @$ship.debugname]" chance="100" filter="general" />
+        </do_elseif>
+        <do_else>
+          <set_value name="$sector" exact="@$plot.{event.param3.$sector}" />
+          <set_value name="$pos" exact="@$plot.{event.param3.$pos}" />
+          <do_if value="@$sector.exists and $pos and @$ship.exists">
+            <warp object="$ship" sector="$sector">
+              <safepos value="$pos" />
+            </warp>
+          </do_if>
+          <debug_text text="'Waymaker probe: plotwarp to %s %s, ship %s'.[@$sector.debugname, $pos, @$ship.debugname]" chance="100" filter="general" />
+        </do_else>
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "face", { plot = "$Leaks", x = 0, y = 150, z = 0 }) or { object = <luaid>, ... }:
+         the player ship at that offset in the object's space, facing it; a plot group or list takes its first member -->
+    <cue name="Face" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'face'" />
+      </conditions>
+      <actions>
+        <set_value name="$target" exact="@event.param3.$object" />
+        <do_if value="@event.param3.$plot">
+          <set_value name="$target" exact="@md.X4Ep1_Mentor_Subscriptions.Start.{event.param3.$plot}" />
+          <do_if value="typeof $target == datatype.group or typeof $target == datatype.list">
+            <set_value name="$target" exact="@$target.{1}" />
+          </do_if>
+        </do_if>
+        <set_value name="$ship" exact="if player.occupiedship then player.occupiedship else player.ship" />
+        <!-- a zero offset puts the ship inside the object -->
+        <do_if value="@event.param3.$x == 0 and @event.param3.$y == 0 and @event.param3.$z == 0">
+          <set_value name="$target" exact="null" />
+        </do_if>
+        <do_if value="@$target.exists and @$ship.exists">
+          <warp object="$ship" zone="$target.zone">
+            <position object="$target" x="(@event.param3.$x)m" y="(@event.param3.$y)m" z="(@event.param3.$z)m" />
+            <orientation orientation="look_at" refobject="$target" />
+          </warp>
+          <debug_text text="'Waymaker probe: face %s'.[$target.debugname]" chance="100" filter="general" />
+        </do_if>
+        <do_else>
+          <debug_text text="'Waymaker probe: face: no target %s or ship %s'.[$target, $ship]" chance="100" filter="general" />
+        </do_else>
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "ammo", { "satellite_mk1", "resourceprobe_01" }) adds one of each to the player ship -->
+    <cue name="Ammo" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'ammo'" />
+      </conditions>
+      <actions>
+        <set_value name="$ship" exact="if player.occupiedship then player.occupiedship else player.ship" />
+        <do_for_each name="$id" in="event.param3">
+          <add_ammo object="$ship" macro="ware.{$id}.objectmacro" amount="1" />
+          <debug_text text="'Waymaker probe: ammo %s (%s) on %s'.[$id, ware.{$id}.objectmacro, $ship.debugname]" chance="100" filter="general" />
+        </do_for_each>
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "plotcue", "cancelleak" | "hq" | "research"): vanilla's own plot debug cues -->
+    <cue name="Plot_Cue" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'plotcue'" />
+      </conditions>
+      <actions>
+        <do_if value="event.param3 == 'cancelleak'">
+          <cancel_cue cue="md.X4Ep1_Mentor_Subscriptions.Phase_SignalLeak" />
+        </do_if>
+        <do_elseif value="event.param3 == 'hq'">
+          <signal_cue cue="md.X4Ep1_Mentor_Subscriptions.Debug_Create_HQ_With_Boso" />
+        </do_elseif>
+        <do_elseif value="event.param3 == 'research'">
+          <signal_cue cue="md.X4Ep1_Mentor_Subscriptions.Debug_Unlock_Research" />
+        </do_elseif>
+        <!-- the briefing's Accept button -->
+        <do_elseif value="event.param3 == 'accept'">
+          <signal_objects object="md.X4Ep1_Mentor_Subscriptions.Start.$Boron_Mentor" param="'accept'" param2="md.X4Ep1_Mentor_Subscriptions.Start.$MissionCue" />
+        </do_elseif>
+        <!-- stands in for opening the crate on foot: what Phase_SignalLeak_Crate_Collected and its end cue do -->
+        <do_elseif value="event.param3 == 'crate'">
+          <set_value name="$plot" exact="md.X4Ep1_Mentor_Subscriptions.Start" />
+          <add_inventory entity="player.entity" ware="$plot.$PickupWare" exact="1" />
+          <set_objective cue="$plot.$MissionCue" action="objective.none" />
+          <set_value name="$plot.$LeakStationSector" exact="$plot.$LeakStation.sector" />
+          <signal_cue cue="md.X4Ep1_Mentor_Subscriptions.Phase_TheAnomaly" />
+          <reset_cue cue="md.X4Ep1_Mentor_Subscriptions.Phase_SignalLeak" />
+        </do_elseif>
+        <!-- an empty ship with antimatter cells at the experiment spot, as vanilla's debug ship -->
+        <do_elseif value="event.param3 == 'expship'">
+          <set_value name="$plot" exact="md.X4Ep1_Mentor_Subscriptions.Start" />
+          <create_ship name="$expShip" sector="$plot.$HQSector" macro="macro.ship_arg_s_trans_container_01_a_macro">
+            <owner exact="faction.player" overridenpc="true" />
+            <safepos value="$plot.$HQPosition" min="300m" max="900m" />
+          </create_ship>
+          <add_cargo object="$expShip" ware="ware.antimattercells" exact="10" />
+          <debug_text text="'Waymaker probe: experiment ship %s, cargo %s, %sm from the spot'.[$expShip.debugname, $expShip.cargo.table, $expShip.distanceto.[$plot.$HQSector, $plot.$HQPosition]]" chance="100" filter="general" />
+        </do_elseif>
+        <!-- after the HQ is the player's: dock, Boso Ta's room and research, skipping the dock build, the escape and the first meeting -->
+        <do_elseif value="event.param3 == 'afterhq'">
+          <set_value name="$plot" exact="md.X4Ep1_Mentor_Subscriptions.Start" />
+          <do_if value="$plot.$HQ.owner == faction.player">
+            <cancel_cue cue="md.X4Ep1_Mentor_Subscriptions.Phase_Claiming_The_HQ" />
+            <set_value name="$plot.$BoronMet" exact="true" />
+            <set_entity_traits entity="$plot.$Boron_Mentor" customhandler="true" />
+            <signal_cue cue="md.X4Ep1_Mentor_Subscriptions.Manage_Boron_Tank_Room" />
+            <signal_cue cue="md.X4Ep1_Mentor_Subscriptions.Debug_Unlock_Research" />
+          </do_if>
+        </do_elseif>
+        <debug_text text="'Waymaker probe: plotcue %s, HQ %s, research open %s'.[event.param3, @player.headquarters.debugname, md.X4Ep1_Mentor_Subscriptions.UnlockResearch.state == cuestate.complete]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "plotinfo", { "$AnomalySector", "$ObjectivePos" }) logs the HQ plot's phase and the named variables -->
+    <cue name="Plot_Info" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'plotinfo'" />
+      </conditions>
+      <actions>
+        <set_value name="$plot" exact="md.X4Ep1_Mentor_Subscriptions.Start" />
+        <debug_text text="'Waymaker probe: plot phase %s, previous %s, mission %s'.[@$plot.$CurrentPhase, @$plot.$PreviousPhase, @$plot.$MissionCue.hasmission]" chance="100" filter="general" />
+        <do_if value="typeof event.param3 == datatype.list">
+          <do_for_each name="$name" in="event.param3">
+            <set_value name="$value" exact="@$plot.{$name}" />
+            <debug_text text="'Waymaker probe: plot %s = %s (%s)'.[$name, if @$value.isclass.component then $value.debugname else $value, @$value.idcode]" chance="100" filter="general" />
+          </do_for_each>
+        </do_if>
+      </actions>
+    </cue>
+
+    <!-- logs every voice line Boso Ta finishes, so a wait can watch the log -->
+    <cue name="Plot_Speak" instantiate="true">
+      <conditions>
+        <event_speak_finished actor="md.X4Ep1_Mentor_Subscriptions.Start.$Boron_Mentor" />
+      </conditions>
+      <actions>
+        <debug_text text="'Waymaker probe: plot line %s finished, phase %s'.[event.param2, @md.X4Ep1_Mentor_Subscriptions.Start.$CurrentPhase]" chance="100" filter="general" />
       </actions>
     </cue>
 
