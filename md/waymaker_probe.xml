@@ -437,6 +437,36 @@
       </actions>
     </cue>
 
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "mail", "") sends the three story mails again -->
+    <cue name="Mail" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'mail'" />
+      </conditions>
+      <actions>
+        <do_for_each name="$ids" in="[[8001, 8002], [8005, 8006], [8011, 8012]]">
+          <set_value name="$mailTitle" exact="readtext.{1972092452}.{$ids.{1}}" />
+          <set_value name="$mailText" exact="readtext.{1972092452}.{$ids.{2}}" />
+          <include_actions ref="md.Waymaker_Story.Mail" />
+        </do_for_each>
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "scanmode", 1 | 0) stands in for scan mode at a data cache -->
+    <cue name="Scan_Mode" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'scanmode'" />
+      </conditions>
+      <actions>
+        <do_if value="event.param3 == 1">
+          <set_value name="player.entity.$WaymakerProbeScan" exact="true" />
+        </do_if>
+        <do_else>
+          <remove_value name="player.entity.$WaymakerProbeScan" />
+        </do_else>
+        <debug_text text="'Waymaker probe: scan mode stand-in %s'.[@player.entity.$WaymakerProbeScan]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
     <!-- logs every real long range scan of the player -->
     <cue name="Scan_Seen" instantiate="true">
       <conditions>

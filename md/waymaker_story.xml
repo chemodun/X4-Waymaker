@@ -357,10 +357,19 @@
         <remove_value name="$branch.$radius" />
         <remove_value name="$branch.$via" />
         <set_known object="$branch.$target" known="true" />
-        <set_objective cue="$missionCue" action="objective.scan" object="$branch.$target" text="$branch.$target.knownname" />
+        <include_actions ref="md.Waymaker_Story.Next_Step" />
+        <set_objective cue="$missionCue" step="$branch.$missionStep" action="objective.scan" object="$branch.$target"
+          text="'%s (%s)'.[$branch.$target.knownname, $branch.$target.sector.knownname]" updatebriefing="true" />
         <include_actions ref="md.Waymaker.ReadDebugChances" />
         <debug_text text="'Waymaker: branch %s, found %s, state %s'.[$type, $branch.$target.debugname, $branch.$state]" chance="$debugChance" />
         <include_actions ref="md.Waymaker.ClearDebugChances" />
+      </actions>
+    </library>
+
+    <!-- in: $branch; the mission briefing grows by one step, the next set_objective fills it -->
+    <library name="Next_Step" purpose="include_actions">
+      <actions>
+        <set_value name="$branch.$missionStep" exact="(if $branch.$missionStep? then $branch.$missionStep else 1) + 1" />
       </actions>
     </library>
 
@@ -369,6 +378,7 @@
       <actions>
         <set_value name="$branch.$state" exact="'rumour'" />
         <set_value name="$branch.$step" exact="0" />
+        <set_value name="$branch.$missionStep" exact="1" />
         <include_actions ref="md.Waymaker_Story.Rumour_Guide" />
         <create_mission cue="$missionCue" name="$missionName" description="$missionText.[$branch.$target.cluster.name]" rewardtext="if $type == 'gate' then {1972092452, 5104} else {1972092452, 5107}"
           faction="faction.player" difficulty="level.medium" type="missiontype.plot" abortable="false">
@@ -402,12 +412,17 @@
           <remove_value name="$nearest" />
         </do_if>
         <do_if value="not $branch.$via? or $branch.$via != $via">
+          <!-- a detour that only moves on keeps its step -->
+          <do_if value="not ($via and @$branch.$via)">
+            <include_actions ref="md.Waymaker_Story.Next_Step" />
+          </do_if>
           <do_if value="$via">
-            <set_objective cue="$missionCue" action="objective.custom" customaction="{1972092452, 5106}" object="$via" text="$via.knownname" />
+            <set_objective cue="$missionCue" step="$branch.$missionStep" action="objective.custom" customaction="{1972092452, 5106}" object="$via" text="$via.knownname" updatebriefing="true" />
             <set_value name="$branch.$via" exact="$via" />
           </do_if>
           <do_else>
-            <set_objective cue="$missionCue" action="objective.flyto" object="$branch.$target" text="$branch.$target.knownname" />
+            <set_objective cue="$missionCue" step="$branch.$missionStep" action="objective.flyto" object="$branch.$target"
+              text="'%s (%s)'.[$branch.$target.knownname, $branch.$target.sector.knownname]" updatebriefing="true" />
             <set_value name="$branch.$via" exact="null" />
           </do_else>
           <include_actions ref="md.Waymaker.ReadDebugChances" />
@@ -699,7 +714,9 @@
               <do_if value="player.sector.cluster == $target.cluster">
                 <set_value name="$branch.$state" exact="'search_a'" />
                 <set_value name="$branch.$step" exact="0" />
-                <set_objective cue="$missionCue" action="objective.find" text="{1972092452, 5101}" object="$target.sector" radius="$target.sector.coresize" />
+                <include_actions ref="md.Waymaker_Story.Next_Step" />
+                <set_objective cue="$missionCue" step="$branch.$missionStep" action="objective.find" text="{1972092452, 5101}" object="$target.sector"
+                  radius="$target.sector.coresize" updatebriefing="true" />
                 <set_value name="$note" exact="{1972092452, 4016}.[$target.sector.name]" />
               </do_if>
             </do_if>
@@ -726,8 +743,8 @@
                 </do_while>
                 <create_position name="$branch.$area" object="$target" space="$target.sector" x="($dx)m" y="0m" z="($dz)m" />
                 <set_value name="$branch.$radius" exact="($radiusM)m" />
-                <set_objective cue="$missionCue" action="objective.find" text="{1972092452, 5101}" object="$target.sector" offset="$branch.$area"
-                  radius="$branch.$radius" />
+                <set_objective cue="$missionCue" step="if $branch.$missionStep? then $branch.$missionStep else 1" action="objective.find" text="{1972092452, 5101}"
+                  object="$target.sector" offset="$branch.$area" radius="$branch.$radius" updatebriefing="true" />
                 <set_value name="$note" exact="{1972092452, 4017}.[$radiiKm.{$branch.$step}]" />
                 <remove_value name="$radiusM" />
                 <remove_value name="$tries" />
@@ -773,7 +790,11 @@
         <cue name="Download" checkinterval="1s" instantiate="true">
           <conditions>
             <check_value value="['scan_a', 'scan_b'].indexof.{@player.entity.$WaymakerState.$story.$branches.{$key}.$state}" />
-            <check_value value="player.activity == activity.scan" />
+            <check_any>
+              <check_value value="player.activity == activity.scan" />
+              <!-- TEMP: probe path, goes with waymaker_probe.xml -->
+              <check_value value="@player.entity.$WaymakerProbeScan" />
+            </check_any>
             <check_value value="@player.entity.$WaymakerState.$story.$branches.{$key}.$target.sector == player.sector" />
             <check_value value="player.entity.distanceto.{player.entity.$WaymakerState.$story.$branches.{$key}.$target} le 5km" />
           </conditions>
@@ -781,8 +802,8 @@
             <set_value name="$branch" exact="player.entity.$WaymakerState.$story.$branches.{$key}" />
             <set_value name="$branch.$progress" operation="add" exact="[1.0, 3.0].randominrange" />
             <do_if value="$branch.$progress lt 100">
-              <set_objective cue="$missionCue" action="objective.custom" customaction="{1972092452, 5102}" object="$branch.$target"
-                text="$branch.$target.knownname" silent="true">
+              <set_objective cue="$missionCue" step="if $branch.$missionStep? then $branch.$missionStep else 1" action="objective.custom" customaction="{1972092452, 5102}"
+                object="$branch.$target" text="'%s (%s)'.[$branch.$target.knownname, $branch.$target.sector.knownname]" silent="true">
                 <progress progress="$branch.$progress" max="100" />
               </set_objective>
             </do_if>
@@ -805,7 +826,8 @@
                 <set_value name="$branch.$state" exact="'analysis'" />
                 <set_value name="$research" exact="ware.{'research_wm_analysis_' + $type}" />
                 <add_encyclopedia_entry type="researchables" item="$research.id" />
-                <set_objective cue="$missionCue" action="objective.research" text="$research.name" />
+                <include_actions ref="md.Waymaker_Story.Next_Step" />
+                <set_objective cue="$missionCue" step="$branch.$missionStep" action="objective.research" text="$research.name" updatebriefing="true" />
                 <set_value name="$note" exact="{1972092452, 4013}.[$research.name]" />
               </do_else>
               <include_actions ref="md.Waymaker_Build.Notify" />
@@ -837,8 +859,9 @@
             <set_value name="$research" exact="ware.{'research_wm_charge_%s_1'.[$type]}" />
             <set_value name="$chargeType" exact="$type" />
             <include_actions ref="md.Waymaker_Build.Show_Charges" />
-            <set_objective cue="$missionCue" action="objective.custom" customaction="{1972092452, 5103}" object="$branch.$target"
-              text="$branch.$target.knownname" />
+            <include_actions ref="md.Waymaker_Story.Next_Step" />
+            <set_objective cue="$missionCue" step="$branch.$missionStep" action="objective.custom" customaction="{1972092452, 5103}" object="$branch.$target"
+              text="'%s (%s)'.[$branch.$target.knownname, $branch.$target.sector.knownname]" updatebriefing="true" />
             <set_value name="$note" exact="{1972092452, 4015}.[$research.name]" />
             <include_actions ref="md.Waymaker_Build.Notify" />
             <include_actions ref="md.Waymaker_Story.Place_Rigs" />
