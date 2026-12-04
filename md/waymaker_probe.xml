@@ -451,6 +451,38 @@
       </actions>
     </cue>
 
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "due", { type = "<type>", s = <seconds>, state = "<state>" }) moves a branch's due time (and state); "" logs only -->
+    <cue name="Due" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'due'" />
+      </conditions>
+      <actions>
+        <include_actions ref="md.Waymaker_Story.Ensure_Story" />
+        <do_if value="typeof event.param3 == datatype.table">
+          <set_value name="$probed" exact="$story.$branches.{'$' + event.param3.$type}" />
+          <do_if value="event.param3.$s?">
+            <set_value name="$probed.$dueAt" exact="player.age + (event.param3.$s)s" />
+          </do_if>
+          <do_if value="event.param3.$state?">
+            <set_value name="$probed.$state" exact="event.param3.$state" />
+          </do_if>
+        </do_if>
+        <find_gate name="$probeGates" space="player.galaxy" accelerator="true" active="true" known="true" multiple="true" />
+        <find_highway name="$probeHighways" space="player.galaxy" known="true" multiple="true" />
+        <set_value name="$probeShw" exact="0" />
+        <do_for_each name="$h" in="$probeHighways">
+          <do_if value="$h.issuperhighway">
+            <set_value name="$probeShw" operation="add" />
+          </do_if>
+        </do_for_each>
+        <debug_text text="'Waymaker probe: due, age %s, known accelerators %s, known highways %s of them super %s, root %s, waitFor %s'.[player.age, $probeGates.count, $probeHighways.count, $probeShw, $story.$root, @$story.$waitFor]" chance="100" filter="general" />
+        <do_for_each name="$t" in="['gate', 'accelerator', 'shw']">
+          <set_value name="$b" exact="$story.$branches.{'$' + $t}" />
+          <debug_text text="'Waymaker probe: due, %s state %s, dueAt %s, tries %s, placeId %s, ends %s %s'.[$t, $b.$state, @$b.$dueAt, @$b.$tries, @$b.$placeId, $b.$endA, $b.$endB]" chance="100" filter="general" />
+        </do_for_each>
+      </actions>
+    </cue>
+
     <!-- eval: AddUITriggeredEvent("WaymakerProbe", "scanmode", 1 | 0) stands in for scan mode at a data cache -->
     <cue name="Scan_Mode" instantiate="true">
       <conditions>

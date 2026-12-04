@@ -16,7 +16,7 @@ Unlock, build and activate jump gates, accelerators and superhighways through re
 
 ## Limitations
 
-- One dormant pair per type, placed at random when its mission starts. If a dormant end disappears before its mission is done, for example removed by another mod, the mission ends and that type stays locked.
+- One dormant pair per type, placed at random when its mission starts. If a dormant end disappears before its mission is done, for example removed by another mod, the mission ends and the search starts over a few minutes later with a new pair. After three failures that type stays locked.
 - A site needs open space around it: about 12 km for a jump gate and 19 km for an accelerator. A spot too close to other objects is refused, with a notice that names the room needed.
 - A superhighway connects an entrance and an exit in the same cluster, and it runs one way: from the entrance to the exit.
 - A station cannot be turned in the game, so the facing of a jump gate or an accelerator comes from its frame module: turn the module in the station editor before the build. A superhighway end takes the direction of its highway.
@@ -62,7 +62,7 @@ Or you can do it via the Nexus Mods - [Waymaker](https://www.nexusmods.com/x4fou
 
 ### Unlocking a type
 
-Nothing starts before **Teleportation Range III** is researched. Then, without **Kingdom End**, the **Dormant Jump Gates** mission starts. With it, jump gate construction opens when the Kingdom End story opens the Boron gates, at once in a game where it already has.
+Nothing starts before research is available at the headquarters and **Teleportation Range III** is researched. Then, without **Kingdom End**, the **Dormant Jump Gates** mission starts. With it, jump gate construction opens when the Kingdom End story opens the Boron gates, at once in a game where it already has.
 
 Each mission places its dormant pair at random when it starts. Two jump gates, or two accelerators, lie in different clusters at least three jumps apart. A superhighway entrance and exit lie in two sectors of one cluster, on the sides facing away from each other. Every end sits in a sector you can reach, owned by no one or by a faction that is not your enemy. If you have not discovered the sector of the first end yet, the mission shows once you do.
 
@@ -72,7 +72,7 @@ Fly to the end, switch to scan mode within 5 km of it and stay there until its d
 
 Then the analysis of the type shows in the research of your headquarters: **Jump Gate Analysis**, **Accelerator Analysis** or **Superhighway Analysis**. When it is done, experiment rigs go up at both dormant ends, and **Jump Gate Charging**, **Accelerator Charging** or **Superhighway Charging** shows as researched, with the charges of the type under it. Store one charge, right-click either dormant end on the map and choose **Activate connection to Name (Sector), charges: n**. The scene plays, the pair connects and the construction research of the type shows.
 
-The end of the jump gate mission, or the Boron gate opening, brings the **Gateway Interface** breakthrough: it starts the **Dormant Accelerators** and **Dormant Superhighway** missions.
+The end of the jump gate mission, or the Boron gate opening, brings the **Gateway Interface** breakthrough: it opens the way to the **Dormant Accelerators** and **Dormant Superhighway** missions. They do not start at once or together: each follows 10 to 30 minutes later, in no fixed order and at least five minutes apart. The accelerator mission also waits until you know at least one accelerator, the superhighway mission until you know at least one superhighway.
 
 ### Building an end
 

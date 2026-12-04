@@ -152,6 +152,33 @@
       </actions>
     </library>
 
+    <!-- in: $cleanObject, $cleanShw; removes a dormant end the player never saw -->
+    <library name="Cleanup_Object" purpose="include_actions">
+      <actions>
+        <do_if value="@$cleanObject.exists">
+          <do_if value="$cleanShw">
+            <signal_cue_instantly cue="md.Superhighway_API.Request" param="table[
+              $command     = 'remove_placeholder',
+              $placeholder = $cleanObject,
+              $callback    = md.Waymaker_Build.Shw_Result,
+              $wmAction    = 'cleanup',
+            ]" />
+          </do_if>
+          <do_else>
+            <set_value name="$request" exact="table[
+              $command  = 'destroy_gate',
+              $gate     = $cleanObject,
+              $callback = md.Waymaker_Build.Gma_Result,
+              $wmAction = 'cleanup',
+            ]" />
+            <include_actions ref="md.Waymaker_Build.Gma_Send" />
+          </do_else>
+        </do_if>
+        <remove_value name="$cleanObject" />
+        <remove_value name="$cleanShw" />
+      </actions>
+    </library>
+
     <!-- in: $request, a connect_gates or a build_superhighway -->
     <library name="Send_Activation" purpose="include_actions">
       <actions>
@@ -715,7 +742,8 @@
             </do_elseif>
             <do_elseif value="@$res.$wmAction == 'dormant'">
               <signal_cue_instantly cue="md.Waymaker_Story.Dormant_Placed" param="table[
-                $object = if $ok then @$res.$gate else null, $type = $res.$wmType, $slot = $res.$wmSlot, $kind = $res.$wmKind, $info = @$res.$info]" />
+                $object = if $ok then @$res.$gate else null, $type = $res.$wmType, $slot = $res.$wmSlot, $kind = $res.$wmKind, $info = @$res.$info,
+                $placeId = @$res.$wmPlaceId]" />
             </do_elseif>
             <include_actions ref="Gma_Next" />
           </actions>
@@ -771,7 +799,8 @@
             </do_elseif>
             <do_elseif value="@$res.$wmAction == 'dormant'">
               <signal_cue_instantly cue="md.Waymaker_Story.Dormant_Placed" param="table[
-                $object = if $ok then @$res.$placeholder else null, $type = $res.$wmType, $slot = $res.$wmSlot, $kind = $res.$wmKind, $info = @$res.$info]" />
+                $object = if $ok then @$res.$placeholder else null, $type = $res.$wmType, $slot = $res.$wmSlot, $kind = $res.$wmKind, $info = @$res.$info,
+                $placeId = @$res.$wmPlaceId]" />
             </do_elseif>
           </actions>
         </cue>

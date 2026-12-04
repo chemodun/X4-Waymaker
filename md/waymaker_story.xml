@@ -201,8 +201,11 @@
     <!-- in: $startType, $sectorA, $sectorB, $posA, $posB, $debugChance -->
     <library name="Place_Pair" purpose="include_actions">
       <actions>
+        <set_value name="$placing" exact="$story.$branches.{'$' + $startType}" />
         <do_if value="$sectorA and $sectorB">
-          <set_value name="$story.$branches.{'$' + $startType}.$state" exact="'placing'" />
+          <set_value name="$placing.$state" exact="'placing'" />
+          <set_value name="$placing.$placeAt" exact="player.age" />
+          <set_value name="$placing.$placeId" exact="if $placing.$placeId? then $placing.$placeId + 1 else 1" />
           <debug_text text="'Waymaker: branch %s, placing the dormant pair in %s and %s, %s jumps apart'.[$startType, $sectorA.debugname, $sectorB.debugname, $sectorA.gatedistance.{$sectorB}]" chance="$debugChance" />
           <do_for_each name="$slot" in="['a', 'b']">
             <set_value name="$spotSector" exact="if $slot == 'a' then $sectorA else $sectorB" />
@@ -220,6 +223,7 @@
                 $wmKind   = if $slot == 'a' then 'shw_entrance' else 'shw_exit',
                 $wmType   = $startType,
                 $wmSlot   = $slot,
+                $wmPlaceId = $placing.$placeId,
               ]" />
             </do_if>
             <do_else>
@@ -234,14 +238,17 @@
                 $wmKind   = $startType,
                 $wmType   = $startType,
                 $wmSlot   = $slot,
+                $wmPlaceId = $placing.$placeId,
               ]" />
               <include_actions ref="md.Waymaker_Build.Gma_Send" />
             </do_else>
           </do_for_each>
         </do_if>
         <do_else>
-          <debug_text text="'Waymaker: branch %s has no dormant pair candidate in this galaxy'.[$startType]" chance="$debugChance" />
+          <set_value name="$placing.$dueAt" exact="player.age + 5min" />
+          <debug_text text="'Waymaker: branch %s has no dormant pair candidate in this galaxy, next try in 5 min'.[$startType]" chance="$debugChance" />
         </do_else>
+        <remove_value name="$placing" />
       </actions>
     </library>
 
@@ -254,30 +261,35 @@
         <set_value name="$boronState" exact="@md.Setup_DLC_Boron.Boron_Gates_Open_KingdomEnd.state" />
         <!-- `$boronState?` is true for a null, so the cue is asked as vanilla asks a DLC -->
         <set_value name="$hasBoron" exact="@md.Setup_DLC_Boron.Boron_Gates_Open_KingdomEnd.exists == true" />
-        <!-- nothing starts before the player can teleport far -->
-        <do_if value="not ware.research_teleportation_range_03.research.unlocked">
-          <include_actions ref="md.Waymaker.ReadDebugChances" />
-          <debug_text text="'Waymaker: waiting for %s'.[ware.research_teleportation_range_03.name]" chance="if $story.$root then 0 else $debugChance" />
-          <include_actions ref="md.Waymaker.ClearDebugChances" />
-          <!-- the research team writes once vanilla has opened research at the HQ -->
-          <do_if value="not $story.$root and not $story.$waitMail? and md.X4Ep1_Mentor_Subscriptions.UnlockResearch.state == cuestate.complete">
+        <include_actions ref="Recover_Branches" />
+        <set_value name="$waitFor" exact="''" />
+        <!-- nothing starts before the HQ can research and the player can teleport far -->
+        <do_if value="md.X4Ep1_Mentor_Subscriptions.UnlockResearch.state != cuestate.complete">
+          <set_value name="$waitFor" exact="'research at the headquarters'" />
+        </do_if>
+        <do_elseif value="not ware.research_teleportation_range_03.research.unlocked">
+          <set_value name="$waitFor" exact="ware.research_teleportation_range_03.name" />
+          <do_if value="not $story.$root and not $story.$waitMail?">
             <set_value name="$story.$waitMail" exact="true" />
             <set_value name="$mailTitle" exact="{1972092452, 8001}" />
             <set_value name="$mailText" exact="{1972092452, 8002}" />
             <include_actions ref="md.Waymaker_Story.Mail" />
           </do_if>
-        </do_if>
+        </do_elseif>
         <do_else>
           <do_if value="not $story.$root">
             <do_if value="$hasBoron">
               <do_if value="$boronState == cuestate.complete">
                 <include_actions ref="Grant_Root" />
               </do_if>
+              <do_else>
+                <set_value name="$waitFor" exact="'the Kingdom End gate, opened by the Boron story'" />
+              </do_else>
             </do_if>
-            <do_elseif value="$story.$branches.$gate.$state == 'none'">
+            <do_else>
               <set_value name="$startType" exact="'gate'" />
-              <include_actions ref="Start_Branch" />
-            </do_elseif>
+              <include_actions ref="Try_Start" />
+            </do_else>
           </do_if>
           <do_if value="$story.$root">
             <do_if value="$story.$branches.$gate.$state == 'none'">
@@ -296,19 +308,150 @@
               </do_if>
               <do_else>
                 <set_value name="$startType" exact="'gate'" />
-                <include_actions ref="Start_Branch" />
+                <include_actions ref="Try_Start" />
               </do_else>
             </do_if>
-            <do_for_each name="$monitorType" in="['accelerator', 'shw']">
-              <do_if value="$story.$branches.{'$' + $monitorType}.$state == 'none'">
+            <include_actions ref="Schedule_Branches" />
+            <!-- one start per run, in no fixed order -->
+            <set_value name="$startedNow" exact="false" />
+            <do_for_each name="$monitorType" in="if [true, false].random then ['accelerator', 'shw'] else ['shw', 'accelerator']">
+              <do_if value="not $startedNow">
                 <set_value name="$startType" exact="$monitorType" />
-                <include_actions ref="Start_Branch" />
+                <include_actions ref="Try_Start" />
+                <set_value name="$startedNow" exact="$story.$branches.{'$' + $monitorType}.$state == 'placing' and $story.$branches.{'$' + $monitorType}.$placeAt == player.age" />
               </do_if>
             </do_for_each>
+            <!-- the other search keeps its distance -->
+            <do_if value="$startedNow">
+              <do_for_each name="$monitorType" in="['accelerator', 'shw']">
+                <do_if value="$story.$branches.{'$' + $monitorType}.$state == 'none' and $story.$branches.{'$' + $monitorType}.$dueAt lt player.age + 5min">
+                  <set_value name="$story.$branches.{'$' + $monitorType}.$dueAt" min="player.age + 5min" max="player.age + 10min" />
+                </do_if>
+              </do_for_each>
+            </do_if>
+            <remove_value name="$startedNow" />
+            <remove_value name="$monitorType" />
           </do_if>
         </do_else>
+        <do_if value="@$story.$waitFor != $waitFor">
+          <set_value name="$story.$waitFor" exact="$waitFor" />
+          <do_if value="$waitFor != ''">
+            <include_actions ref="md.Waymaker.ReadDebugChances" />
+            <debug_text text="'Waymaker: waiting for %s'.[$waitFor]" chance="$debugChance" />
+            <include_actions ref="md.Waymaker.ClearDebugChances" />
+          </do_if>
+        </do_if>
+        <remove_value name="$waitFor" />
         <remove_value name="$boronState" />
         <remove_value name="$hasBoron" />
+      </actions>
+    </library>
+
+    <!-- The accelerator and the superhighway search each open 10 to 30 minutes after the root, at least 5 minutes apart -->
+    <library name="Schedule_Branches" purpose="include_actions">
+      <actions>
+        <do_for_each name="$scheduleType" in="['accelerator', 'shw']">
+          <set_value name="$scheduled" exact="$story.$branches.{'$' + $scheduleType}" />
+          <do_if value="$scheduled.$state == 'none' and not $scheduled.$dueAt?">
+            <set_value name="$otherDue" exact="@$story.$branches.{if $scheduleType == 'shw' then '$accelerator' else '$shw'}.$dueAt" />
+            <set_value name="$wait" min="10min" max="30min" />
+            <do_while value="$otherDue != null and $otherDue - player.age - $wait lt 5min and $otherDue - player.age - $wait gt -5min">
+              <set_value name="$wait" min="10min" max="30min" />
+            </do_while>
+            <set_value name="$scheduled.$dueAt" exact="player.age + $wait" />
+            <include_actions ref="md.Waymaker.ReadDebugChances" />
+            <debug_text text="'Waymaker: branch %s is due in %s min'.[$scheduleType, ($wait / 1min)i]" chance="$debugChance" />
+            <include_actions ref="md.Waymaker.ClearDebugChances" />
+          </do_if>
+        </do_for_each>
+        <remove_value name="$scheduleType" />
+        <remove_value name="$scheduled" />
+        <remove_value name="$otherDue" />
+        <remove_value name="$wait" />
+      </actions>
+    </library>
+
+    <!-- in: $startType, $waitFor; starts a due branch; an accelerator or superhighway search needs one of its kind known -->
+    <library name="Try_Start" purpose="include_actions">
+      <actions>
+        <set_value name="$starting" exact="$story.$branches.{'$' + $startType}" />
+        <do_if value="$starting.$state == 'none' and (not $starting.$dueAt? or player.age ge $starting.$dueAt)">
+          <set_value name="$kindKnown" exact="true" />
+          <do_if value="$startType == 'accelerator'">
+            <find_gate name="$knownOnes" space="player.galaxy" accelerator="true" active="true" known="true" multiple="true" />
+            <set_value name="$kindKnown" exact="$knownOnes.count gt 0" />
+          </do_if>
+          <do_elseif value="$startType == 'shw'">
+            <set_value name="$kindKnown" exact="false" />
+            <find_highway name="$knownOnes" space="player.galaxy" known="true" multiple="true" />
+            <do_for_each name="$knownOne" in="$knownOnes">
+              <do_if value="$knownOne.issuperhighway">
+                <set_value name="$kindKnown" exact="true" />
+                <break />
+              </do_if>
+            </do_for_each>
+          </do_elseif>
+          <do_if value="$kindKnown">
+            <include_actions ref="Start_Branch" />
+          </do_if>
+          <do_else>
+            <set_value name="$waitFor" exact="(if $waitFor == '' then '' else $waitFor + ', ') + (if $startType == 'shw' then 'a known superhighway' else 'a known accelerator')" />
+          </do_else>
+          <remove_value name="$kindKnown" />
+          <remove_value name="$knownOnes" />
+          <remove_value name="$knownOne" />
+        </do_if>
+        <remove_value name="$starting" />
+      </actions>
+    </library>
+
+    <!-- A placement without an answer and a failed branch start over, three times at most -->
+    <library name="Recover_Branches" purpose="include_actions">
+      <actions>
+        <do_for_each name="$recoverType" in="['gate', 'accelerator', 'shw']">
+          <set_value name="$recovered" exact="$story.$branches.{'$' + $recoverType}" />
+          <do_if value="$recovered.$state == 'placing' and not $recovered.$placeAt?">
+            <set_value name="$recovered.$placeAt" exact="player.age" />
+          </do_if>
+          <set_value name="$recoverTries" exact="if $recovered.$tries? then $recovered.$tries else 0" />
+          <do_if value="($recovered.$state == 'placing' and player.age - $recovered.$placeAt gt 60s) or ($recovered.$state == 'failed' and $recoverTries lt 3)">
+            <!-- an end still marked for the quest was never shown to the player -->
+            <set_value name="$leftovers" exact="[]" />
+            <do_for_each name="$candidate" in="$st.$ends">
+              <do_if value="@$candidate.$quest == $recoverType">
+                <append_to_list name="$leftovers" exact="$candidate" />
+              </do_if>
+            </do_for_each>
+            <do_for_each name="$leftover" in="$leftovers">
+              <set_value name="$cleanObject" exact="@$leftover.$object" />
+              <set_value name="$cleanShw" exact="$recoverType == 'shw'" />
+              <set_value name="$removeId" exact="$leftover.$id" />
+              <include_actions ref="md.Waymaker_Build.Remove_End" />
+              <include_actions ref="md.Waymaker_Build.Cleanup_Object" />
+            </do_for_each>
+            <include_actions ref="md.Waymaker.ReadDebugChances" />
+            <do_if value="$recoverTries ge 2">
+              <set_value name="$story.$branches.{'$' + $recoverType}" exact="table[$state = 'failed', $endA = 0, $endB = 0, $progress = 0, $tries = 3]" />
+              <debug_text text="'Waymaker: branch %s failed three times and stays closed'.[$recoverType]" filter="error" />
+            </do_if>
+            <do_else>
+              <set_value name="$retryWait" min="5min" max="10min" />
+              <set_value name="$story.$branches.{'$' + $recoverType}" exact="table[$state = 'none', $endA = 0, $endB = 0, $progress = 0,
+                $tries = $recoverTries + 1, $dueAt = player.age + $retryWait, $placeId = if $recovered.$placeId? then $recovered.$placeId else 0]" />
+              <reset_cue cue="if $recoverType == 'gate' then md.Waymaker_Story.Branch_Gate
+                else if $recoverType == 'accelerator' then md.Waymaker_Story.Branch_Accelerator else md.Waymaker_Story.Branch_Shw" />
+              <debug_text text="'Waymaker: branch %s was %s, %s leftover end(s) removed, try %s in %s min'.[$recoverType, $recovered.$state, $leftovers.count, $recoverTries + 2, ($retryWait / 1min)i]" chance="$debugChance" />
+            </do_else>
+            <include_actions ref="md.Waymaker.ClearDebugChances" />
+          </do_if>
+        </do_for_each>
+        <remove_value name="$recoverType" />
+        <remove_value name="$recovered" />
+        <remove_value name="$recoverTries" />
+        <remove_value name="$leftovers" />
+        <remove_value name="$leftover" />
+        <remove_value name="$candidate" />
+        <remove_value name="$retryWait" />
       </actions>
     </library>
 
@@ -540,31 +683,21 @@
           </conditions>
           <actions>
             <include_actions ref="Ensure_Story" />
-            <!-- the Boron cue is still running here, so Run_Monitor cannot see it complete -->
-            <do_if value="ware.research_teleportation_range_03.research.unlocked">
+            <!-- the root comes with the gate's opening; Tick places the pairs once the APIs can answer -->
+            <do_if value="md.X4Ep1_Mentor_Subscriptions.UnlockResearch.state == cuestate.complete and ware.research_teleportation_range_03.research.unlocked">
               <include_actions ref="Grant_Root" />
             </do_if>
-            <include_actions ref="Run_Monitor" />
           </actions>
         </cue>
 
-        <cue name="Teleport_Ready" instantiate="true">
+        <!-- Every start condition and due time is read here, so nothing counts from a load -->
+        <cue name="Tick" instantiate="true" checkinterval="30s">
           <conditions>
-            <event_player_research_unlocked />
-            <check_value value="event.param == ware.research_teleportation_range_03" />
+            <check_value value="player.age ge 5s" />
           </conditions>
           <actions>
             <include_actions ref="Run_Monitor" />
             <include_actions ref="Check_Branches" />
-          </actions>
-        </cue>
-
-        <cue name="Research_Open" instantiate="true">
-          <conditions>
-            <event_cue_completed cue="md.X4Ep1_Mentor_Subscriptions.UnlockResearch" />
-          </conditions>
-          <actions>
-            <include_actions ref="Run_Monitor" />
           </actions>
         </cue>
 
@@ -578,7 +711,16 @@
             <set_value name="$placed" exact="event.param" />
             <set_value name="$branch" exact="$story.$branches.{'$' + $placed.$type}" />
             <include_actions ref="md.Waymaker.ReadDebugChances" />
-            <do_if value="@$placed.$object.exists">
+            <!-- an answer to a placement already given up -->
+            <do_if value="$branch.$state != 'placing' or @$placed.$placeId != @$branch.$placeId">
+              <debug_text text="'Waymaker: branch %s, late answer for end %s dropped'.[$placed.$type, $placed.$slot]" chance="$debugChance" />
+              <do_if value="@$placed.$object.exists">
+                <set_value name="$cleanObject" exact="$placed.$object" />
+                <set_value name="$cleanShw" exact="$placed.$type == 'shw'" />
+                <include_actions ref="md.Waymaker_Build.Cleanup_Object" />
+              </do_if>
+            </do_if>
+            <do_elseif value="@$placed.$object.exists">
               <set_value name="$newObject" exact="$placed.$object" />
               <set_value name="$newKind" exact="$placed.$kind" />
               <include_actions ref="md.Waymaker_Build.Register_End" />
@@ -598,7 +740,7 @@
                 <set_value name="$branch.$state" exact="'placed'" />
                 <signal_cue_instantly cue="Branch_Event" param="table[$type = $placed.$type, $event = 'placed']" />
               </do_if>
-            </do_if>
+            </do_elseif>
             <do_else>
               <set_value name="$branch.$state" exact="'failed'" />
               <debug_text text="'Waymaker: branch %s, dormant end %s failed: %s'.[$placed.$type, $placed.$slot, @$placed.$info]" filter="error" />
@@ -903,7 +1045,6 @@
             <include_actions ref="md.Waymaker_Build.Notify" />
             <do_if value="$type == 'gate' and not $story.$root">
               <include_actions ref="md.Waymaker_Story.Grant_Root" />
-              <include_actions ref="md.Waymaker_Story.Run_Monitor" />
             </do_if>
           </actions>
           <cues>
