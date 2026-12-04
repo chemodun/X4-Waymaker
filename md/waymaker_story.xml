@@ -269,24 +269,44 @@
         </do_if>
         <do_elseif value="not ware.research_teleportation_range_03.research.unlocked">
           <set_value name="$waitFor" exact="ware.research_teleportation_range_03.name" />
+          <!-- the research team writes a few minutes after the laboratory opened -->
           <do_if value="not $story.$root and not $story.$waitMail?">
-            <set_value name="$story.$waitMail" exact="true" />
-            <set_value name="$mailTitle" exact="{1972092452, 8001}" />
-            <set_value name="$mailText" exact="{1972092452, 8002}" />
-            <include_actions ref="md.Waymaker_Story.Mail" />
+            <do_if value="not $story.$mailDueAt?">
+              <set_value name="$story.$mailDueAt" min="player.age + 3min" max="player.age + 7min" />
+            </do_if>
+            <do_elseif value="player.age ge $story.$mailDueAt">
+              <set_value name="$story.$waitMail" exact="true" />
+              <set_value name="$mailTitle" exact="{1972092452, 8001}" />
+              <set_value name="$mailText" exact="{1972092452, 8002}" />
+              <include_actions ref="md.Waymaker_Story.Mail" />
+            </do_elseif>
           </do_if>
         </do_elseif>
         <do_else>
           <do_if value="not $story.$root">
-            <do_if value="$hasBoron">
-              <do_if value="$boronState == cuestate.complete">
-                <include_actions ref="Grant_Root" />
+            <!-- a gate woke: the Boron story's, or the one of the own search -->
+            <do_if value="($hasBoron and $boronState == cuestate.complete) or $story.$branches.$gate.$state == 'done'">
+              <do_if value="not $story.$rootDueAt?">
+                <set_value name="$story.$rootDueAt" min="player.age + 2min" max="player.age + 6min" />
+                <include_actions ref="md.Waymaker.ReadDebugChances" />
+                <debug_text text="'Waymaker: a jump gate woke, the breakthrough is due in %s min'.[(($story.$rootDueAt - player.age) / 1min)i]" chance="$debugChance" />
+                <include_actions ref="md.Waymaker.ClearDebugChances" />
               </do_if>
-              <do_else>
-                <set_value name="$waitFor" exact="'the Kingdom End gate, opened by the Boron story'" />
-              </do_else>
+              <do_elseif value="player.age ge $story.$rootDueAt">
+                <include_actions ref="Grant_Root" />
+              </do_elseif>
             </do_if>
+            <do_elseif value="$hasBoron">
+              <set_value name="$waitFor" exact="'the Kingdom End gate, opened by the Boron story'" />
+            </do_elseif>
             <do_else>
+              <!-- the own search opens a few minutes after its conditions are met -->
+              <do_if value="$story.$branches.$gate.$state == 'none' and not $story.$branches.$gate.$dueAt?">
+                <set_value name="$story.$branches.$gate.$dueAt" min="player.age + 2min" max="player.age + 6min" />
+                <include_actions ref="md.Waymaker.ReadDebugChances" />
+                <debug_text text="'Waymaker: branch gate is due in %s min'.[(($story.$branches.$gate.$dueAt - player.age) / 1min)i]" chance="$debugChance" />
+                <include_actions ref="md.Waymaker.ClearDebugChances" />
+              </do_if>
               <set_value name="$startType" exact="'gate'" />
               <include_actions ref="Try_Start" />
             </do_else>
@@ -676,20 +696,6 @@
           </actions>
         </cue>
 
-        <!-- Signalled by Waymaker_Build when the Boron DLC opens the gate to Kingdom End -->
-        <cue name="Boron_Root" instantiate="true">
-          <conditions>
-            <event_cue_signalled />
-          </conditions>
-          <actions>
-            <include_actions ref="Ensure_Story" />
-            <!-- the root comes with the gate's opening; Tick places the pairs once the APIs can answer -->
-            <do_if value="md.X4Ep1_Mentor_Subscriptions.UnlockResearch.state == cuestate.complete and ware.research_teleportation_range_03.research.unlocked">
-              <include_actions ref="Grant_Root" />
-            </do_if>
-          </actions>
-        </cue>
-
         <!-- Every start condition and due time is read here, so nothing counts from a load -->
         <cue name="Tick" instantiate="true" checkinterval="30s">
           <conditions>
@@ -821,9 +827,12 @@
                     <event_object_known_to_player object="player.entity.$WaymakerState.$story.$branches.{$key}.$target.sector" />
                     <check_value value="player.entity.$WaymakerState.$story.$branches.{$key}.$state == 'hidden'" />
                   </conditions>
+                  <delay min="1min" max="3min" />
                   <actions>
                     <set_value name="$branch" exact="player.entity.$WaymakerState.$story.$branches.{$key}" />
-                    <include_actions ref="md.Waymaker_Story.Open_Mission" />
+                    <do_if value="$branch.$state == 'hidden'">
+                      <include_actions ref="md.Waymaker_Story.Open_Mission" />
+                    </do_if>
                   </actions>
                 </cue>
               </cues>
@@ -1043,9 +1052,6 @@
             <add_encyclopedia_entry type="researchables" item="$research.id" />
             <set_value name="$note" exact="{1972092452, 4014}.[$research.name]" />
             <include_actions ref="md.Waymaker_Build.Notify" />
-            <do_if value="$type == 'gate' and not $story.$root">
-              <include_actions ref="md.Waymaker_Story.Grant_Root" />
-            </do_if>
           </actions>
           <cues>
             <!-- the rigs stay through the activation scene -->

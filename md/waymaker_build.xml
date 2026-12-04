@@ -952,19 +952,6 @@
             </do_for_each>
           </actions>
         </cue>
-
-        <!-- Signalled from the Boron DLC's gate opening cue (diff in extensions/ego_dlc_boron) -->
-        <cue name="Boron_Gate_Opened" instantiate="true">
-          <conditions>
-            <event_cue_signalled />
-          </conditions>
-          <actions>
-            <include_actions ref="md.Waymaker.ReadDebugChances" />
-            <debug_text text="'Waymaker: the Boron gate to Kingdom End was opened'" chance="$debugChance" />
-            <include_actions ref="md.Waymaker.ClearDebugChances" />
-            <signal_cue_instantly cue="md.Waymaker_Story.Boron_Root" />
-          </actions>
-        </cue>
       </cues>
     </cue>
 

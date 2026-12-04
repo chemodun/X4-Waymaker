@@ -62,7 +62,9 @@ Or you can do it via the Nexus Mods - [Waymaker](https://www.nexusmods.com/x4fou
 
 ### Unlocking a type
 
-Nothing starts before research is available at the headquarters and **Teleportation Range III** is researched. Then, without **Kingdom End**, the **Dormant Jump Gates** mission starts. With it, jump gate construction opens when the Kingdom End story opens the Boron gates, at once in a game where it already has.
+Nothing starts before research is available at the headquarters and **Teleportation Range III** is researched. Then, without **Kingdom End**, the **Dormant Jump Gates** mission starts. With it, jump gate construction opens after the Kingdom End story has opened the Boron gates, also in a game where it already has.
+
+Nothing appears the moment its condition is met. The research team's messages and each new mission follow a few minutes later, at a random time: the first message 3 to 7 minutes after research becomes available, the jump gate mission and the breakthrough 2 to 6 minutes after their trigger, a mission whose region was unknown 1 to 3 minutes after you chart it. The steps inside a running mission react at once.
 
 Each mission places its dormant pair at random when it starts. Two jump gates, or two accelerators, lie in different clusters at least three jumps apart. A superhighway entrance and exit lie in two sectors of one cluster, on the sides facing away from each other. Every end sits in a sector you can reach, owned by no one or by a faction that is not your enemy. If you have not discovered the sector of the first end yet, the mission shows once you do.
 
@@ -72,7 +74,7 @@ Fly to the end, switch to scan mode within 5 km of it and stay there until its d
 
 Then the analysis of the type shows in the research of your headquarters: **Jump Gate Analysis**, **Accelerator Analysis** or **Superhighway Analysis**. When it is done, experiment rigs go up at both dormant ends, and **Jump Gate Charging**, **Accelerator Charging** or **Superhighway Charging** shows as researched, with the charges of the type under it. Store one charge, right-click either dormant end on the map and choose **Activate connection to Name (Sector), charges: n**. The scene plays, the pair connects and the construction research of the type shows.
 
-The end of the jump gate mission, or the Boron gate opening, brings the **Gateway Interface** breakthrough: it opens the way to the **Dormant Accelerators** and **Dormant Superhighway** missions. They do not start at once or together: each follows 10 to 30 minutes later, in no fixed order and at least five minutes apart. The accelerator mission also waits until you know at least one accelerator, the superhighway mission until you know at least one superhighway.
+The end of the jump gate mission, or the Boron gate opening, is followed by the **Gateway Interface** breakthrough: it opens the way to the **Dormant Accelerators** and **Dormant Superhighway** missions. They do not start at once or together: each follows 10 to 30 minutes later, in no fixed order and at least five minutes apart. The accelerator mission also waits until you know at least one accelerator, the superhighway mission until you know at least one superhighway.
 
 ### Building an end
 
