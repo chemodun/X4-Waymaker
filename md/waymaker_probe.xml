@@ -519,7 +519,7 @@
             <set_value name="$probeShw" operation="add" />
           </do_if>
         </do_for_each>
-        <debug_text text="'Waymaker probe: due, age %s, known accelerators %s, known highways %s of them super %s, root %s, waitFor %s, mail due %s sent %s, root due %s'.[player.age, $probeGates.count, $probeHighways.count, $probeShw, $story.$root, @$story.$waitFor, @$story.$mailDueAt, @$story.$waitMail, @$story.$rootDueAt]" chance="100" filter="general" />
+        <debug_text text="'Waymaker probe: due, age %s, known accelerators %s, known highways %s of them super %s, root %s, waitFor %s, mail due %s sent %s, root due %s, gate research due %s'.[player.age, $probeGates.count, $probeHighways.count, $probeShw, $story.$root, @$story.$waitFor, @$story.$mailDueAt, @$story.$waitMail, @$story.$rootDueAt, @$story.$gateResearchDueAt]" chance="100" filter="general" />
         <do_for_each name="$t" in="['gate', 'accelerator', 'shw']">
           <set_value name="$b" exact="$story.$branches.{'$' + $t}" />
           <debug_text text="'Waymaker probe: due, %s state %s, dueAt %s, tries %s, placeId %s, ends %s %s'.[$t, $b.$state, @$b.$dueAt, @$b.$tries, @$b.$placeId, $b.$endA, $b.$endB]" chance="100" filter="general" />

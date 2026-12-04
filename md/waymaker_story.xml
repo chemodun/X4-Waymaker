@@ -163,11 +163,11 @@
           <do_if value="not ware.research_wm_root.research.unlocked">
             <add_research ware="ware.research_wm_root" />
           </do_if>
-          <set_value name="$note" exact="{1972092452, 4011}" />
-          <include_actions ref="md.Waymaker_Build.Notify" />
           <set_value name="$mailTitle" exact="{1972092452, 8011}" />
-          <!-- the gate that woke: the own search's, else the Boron story's -->
+          <!-- the gate that woke: the own search's, else the Boron story's, told by the mail alone -->
           <do_if value="$story.$branches.$gate.$state == 'done'">
+            <set_value name="$note" exact="{1972092452, 4011}" />
+            <include_actions ref="md.Waymaker_Build.Notify" />
             <set_value name="$mailText" exact="{1972092452, 8012}" />
           </do_if>
           <do_else>
@@ -320,17 +320,26 @@
           <do_if value="$story.$root">
             <do_if value="$story.$branches.$gate.$state == 'none'">
               <do_if value="$hasBoron">
-                <set_value name="$story.$branches.$gate.$state" exact="'done'" />
-                <do_if value="not ware.research_wm_analysis_gate.research.unlocked">
-                  <add_research ware="ware.research_wm_analysis_gate" />
+                <!-- the Boron story stands for the gate search; its research follows the mail by a few minutes -->
+                <do_if value="not $story.$gateResearchDueAt?">
+                  <set_value name="$story.$gateResearchDueAt" min="player.age + 1min" max="player.age + 3min" />
+                  <include_actions ref="md.Waymaker.ReadDebugChances" />
+                  <debug_text text="'Waymaker: the jump gate research is due in %s s'.[(($story.$gateResearchDueAt - player.age) / 1s)i]" chance="$debugChance" />
+                  <include_actions ref="md.Waymaker.ClearDebugChances" />
                 </do_if>
-                <do_for_each name="$item" in="['research_wm_analysis_gate', 'research_wm_build_gate']">
-                  <add_encyclopedia_entry type="researchables" item="$item" />
-                </do_for_each>
-                <set_value name="$chargeType" exact="'gate'" />
-                <include_actions ref="md.Waymaker_Build.Show_Charges" />
-                <set_value name="$note" exact="{1972092452, 4015}.[ware.research_wm_build_gate.name]" />
-                <include_actions ref="md.Waymaker_Build.Notify" />
+                <do_elseif value="player.age ge $story.$gateResearchDueAt">
+                  <set_value name="$story.$branches.$gate.$state" exact="'done'" />
+                  <do_if value="not ware.research_wm_analysis_gate.research.unlocked">
+                    <add_research ware="ware.research_wm_analysis_gate" />
+                  </do_if>
+                  <do_for_each name="$item" in="['research_wm_analysis_gate', 'research_wm_build_gate']">
+                    <add_encyclopedia_entry type="researchables" item="$item" />
+                  </do_for_each>
+                  <set_value name="$chargeType" exact="'gate'" />
+                  <include_actions ref="md.Waymaker_Build.Show_Charges" />
+                  <set_value name="$note" exact="{1972092452, 4015}.[ware.research_wm_build_gate.name]" />
+                  <include_actions ref="md.Waymaker_Build.Notify" />
+                </do_elseif>
               </do_if>
               <do_else>
                 <set_value name="$startType" exact="'gate'" />
