@@ -438,13 +438,13 @@
       </actions>
     </cue>
 
-    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "mail", "") sends the three story mails again -->
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "mail", "") sends the four story mails again -->
     <cue name="Mail" instantiate="true">
       <conditions>
         <event_ui_triggered screen="'WaymakerProbe'" control="'mail'" />
       </conditions>
       <actions>
-        <do_for_each name="$ids" in="[[8001, 8002], [8005, 8006], [8011, 8012]]">
+        <do_for_each name="$ids" in="[[8001, 8002], [8005, 8006], [8011, 8012], [8011, 8013]]">
           <set_value name="$mailTitle" exact="readtext.{1972092452}.{$ids.{1}}" />
           <set_value name="$mailText" exact="readtext.{1972092452}.{$ids.{2}}" />
           <include_actions ref="md.Waymaker_Story.Mail" />

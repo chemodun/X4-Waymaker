@@ -64,7 +64,7 @@ Or you can do it via the Nexus Mods - [Waymaker](https://www.nexusmods.com/x4fou
 
 Nothing starts before research is available at the headquarters and **Teleportation Range III** is researched. Then, without **Kingdom End**, the **Dormant Jump Gates** mission starts. With it, jump gate construction opens after the Kingdom End story has opened the Boron gates, also in a game where it already has.
 
-Nothing appears the moment its condition is met. The research team's messages and each new mission follow a few minutes later, at a random time: the first message 3 to 7 minutes after research becomes available, the jump gate mission and the breakthrough 2 to 6 minutes after their trigger, a mission whose region was unknown 1 to 3 minutes after you chart it. The steps inside a running mission react at once.
+Nothing appears the moment its condition is met. Boso Ta's messages and each new mission follow a few minutes later, at a random time: the first message 3 to 7 minutes after research becomes available, the jump gate mission and the breakthrough 2 to 6 minutes after their trigger, a mission whose region was unknown 1 to 3 minutes after you chart it. The steps inside a running mission react at once.
 
 Each mission places its dormant pair at random when it starts. Two jump gates, or two accelerators, lie in different clusters at least three jumps apart. A superhighway entrance and exit lie in two sectors of one cluster, on the sides facing away from each other. Every end sits in a sector you can reach, owned by no one or by a faction that is not your enemy. If you have not discovered the sector of the first end yet, the mission shows once you do.
 

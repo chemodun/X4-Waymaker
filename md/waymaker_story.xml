@@ -166,16 +166,22 @@
           <set_value name="$note" exact="{1972092452, 4011}" />
           <include_actions ref="md.Waymaker_Build.Notify" />
           <set_value name="$mailTitle" exact="{1972092452, 8011}" />
-          <set_value name="$mailText" exact="{1972092452, 8012}" />
+          <!-- the gate that woke: the own search's, else the Boron story's -->
+          <do_if value="$story.$branches.$gate.$state == 'done'">
+            <set_value name="$mailText" exact="{1972092452, 8012}" />
+          </do_if>
+          <do_else>
+            <set_value name="$mailText" exact="{1972092452, 8013}" />
+          </do_else>
           <include_actions ref="md.Waymaker_Story.Mail" />
         </do_if>
       </actions>
     </library>
 
-    <!-- in: $mailTitle, $mailText; an inbox message from the research team -->
+    <!-- in: $mailTitle, $mailText; an inbox message from Boso Ta -->
     <library name="Mail" purpose="include_actions">
       <actions>
-        <write_incoming_message source="{1972092452, 8000}" title="$mailTitle" text="$mailText" highpriority="true" />
+        <write_incoming_message source="{30201, 2}" title="$mailTitle" text="$mailText" highpriority="true" />
         <include_actions ref="md.Waymaker.ReadDebugChances" />
         <debug_text text="'Waymaker: inbox message: %s'.[$mailTitle]" chance="$debugChance" />
         <include_actions ref="md.Waymaker.ClearDebugChances" />
@@ -269,7 +275,7 @@
         </do_if>
         <do_elseif value="not ware.research_teleportation_range_03.research.unlocked">
           <set_value name="$waitFor" exact="ware.research_teleportation_range_03.name" />
-          <!-- the research team writes a few minutes after the laboratory opened -->
+          <!-- Boso Ta writes a few minutes after the laboratory opened -->
           <do_if value="not $story.$root and not $story.$waitMail?">
             <do_if value="not $story.$mailDueAt?">
               <set_value name="$story.$mailDueAt" min="player.age + 3min" max="player.age + 7min" />
@@ -807,7 +813,7 @@
               <include_actions ref="md.Waymaker.ReadDebugChances" />
               <debug_text text="'Waymaker: branch %s, the mission waits until %s is known'.[$type, $branch.$target.sector.debugname]" chance="$debugChance" />
               <include_actions ref="md.Waymaker.ClearDebugChances" />
-              <!-- the gate search opens the story: its silent wait gets a word from the research team -->
+              <!-- the gate search opens the story: its silent wait gets a word from Boso Ta -->
               <do_if value="$type == 'gate'">
                 <set_value name="$mailTitle" exact="{1972092452, 8005}" />
                 <set_value name="$mailText" exact="{1972092452, 8006}" />
