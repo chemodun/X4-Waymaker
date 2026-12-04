@@ -542,14 +542,14 @@
       </actions>
     </library>
 
-    <!-- in: $branch, $type, $missionCue, $missionName, $missionText; the rumour reaches the player -->
+    <!-- in: $branch, $type, $missionCue, $missionName, $missionText (text ids); the rumour reaches the player -->
     <library name="Open_Mission" purpose="include_actions">
       <actions>
         <set_value name="$branch.$state" exact="'rumour'" />
         <set_value name="$branch.$step" exact="0" />
         <set_value name="$branch.$missionStep" exact="1" />
         <include_actions ref="md.Waymaker_Story.Rumour_Guide" />
-        <create_mission cue="$missionCue" name="$missionName" description="$missionText.[$branch.$target.cluster.name]" rewardtext="if $type == 'gate' then {1972092452, 5104} else {1972092452, 5107}"
+        <create_mission cue="$missionCue" name="readtext.{1972092452}.{$missionName}" description="(readtext.{1972092452}.{$missionText}).[$branch.$target.cluster.name]" rewardtext="if $type == 'gate' then {1972092452, 5104} else {1972092452, 5107}"
           faction="faction.player" difficulty="level.medium" type="missiontype.plot" abortable="false">
           <briefing>
             <objective step="1" action="objective.custom" customaction="{1972092452, 5105}" text="$branch.$target.cluster.name" object="$guideSector" />
@@ -770,18 +770,18 @@
 
         <cue name="Branch_Gate" ref="Branch">
           <param name="type" value="'gate'" />
-          <param name="missionName" value="{1972092452, 5001}" />
-          <param name="missionText" value="{1972092452, 5002}" />
+          <param name="missionName" value="5001" />
+          <param name="missionText" value="5002" />
         </cue>
         <cue name="Branch_Accelerator" ref="Branch">
           <param name="type" value="'accelerator'" />
-          <param name="missionName" value="{1972092452, 5011}" />
-          <param name="missionText" value="{1972092452, 5012}" />
+          <param name="missionName" value="5011" />
+          <param name="missionText" value="5012" />
         </cue>
         <cue name="Branch_Shw" ref="Branch">
           <param name="type" value="'shw'" />
-          <param name="missionName" value="{1972092452, 5021}" />
-          <param name="missionText" value="{1972092452, 5022}" />
+          <param name="missionName" value="5021" />
+          <param name="missionText" value="5022" />
         </cue>
       </cues>
     </cue>
