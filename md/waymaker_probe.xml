@@ -466,6 +466,49 @@
           <do_if value="event.param3.$state?">
             <set_value name="$probed.$state" exact="event.param3.$state" />
           </do_if>
+          <!-- known = true: one unknown structure of the type becomes known -->
+          <do_if value="event.param3.$known?">
+            <do_if value="event.param3.$type == 'accelerator'">
+              <find_gate name="$probeUnknown" space="player.galaxy" accelerator="true" active="true" known="false" />
+            </do_if>
+            <do_else>
+              <find_highway name="$probeAll" space="player.galaxy" known="false" multiple="true" />
+              <do_for_each name="$h" in="$probeAll">
+                <do_if value="$h.issuperhighway">
+                  <set_value name="$probeUnknown" exact="$h" />
+                  <break />
+                </do_if>
+              </do_for_each>
+            </do_else>
+            <do_if value="@$probeUnknown.exists">
+              <set_known object="$probeUnknown" known="true" />
+            </do_if>
+            <debug_text text="'Waymaker probe: due, made known: %s in %s'.[@$probeUnknown.debugname, @$probeUnknown.sector.debugname]" chance="100" filter="general" />
+          </do_if>
+          <!-- forget = true: every known structure of the type becomes unknown -->
+          <do_if value="event.param3.$forget?">
+            <do_if value="event.param3.$type == 'accelerator'">
+              <find_gate name="$probeAll" space="player.galaxy" accelerator="true" known="true" multiple="true" />
+            </do_if>
+            <do_else>
+              <find_highway name="$probeAll" space="player.galaxy" known="true" multiple="true" />
+            </do_else>
+            <do_for_each name="$h" in="$probeAll">
+              <do_if value="event.param3.$type == 'accelerator' or $h.issuperhighway">
+                <set_known object="$h" known="false" />
+              </do_if>
+            </do_for_each>
+          </do_if>
+          <!-- late = true: a placement answer nobody waits for -->
+          <do_if value="event.param3.$late?">
+            <set_value name="$st" exact="player.entity.$WaymakerState" />
+            <get_safe_pos result="$latePos" sector="player.sector" value="position.[60km, 0m, 60km]" radius="5km" allowyaxis="false" includeplotbox="true" />
+            <set_value name="$request" exact="table[
+              $command = 'build_gate', $sector = player.sector, $macroId = 'props_gates_orb_accelerator_02_macro',
+              $offset = table[$x = $latePos.x / 1m, $y = $latePos.y / 1m, $z = $latePos.z / 1m], $rotation = table[$yaw = 0.0, $pitch = 0.0, $roll = 0.0],
+              $callback = md.Waymaker_Build.Gma_Result, $wmAction = 'dormant', $wmKind = 'accelerator', $wmType = 'accelerator', $wmSlot = 'a', $wmPlaceId = 999]" />
+            <include_actions ref="md.Waymaker_Build.Gma_Send" />
+          </do_if>
         </do_if>
         <find_gate name="$probeGates" space="player.galaxy" accelerator="true" active="true" known="true" multiple="true" />
         <find_highway name="$probeHighways" space="player.galaxy" known="true" multiple="true" />
