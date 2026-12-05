@@ -377,9 +377,10 @@
       <price min="1" average="1" max="1" />
       <research time="180">
         <primary>
-          <ware ware="computronicsubstrate" amount="1400" />
+          <ware ware="computronicsubstrate" amount="1000" />
           <ware ware="energycells" amount="7500" />
           <ware ware="nividium" amount="1200" />
+          <ware ware="siliconcarbide" amount="2200" />
         </primary>
         <research>
           <ware ware="research_wm_build_gate" />
@@ -402,9 +403,10 @@
       <price min="1" average="1" max="1" />
       <research time="180">
         <primary>
-          <ware ware="computronicsubstrate" amount="800" />
+          <ware ware="computronicsubstrate" amount="600" />
           <ware ware="energycells" amount="4500" />
           <ware ware="nividium" amount="600" />
+          <ware ware="siliconcarbide" amount="1300" />
         </primary>
         <research>
           <ware ware="research_wm_build_accelerator" />
@@ -453,9 +455,10 @@
   </replace>
   <replace sel="/wares/ware[@id='research_wm_build_gate_ter2']/research/primary" if="/wares/ware[@id='computronicsubstrate']" silent="1">
     <primary>
-      <ware ware="computronicsubstrate" amount="1400" />
+      <ware ware="computronicsubstrate" amount="1000" />
       <ware ware="energycells" amount="7500" />
       <ware ware="nividium" amount="1200" />
+      <ware ware="siliconcarbide" amount="2200" />
     </primary>
   </replace>
 </diff>
