@@ -115,13 +115,13 @@
       <actions>
         <set_value name="$canPair" exact="false" />
         <do_if value="$endA.$id != $endB.$id and not $endA.$pairId and not $endB.$pairId and not $endA.$active and not $endB.$active">
-          <!-- models of one type pair freely; a superhighway needs an entrance and an exit in one cluster -->
+          <!-- one model per pair, both Terran jump gates count as one; a superhighway needs an entrance and an exit in one cluster -->
           <do_if value="$typeOfKind.{'$' + $endA.$kind} == $typeOfKind.{'$' + $endB.$kind}">
             <do_if value="$typeOfKind.{'$' + $endA.$kind} == 'shw'">
               <set_value name="$canPair" exact="$endA.$kind != $endB.$kind and $endA.$object.cluster == $endB.$object.cluster" />
             </do_if>
             <do_else>
-              <set_value name="$canPair" exact="true" />
+              <set_value name="$canPair" exact="(if $endA.$kind == 'gate_ter2' then 'gate_ter' else $endA.$kind) == (if $endB.$kind == 'gate_ter2' then 'gate_ter' else $endB.$kind)" />
             </do_else>
           </do_if>
         </do_if>
