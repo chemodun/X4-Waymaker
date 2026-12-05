@@ -80,6 +80,8 @@
       <t id="3006">Demontovat</t>
       <t id="3008">Zrušit výběr</t>
       <t id="3009">Vyžaduje uložený %s. Vyzkoumejte ho na svém velitelství.</t>
+      <t id="3010">Aktivovat spojení, náboje: %s</t>
+      <t id="3011">Připojit k vybranému konci, náboje: %s</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s je na místě.</t>

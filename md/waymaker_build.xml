@@ -404,7 +404,8 @@
                     <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
                       $id       = 'wm_site_' + $kind,
                       $section  = $section,
-                      $text     = {1972092452, 3001}.[ware.{'module_wm_frame_' + $kind}.name],
+                      $text     = '%s: %s'.[{1001, 7833}, ware.{'module_wm_frame_' + $kind}.name],
+                      $mouseover = {1972092452, 3001}.[ware.{'module_wm_frame_' + $kind}.name],
                       $icon     = 'poi_gate_active',
                       $callback = On_Place_Site,
                     ]" />
@@ -428,7 +429,8 @@
                     <set_value name="$actionText" exact="{1972092452, 3004}.[$label, $chargeCount]" />
                     <include_actions ref="Charge_Mouseover" />
                     <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
-                      $id = 'wm_activate', $section = $section, $icon = 'poi_gate_active', $text = $actionText, $mouseover = $mouseover,
+                      $id = 'wm_activate', $section = $section, $icon = 'poi_gate_active', $mouseover = $mouseover,
+                      $text = '%s (%s)'.[{1972092452, 3010}.[$chargeCount], $labelPlace],
                       $active = $chargeCount gt 0, $callback = On_End_Action]" />
                   </do_if>
                 </do_if>
@@ -462,7 +464,8 @@
                         <set_value name="$actionText" exact="{1972092452, 3003}.[$label, $chargeCount]" />
                         <include_actions ref="Charge_Mouseover" />
                         <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
-                          $id = 'wm_connect', $section = $section, $icon = 'poi_gate_active', $text = $actionText, $mouseover = $mouseover,
+                          $id = 'wm_connect', $section = $section, $icon = 'poi_gate_active', $mouseover = $mouseover,
+                          $text = '%s (%s)'.[{1972092452, 3011}.[$chargeCount], $labelPlace],
                           $active = $chargeCount gt 0, $callback = On_End_Action]" />
                       </do_if>
                     </do_if>
@@ -963,13 +966,14 @@
       </cues>
     </cue>
 
-    <!-- in: $labelEnd, $labelOther (either may be null); out: $label, 'Name (Sector)', with the distance when both ends share a sector -->
+    <!-- in: $labelEnd, $labelOther (either may be null); out: $label 'Name (Sector)' and $labelPlace 'Sector', both with the distance when the ends share a sector -->
     <library name="End_Label" purpose="include_actions">
       <actions>
-        <set_value name="$label" exact="'%s (%s)'.[@$labelEnd.knownname, @$labelEnd.sector.knownname]" />
+        <set_value name="$labelPlace" exact="'' + @$labelEnd.sector.knownname" />
         <do_if value="@$labelEnd.exists and @$labelOther.exists and $labelEnd.sector == $labelOther.sector">
-          <set_value name="$label" exact="'%s (%s, %s)'.[$labelEnd.knownname, $labelEnd.sector.knownname, {1003, 1004}.[(($labelEnd.distanceto.{$labelOther} + 500m) / 1km)i]]" />
+          <set_value name="$labelPlace" exact="'%s, %s'.[$labelEnd.sector.knownname, {1003, 1004}.[(($labelEnd.distanceto.{$labelOther} + 500m) / 1km)i]]" />
         </do_if>
+        <set_value name="$label" exact="'%s (%s)'.[@$labelEnd.knownname, $labelPlace]" />
         <remove_value name="$labelEnd" />
         <remove_value name="$labelOther" />
       </actions>

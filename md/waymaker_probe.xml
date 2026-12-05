@@ -691,20 +691,41 @@
       </actions>
     </cue>
 
-    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "station", { plan = "wm_test_gems", sector = ConvertStringToLuaID("<id>"), x = 0, y = 0, z = 0 }) places a player station in construction from that plan -->
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "station", { plan = "wm_test_gems", sector = ConvertStringToLuaID("<id>"), x = 0, y = 0, z = 0 }) places a player station in construction from that plan; built = 1 places it finished -->
     <cue name="Test_Station" instantiate="true">
       <conditions>
         <event_ui_triggered screen="'WaymakerProbe'" control="'station'" />
       </conditions>
       <actions>
-        <create_station name="$station" macro="macro.station_gen_factory_base_01_macro"
-          owner="faction.player" sector="event.param3.$sector" state="componentstate.construction">
-          <position x="(event.param3.$x)m" y="(event.param3.$y)m" z="(event.param3.$z)m" />
-        </create_station>
-        <set_build_plot object="$station" x="5km" y="5km" z="5km" paid="false" />
-        <set_build_plot object="$station" x="5km" y="5km" z="5km" paid="true" />
-        <add_build_to_expand_station object="$station.buildstorage" buildobject="$station" constructionplan="event.param3.$plan" result="$build" />
+        <!-- built = 1: the plan's modules finished at once -->
+        <do_if value="@event.param3.$built == 1">
+          <create_station name="$station" macro="macro.station_gen_factory_base_01_macro" constructionplan="event.param3.$plan"
+            owner="faction.player" sector="event.param3.$sector">
+            <position x="(event.param3.$x)m" y="(event.param3.$y)m" z="(event.param3.$z)m" />
+          </create_station>
+          <set_value name="$build" exact="null" />
+        </do_if>
+        <do_else>
+          <create_station name="$station" macro="macro.station_gen_factory_base_01_macro"
+            owner="faction.player" sector="event.param3.$sector" state="componentstate.construction">
+            <position x="(event.param3.$x)m" y="(event.param3.$y)m" z="(event.param3.$z)m" />
+          </create_station>
+          <set_build_plot object="$station" x="5km" y="5km" z="5km" paid="false" />
+          <set_build_plot object="$station" x="5km" y="5km" z="5km" paid="true" />
+          <add_build_to_expand_station object="$station.buildstorage" buildobject="$station" constructionplan="event.param3.$plan" result="$build" />
+        </do_else>
         <debug_text text="'Waymaker probe: station %s from plan %s, id %s, build %s'.[@$station.debugname, event.param3.$plan, @$station, $build]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "apply", { station = ConvertStringToLuaID("<id>"), plan = "wm_test_gems" }) adds the plan's modules at once -->
+    <cue name="Apply_Plan" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'apply'" />
+      </conditions>
+      <actions>
+        <apply_construction_sequence station="event.param3.$station" sequence="event.param3.$plan" />
+        <debug_text text="'Waymaker probe: apply %s to %s, modules %s'.[event.param3.$plan, event.param3.$station.debugname, event.param3.$station.modules.all.count]" chance="100" filter="general" />
       </actions>
     </cue>
 
@@ -917,6 +938,21 @@
         <set_value name="$story.$branches.$accelerator" exact="table[$state = 'none', $endA = 0, $endB = 0, $progress = 0]" />
         <reset_cue cue="md.Waymaker_Story.Branch_Accelerator" />
         <debug_text text="'Waymaker probe: tr3wait, %s unlocked %s, root %s, accelerator %s'.[ware.research_teleportation_range_03.name, ware.research_teleportation_range_03.research.unlocked, $story.$root, $story.$branches.$accelerator.$state]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "connect", { scene = 0, pairs = { { a = <luaid>, b = <luaid> }, ... } }) selects a and connects b, per pair -->
+    <cue name="Connect" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'connect'" />
+      </conditions>
+      <actions>
+        <set_value name="player.entity.$WaymakerConfig.$scene" exact="event.param3.$scene == 1" />
+        <do_for_each name="$p" in="event.param3.$pairs">
+          <signal_cue_instantly cue="md.Waymaker_Build.On_End_Action" param="table[$id = 'wm_select', $object = $p.$a]" />
+          <signal_cue_instantly cue="md.Waymaker_Build.On_End_Action" param="table[$id = 'wm_connect', $object = $p.$b]" />
+          <debug_text text="'Waymaker probe: connect %s -> %s'.[@$p.$a.debugname, @$p.$b.debugname]" chance="100" filter="general" />
+        </do_for_each>
       </actions>
     </cue>
 

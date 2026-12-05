@@ -80,6 +80,8 @@
       <t id="3006">Desmontar</t>
       <t id="3008">Desselecionar</t>
       <t id="3009">Requer uma %s armazenada. Pesquise uma no seu Quartel General.</t>
+      <t id="3010">Ativar conexão, cargas: %s</t>
+      <t id="3011">Conectar à ponta selecionada, cargas: %s</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s está em posição.</t>

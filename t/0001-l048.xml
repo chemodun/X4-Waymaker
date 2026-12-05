@@ -80,6 +80,8 @@
       <t id="3006">Zdemontuj</t>
       <t id="3008">Odznacz</t>
       <t id="3009">Wymaga zmagazynowanego ładunku: %s. Zbadaj go w kwaterze głównej.</t>
+      <t id="3010">Aktywuj połączenie, ładunki: %s</t>
+      <t id="3011">Połącz z wybranym końcem, ładunki: %s</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">Obiekt %s został ustawiony.</t>

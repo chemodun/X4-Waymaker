@@ -80,6 +80,8 @@
       <t id="3006">Sök</t>
       <t id="3008">Seçimi kaldır</t>
       <t id="3009">Depolanmış bir şarj gerekiyor: %s. Genel Merkezinde bir tane araştır.</t>
+      <t id="3010">Bağlantıyı etkinleştir, şarjlar: %s</t>
+      <t id="3011">Seçili uca bağla, şarjlar: %s</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s yerleştirildi.</t>

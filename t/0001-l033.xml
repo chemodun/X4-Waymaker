@@ -80,6 +80,8 @@
       <t id="3006">Démanteler</t>
       <t id="3008">Désélectionner</t>
       <t id="3009">Nécessite une %s en réserve. Recherchez-en une à votre quartier général.</t>
+      <t id="3010">Activer la connexion, charges : %s</t>
+      <t id="3011">Connecter à l'extrémité sélectionnée, charges : %s</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s est en place.</t>

@@ -80,6 +80,8 @@
       <t id="3006">Desmantelar</t>
       <t id="3008">Anular selección</t>
       <t id="3009">Requiere una %s almacenada. Investiga una en tu Cuartel General.</t>
+      <t id="3010">Activar conexión, cargas: %s</t>
+      <t id="3011">Conectar con el extremo seleccionado, cargas: %s</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s está en posición.</t>

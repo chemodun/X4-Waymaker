@@ -80,6 +80,8 @@
       <t id="3006">Smantella</t>
       <t id="3008">Deseleziona</t>
       <t id="3009">Richiede una %s immagazzinata. Ricercane una presso il tuo Quartier Generale.</t>
+      <t id="3010">Attiva la connessione, cariche: %s</t>
+      <t id="3011">Connetti all'estremità selezionata, cariche: %s</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s è in posizione.</t>

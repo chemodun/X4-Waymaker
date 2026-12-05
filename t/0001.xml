@@ -80,6 +80,8 @@
       <t id="3006">Dismantle</t>
       <t id="3008">Deselect</t>
       <t id="3009">Needs a stored %s. Research one at your headquarters.</t>
+      <t id="3010">Activate connection, charges: %s</t>
+      <t id="3011">Connect to selected end, charges: %s</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s is in place.</t>

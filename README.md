@@ -4,7 +4,7 @@ Unlock, build and activate jump gates, accelerators and superhighways through re
 
 ## Features
 
-- **Three missions, one per type**: **Dormant Jump Gates**, **Dormant Accelerators** and **Dormant Superhighway**. Each starts from a rumour, narrows the search with long range scans, reads the data of both dormant ends in scan mode and ends with waking the dormant pair. Each mission opens the construction of its type. The missions start once **Teleportation Range III** is researched, and each places its dormant pair at random.
+- **Three missions, one per type**: **Dormant Jump Gates**, **Dormant Accelerators** and **Dormant Superhighway**. Each leads to a dormant pair of its type, placed at random, and waking the pair opens the construction of its type. The missions start once **Teleportation Range III** is researched.
 - **Research instead of credits**: an analysis per type, a construction research per model and the charges that activate a connection, all at your headquarters. No connection is bought.
 - **Built like a station**: a construction site with one frame module, its wares delivered as for any station build. When the build finishes, the frame becomes an inactive jump gate, accelerator or superhighway end in the frame's place and facing. Unused wares are refunded.
 - **Models by DLC**: the base game jump gate, accelerator, superhighway entrance and exit; with **Cradle of Humanity** the Terran jump gate and the Terran accelerator; with **Timelines** the Terran jump gate II. A further model of a type needs the type's first construction research and costs a fraction of it. An end connects only with an end of the same model; the two Terran jump gates count as one.
@@ -47,7 +47,7 @@ Unlock, build and activate jump gates, accelerators and superhighways through re
 - **Extra UI API**: Version **1.06** or higher by [Chem O`Dun](https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659), for the Superhighway API.
   - Available on Steam: [Extra UI API](https://steamcommunity.com/sharedfiles/filedetails/?id=3839783822)
   - Available on Nexus Mods: [Extra UI API](https://www.nexusmods.com/x4foundations/mods/2602)
-- **DLCs**, all optional: **Kingdom End** opens jump gate construction through its story, **Cradle of Humanity** adds the Terran jump gate and accelerator, **Timelines** adds the Terran jump gate II.
+- **DLCs**, all optional: **Kingdom End** opens jump gate construction through its story, **Cradle of Humanity** adds the Terran jump gate and accelerator, **Timelines** supplies the model of the Terran jump gate II.
 
 ## Installation
 
@@ -56,7 +56,17 @@ Or you can do it via the Nexus Mods - [Waymaker](https://www.nexusmods.com/x4fou
 
 ## Save state
 
-**No** (removing the extension does not break saves).
+**No** (removing the extension does not break saves). A save made with it loads without it:
+
+- Jump gates, Terran jump gates and accelerators of every model stay, with their connections, built ones and woken ones alike: they use the game's own models. An inactive one stays inactive, and nothing activates it any more.
+- Every Terran jump gate II is gone, connected or not: its model is the extension's own. A Terran jump gate connected to one stays active but leads nowhere.
+- Superhighways stay as long as **Superhighway API** stays. Remove it as well, and every superhighway built with it is gone with both its gates, as is every inactive superhighway end.
+- Construction sites are gone, with the wares delivered to them.
+- The Nividium Gem Production module is gone from its station; the rest of the station stays.
+- A running mission ends. Its dormant jump gates and accelerators stay as inactive ones, its dormant superhighway ends as long as Superhighway API stays; the experiment rigs are gone.
+- The research of the extension, its charges included, is gone.
+
+The debug log of that first load shows `Macro '...' in savegame does not exist. Skipping component(s).` and `Import() Error importing value of script data type ware` errors for the extension's objects and wares; they are expected and stop once the game is saved again without the extension.
 
 ## Usage
 
@@ -68,15 +78,9 @@ Nothing appears the moment its condition is met. Boso Ta's messages and each new
 
 ![Boso Ta's Gateway Interface message in the inbox](docs/images/inbox_mail.png)
 
-Each mission places its dormant pair at random when it starts. Two jump gates, or two accelerators, lie in different clusters at least three jumps apart. A superhighway entrance and exit lie in two sectors of one cluster, on the sides facing away from each other. Every end sits in a sector you can reach, owned by no one or by a faction that is not your enemy. If you have not discovered the sector of the first end yet, the mission shows once you do.
+Each mission leads to a dormant pair of its type, placed at random when the mission starts; its objectives and guidance show each step. The last one is **Activate connection** on either dormant end: the scene plays, the pair connects and the construction research of the type shows.
 
-The mission starts with a rumour: traders tell of a dormant end somewhere in a cluster. The guidance marks one known sector of that cluster, but the end may lie in another. Send a long range scan anywhere in that cluster, and the echo names the sector. Each further scan inside the marked search area narrows it, to 200, then 120, then 60 km; a scan outside the area gets no reading. A scan inside the last area makes contact. Flying within about 35 km of the end finds it too.
-
-![The Dormant Superhighway mission at its first step: a long range scan in Ianamus Zura](docs/images/mission.png)
-
-Fly to the end, switch to scan mode within 5 km of it and stay there until its data caches are read. The data holds the coordinates of the other end: fly there and read it the same way. When the other end lies in a sector you have not discovered, the guidance leads to the nearest sector you know; find the way on from there, and the guidance moves on with each closer sector you discover.
-
-Then the analysis of the type shows in the research of your headquarters: **Jump Gate Analysis**, **Accelerator Analysis** or **Superhighway Analysis**. When it is done, experiment rigs go up at both dormant ends, and **Jump Gate Charging**, **Accelerator Charging** or **Superhighway Charging** shows as researched, with the charges of the type under it. Store one charge, right-click either dormant end on the map and choose **Activate connection to Name (Sector), charges: n**. The scene plays, the pair connects and the construction research of the type shows.
+![The Dormant Superhighway mission at its first step](docs/images/mission.png)
 
 ![Activate connection in the Waymaker group of a dormant end's menu](docs/images/activate_action.png)
 
@@ -88,7 +92,9 @@ The end of the jump gate mission, or the Boron gate opening, is followed by the 
 
 ### Building an end
 
-With a construction research done, right-click empty space in a sector on the map and choose **Place construction site** with the frame, such as **Place construction site: Jump Gate Frame**. The site is a station of yours with the one frame module: as for any station you build, it needs a builder and its wares. In its station editor you can turn the frame module to set the facing of the end.
+With a construction research done, right-click empty space in a sector on the map and choose **Build** with the frame, such as **Build: Jump Gate Frame**. The site is a station of yours with the one frame module: as for any station you build, it needs a builder and its wares. In its station editor you can turn the frame module to set the facing of the end.
+
+![The Build entries of the Waymaker group on empty space in a sector](docs/images/build_action.png)
 
 ![A Jump Gate Frame site in the station editor](docs/images/station_editor.png)
 
@@ -100,7 +106,7 @@ When the build finishes, the site turns into an inactive end, with a notice such
 
 A connection spends one stored charge of its type. The charges are researched at your headquarters: **Jump Gate Charge I** to **V**, **Accelerator Charge I** to **V** and **Superhighway Charge I** to **V**. Each takes energy cells and antimatter converters. A spent charge can be researched again.
 
-Right-click one of your inactive ends and choose **Select for connection**. Then right-click another inactive end of the same type and choose **Connect to Name (Sector), charges: n**: the scene plays and the pair connects. A jump gate connects only with a jump gate of the same model, and an accelerator with an accelerator of the same model; the Terran jump gate and the Terran jump gate II connect with each other. A superhighway needs an entrance and an exit. Without a stored charge the entry is inactive, and its tooltip names the charge to research. **Deselect** drops the selection.
+Right-click one of your inactive ends and choose **Select for connection**. Then right-click another inactive end of the same type and choose **Connect to selected end, charges: n (Sector)**, its tooltip naming the selected end: the scene plays and the pair connects. A jump gate connects only with a jump gate of the same model, and an accelerator with an accelerator of the same model; the Terran jump gate and the Terran jump gate II connect with each other. A superhighway needs an entrance and an exit. Without a stored charge the entry is inactive, and its tooltip names the charge to research. **Deselect** drops the selection.
 
 ![Select for connection, Connect and Dismantle on an inactive jump gate](docs/images/connect_action.png)
 
@@ -108,7 +114,7 @@ Right-click one of your inactive ends and choose **Select for connection**. Then
 
 On a connected end, **Switch off connection** disconnects both ends; each can then be connected again, to the other or to another end. On an inactive end, **Dismantle** removes it.
 
-All these entries, and **Activate connection** on a dormant end, show in the interact menu of an end in flight as well. Placing a construction site needs the map.
+All these entries, and **Activate connection** on a dormant end, show in the interact menu of an end in flight as well. Building needs the map.
 
 ## Options
 
