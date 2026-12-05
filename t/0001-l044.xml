@@ -85,11 +85,11 @@
       <t id="4001">%s is in place.</t>
       <t id="4002">Charge stored: %s. Available: %s.</t>
       <t id="4003">Connection activated: %s and %s.</t>
-      <t id="4004">Activation failed: %s. The charge was returned.</t>
+      <t id="4004">Activation failed. The charge was returned.</t>
       <t id="4005">Connection switched off: %s and %s.</t>
       <t id="4006">%s dismantled.</t>
       <t id="4007">Unused wares refunded: %s Cr.</t>
-      <t id="4009">%s could not be put in place: %s.</t>
+      <t id="4009">%s could not be put in place.</t>
       <t id="4011">Interface breakthrough. The search for dormant connections can begin.</t>
       <t id="4012">Data recovered. The other end lies in %s.</t>
       <t id="4013">All data recovered. %s is ready for research.</t>

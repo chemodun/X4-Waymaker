@@ -4,7 +4,145 @@
   <add sel="/language">
     <page id="1972092452" title="Waymaker" descr="" voice="no">
       <t id="1">Waymaker</t>
-      <t id="2">Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits.</t>
+      <t id="2">Sprungtore, Beschleuniger und Superhighways durch Forschung und Missionen statt mit Credits freischalten, bauen und aktivieren.</t>
+
+      <!-- Section: Frame modules (1000) -->
+      <t id="1001">Sprungtorrahmen</t>
+      <t id="1002">Der Rahmen eines Sprungtors. Nach der Fertigstellung wird er zu einem inaktiven Sprungtor. Er lässt sich nur mit einem Sprungtor desselben Modells verbinden.</t>
+      <t id="1011">Beschleunigerrahmen</t>
+      <t id="1012">Der Rahmen eines Beschleunigers. Nach der Fertigstellung wird er zu einem inaktiven Beschleuniger. Er lässt sich nur mit einem Beschleuniger desselben Modells verbinden.</t>
+      <t id="1021">Superhighway-Einfahrtsrahmen</t>
+      <t id="1022">Der Rahmen einer Superhighway-Einfahrt. Nach der Fertigstellung wird er zu einer inaktiven Superhighway-Einfahrt.</t>
+      <t id="1031">Superhighway-Ausfahrtsrahmen</t>
+      <t id="1032">Der Rahmen einer Superhighway-Ausfahrt. Nach der Fertigstellung wird er zu einer inaktiven Superhighway-Ausfahrt.</t>
+      <t id="1041">Terranischer Sprungtorrahmen</t>
+      <t id="1042">Der Rahmen eines terranischen Sprungtors. Nach der Fertigstellung wird er zu einem inaktiven Sprungtor. Er lässt sich nur mit einem terranischen Sprungtor verbinden, gleich welcher Bauart.</t>
+      <t id="1051">Terranischer Sprungtorrahmen II</t>
+      <t id="1052">Der Rahmen eines terranischen Sprungtors der späteren Bauart. Nach der Fertigstellung wird er zu einem inaktiven Sprungtor. Er lässt sich nur mit einem terranischen Sprungtor verbinden, gleich welcher Bauart.</t>
+      <t id="1071">Terranischer Beschleunigerrahmen</t>
+      <t id="1072">Der Rahmen eines terranischen Beschleunigers. Nach der Fertigstellung wird er zu einem inaktiven Beschleuniger. Er lässt sich nur mit einem terranischen Beschleuniger verbinden.</t>
+
+      <!-- Section: Research (2000) -->
+      <t id="2001">Sprungtorladung</t>
+      <t id="2002">Speichert die Energie, die ein Sprungtorpaar aktiviert. Bis zu fünf Ladungen können gleichzeitig vorgehalten werden, eine verbrauchte Ladung kann erneut erforscht werden.</t>
+      <t id="2003">{1972092452,2001} {20402,1}</t>
+      <t id="2004">{1972092452,2001} {20402,2}</t>
+      <t id="2005">{1972092452,2001} {20402,3}</t>
+      <t id="2006">{1972092452,2001} {20402,4}</t>
+      <t id="2007">{1972092452,2001} {20402,5}</t>
+      <t id="2008">Sprungtoraufladung</t>
+      <t id="2009">Erkenntnisse darüber, wie ein Sprungtorpaar die Energie aufnimmt, die es erweckt, gewonnen aus der Analyse eines ruhenden Paares. Schaltet die Sprungtorladungen frei.</t>
+      <t id="2011">Beschleunigerladung</t>
+      <t id="2012">Speichert die Energie, die ein Beschleunigerpaar aktiviert. Bis zu fünf Ladungen können gleichzeitig vorgehalten werden, eine verbrauchte Ladung kann erneut erforscht werden.</t>
+      <t id="2013">{1972092452,2011} {20402,1}</t>
+      <t id="2014">{1972092452,2011} {20402,2}</t>
+      <t id="2015">{1972092452,2011} {20402,3}</t>
+      <t id="2016">{1972092452,2011} {20402,4}</t>
+      <t id="2017">{1972092452,2011} {20402,5}</t>
+      <t id="2018">Beschleunigeraufladung</t>
+      <t id="2019">Erkenntnisse darüber, wie ein Beschleunigerpaar die Energie aufnimmt, die es erweckt, gewonnen aus der Analyse eines ruhenden Paares. Schaltet die Beschleunigerladungen frei.</t>
+      <t id="2021">Superhighway-Ladung</t>
+      <t id="2022">Speichert die Energie, die einen Superhighway aktiviert. Bis zu fünf Ladungen können gleichzeitig vorgehalten werden, eine verbrauchte Ladung kann erneut erforscht werden.</t>
+      <t id="2023">{1972092452,2021} {20402,1}</t>
+      <t id="2024">{1972092452,2021} {20402,2}</t>
+      <t id="2025">{1972092452,2021} {20402,3}</t>
+      <t id="2026">{1972092452,2021} {20402,4}</t>
+      <t id="2027">{1972092452,2021} {20402,5}</t>
+      <t id="2028">Superhighway-Aufladung</t>
+      <t id="2029">Erkenntnisse darüber, wie ein Superhighway die Energie aufnimmt, die ihn erweckt, gewonnen aus der Analyse eines ruhenden Superhighways. Schaltet die Superhighway-Ladungen frei.</t>
+      <t id="2101">Sprungtorbau</t>
+      <t id="2102">Erlaubt den Bau von Sprungtorrahmen.</t>
+      <t id="2111">Beschleunigerbau</t>
+      <t id="2112">Erlaubt den Bau von Beschleunigerrahmen.</t>
+      <t id="2121">Superhighway-Bau</t>
+      <t id="2122">Erlaubt den Bau von Rahmen für Superhighway-Einfahrten und -Ausfahrten.</t>
+      <t id="2131">Terranischer Sprungtorbau</t>
+      <t id="2132">Erlaubt den Bau terranischer Sprungtorrahmen.</t>
+      <t id="2141">Terranischer Sprungtorbau II</t>
+      <t id="2142">Erlaubt den Bau terranischer Sprungtorrahmen der späteren Bauart.</t>
+      <t id="2161">Terranischer Beschleunigerbau</t>
+      <t id="2162">Erlaubt den Bau terranischer Beschleunigerrahmen.</t>
+      <t id="2201">Tor-Interface</t>
+      <t id="2202">Wie ruhende Sprungtore, die Konstrukte des Alten Volks, angesprochen und erweckt werden. Die Beschleuniger und Superhighways, die während der Sprungtorabschaltung auf Basis terranischer Technologie gebaut wurden, reagieren auf dieselben Signale. Ermöglicht die Suche nach ruhenden Verbindungen.</t>
+      <t id="2301">Sprungtoranalyse</t>
+      <t id="2302">Wertet die Daten aus, die von einem ruhenden Sprungtorpaar ausgelesen wurden. Erforderlich, um die erste Ladung zu speichern.</t>
+      <t id="2311">Beschleunigeranalyse</t>
+      <t id="2312">Wertet die Daten aus, die von einem ruhenden Beschleunigerpaar ausgelesen wurden. Erforderlich, um die erste Ladung zu speichern.</t>
+      <t id="2321">Superhighway-Analyse</t>
+      <t id="2322">Wertet die Daten aus, die von einem ruhenden Superhighway ausgelesen wurden. Erforderlich, um die erste Ladung zu speichern.</t>
+
+      <!-- Section: Map actions (3000) -->
+      <t id="3001">Baustelle platzieren: %s</t>
+      <t id="3002">Für Verbindung auswählen</t>
+      <t id="3003">Mit %s verbinden, Ladungen: %s</t>
+      <t id="3004">Verbindung zu %s aktivieren, Ladungen: %s</t>
+      <t id="3005">Verbindung abschalten</t>
+      <t id="3006">Zerlegen</t>
+      <t id="3008">Abwählen</t>
+      <t id="3009">Benötigt eine gespeicherte %s. Erforsche eine in deinem Hauptquartier.</t>
+
+      <!-- Section: Notifications (4000) -->
+      <t id="4001">%s ist errichtet.</t>
+      <t id="4002">Ladung gespeichert: %s. Verfügbar: %s.</t>
+      <t id="4003">Verbindung aktiviert: %s und %s.</t>
+      <t id="4004">Aktivierung fehlgeschlagen. Die Ladung wurde zurückgegeben.</t>
+      <t id="4005">Verbindung abgeschaltet: %s und %s.</t>
+      <t id="4006">%s zerlegt.</t>
+      <t id="4007">Ungenutzte Waren erstattet: %s Cr.</t>
+      <t id="4009">%s konnte nicht errichtet werden.</t>
+      <t id="4011">Durchbruch beim Tor-Interface. Die Suche nach ruhenden Verbindungen kann beginnen.</t>
+      <t id="4012">Daten geborgen. Das andere Ende liegt in %s.</t>
+      <t id="4013">Alle Daten geborgen. %s kann erforscht werden.</t>
+      <t id="4014">Die ruhende Verbindung ist erwacht. %s kann erforscht werden.</t>
+      <t id="4015">%s kann erforscht werden.</t>
+      <t id="4016">Peilung erfasst. Das Echo kommt aus %s.</t>
+      <t id="4017">Der Suchbereich ist auf %s km eingegrenzt.</t>
+      <t id="4018">Kein Messwert. Der Scan wurde außerhalb des Suchbereichs gesendet.</t>
+      <t id="4019">Kontakt: %s.</t>
+      <t id="4020">%s-Verbindung in %s aktiviert.</t>
+      <t id="4021">%s-Verbindung in %s abgeschaltet.</t>
+      <t id="4022">Kein Platz für %s: Benötigt %s km freien Raum ringsum.</t>
+      <t id="4023">Versuchsanlagen errichtet bei %s und %s.</t>
+      <t id="4024">Daten geborgen. Das andere Ende liegt in unbekanntem Raum. Fliege nach %s, dem nächsten bekannten Sektor, und finde von dort den weiteren Weg.</t>
+
+      <!-- Section: Missions (5000) -->
+      <t id="5001">Ruhende Sprungtore</t>
+      <t id="5002">Händler in %s erzählen von einem Sprungtor, das auf kein Signal reagiert und ins Nichts führt. Piloten meiden es, Karten ignorieren es, niemand weiß, wohin es einst führte. Boso Ta ist sicher: Es ist die Quelle seines stärksten Echos und gedenkt noch seines verlorenen Partners.\n\nPeile per Langstreckenscan aus einem Sektor des Clusters: Das Leitsystem markiert nur einen, das Echo kann aus einem anderen kommen. Grenze die Suche Scan für Scan ein, dann lies die Datenspeicher im Scanmodus aus.</t>
+      <t id="5011">Ruhende Beschleuniger</t>
+      <t id="5012">Händler in %s erzählen von einem Beschleuniger, der dunkel daliegt und ins Nichts führt. Er ist kein Werk des Alten Volks: Jemand baute ihn während der Sprungtorabschaltung und kehrte nie zurück. Boso Ta vermutet, sein Zwilling warte noch irgendwo dort draußen auf ein Signal.\n\nPeile per Langstreckenscan aus einem Sektor des Clusters: Das Leitsystem markiert nur einen, das Echo kann aus einem anderen kommen. Grenze die Suche Scan für Scan ein, dann lies die Datenspeicher im Scanmodus aus.</t>
+      <t id="5021">Ruhender Superhighway</t>
+      <t id="5022">Händler in %s erzählen von einer Superhighway-Einfahrt, die ins Nichts führt, einer Straße, die jemand während der Sprungtorabschaltung begann und an deren Bau sich niemand erinnert. Boso Ta duldet keine Straße ohne Ende: Ihre Ausfahrt muss irgendwo weiter vorn warten.\n\nPeile per Langstreckenscan aus einem Sektor des Clusters: Das Leitsystem markiert nur einen, das Echo kann aus einem anderen kommen. Grenze die Suche Scan für Scan ein, dann lies die Datenspeicher im Scanmodus aus.</t>
+      <t id="5101">Ruhende Struktur</t>
+      <t id="5102">Auslesen des Datenspeichers</t>
+      <t id="5103">Speichere eine Ladung und aktiviere die Verbindung</t>
+      <t id="5104">Wissen des Alten Volks</t>
+      <t id="5105">Sende einen Langstreckenscan</t>
+      <t id="5106">Finde den Weg in unbekannten Raum ab</t>
+      <t id="5107">Vergessene Technologie der Sprungtorabschaltung</t>
+
+      <!-- Section: Nividium gems and their production module (6000) -->
+      <t id="6001">Nividium-Edelsteine</t>
+      <t id="6002">Nividium, unter Hitze und Energie zu makellosen Edelsteinen veredelt, begehrt für die Strukturen von Sprungtoren, Beschleunigern und Superhighways.</t>
+      <t id="6004">Nividium-Edelsteinfertigung</t>
+      <t id="6011">Nividium-Edelsteinproduktion</t>
+      <t id="6012">Verarbeitet Nividium und Energiezellen zu Nividium-Edelsteinen.</t>
+      <t id="6013">Nividium-Edelsteine</t>
+
+      <!-- Section: Experiment site (7000) -->
+      <t id="7001">Versuchsanlage</t>
+
+      <!-- Section: Inbox messages (8000) -->
+      <t id="8001">Ruhende Strukturen</t>
+      <t id="8002">[mp:Lieber Assistent|fp:Liebe Assistentin].\n\nSeit mein Labor in Betrieb ist, liefern die Langstreckenscans immer wieder etwas, das ich mir nicht erklären kann: schwache Echos von Strukturen, die auf kein Signal antworten. Einige tragen die Signatur eines Sprungtors. Andere sehen aus wie Beschleuniger, vielleicht sogar Superhighways, und liegen still dort, wo keine Karte eine Verbindung verzeichnet.\n\nJede von ihnen birgt noch ein Rinnsal an Energie, als warte sie auf das richtige Wort. Niemand, den ich fragte, räumt ein, zu wissen, wer sie zum Schweigen brachte oder warum sie nie erwachten. Ein köstliches Rätsel!\n\nIch würde nur zu gern genauer hinhorchen, doch meine Instrumente sind dem noch nicht gewachsen. Lassen Sie uns unsere Forschungen im Hauptquartier fortsetzen: Jeder Schritt nach vorn schärft sie, und früher oder später wird sich eines dieser Echos verraten.\n\n{30201,2}</t>
+      <t id="8005">Erstes Echo</t>
+      <t id="8006">[mp:Lieber Assistent|fp:Liebe Assistentin].\n\nEndlich mehr als bloßes Geflüster! Meine verbesserten Instrumente erlauben es mir, den Echos zu folgen, statt sie nur zu zählen, und das stärkste von ihnen ist nicht das, was ich erwartet hatte.\n\nEs stammt von einem Sprungtor des Alten Volks: intakt, mit Energie versorgt und taub für jedes Signal, das ich sende. Keine Karte verzeichnet es, und nirgends beansprucht ein Tor, sein Partner zu sein. Irgendwo dort draußen ist eine Tür, die verschlossen blieb, als sich die anderen wieder öffneten, und ich habe keine Ahnung, was dahinter wartet. Ist das nicht wundervoll?\n\nNoch kann ich es nicht verorten. Die Erzählungen der Händler sind meine beste Spur, und sie erreichen mich nur aus Gebieten, die Ihre Piloten kartografiert haben. Erkunden Sie weiter: Sobald seine Region auf der Karte ist, beginnen wir mit der Suche.\n\n{30201,2}</t>
+      <t id="8011">{1972092452,2201}</t>
+      <t id="8012">[mp:Lieber Assistent|fp:Liebe Assistentin].\n\nWir haben gesehen, wie ein ruhendes Sprungtor zum Leben erwachte, und ich habe jeden seiner Impulse aufgezeichnet.\n\nDie Messwerte zeigen, was ich mir erhofft hatte: Die Konstrukte des Alten Volks werden nicht bloß mit Energie versorgt, sie werden angesprochen. Es gibt ein Interface, eine Art Handschlag, und zum ersten Mal können wir ihn wiederholen. Die Beschleuniger und Superhighways, die während der Sprungtorabschaltung auf Basis terranischer Technologie gebaut wurden, reagieren auf dieselben Signale. Ihre Erbauer müssen mehr verstanden haben, als sie je niedergeschrieben haben.\n\nDie Suche nach den anderen ruhenden Verbindungen kann beginnen. Händler erzählen bereits von einem Beschleuniger, der nirgendwohin führt, und von einem Superhighway, an dessen Bau sich niemand erinnert. Langstreckenscans werden uns zu ihnen führen, und jedes Bauwerk, das wir erwecken, wird uns lehren, seinesgleichen zu bauen.\n\n{30201,2}</t>
+      <t id="8013">[mp:Lieber Assistent|fp:Liebe Assistentin].\n\nIch habe meine intellektuellen Saugnäpfe Impuls für Impuls auf die Aufzeichnungen des Experiments gerichtet, welches das Sprungtor nach Königstal wieder öffnete, und das Ergebnis ist köstlich.\n\nDie Konstrukte des Alten Volks werden nicht bloß mit Energie versorgt, sie werden angesprochen. Es gibt ein Interface, eine Art Handschlag, und das Signal, das jenes Tor erweckte, erlaubt uns, ihn zu wiederholen. Andere mögen es Zufall nennen. Ich nenne es einen Schlüssel: Mit diesen Messwerten in meinem Labor ist der Bau eines eigenen Sprungtors eine Frage der Forschung und nicht länger der Träumerei.\n\nUnd es gibt noch mehr. Die Beschleuniger und Superhighways, die während der Sprungtorabschaltung auf Basis terranischer Technologie gebaut wurden, reagieren auf dieselben Signale, und einige von ihnen wurden nie erweckt. Händler erzählen bereits von einem Beschleuniger, der nirgendwohin führt, und von einem Superhighway, an dessen Bau sich niemand erinnert. Langstreckenscans werden uns zu ihnen führen, und jedes Bauwerk, das wir erwecken, wird uns lehren, seinesgleichen zu bauen.\n\n{30201,2}</t>
+
+      <!-- Section: Options (90200) -->
+      <t id="90200">Zwischensequenzen</t>
+      <t id="90201">Zwischensequenz der Aktivierung abspielen</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Debug</t>

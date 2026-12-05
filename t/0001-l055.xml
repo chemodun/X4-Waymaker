@@ -4,7 +4,145 @@
   <add sel="/language">
     <page id="1972092452" title="Waymaker" descr="" voice="no">
       <t id="1">Waymaker</t>
-      <t id="2">Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits.</t>
+      <t id="2">Desbloqueie, construa e ative Portais de Salto, aceleradores e Supervias por meio de pesquisas e missões, em vez de créditos.</t>
+
+      <!-- Section: Frame modules (1000) -->
+      <t id="1001">Estrutura de Portal de Salto</t>
+      <t id="1002">A estrutura de um Portal de Salto. Depois de construída, ela se torna um Portal de Salto inativo. Só se conecta a um Portal de Salto do mesmo modelo.</t>
+      <t id="1011">Estrutura de Acelerador</t>
+      <t id="1012">A estrutura de um acelerador. Depois de construída, ela se torna um acelerador inativo. Só se conecta a um acelerador do mesmo modelo.</t>
+      <t id="1021">Estrutura de Entrada da Supervia</t>
+      <t id="1022">A estrutura de uma entrada da Supervia. Depois de construída, ela se torna uma entrada da Supervia inativa.</t>
+      <t id="1031">Estrutura de Saída da Supervia</t>
+      <t id="1032">A estrutura de uma saída da Supervia. Depois de construída, ela se torna uma saída da Supervia inativa.</t>
+      <t id="1041">Estrutura de Portal de Salto Terrestre</t>
+      <t id="1042">A estrutura de um Portal de Salto Terrestre. Depois de construída, ela se torna um Portal de Salto inativo. Só se conecta a um Portal de Salto Terrestre, de qualquer um dos dois projetos.</t>
+      <t id="1051">Estrutura de Portal de Salto Terrestre II</t>
+      <t id="1052">A estrutura de um Portal de Salto Terrestre do projeto posterior. Depois de construída, ela se torna um Portal de Salto inativo. Só se conecta a um Portal de Salto Terrestre, de qualquer um dos dois projetos.</t>
+      <t id="1071">Estrutura de Acelerador Terrestre</t>
+      <t id="1072">A estrutura de um acelerador Terrestre. Depois de construída, ela se torna um acelerador inativo. Só se conecta a um acelerador Terrestre.</t>
+
+      <!-- Section: Research (2000) -->
+      <t id="2001">Carga de Portal de Salto</t>
+      <t id="2002">Armazena a energia que ativa um par de Portais de Salto. É possível manter cinco cargas ao mesmo tempo; uma carga gasta pode ser pesquisada novamente.</t>
+      <t id="2003">{1972092452,2001} {20402,1}</t>
+      <t id="2004">{1972092452,2001} {20402,2}</t>
+      <t id="2005">{1972092452,2001} {20402,3}</t>
+      <t id="2006">{1972092452,2001} {20402,4}</t>
+      <t id="2007">{1972092452,2001} {20402,5}</t>
+      <t id="2008">Carregamento de Portais de Salto</t>
+      <t id="2009">Como um par de Portais de Salto recebe a energia que o desperta, aprendido com a análise de um par adormecido. Desbloqueia as cargas de Portal de Salto.</t>
+      <t id="2011">Carga de Acelerador</t>
+      <t id="2012">Armazena a energia que ativa um par de aceleradores. É possível manter cinco cargas ao mesmo tempo; uma carga gasta pode ser pesquisada novamente.</t>
+      <t id="2013">{1972092452,2011} {20402,1}</t>
+      <t id="2014">{1972092452,2011} {20402,2}</t>
+      <t id="2015">{1972092452,2011} {20402,3}</t>
+      <t id="2016">{1972092452,2011} {20402,4}</t>
+      <t id="2017">{1972092452,2011} {20402,5}</t>
+      <t id="2018">Carregamento de Aceleradores</t>
+      <t id="2019">Como um par de aceleradores recebe a energia que o desperta, aprendido com a análise de um par adormecido. Desbloqueia as cargas de acelerador.</t>
+      <t id="2021">Carga de Supervia</t>
+      <t id="2022">Armazena a energia que ativa uma Supervia. É possível manter cinco cargas ao mesmo tempo; uma carga gasta pode ser pesquisada novamente.</t>
+      <t id="2023">{1972092452,2021} {20402,1}</t>
+      <t id="2024">{1972092452,2021} {20402,2}</t>
+      <t id="2025">{1972092452,2021} {20402,3}</t>
+      <t id="2026">{1972092452,2021} {20402,4}</t>
+      <t id="2027">{1972092452,2021} {20402,5}</t>
+      <t id="2028">Carregamento de Supervias</t>
+      <t id="2029">Como uma Supervia recebe a energia que a desperta, aprendido com a análise de uma adormecida. Desbloqueia as cargas de Supervia.</t>
+      <t id="2101">Construção de Portais de Salto</t>
+      <t id="2102">Permite a construção de estruturas de Portal de Salto.</t>
+      <t id="2111">Construção de Aceleradores</t>
+      <t id="2112">Permite a construção de estruturas de acelerador.</t>
+      <t id="2121">Construção de Supervias</t>
+      <t id="2122">Permite a construção de estruturas de entrada e saída da Supervia.</t>
+      <t id="2131">Construção de Portais de Salto Terrestres</t>
+      <t id="2132">Permite a construção de estruturas de Portal de Salto Terrestre.</t>
+      <t id="2141">Construção de Portais de Salto Terrestres II</t>
+      <t id="2142">Permite a construção de estruturas de Portal de Salto Terrestre do projeto posterior.</t>
+      <t id="2161">Construção de Aceleradores Terrestres</t>
+      <t id="2162">Permite a construção de estruturas de acelerador Terrestre.</t>
+      <t id="2201">Interface de Portais</t>
+      <t id="2202">Como os Portais de Salto adormecidos, construções dos Antigos, são endereçados e despertados. Os aceleradores e Supervias construídos com tecnologia Terrestre durante a Desativação dos Portais de Salto respondem aos mesmos sinais. Desbloqueia a busca por conexões adormecidas.</t>
+      <t id="2301">Análise de Portais de Salto</t>
+      <t id="2302">Avalia os dados lidos de um par de Portais de Salto adormecido. Necessária para armazenar a primeira carga.</t>
+      <t id="2311">Análise de Aceleradores</t>
+      <t id="2312">Avalia os dados lidos de um par de aceleradores adormecido. Necessária para armazenar a primeira carga.</t>
+      <t id="2321">Análise de Supervias</t>
+      <t id="2322">Avalia os dados lidos de uma Supervia adormecida. Necessária para armazenar a primeira carga.</t>
+
+      <!-- Section: Map actions (3000) -->
+      <t id="3001">Posicionar local de construção: %s</t>
+      <t id="3002">Selecionar para conexão</t>
+      <t id="3003">Conectar a %s, cargas: %s</t>
+      <t id="3004">Ativar conexão com %s, cargas: %s</t>
+      <t id="3005">Desativar conexão</t>
+      <t id="3006">Desmontar</t>
+      <t id="3008">Desselecionar</t>
+      <t id="3009">Requer uma %s armazenada. Pesquise uma no seu Quartel General.</t>
+
+      <!-- Section: Notifications (4000) -->
+      <t id="4001">%s está em posição.</t>
+      <t id="4002">Carga armazenada: %s. Disponíveis: %s.</t>
+      <t id="4003">Conexão ativada: %s e %s.</t>
+      <t id="4004">Falha na ativação. A carga foi devolvida.</t>
+      <t id="4005">Conexão desativada: %s e %s.</t>
+      <t id="4006">Desmontagem concluída: %s.</t>
+      <t id="4007">Reembolso por produtos não usados: %s Cr.</t>
+      <t id="4009">Não foi possível posicionar %s.</t>
+      <t id="4011">Avanço na interface. A busca por conexões adormecidas pode começar.</t>
+      <t id="4012">Dados recuperados. A outra ponta fica em %s.</t>
+      <t id="4013">Todos os dados recuperados. Pesquisa disponível: %s.</t>
+      <t id="4014">A conexão adormecida despertou. Pesquisa disponível: %s.</t>
+      <t id="4015">Pesquisa disponível: %s.</t>
+      <t id="4016">Direção obtida. O eco vem de %s.</t>
+      <t id="4017">A área de busca foi reduzida para %s km.</t>
+      <t id="4018">Sem leitura. A varredura foi enviada fora da área de busca.</t>
+      <t id="4019">Contato: %s.</t>
+      <t id="4020">Conexão de %s ativada em %s.</t>
+      <t id="4021">Conexão de %s desativada em %s.</t>
+      <t id="4022">Sem espaço para %s aqui: são necessários %s km de espaço livre ao redor.</t>
+      <t id="4023">Plataformas de experimento montadas em %s e %s.</t>
+      <t id="4024">Dados recuperados. A outra ponta fica em espaço desconhecido. Siga para %s, o setor conhecido mais próximo, e encontre o caminho a partir de lá.</t>
+
+      <!-- Section: Missions (5000) -->
+      <t id="5001">Portais de Salto adormecidos</t>
+      <t id="5002">Comerciantes que passam por %s falam de um Portal de Salto que não responde a sinais nem leva a lugar algum. Os pilotos o evitam, os mapas o ignoram e ninguém sabe aonde levava. Boso Ta garante que é a fonte do seu eco mais forte e que ainda se lembra do seu par perdido.\n\nEnvie uma varredura de longo alcance de qualquer setor do aglomerado para achar a direção: a orientação marca só um, e o eco pode vir de outro. Restrinja a busca a cada varredura e leia os caches de dados no modo de varredura.</t>
+      <t id="5011">Aceleradores adormecidos</t>
+      <t id="5012">Comerciantes que passam por %s falam de um acelerador apagado que não leva a lugar algum. Não é obra dos Antigos: alguém o construiu durante a Desativação dos Portais de Salto e nunca voltou por ele. Boso Ta suspeita que seu gêmeo ainda esteja por aí, esperando um sinal.\n\nEnvie uma varredura de longo alcance de qualquer setor do aglomerado para achar a direção: a orientação marca só um, e o eco pode vir de outro. Restrinja a busca a cada varredura e leia os caches de dados no modo de varredura.</t>
+      <t id="5021">Supervia adormecida</t>
+      <t id="5022">Comerciantes que passam por %s falam de uma entrada de Supervia sem destino, uma via iniciada durante a Desativação dos Portais de Salto que ninguém se lembra de ter construído. Boso Ta não aceita uma via sem fim: a saída deve estar esperando em algum ponto do caminho.\n\nEnvie uma varredura de longo alcance de qualquer setor do aglomerado para achar a direção: a orientação marca só um, e o eco pode vir de outro. Restrinja a busca a cada varredura e leia os caches de dados no modo de varredura.</t>
+      <t id="5101">Estrutura adormecida</t>
+      <t id="5102">Lendo o cache de dados</t>
+      <t id="5103">Armazene uma carga e ative a conexão</t>
+      <t id="5104">Conhecimento dos Antigos</t>
+      <t id="5105">Envie uma varredura de longo alcance</t>
+      <t id="5106">Encontre o caminho para o espaço desconhecido a partir de</t>
+      <t id="5107">Tecnologia esquecida da Desativação dos Portais de Salto</t>
+
+      <!-- Section: Nividium gems and their production module (6000) -->
+      <t id="6001">Gemas de Nividium</t>
+      <t id="6002">Nividium refinado com calor e energia até virar gemas perfeitas, valorizadas para as estruturas de Portais de Salto, aceleradores e Supervias.</t>
+      <t id="6004">Oficina de Gemas de Nividium</t>
+      <t id="6011">Produção de Gemas de Nividium</t>
+      <t id="6012">Transforma Nividium e Células de Energia em Gemas de Nividium.</t>
+      <t id="6013">Gemas de Nividium</t>
+
+      <!-- Section: Experiment site (7000) -->
+      <t id="7001">Plataforma de Experimento</t>
+
+      <!-- Section: Inbox messages (8000) -->
+      <t id="8001">Estruturas adormecidas</t>
+      <t id="8002">[mp:Prezado|fp:Prezada] assistente.\n\nDesde que meu laboratório entrou em funcionamento, as varreduras de longo alcance continuam retornando algo que não consigo explicar: ecos fracos de estruturas que não respondem a nenhum sinal. Algumas trazem a assinatura de um Portal de Salto. Outras parecem aceleradores, talvez até Supervias, jazendo em silêncio onde nenhum mapa mostra conexão alguma.\n\nCada uma delas ainda guarda um fio de energia, como se esperasse a palavra certa. Ninguém a quem perguntei admite saber quem as silenciou, ou por que nunca despertaram. Um mistério delicioso!\n\nEu adoraria escutar mais de perto, mas meus instrumentos ainda não estão à altura. Continuemos nossa pesquisa no Quartel General: cada passo adiante os aprimora e, mais cedo ou mais tarde, um desses ecos vai se revelar.\n\n{30201,2}</t>
+      <t id="8005">Primeiro eco</t>
+      <t id="8006">[mp:Prezado|fp:Prezada] assistente.\n\nFinalmente, algo mais do que sussurros! Meus instrumentos aprimorados me permitem seguir os ecos em vez de apenas contá-los, e o mais forte não é o que eu esperava.\n\nEle vem de um Portal de Salto dos Antigos: intacto, energizado e surdo a todos os sinais que envio. Nenhum mapa o registra e nenhum outro portal afirma ser seu par. Em algum lugar lá fora existe uma porta que permaneceu fechada quando as outras se reabriram, e não faço ideia do que espera atrás dela. Não é maravilhoso?\n\nAinda não consigo localizá-lo. As histórias dos comerciantes são minha melhor pista, e elas só me chegam do espaço que seus pilotos mapearam. Continue explorando: assim que a região dele estiver no mapa, iniciaremos a busca.\n\n{30201,2}</t>
+      <t id="8011">{1972092452,2201}</t>
+      <t id="8012">[mp:Prezado|fp:Prezada] assistente.\n\nVimos um Portal de Salto adormecido ganhar vida, e eu registrei cada pulso dele.\n\nAs leituras mostram exatamente o que eu esperava: as construções dos Antigos não estão apenas energizadas, elas são endereçáveis. Existe uma interface, uma espécie de aperto de mão, e pela primeira vez podemos repeti-lo. Os aceleradores e Supervias construídos com tecnologia Terrestre durante a Desativação dos Portais de Salto respondem aos mesmos sinais. Seus construtores devem ter compreendido mais do que jamais registraram.\n\nA busca pelas outras conexões adormecidas pode começar. Os comerciantes já falam de um acelerador que não leva a lugar algum e de uma Supervia que ninguém se lembra de ter construído. As varreduras de longo alcance nos levarão até eles, e cada um que despertarmos nos ensinará a construir outros da sua espécie.\n\n{30201,2}</t>
+      <t id="8013">[mp:Prezado|fp:Prezada] assistente.\n\nApliquei minhas ventosas intelectuais às gravações do experimento que reabriu o Portal de Salto para Fim do Reino, pulso a pulso, e o resultado é delicioso.\n\nAs construções dos Antigos não estão apenas energizadas, elas são endereçáveis. Existe uma interface, uma espécie de aperto de mão, e o sinal que despertou aquele portal nos permite repeti-lo. Outros podem chamar isso de coincidência. Eu chamo de chave: com essas leituras no meu laboratório, construir um Portal de Salto próprio é uma questão de pesquisa, e não mais de sonhos.\n\nE há mais. Os aceleradores e Supervias construídos com tecnologia Terrestre durante a Desativação dos Portais de Salto respondem aos mesmos sinais, e alguns deles nunca foram despertados. Os comerciantes já falam de um acelerador que não leva a lugar algum e de uma Supervia que ninguém se lembra de ter construído. As varreduras de longo alcance nos levarão até eles, e cada um que despertarmos nos ensinará a construir outros da sua espécie.\n\n{30201,2}</t>
+
+      <!-- Section: Options (90200) -->
+      <t id="90200">Cenas</t>
+      <t id="90201">Reproduzir a cena de ativação</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Depuração</t>

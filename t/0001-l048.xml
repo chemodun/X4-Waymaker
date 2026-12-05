@@ -4,7 +4,145 @@
   <add sel="/language">
     <page id="1972092452" title="Waymaker" descr="" voice="no">
       <t id="1">Waymaker</t>
-      <t id="2">Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits.</t>
+      <t id="2">Odblokowuj, buduj i aktywuj bramy skokowe, akceleratory i superautostrady dzięki badaniom i misjom zamiast kredytów.</t>
+
+      <!-- Section: Frame modules (1000) -->
+      <t id="1001">Rama bramy skokowej</t>
+      <t id="1002">Rama bramy skokowej. Po ukończeniu budowy staje się nieaktywną bramą skokową. Łączy się tylko z bramą skokową tego samego modelu.</t>
+      <t id="1011">Rama akceleratora</t>
+      <t id="1012">Rama akceleratora. Po ukończeniu budowy staje się nieaktywnym akceleratorem. Łączy się tylko z akceleratorem tego samego modelu.</t>
+      <t id="1021">Rama wjazdu na superautostradę</t>
+      <t id="1022">Rama wjazdu na superautostradę. Po ukończeniu budowy staje się nieaktywnym wjazdem na superautostradę.</t>
+      <t id="1031">Rama zjazdu z superautostrady</t>
+      <t id="1032">Rama zjazdu z superautostrady. Po ukończeniu budowy staje się nieaktywnym zjazdem z superautostrady.</t>
+      <t id="1041">Rama ziemskiej bramy skokowej</t>
+      <t id="1042">Rama ziemskiej bramy skokowej. Po ukończeniu budowy staje się nieaktywną bramą skokową. Łączy się tylko z ziemską bramą skokową, dowolnej konstrukcji.</t>
+      <t id="1051">Rama ziemskiej bramy skokowej II</t>
+      <t id="1052">Rama ziemskiej bramy skokowej późniejszej konstrukcji. Po ukończeniu budowy staje się nieaktywną bramą skokową. Łączy się tylko z ziemską bramą skokową, dowolnej konstrukcji.</t>
+      <t id="1071">Rama ziemskiego akceleratora</t>
+      <t id="1072">Rama ziemskiego akceleratora. Po ukończeniu budowy staje się nieaktywnym akceleratorem. Łączy się tylko z ziemskim akceleratorem.</t>
+
+      <!-- Section: Research (2000) -->
+      <t id="2001">Ładunek bramy skokowej</t>
+      <t id="2002">Magazynuje energię, która aktywuje jedną parę bram skokowych. Jednocześnie można przechowywać pięć ładunków, a zużyty ładunek można zbadać ponownie.</t>
+      <t id="2003">{1972092452,2001} {20402,1}</t>
+      <t id="2004">{1972092452,2001} {20402,2}</t>
+      <t id="2005">{1972092452,2001} {20402,3}</t>
+      <t id="2006">{1972092452,2001} {20402,4}</t>
+      <t id="2007">{1972092452,2001} {20402,5}</t>
+      <t id="2008">Ładowanie bram skokowych</t>
+      <t id="2009">Wiedza o tym, jak para bram skokowych przyjmuje energię, która ją budzi, zdobyta dzięki analizie uśpionej pary. Odblokowuje ładunki bram skokowych.</t>
+      <t id="2011">Ładunek akceleratora</t>
+      <t id="2012">Magazynuje energię, która aktywuje jedną parę akceleratorów. Jednocześnie można przechowywać pięć ładunków, a zużyty ładunek można zbadać ponownie.</t>
+      <t id="2013">{1972092452,2011} {20402,1}</t>
+      <t id="2014">{1972092452,2011} {20402,2}</t>
+      <t id="2015">{1972092452,2011} {20402,3}</t>
+      <t id="2016">{1972092452,2011} {20402,4}</t>
+      <t id="2017">{1972092452,2011} {20402,5}</t>
+      <t id="2018">Ładowanie akceleratorów</t>
+      <t id="2019">Wiedza o tym, jak para akceleratorów przyjmuje energię, która ją budzi, zdobyta dzięki analizie uśpionej pary. Odblokowuje ładunki akceleratorów.</t>
+      <t id="2021">Ładunek superautostrady</t>
+      <t id="2022">Magazynuje energię, która aktywuje jedną superautostradę. Jednocześnie można przechowywać pięć ładunków, a zużyty ładunek można zbadać ponownie.</t>
+      <t id="2023">{1972092452,2021} {20402,1}</t>
+      <t id="2024">{1972092452,2021} {20402,2}</t>
+      <t id="2025">{1972092452,2021} {20402,3}</t>
+      <t id="2026">{1972092452,2021} {20402,4}</t>
+      <t id="2027">{1972092452,2021} {20402,5}</t>
+      <t id="2028">Ładowanie superautostrad</t>
+      <t id="2029">Wiedza o tym, jak superautostrada przyjmuje energię, która ją budzi, zdobyta dzięki analizie uśpionej superautostrady. Odblokowuje ładunki superautostrad.</t>
+      <t id="2101">Budowa bram skokowych</t>
+      <t id="2102">Pozwala budować ramy bram skokowych.</t>
+      <t id="2111">Budowa akceleratorów</t>
+      <t id="2112">Pozwala budować ramy akceleratorów.</t>
+      <t id="2121">Budowa superautostrad</t>
+      <t id="2122">Pozwala budować ramy wjazdów na superautostrady i zjazdów z nich.</t>
+      <t id="2131">Budowa ziemskich bram skokowych</t>
+      <t id="2132">Pozwala budować ramy ziemskich bram skokowych.</t>
+      <t id="2141">Budowa ziemskich bram skokowych II</t>
+      <t id="2142">Pozwala budować ramy ziemskich bram skokowych późniejszej konstrukcji.</t>
+      <t id="2161">Budowa ziemskich akceleratorów</t>
+      <t id="2162">Pozwala budować ramy ziemskich akceleratorów.</t>
+      <t id="2201">Interfejs bram</t>
+      <t id="2202">Jak uśpione bramy skokowe, konstrukcje Starożytnych, są adresowane i budzone. Akceleratory i superautostrady zbudowane w oparciu o ziemską technologię podczas wyłączenia bram skokowych odpowiadają na te same sygnały. Odblokowuje poszukiwanie uśpionych połączeń.</t>
+      <t id="2301">Analiza bram skokowych</t>
+      <t id="2302">Analizuje dane odczytane z uśpionej pary bram skokowych. Wymagane do zmagazynowania pierwszego ładunku.</t>
+      <t id="2311">Analiza akceleratorów</t>
+      <t id="2312">Analizuje dane odczytane z uśpionej pary akceleratorów. Wymagane do zmagazynowania pierwszego ładunku.</t>
+      <t id="2321">Analiza superautostrad</t>
+      <t id="2322">Analizuje dane odczytane z uśpionej superautostrady. Wymagane do zmagazynowania pierwszego ładunku.</t>
+
+      <!-- Section: Map actions (3000) -->
+      <t id="3001">Umieść miejsce budowy: %s</t>
+      <t id="3002">Wybierz do połączenia</t>
+      <t id="3003">Połącz z %s, ładunki: %s</t>
+      <t id="3004">Aktywuj połączenie z %s, ładunki: %s</t>
+      <t id="3005">Wyłącz połączenie</t>
+      <t id="3006">Zdemontuj</t>
+      <t id="3008">Odznacz</t>
+      <t id="3009">Wymaga zmagazynowanego ładunku: %s. Zbadaj go w kwaterze głównej.</t>
+
+      <!-- Section: Notifications (4000) -->
+      <t id="4001">Obiekt %s został ustawiony.</t>
+      <t id="4002">Zmagazynowano ładunek: %s. Dostępne: %s.</t>
+      <t id="4003">Aktywowano połączenie: %s i %s.</t>
+      <t id="4004">Aktywacja nie powiodła się. Ładunek został zwrócony.</t>
+      <t id="4005">Wyłączono połączenie: %s i %s.</t>
+      <t id="4006">Zdemontowano: %s.</t>
+      <t id="4007">Zwrot za niewykorzystane towary: %s Kr.</t>
+      <t id="4009">Nie udało się ustawić obiektu %s.</t>
+      <t id="4011">Przełom w interfejsie bram. Można rozpocząć poszukiwanie uśpionych połączeń.</t>
+      <t id="4012">Odzyskano dane. Drugi koniec znajduje się w sektorze %s.</t>
+      <t id="4013">Odzyskano wszystkie dane. Można rozpocząć badanie: %s.</t>
+      <t id="4014">Uśpione połączenie ożyło. Można rozpocząć badanie: %s.</t>
+      <t id="4015">Można rozpocząć badanie: %s.</t>
+      <t id="4016">Namiar ustalony. Echo dochodzi z sektora %s.</t>
+      <t id="4017">Obszar wyszukiwania zawężono do %s km.</t>
+      <t id="4018">Brak odczytu. Skan wysłano poza obszarem wyszukiwania.</t>
+      <t id="4019">Kontakt: %s.</t>
+      <t id="4020">%s: aktywowano połączenie w sektorze %s.</t>
+      <t id="4021">%s: wyłączono połączenie w sektorze %s.</t>
+      <t id="4022">Brak tu miejsca dla obiektu %s: potrzebuje %s km wolnej przestrzeni wokół.</t>
+      <t id="4023">Rozstawiono stanowiska eksperymentalne: %s i %s.</t>
+      <t id="4024">Odzyskano dane. Drugi koniec leży w nieznanej przestrzeni. Udaj się do sektora %s, najbliższego znanego, i stamtąd znajdź dalszą drogę.</t>
+
+      <!-- Section: Missions (5000) -->
+      <t id="5001">Uśpione bramy skokowe</t>
+      <t id="5002">Handlarze przelatujący przez %s mówią o bramie skokowej głuchej na każdy sygnał, prowadzącej donikąd. Piloci jej unikają, mapy ją pomijają, nikt nie wie, dokąd kiedyś wiodła. Boso Ta jest pewien, że to źródło jego najsilniejszego echa i że wciąż pamięta utraconą partnerkę.\n\nUstal namiar skanem dalekiego zasięgu z dowolnego sektora klastra: naprowadzanie wskazuje tylko jeden, a echo może dochodzić z innego. Zawężaj obszar skan po skanie, potem odczytaj skrytki danych w trybie skanowania.</t>
+      <t id="5011">Uśpione akceleratory</t>
+      <t id="5012">Handlarze przelatujący przez %s mówią o akceleratorze, który wisi ciemny i prowadzi donikąd. To nie dzieło Starożytnych: ktoś zbudował go podczas wyłączenia bram skokowych i nigdy po niego nie wrócił. Boso Ta podejrzewa, że jego bliźniak wciąż gdzieś czeka na sygnał.\n\nUstal namiar skanem dalekiego zasięgu z dowolnego sektora klastra: naprowadzanie wskazuje tylko jeden, a echo może dochodzić z innego. Zawężaj obszar skan po skanie, potem odczytaj skrytki danych w trybie skanowania.</t>
+      <t id="5021">Uśpiona superautostrada</t>
+      <t id="5022">Handlarze przelatujący przez %s mówią o wjeździe na superautostradę, który prowadzi donikąd: drodze rozpoczętej podczas wyłączenia bram skokowych, której budowy nikt nie pamięta. Boso Ta nie uznaje drogi bez końca: jej zjazd musi czekać gdzieś dalej na trasie.\n\nUstal namiar skanem dalekiego zasięgu z dowolnego sektora klastra: naprowadzanie wskazuje tylko jeden, a echo może dochodzić z innego. Zawężaj obszar skan po skanie, potem odczytaj skrytki danych w trybie skanowania.</t>
+      <t id="5101">Uśpiona struktura</t>
+      <t id="5102">Odczyt skrytki danych</t>
+      <t id="5103">Zmagazynuj ładunek i aktywuj połączenie</t>
+      <t id="5104">Wiedza Starożytnych</t>
+      <t id="5105">Wyślij skan dalekiego zasięgu</t>
+      <t id="5106">Znajdź drogę w nieznaną przestrzeń z sektora</t>
+      <t id="5107">Zapomniana technologia z czasów wyłączenia bram skokowych</t>
+
+      <!-- Section: Nividium gems and their production module (6000) -->
+      <t id="6001">Kamienie szlachetne z Nividium</t>
+      <t id="6002">Nividium uszlachetnione pod wpływem ciepła i energii do postaci nieskazitelnych kamieni szlachetnych, cenionych w konstrukcjach bram skokowych, akceleratorów i superautostrad.</t>
+      <t id="6004">Fabryka kamieni szlachetnych z Nividium</t>
+      <t id="6011">Produkcja kamieni szlachetnych z Nividium</t>
+      <t id="6012">Przetwarza Nividium i ogniwa energetyczne w kamienie szlachetne z Nividium.</t>
+      <t id="6013">Kamienie szlachetne z Nividium</t>
+
+      <!-- Section: Experiment site (7000) -->
+      <t id="7001">Stanowisko eksperymentalne</t>
+
+      <!-- Section: Inbox messages (8000) -->
+      <t id="8001">Uśpione struktury</t>
+      <t id="8002">[mp:Drogi asystencie|fp:Droga asystentko].\n\nOd kiedy moje laboratorium zaczęło działać, skany dalekiego zasięgu wciąż zwracają coś, czego nie potrafię wyjaśnić: słabe echa struktur, które nie odpowiadają na żaden sygnał. Niektóre noszą sygnaturę bramy skokowej. Inne wyglądają jak akceleratory, a może nawet superautostrady, spoczywające w milczeniu tam, gdzie żadna mapa nie wskazuje połączenia.\n\nKażda z nich wciąż zachowuje strużkę energii, jakby czekała na właściwe słowo. Nikt, kogo pytałem, nie przyznaje się, że wie, kto je uciszył ani dlaczego nigdy się nie przebudziły. Cóż za wyborna zagadka!\n\nBardzo chciałbym wsłuchać się w nie uważniej, ale moje instrumenty jeszcze temu nie podołają. Kontynuujmy nasze badania w kwaterze głównej: każdy krok naprzód je wyostrza, a prędzej czy później jedno z tych ech się zdradzi.\n\n{30201,2}</t>
+      <t id="8005">Pierwsze echo</t>
+      <t id="8006">[mp:Drogi asystencie|fp:Droga asystentko].\n\nNareszcie coś więcej niż szepty! Dzięki ulepszonym instrumentom mogę podążać za echami, zamiast jedynie je liczyć, a najsilniejsze z nich okazało się zupełnie inne, niż się spodziewałem.\n\nPochodzi z bramy skokowej Starożytnych: nienaruszonej, zasilanej i głuchej na każdy sygnał, który wysyłam. Żadna mapa jej nie wymienia i żadna brama nie uważa się za jej partnerkę. Gdzieś tam są drzwi, które pozostały zamknięte, gdy pozostałe ponownie się otworzyły, i nie mam pojęcia, co za nimi czeka. Czyż to nie cudowne?\n\nNie potrafię jej jeszcze zlokalizować. Opowieści handlarzy to mój najlepszy trop, a docierają do mnie tylko z przestrzeni, którą twoi piloci nanieśli na mapy. Eksploruj dalej: gdy tylko jej region pojawi się na mapie, rozpoczniemy poszukiwania.\n\n{30201,2}</t>
+      <t id="8011">{1972092452,2201}</t>
+      <t id="8012">[mp:Drogi asystencie|fp:Droga asystentko].\n\nByliśmy świadkami, jak uśpiona brama skokowa budzi się do życia, a ja zarejestrowałem każdy jej impuls.\n\nOdczyty pokazują to, na co liczyłem: konstrukcje Starożytnych nie są jedynie zasilane, one są adresowane. Istnieje interfejs, rodzaj uścisku dłoni, i po raz pierwszy potrafimy go powtórzyć. Akceleratory i superautostrady zbudowane w oparciu o ziemską technologię podczas wyłączenia bram skokowych odpowiadają na te same sygnały. Ich budowniczowie musieli rozumieć więcej, niż kiedykolwiek zapisali.\n\nMożemy rozpocząć poszukiwanie pozostałych uśpionych połączeń. Handlarze już mówią o akceleratorze, który prowadzi donikąd, i o superautostradzie, której budowy nikt nie pamięta. Skany dalekiego zasięgu doprowadzą nas do nich, a każde połączenie, które obudzimy, nauczy nas, jak budować podobne.\n\n{30201,2}</t>
+      <t id="8013">[mp:Drogi asystencie|fp:Droga asystentko].\n\nImpuls po impulsie przyłożyłem swoje intelektualne przyssawki do zapisów eksperymentu, który ponownie otworzył bramę skokową do Kingdom End, a wynik jest wyborny.\n\nKonstrukcje Starożytnych nie są jedynie zasilane, one są adresowane. Istnieje interfejs, rodzaj uścisku dłoni, a sygnał, który obudził tamtą bramę, pozwala nam go powtórzyć. Inni mogą nazwać to zbiegiem okoliczności. Ja nazywam to kluczem: z tymi odczytami w moim laboratorium budowa własnej bramy skokowej to kwestia badań, a już nie marzeń.\n\nTo nie wszystko. Akceleratory i superautostrady zbudowane w oparciu o ziemską technologię podczas wyłączenia bram skokowych odpowiadają na te same sygnały, a niektórych z nich nigdy nie obudzono. Handlarze już mówią o akceleratorze, który prowadzi donikąd, i o superautostradzie, której budowy nikt nie pamięta. Skany dalekiego zasięgu doprowadzą nas do nich, a każde połączenie, które obudzimy, nauczy nas, jak budować podobne.\n\n{30201,2}</t>
+
+      <!-- Section: Options (90200) -->
+      <t id="90200">Przerywniki filmowe</t>
+      <t id="90201">Odtwórz przerywnik aktywacji</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Debugowanie</t>

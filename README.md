@@ -66,19 +66,31 @@ Nothing starts before research is available at the headquarters and **Teleportat
 
 Nothing appears the moment its condition is met. Boso Ta's messages and each new mission follow a few minutes later, at a random time: the first message 3 to 7 minutes after research becomes available, the jump gate mission and the breakthrough 2 to 6 minutes after their trigger, a mission whose region was unknown 1 to 3 minutes after you chart it. With the Boron DLC, Jump Gate Construction becomes available 1 to 3 minutes after the breakthrough message. The steps inside a running mission react at once.
 
+![Boso Ta's Gateway Interface message in the inbox](docs/images/inbox_mail.png)
+
 Each mission places its dormant pair at random when it starts. Two jump gates, or two accelerators, lie in different clusters at least three jumps apart. A superhighway entrance and exit lie in two sectors of one cluster, on the sides facing away from each other. Every end sits in a sector you can reach, owned by no one or by a faction that is not your enemy. If you have not discovered the sector of the first end yet, the mission shows once you do.
 
 The mission starts with a rumour: traders tell of a dormant end somewhere in a cluster. The guidance marks one known sector of that cluster, but the end may lie in another. Send a long range scan anywhere in that cluster, and the echo names the sector. Each further scan inside the marked search area narrows it, to 200, then 120, then 60 km; a scan outside the area gets no reading. A scan inside the last area makes contact. Flying within about 35 km of the end finds it too.
 
+![The Dormant Superhighway mission at its first step: a long range scan in Ianamus Zura](docs/images/mission.png)
+
 Fly to the end, switch to scan mode within 5 km of it and stay there until its data caches are read. The data holds the coordinates of the other end: fly there and read it the same way. When the other end lies in a sector you have not discovered, the guidance leads to the nearest sector you know; find the way on from there, and the guidance moves on with each closer sector you discover.
 
 Then the analysis of the type shows in the research of your headquarters: **Jump Gate Analysis**, **Accelerator Analysis** or **Superhighway Analysis**. When it is done, experiment rigs go up at both dormant ends, and **Jump Gate Charging**, **Accelerator Charging** or **Superhighway Charging** shows as researched, with the charges of the type under it. Store one charge, right-click either dormant end on the map and choose **Activate connection to Name (Sector), charges: n**. The scene plays, the pair connects and the construction research of the type shows.
+
+![Activate connection in the Waymaker group of a dormant end's menu](docs/images/activate_action.png)
+
+![The jump gate research at the headquarters: Gateway Interface, Jump Gate Analysis, Jump Gate Charging with its five charges, and Jump Gate Construction](docs/images/research_tree.png)
+
+![Jump Gate Construction and the wares it takes](docs/images/research_details.png)
 
 The end of the jump gate mission, or the Boron gate opening, is followed by the **Gateway Interface** breakthrough: it opens the way to the **Dormant Accelerators** and **Dormant Superhighway** missions. They do not start at once or together: each follows 10 to 30 minutes later, in no fixed order and at least five minutes apart. The accelerator mission also waits until you know at least one accelerator, the superhighway mission until you know at least one superhighway.
 
 ### Building an end
 
 With a construction research done, right-click empty space in a sector on the map and choose **Place construction site** with the frame, such as **Place construction site: Jump Gate Frame**. The site is a station of yours with the one frame module: as for any station you build, it needs a builder and its wares. In its station editor you can turn the frame module to set the facing of the end.
+
+![A Jump Gate Frame site in the station editor](docs/images/station_editor.png)
 
 A frame takes advanced electronics, claytronics, energy cells, field coils and hull parts in amounts far beyond any station module, plus Nividium Gems. A Terran frame takes computronic substrate and silicon carbide in place of the first four, at the same value. The station editor shows the exact amounts. Plan the gems early: only your own **Nividium Gem Production** makes them.
 
@@ -90,6 +102,10 @@ A connection spends one stored charge of its type. The charges are researched at
 
 Right-click one of your inactive ends and choose **Select for connection**. Then right-click another inactive end of the same type and choose **Connect to Name (Sector), charges: n**: the scene plays and the pair connects. A jump gate connects only with a jump gate of the same model, and an accelerator with an accelerator of the same model; the Terran jump gate and the Terran jump gate II connect with each other. A superhighway needs an entrance and an exit. Without a stored charge the entry is inactive, and its tooltip names the charge to research. **Deselect** drops the selection.
 
+![Select for connection, Connect and Dismantle on an inactive jump gate](docs/images/connect_action.png)
+
+![The activation scene at a Terran jump gate](docs/images/activation_scene.png)
+
 On a connected end, **Switch off connection** disconnects both ends; each can then be connected again, to the other or to another end. On an inactive end, **Dismantle** removes it.
 
 All these entries, and **Activate connection** on a dormant end, show in the interact menu of an end in flight as well. Placing a construction site needs the map.
@@ -98,8 +114,10 @@ All these entries, and **Activate connection** on a dormant end, show in the int
 
 An options page is available via the `Extension Options` menu:
 
-- **Play the activation scene** - the cutscene of a new connection - on by default.
 - **Debug Level** - the detail of the extension's log.
+- **Play the activation scene** - the cutscene of a new connection - on by default.
+
+![The options page](docs/images/options.png)
 
 ## Credits
 

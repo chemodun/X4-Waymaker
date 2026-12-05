@@ -4,7 +4,145 @@
   <add sel="/language">
     <page id="1972092452" title="Waymaker" descr="" voice="no">
       <t id="1">Waymaker</t>
-      <t id="2">Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits.</t>
+      <t id="2">Desbloquea, construye y activa Puertas de Salto, aceleradores y Super Puentes Hiperespaciales mediante investigación y misiones en lugar de créditos.</t>
+
+      <!-- Section: Frame modules (1000) -->
+      <t id="1001">Armazón de Puerta de Salto</t>
+      <t id="1002">El armazón de una Puerta de Salto. Una vez construido, se convierte en una Puerta de Salto sin activar. Solo se conecta con una Puerta de Salto del mismo modelo.</t>
+      <t id="1011">Armazón de Acelerador</t>
+      <t id="1012">El armazón de un acelerador. Una vez construido, se convierte en un acelerador sin activar. Solo se conecta con un acelerador del mismo modelo.</t>
+      <t id="1021">Armazón de Entrada de Super Puente Hiperespacial</t>
+      <t id="1022">El armazón de una entrada de Super Puente Hiperespacial. Una vez construido, se convierte en una entrada de Super Puente Hiperespacial sin activar.</t>
+      <t id="1031">Armazón de Salida de Super Puente Hiperespacial</t>
+      <t id="1032">El armazón de una salida de Super Puente Hiperespacial. Una vez construido, se convierte en una salida de Super Puente Hiperespacial sin activar.</t>
+      <t id="1041">Armazón de Puerta de Salto Terran</t>
+      <t id="1042">El armazón de una Puerta de Salto Terran. Una vez construido, se convierte en una Puerta de Salto sin activar. Solo se conecta con una Puerta de Salto Terran, de cualquiera de los dos diseños.</t>
+      <t id="1051">Armazón de Puerta de Salto Terran II</t>
+      <t id="1052">El armazón de una Puerta de Salto Terran del diseño posterior. Una vez construido, se convierte en una Puerta de Salto sin activar. Solo se conecta con una Puerta de Salto Terran, de cualquiera de los dos diseños.</t>
+      <t id="1071">Armazón de Acelerador Terran</t>
+      <t id="1072">El armazón de un acelerador Terran. Una vez construido, se convierte en un acelerador sin activar. Solo se conecta con un acelerador Terran.</t>
+
+      <!-- Section: Research (2000) -->
+      <t id="2001">Carga de Puerta de Salto</t>
+      <t id="2002">Almacena la energía que activa un par de Puertas de Salto. Se pueden tener cinco cargas a la vez; una carga gastada se puede volver a investigar.</t>
+      <t id="2003">{1972092452,2001} {20402,1}</t>
+      <t id="2004">{1972092452,2001} {20402,2}</t>
+      <t id="2005">{1972092452,2001} {20402,3}</t>
+      <t id="2006">{1972092452,2001} {20402,4}</t>
+      <t id="2007">{1972092452,2001} {20402,5}</t>
+      <t id="2008">Energización de Puertas de Salto</t>
+      <t id="2009">Cómo un par de Puertas de Salto recibe la energía que lo despierta, aprendido del análisis de un par inactivo. Desbloquea las cargas de Puerta de Salto.</t>
+      <t id="2011">Carga de Acelerador</t>
+      <t id="2012">Almacena la energía que activa un par de aceleradores. Se pueden tener cinco cargas a la vez; una carga gastada se puede volver a investigar.</t>
+      <t id="2013">{1972092452,2011} {20402,1}</t>
+      <t id="2014">{1972092452,2011} {20402,2}</t>
+      <t id="2015">{1972092452,2011} {20402,3}</t>
+      <t id="2016">{1972092452,2011} {20402,4}</t>
+      <t id="2017">{1972092452,2011} {20402,5}</t>
+      <t id="2018">Energización de Aceleradores</t>
+      <t id="2019">Cómo un par de aceleradores recibe la energía que lo despierta, aprendido del análisis de un par inactivo. Desbloquea las cargas de acelerador.</t>
+      <t id="2021">Carga de Super Puente Hiperespacial</t>
+      <t id="2022">Almacena la energía que activa un Super Puente Hiperespacial. Se pueden tener cinco cargas a la vez; una carga gastada se puede volver a investigar.</t>
+      <t id="2023">{1972092452,2021} {20402,1}</t>
+      <t id="2024">{1972092452,2021} {20402,2}</t>
+      <t id="2025">{1972092452,2021} {20402,3}</t>
+      <t id="2026">{1972092452,2021} {20402,4}</t>
+      <t id="2027">{1972092452,2021} {20402,5}</t>
+      <t id="2028">Energización de Super Puentes Hiperespaciales</t>
+      <t id="2029">Cómo un Super Puente Hiperespacial recibe la energía que lo despierta, aprendido del análisis de uno inactivo. Desbloquea las cargas de Super Puente Hiperespacial.</t>
+      <t id="2101">Construcción de Puertas de Salto</t>
+      <t id="2102">Permite la construcción de armazones de Puerta de Salto.</t>
+      <t id="2111">Construcción de Aceleradores</t>
+      <t id="2112">Permite la construcción de armazones de acelerador.</t>
+      <t id="2121">Construcción de Super Puentes Hiperespaciales</t>
+      <t id="2122">Permite la construcción de armazones de entrada y salida de Super Puente Hiperespacial.</t>
+      <t id="2131">Construcción de Puertas de Salto Terran</t>
+      <t id="2132">Permite la construcción de armazones de Puerta de Salto Terran.</t>
+      <t id="2141">Construcción de Puertas de Salto Terran II</t>
+      <t id="2142">Permite la construcción de armazones de Puerta de Salto Terran del diseño posterior.</t>
+      <t id="2161">Construcción de Aceleradores Terran</t>
+      <t id="2162">Permite la construcción de armazones de acelerador Terran.</t>
+      <t id="2201">Interfaz de Portales</t>
+      <t id="2202">Cómo se interpelan y despiertan las Puertas de Salto inactivas, construcciones de los Antiguos. Los aceleradores y Super Puentes Hiperespaciales construidos con tecnología Terran durante la Caída de las Puertas de Salto responden a las mismas señales. Desbloquea la búsqueda de conexiones inactivas.</t>
+      <t id="2301">Análisis de Puertas de Salto</t>
+      <t id="2302">Evalúa los datos leídos de un par de Puertas de Salto inactivo. Necesario para almacenar la primera carga.</t>
+      <t id="2311">Análisis de Aceleradores</t>
+      <t id="2312">Evalúa los datos leídos de un par de aceleradores inactivo. Necesario para almacenar la primera carga.</t>
+      <t id="2321">Análisis de Super Puentes Hiperespaciales</t>
+      <t id="2322">Evalúa los datos leídos de un Super Puente Hiperespacial inactivo. Necesario para almacenar la primera carga.</t>
+
+      <!-- Section: Map actions (3000) -->
+      <t id="3001">Colocar zona de construcción: %s</t>
+      <t id="3002">Seleccionar para conexión</t>
+      <t id="3003">Conectar con %s, cargas: %s</t>
+      <t id="3004">Activar conexión con %s, cargas: %s</t>
+      <t id="3005">Desactivar conexión</t>
+      <t id="3006">Desmantelar</t>
+      <t id="3008">Anular selección</t>
+      <t id="3009">Requiere una %s almacenada. Investiga una en tu Cuartel General.</t>
+
+      <!-- Section: Notifications (4000) -->
+      <t id="4001">%s está en posición.</t>
+      <t id="4002">Carga almacenada: %s. Disponibles: %s.</t>
+      <t id="4003">Conexión activada: %s y %s.</t>
+      <t id="4004">Activación fallida. Se ha devuelto la carga.</t>
+      <t id="4005">Conexión desactivada: %s y %s.</t>
+      <t id="4006">Se ha desmantelado %s.</t>
+      <t id="4007">Reembolso por mercancías no usadas: %s Cr.</t>
+      <t id="4009">No se pudo colocar %s.</t>
+      <t id="4011">Avance en la interfaz. Puede comenzar la búsqueda de conexiones inactivas.</t>
+      <t id="4012">Datos recuperados. El otro extremo está en %s.</t>
+      <t id="4013">Todos los datos recuperados. Investigación disponible: %s.</t>
+      <t id="4014">La conexión inactiva ha despertado. Investigación disponible: %s.</t>
+      <t id="4015">Investigación disponible: %s.</t>
+      <t id="4016">Rumbo fijado. El eco procede de %s.</t>
+      <t id="4017">El área de búsqueda se reduce a %s km.</t>
+      <t id="4018">Sin lectura. El escaneo se envió fuera del área de búsqueda.</t>
+      <t id="4019">Contacto: %s.</t>
+      <t id="4020">Conexión de %s activada en %s.</t>
+      <t id="4021">Conexión de %s desactivada en %s.</t>
+      <t id="4022">No hay sitio para %s aquí: necesita %s km de espacio libre a su alrededor.</t>
+      <t id="4023">Plataformas de experimentos instaladas en %s y %s.</t>
+      <t id="4024">Datos recuperados. El otro extremo está en un espacio desconocido. Dirígete a %s, el sector conocido más cercano, y busca el camino desde allí.</t>
+
+      <!-- Section: Missions (5000) -->
+      <t id="5001">Puertas de Salto inactivas</t>
+      <t id="5002">Los comerciantes que cruzan %s hablan de una Puerta de Salto que no responde a señales ni lleva a ningún lado. Los pilotos la evitan, los mapas la ignoran y nadie sabe adónde llevaba. Boso Ta asegura que de ella viene su eco más fuerte y que aún recuerda a su pareja perdida.\n\nEnvía un escaneo de largo alcance desde cualquier sector del cúmulo para fijar rumbo: la guía marca solo uno y el eco puede venir de otro. Acota la búsqueda escaneo a escaneo y lee los almacenes de datos en modo de escaneo.</t>
+      <t id="5011">Aceleradores inactivos</t>
+      <t id="5012">Los comerciantes que cruzan %s hablan de un acelerador apagado que no lleva a ningún lado. No es obra de los Antiguos: alguien lo construyó durante la Caída de las Puertas de Salto y nunca volvió por él. Boso Ta sospecha que su gemelo sigue ahí fuera, esperando una señal.\n\nEnvía un escaneo de largo alcance desde cualquier sector del cúmulo para fijar rumbo: la guía marca solo uno y el eco puede venir de otro. Acota la búsqueda escaneo a escaneo y lee los almacenes de datos en modo de escaneo.</t>
+      <t id="5021">Super Puente Hiperespacial inactivo</t>
+      <t id="5022">Los comerciantes que cruzan %s hablan de una entrada de Super Puente Hiperespacial sin destino, una vía iniciada durante la Caída de las Puertas de Salto que nadie recuerda haber construido. Boso Ta no acepta una vía sin fin: su salida debe de esperar más adelante.\n\nEnvía un escaneo de largo alcance desde cualquier sector del cúmulo para fijar rumbo: la guía marca solo uno y el eco puede venir de otro. Acota la búsqueda escaneo a escaneo y lee los almacenes de datos en modo de escaneo.</t>
+      <t id="5101">Estructura inactiva</t>
+      <t id="5102">Leyendo el almacén de datos</t>
+      <t id="5103">Almacena una carga y activa la conexión</t>
+      <t id="5104">Conocimiento de los Antiguos</t>
+      <t id="5105">Envía un escaneo de largo alcance</t>
+      <t id="5106">Busca el camino hacia el espacio desconocido desde</t>
+      <t id="5107">Tecnología olvidada de la Caída de las Puertas de Salto</t>
+
+      <!-- Section: Nividium gems and their production module (6000) -->
+      <t id="6001">Gemas de Nividium</t>
+      <t id="6002">Nividium refinado con calor y energía hasta convertirse en gemas perfectas, apreciadas para las estructuras de Puertas de Salto, aceleradores y Super Puentes Hiperespaciales.</t>
+      <t id="6004">Taller de Gemas de Nividium</t>
+      <t id="6011">Producción de Gemas de Nividium</t>
+      <t id="6012">Convierte Nividium y Células de Energía en Gemas de Nividium.</t>
+      <t id="6013">Gemas de Nividium</t>
+
+      <!-- Section: Experiment site (7000) -->
+      <t id="7001">Plataforma de Experimentos</t>
+
+      <!-- Section: Inbox messages (8000) -->
+      <t id="8001">Estructuras inactivas</t>
+      <t id="8002">[mp:Querido|fp:Querida] asistente.\n\nDesde que mi laboratorio entró en funcionamiento, los escaneos de largo alcance no dejan de devolverme algo que no sé explicar: débiles ecos de estructuras que no responden a ninguna señal. Algunas llevan la firma de una Puerta de Salto. Otras parecen aceleradores, quizá incluso Super Puentes Hiperespaciales, que yacen en silencio donde ningún mapa muestra conexión alguna.\n\nTodas conservan aún un hilo de energía, como si esperaran la palabra adecuada. Nadie a quien he preguntado admite saber quién las silenció, ni por qué nunca despertaron. ¡Un misterio delicioso!\n\nMe encantaría escuchar con más atención, pero mis instrumentos aún no están a la altura. Continuemos nuestra investigación en el Cuartel General: cada paso adelante los afina, y tarde o temprano uno de estos ecos se delatará.\n\n{30201,2}</t>
+      <t id="8005">Primer eco</t>
+      <t id="8006">[mp:Querido|fp:Querida] asistente.\n\n¡Por fin, algo más que susurros! Mis instrumentos mejorados me permiten seguir los ecos en lugar de limitarme a contarlos, y el más fuerte no es lo que esperaba.\n\nProcede de una Puerta de Salto de los Antiguos: intacta, con energía y sorda a cada señal que le envío. Ningún mapa la registra y ninguna otra puerta afirma ser su pareja. En algún lugar ahí fuera hay una puerta que siguió cerrada cuando las demás se reabrieron, y no tengo la menor idea de lo que aguarda tras ella. ¿No es maravilloso?\n\nTodavía no puedo situarla. Los relatos de los comerciantes son mi mejor pista, y solo me llegan del espacio que tus pilotos han cartografiado. Sigue explorando: en cuanto su región aparezca en el mapa, iniciaremos la búsqueda.\n\n{30201,2}</t>
+      <t id="8011">{1972092452,2201}</t>
+      <t id="8012">[mp:Querido|fp:Querida] asistente.\n\nHemos visto cómo una Puerta de Salto inactiva cobraba vida, y he registrado cada uno de sus pulsos.\n\nLas lecturas muestran lo que yo tanto anhelaba: las construcciones de los Antiguos no solo tienen energía, sino que se las puede interpelar. Existe una interfaz, una especie de apretón de manos, y por primera vez podemos repetirlo. Los aceleradores y Super Puentes Hiperespaciales construidos con tecnología Terran durante la Caída de las Puertas de Salto responden a las mismas señales. Sus constructores debieron de entender más de lo que jamás dejaron por escrito.\n\nPuede comenzar la búsqueda de las demás conexiones inactivas. Los comerciantes ya hablan de un acelerador que no lleva a ningún lado y de un Super Puente Hiperespacial que nadie recuerda haber construido. Los escaneos de largo alcance nos llevarán hasta ellos, y cada uno que despertemos nos enseñará a construir otros de su clase.\n\n{30201,2}</t>
+      <t id="8013">[mp:Querido|fp:Querida] asistente.\n\nHe aplicado todo el intelecto de mis tentáculos a las grabaciones del experimento que reabrió la Puerta de Salto hacia Final del Reino, pulso a pulso, y el resultado es delicioso.\n\nLas construcciones de los Antiguos no solo tienen energía, sino que se las puede interpelar. Existe una interfaz, una especie de apretón de manos, y la señal que despertó aquella puerta nos permite repetirlo. Otros quizá lo llamen casualidad. Yo lo llamo una llave: con estas lecturas en mi laboratorio, construir una Puerta de Salto propia es cuestión de investigación y ya no de sueños.\n\nY hay más. Los aceleradores y Super Puentes Hiperespaciales construidos con tecnología Terran durante la Caída de las Puertas de Salto responden a las mismas señales, y algunos nunca llegaron a despertar. Los comerciantes ya hablan de un acelerador que no lleva a ningún lado y de un Super Puente Hiperespacial que nadie recuerda haber construido. Los escaneos de largo alcance nos llevarán hasta ellos, y cada uno que despertemos nos enseñará a construir otros de su clase.\n\n{30201,2}</t>
+
+      <!-- Section: Options (90200) -->
+      <t id="90200">Escenas</t>
+      <t id="90201">Reproducir la escena de activación</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Depuración</t>

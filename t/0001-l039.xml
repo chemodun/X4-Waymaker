@@ -4,7 +4,145 @@
   <add sel="/language">
     <page id="1972092452" title="Waymaker" descr="" voice="no">
       <t id="1">Waymaker</t>
-      <t id="2">Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits.</t>
+      <t id="2">Sblocca, costruisci e attiva Portali, acceleratori e Super Ipervie tramite ricerca e missioni invece che con i crediti.</t>
+
+      <!-- Section: Frame modules (1000) -->
+      <t id="1001">Telaio del Portale</t>
+      <t id="1002">Il telaio di un Portale. Una volta costruito, diventa un Portale inattivo. Si connette solo con un Portale dello stesso modello.</t>
+      <t id="1011">Telaio dell'Acceleratore</t>
+      <t id="1012">Il telaio di un acceleratore. Una volta costruito, diventa un acceleratore inattivo. Si connette solo con un acceleratore dello stesso modello.</t>
+      <t id="1021">Telaio d'Ingresso per Super Ipervia</t>
+      <t id="1022">Il telaio di un ingresso di Super Ipervia. Una volta costruito, diventa un ingresso di Super Ipervia inattivo.</t>
+      <t id="1031">Telaio d'Uscita per Super Ipervia</t>
+      <t id="1032">Il telaio di un'uscita di Super Ipervia. Una volta costruito, diventa un'uscita di Super Ipervia inattiva.</t>
+      <t id="1041">Telaio del Portale Terrestre</t>
+      <t id="1042">Il telaio di un Portale Terrestre. Una volta costruito, diventa un Portale inattivo. Si connette solo con un Portale Terrestre, di qualsiasi progetto.</t>
+      <t id="1051">Telaio del Portale Terrestre II</t>
+      <t id="1052">Il telaio di un Portale Terrestre del progetto più recente. Una volta costruito, diventa un Portale inattivo. Si connette solo con un Portale Terrestre, di qualsiasi progetto.</t>
+      <t id="1071">Telaio dell'Acceleratore Terrestre</t>
+      <t id="1072">Il telaio di un acceleratore Terrestre. Una volta costruito, diventa un acceleratore inattivo. Si connette solo con un acceleratore Terrestre.</t>
+
+      <!-- Section: Research (2000) -->
+      <t id="2001">Carica del Portale</t>
+      <t id="2002">Immagazzina l'energia che attiva una coppia di Portali. Si possono conservare cinque cariche alla volta, una carica consumata può essere ricercata di nuovo.</t>
+      <t id="2003">{1972092452,2001} {20402,1}</t>
+      <t id="2004">{1972092452,2001} {20402,2}</t>
+      <t id="2005">{1972092452,2001} {20402,3}</t>
+      <t id="2006">{1972092452,2001} {20402,4}</t>
+      <t id="2007">{1972092452,2001} {20402,5}</t>
+      <t id="2008">Ricarica dei Portali</t>
+      <t id="2009">Come una coppia di Portali assorbe l'energia che la risveglia, appreso dall'analisi di una coppia dormiente. Sblocca le cariche dei Portali.</t>
+      <t id="2011">Carica dell'Acceleratore</t>
+      <t id="2012">Immagazzina l'energia che attiva una coppia di acceleratori. Si possono conservare cinque cariche alla volta, una carica consumata può essere ricercata di nuovo.</t>
+      <t id="2013">{1972092452,2011} {20402,1}</t>
+      <t id="2014">{1972092452,2011} {20402,2}</t>
+      <t id="2015">{1972092452,2011} {20402,3}</t>
+      <t id="2016">{1972092452,2011} {20402,4}</t>
+      <t id="2017">{1972092452,2011} {20402,5}</t>
+      <t id="2018">Ricarica degli Acceleratori</t>
+      <t id="2019">Come una coppia di acceleratori assorbe l'energia che la risveglia, appreso dall'analisi di una coppia dormiente. Sblocca le cariche degli acceleratori.</t>
+      <t id="2021">Carica della Super Ipervia</t>
+      <t id="2022">Immagazzina l'energia che attiva una Super Ipervia. Si possono conservare cinque cariche alla volta, una carica consumata può essere ricercata di nuovo.</t>
+      <t id="2023">{1972092452,2021} {20402,1}</t>
+      <t id="2024">{1972092452,2021} {20402,2}</t>
+      <t id="2025">{1972092452,2021} {20402,3}</t>
+      <t id="2026">{1972092452,2021} {20402,4}</t>
+      <t id="2027">{1972092452,2021} {20402,5}</t>
+      <t id="2028">Ricarica delle Super Ipervie</t>
+      <t id="2029">Come una Super Ipervia assorbe l'energia che la risveglia, appreso dall'analisi di una Super Ipervia dormiente. Sblocca le cariche delle Super Ipervie.</t>
+      <t id="2101">Costruzione di Portali</t>
+      <t id="2102">Permette la costruzione di telai per Portali.</t>
+      <t id="2111">Costruzione di Acceleratori</t>
+      <t id="2112">Permette la costruzione di telai per acceleratori.</t>
+      <t id="2121">Costruzione di Super Ipervie</t>
+      <t id="2122">Permette la costruzione di telai d'ingresso e d'uscita per Super Ipervie.</t>
+      <t id="2131">Costruzione di Portali Terrestri</t>
+      <t id="2132">Permette la costruzione di telai per Portali Terrestri.</t>
+      <t id="2141">Costruzione di Portali Terrestri II</t>
+      <t id="2142">Permette la costruzione di telai per Portali Terrestri del progetto più recente.</t>
+      <t id="2161">Costruzione di Acceleratori Terrestri</t>
+      <t id="2162">Permette la costruzione di telai per acceleratori Terrestri.</t>
+      <t id="2201">Interfaccia dei Portali</t>
+      <t id="2202">Come i Portali dormienti, costruzioni degli Antichi, vengono interpellati e risvegliati. Gli acceleratori e le Super Ipervie costruiti con tecnologia Terrestre durante lo spegnimento dei Portali rispondono agli stessi segnali. Sblocca la ricerca delle connessioni dormienti.</t>
+      <t id="2301">Analisi dei Portali</t>
+      <t id="2302">Valuta i dati letti da una coppia di Portali dormienti. Necessaria per immagazzinare la prima carica.</t>
+      <t id="2311">Analisi degli Acceleratori</t>
+      <t id="2312">Valuta i dati letti da una coppia di acceleratori dormienti. Necessaria per immagazzinare la prima carica.</t>
+      <t id="2321">Analisi delle Super Ipervie</t>
+      <t id="2322">Valuta i dati letti da una Super Ipervia dormiente. Necessaria per immagazzinare la prima carica.</t>
+
+      <!-- Section: Map actions (3000) -->
+      <t id="3001">Posiziona un sito di costruzione: %s</t>
+      <t id="3002">Seleziona per la connessione</t>
+      <t id="3003">Connetti a %s, cariche: %s</t>
+      <t id="3004">Attiva la connessione con %s, cariche: %s</t>
+      <t id="3005">Disattiva la connessione</t>
+      <t id="3006">Smantella</t>
+      <t id="3008">Deseleziona</t>
+      <t id="3009">Richiede una %s immagazzinata. Ricercane una presso il tuo Quartier Generale.</t>
+
+      <!-- Section: Notifications (4000) -->
+      <t id="4001">%s è in posizione.</t>
+      <t id="4002">Carica immagazzinata: %s. Disponibili: %s.</t>
+      <t id="4003">Connessione attivata: %s e %s.</t>
+      <t id="4004">Attivazione fallita. La carica è stata restituita.</t>
+      <t id="4005">Connessione disattivata: %s e %s.</t>
+      <t id="4006">%s: smantellamento completato.</t>
+      <t id="4007">Merci inutilizzate rimborsate: %s Cr.</t>
+      <t id="4009">Impossibile posizionare %s.</t>
+      <t id="4011">Svolta sull'interfaccia. La ricerca delle connessioni dormienti può iniziare.</t>
+      <t id="4012">Dati recuperati. L'altra estremità si trova in %s.</t>
+      <t id="4013">Tutti i dati recuperati. Ricerca disponibile: %s.</t>
+      <t id="4014">La connessione dormiente si è risvegliata. Ricerca disponibile: %s.</t>
+      <t id="4015">Ricerca disponibile: %s.</t>
+      <t id="4016">Rilevamento effettuato. L'eco proviene da %s.</t>
+      <t id="4017">L'area di ricerca si restringe a %s km.</t>
+      <t id="4018">Nessuna lettura. La scansione è stata inviata fuori dall'area di ricerca.</t>
+      <t id="4019">Contatto: %s.</t>
+      <t id="4020">%s: connessione attivata in %s.</t>
+      <t id="4021">%s: connessione disattivata in %s.</t>
+      <t id="4022">Non c'è spazio qui per %s: servono %s km di spazio libero intorno.</t>
+      <t id="4023">Piattaforme sperimentali installate: %s e %s.</t>
+      <t id="4024">Dati recuperati. L'altra estremità si trova nello spazio sconosciuto. Dirigiti verso %s, il settore conosciuto più vicino, e trova la strada da lì.</t>
+
+      <!-- Section: Missions (5000) -->
+      <t id="5001">Portali Dormienti</t>
+      <t id="5002">I mercanti di passaggio in %s parlano di un Portale muto che non porta da nessuna parte. I piloti lo evitano, le mappe lo ignorano, nessuno sa dove conducesse. Boso Ta è certo che sia la fonte della sua eco più forte e che ricordi ancora il suo gemello perduto.\n\nInvia una scansione a lungo raggio da un settore di quel sistema per un rilevamento: la guida ne segna uno solo, l'eco può venire da un altro. Restringi l'area scansione dopo scansione, poi leggi le cache dati in modalità scansione.</t>
+      <t id="5011">Acceleratori Dormienti</t>
+      <t id="5012">I mercanti di passaggio in %s parlano di un acceleratore spento che non porta da nessuna parte. Non è opera degli Antichi: qualcuno lo costruì durante lo spegnimento dei Portali e lo abbandonò. Boso Ta sospetta che il suo gemello attenda ancora un segnale, là fuori.\n\nInvia una scansione a lungo raggio da un settore di quel sistema per un rilevamento: la guida ne segna uno solo, l'eco può venire da un altro. Restringi l'area scansione dopo scansione, poi leggi le cache dati in modalità scansione.</t>
+      <t id="5021">Super Ipervia Dormiente</t>
+      <t id="5022">I mercanti di passaggio in %s parlano di un ingresso di Super Ipervia che non porta da nessuna parte, una strada iniziata durante lo spegnimento dei Portali e dimenticata da tutti. Boso Ta non accetta una strada senza meta: la sua uscita deve attendere più avanti.\n\nInvia una scansione a lungo raggio da un settore di quel sistema per un rilevamento: la guida ne segna uno solo, l'eco può venire da un altro. Restringi l'area scansione dopo scansione, poi leggi le cache dati in modalità scansione.</t>
+      <t id="5101">Struttura dormiente</t>
+      <t id="5102">Lettura della cache dati</t>
+      <t id="5103">Immagazzina una carica e attiva la connessione</t>
+      <t id="5104">Conoscenza degli Antichi</t>
+      <t id="5105">Invia una scansione a lungo raggio</t>
+      <t id="5106">Trova la via verso lo spazio sconosciuto da</t>
+      <t id="5107">Tecnologia dimenticata dello spegnimento dei Portali</t>
+
+      <!-- Section: Nividium gems and their production module (6000) -->
+      <t id="6001">Gemme di Nividio</t>
+      <t id="6002">Nividio raffinato con calore ed energia in gemme perfette, apprezzate per le strutture di Portali, acceleratori e Super Ipervie.</t>
+      <t id="6004">Fabbrica di Gemme di Nividio</t>
+      <t id="6011">Produzione di Gemme di Nividio</t>
+      <t id="6012">Trasforma Nividio e Celle di Energia in Gemme di Nividio.</t>
+      <t id="6013">Gemme di Nividio</t>
+
+      <!-- Section: Experiment site (7000) -->
+      <t id="7001">Piattaforma Sperimentale</t>
+
+      <!-- Section: Inbox messages (8000) -->
+      <t id="8001">Strutture dormienti</t>
+      <t id="8002">[mp:Caro|fp:Cara] assistente.\n\nDa quando il mio laboratorio è entrato in funzione, le scansioni a lungo raggio continuano a restituirmi qualcosa che non riesco a spiegare: deboli echi provenienti da strutture che non rispondono ad alcun segnale. Alcune recano la firma di un Portale. Altre sembrano acceleratori, forse persino Super Ipervie, che giacciono silenziose dove nessuna mappa mostra una connessione.\n\nCiascuna di esse conserva ancora un filo di energia, come se attendesse la parola giusta. Nessuno di coloro che ho interpellato ammette di sapere chi le abbia zittite, né perché non si siano mai risvegliate. Un mistero delizioso!\n\nMi piacerebbe moltissimo ascoltare più da vicino, ma i miei strumenti non sono ancora all'altezza. Proseguiamo le nostre ricerche al Quartier Generale: ogni passo avanti li affina, e prima o poi uno di questi echi finirà per tradirsi.\n\n{30201,2}</t>
+      <t id="8005">Prima eco</t>
+      <t id="8006">[mp:Caro|fp:Cara] assistente.\n\nFinalmente, qualcosa di più di semplici sussurri! I miei strumenti migliorati mi permettono di seguire gli echi invece di limitarmi a contarli, e il più forte non è affatto ciò che mi aspettavo.\n\nProviene da un Portale degli Antichi: intatto, alimentato e sordo a ogni segnale che gli invio. Nessuna mappa lo riporta e nessun portale, da nessuna parte, afferma di essere il suo gemello. Da qualche parte là fuori c'è una porta rimasta chiusa quando le altre si sono riaperte, e non ho la minima idea di cosa attenda al di là. Non è meraviglioso?\n\nNon riesco ancora a localizzarlo. I racconti dei mercanti sono la mia pista migliore, e mi giungono solo dallo spazio che i tuoi piloti hanno cartografato. Continua a esplorare: non appena la sua regione comparirà sulla mappa, avvieremo la ricerca.\n\n{30201,2}</t>
+      <t id="8011">{1972092452,2201}</t>
+      <t id="8012">[mp:Caro|fp:Cara] assistente.\n\nAbbiamo visto un Portale dormiente tornare in vita, e ne ho registrato ogni impulso.\n\nLe letture mostrano ciò che speravo: le costruzioni degli Antichi non sono semplicemente alimentate, vengono interpellate. Esiste un'interfaccia, una sorta di stretta di mano, e per la prima volta possiamo ripeterla. Gli acceleratori e le Super Ipervie costruiti con tecnologia Terrestre durante lo spegnimento dei Portali rispondono agli stessi segnali. I loro costruttori devono aver compreso più di quanto abbiano mai messo per iscritto.\n\nLa ricerca delle altre connessioni dormienti può cominciare. I mercanti parlano già di un acceleratore che non porta da nessuna parte e di una Super Ipervia che nessuno ricorda di aver costruito. Le scansioni a lungo raggio ci condurranno a loro, e ognuno di quelli che risveglieremo ci insegnerà a costruirne di simili.\n\n{30201,2}</t>
+      <t id="8013">[mp:Caro|fp:Cara] assistente.\n\nHo applicato le mie ventose intellettuali alle registrazioni dell'esperimento che ha riaperto il Portale per Cuore del Regno, impulso dopo impulso, e il risultato è delizioso.\n\nLe costruzioni degli Antichi non sono semplicemente alimentate, vengono interpellate. Esiste un'interfaccia, una sorta di stretta di mano, e il segnale che ha risvegliato quel Portale ci permette di ripeterla. Altri potranno chiamarla una coincidenza. Io la chiamo una chiave: con queste letture nel mio laboratorio, costruire un Portale tutto nostro è una questione di ricerca e non più di sogni.\n\nE c'è di più. Gli acceleratori e le Super Ipervie costruiti con tecnologia Terrestre durante lo spegnimento dei Portali rispondono agli stessi segnali, e alcuni di essi non sono mai stati risvegliati. I mercanti parlano già di un acceleratore che non porta da nessuna parte e di una Super Ipervia che nessuno ricorda di aver costruito. Le scansioni a lungo raggio ci condurranno a loro, e ognuno di quelli che risveglieremo ci insegnerà a costruirne di simili.\n\n{30201,2}</t>
+
+      <!-- Section: Options (90200) -->
+      <t id="90200">Scene</t>
+      <t id="90201">Riproduci la scena di attivazione</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Debug</t>

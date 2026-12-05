@@ -417,18 +417,20 @@
               <include_actions ref="Find_End" />
               <do_if value="$end != null and $end.$quest?">
                 <do_if value="@$st.$story.$branches.{'$' + $end.$quest}.$state == 'experiment'">
-                  <set_value name="$chargeType" exact="$end.$quest" />
-                  <include_actions ref="Count_Charges" />
                   <set_value name="$findId" exact="$end.$pairId" />
                   <include_actions ref="Find_End_By_Id" />
-                  <set_value name="$labelEnd" exact="@$endById.$object" />
-                  <set_value name="$labelOther" exact="$end.$object" />
-                  <include_actions ref="End_Label" />
-                  <set_value name="$actionText" exact="{1972092452, 3004}.[if $endById != null then $label else '', $chargeCount]" />
-                  <include_actions ref="Charge_Mouseover" />
-                  <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
-                    $id = 'wm_activate', $section = $section, $icon = 'poi_gate_active', $text = $actionText, $mouseover = $mouseover,
-                    $active = $chargeCount gt 0, $callback = On_End_Action]" />
+                  <do_if value="$endById != null">
+                    <set_value name="$chargeType" exact="$end.$quest" />
+                    <include_actions ref="Count_Charges" />
+                    <set_value name="$labelEnd" exact="$endById.$object" />
+                    <set_value name="$labelOther" exact="$end.$object" />
+                    <include_actions ref="End_Label" />
+                    <set_value name="$actionText" exact="{1972092452, 3004}.[$label, $chargeCount]" />
+                    <include_actions ref="Charge_Mouseover" />
+                    <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
+                      $id = 'wm_activate', $section = $section, $icon = 'poi_gate_active', $text = $actionText, $mouseover = $mouseover,
+                      $active = $chargeCount gt 0, $callback = On_End_Action]" />
+                  </do_if>
                 </do_if>
               </do_if>
               <do_elseif value="$end != null">
@@ -714,6 +716,9 @@
             <include_actions ref="Ensure_State" />
             <set_value name="$res" exact="event.param" />
             <set_value name="$ok" exact="@$res.$result == 'success'" />
+            <include_actions ref="md.Waymaker.ReadDebugChances" />
+            <debug_text text="'Waymaker: %s %s: %s %s'.[@$res.$wmAction, @$res.$result, @$res.$info, @$res.$detail]" chance="if $ok then $traceChance else $debugChance" />
+            <include_actions ref="md.Waymaker.ClearDebugChances" />
             <set_value name="$st.$gmaBusy" exact="false" />
             <set_value name="$findId" exact="@$res.$wmEndId" />
             <include_actions ref="Find_End_By_Id" />
@@ -730,7 +735,7 @@
                 <set_value name="$note" exact="{1972092452, 4001}.['%s (%s)'.[$newObject.knownname, $newObject.sector.knownname]]" />
               </do_if>
               <do_else>
-                <set_value name="$note" exact="{1972092452, 4009}.[@$res.$wmName, @$res.$info]" />
+                <set_value name="$note" exact="{1972092452, 4009}.[@$res.$wmName]" />
               </do_else>
               <include_actions ref="Notify" />
             </do_if>
@@ -757,6 +762,9 @@
             <include_actions ref="Ensure_State" />
             <set_value name="$res" exact="event.param" />
             <set_value name="$ok" exact="@$res.$result == 'success'" />
+            <include_actions ref="md.Waymaker.ReadDebugChances" />
+            <debug_text text="'Waymaker: %s %s: %s %s'.[@$res.$wmAction, @$res.$result, @$res.$info, @$res.$detail]" chance="if $ok then $traceChance else $debugChance" />
+            <include_actions ref="md.Waymaker.ClearDebugChances" />
             <set_value name="$findId" exact="@$res.$wmEndId" />
             <include_actions ref="Find_End_By_Id" />
             <set_value name="$end" exact="$endById" />
@@ -787,7 +795,7 @@
                 <set_value name="$note" exact="{1972092452, 4001}.['%s (%s)'.[$newObject.knownname, $newObject.sector.knownname]]" />
               </do_if>
               <do_else>
-                <set_value name="$note" exact="{1972092452, 4009}.[@$res.$wmName, @$res.$info]" />
+                <set_value name="$note" exact="{1972092452, 4009}.[@$res.$wmName]" />
               </do_else>
               <include_actions ref="Notify" />
             </do_if>
@@ -997,7 +1005,7 @@
                 <set_value name="$end.$pairId" exact="0" />
                 <set_value name="$pair.$pairId" exact="0" />
               </do_if>
-              <set_value name="$note" exact="{1972092452, 4004}.[@$res.$info]" />
+              <set_value name="$note" exact="{1972092452, 4004}" />
             </do_else>
             <signal_cue_instantly cue="md.Waymaker_Build.Scene_Result" param="table[$ok = $ok, $gate = @$end.$object, $pair = @$pair.$object]" />
             <include_actions ref="Notify" />

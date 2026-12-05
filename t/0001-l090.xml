@@ -4,7 +4,145 @@
   <add sel="/language">
     <page id="1972092452" title="Waymaker" descr="" voice="no">
       <t id="1">Waymaker</t>
-      <t id="2">Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits.</t>
+      <t id="2">Sıçrama geçitlerinin, hızlandırıcıların ve süperotoyolların kilidini kredi yerine araştırma ve görevlerle aç, onları inşa et ve etkinleştir.</t>
+
+      <!-- Section: Frame modules (1000) -->
+      <t id="1001">Sıçrama Geçidi İskeleti</t>
+      <t id="1002">Bir sıçrama geçidinin iskeleti. İnşa edildiğinde kullanımdışı bir sıçrama geçidine dönüşür. Yalnızca aynı modeldeki bir sıçrama geçidiyle bağlanır.</t>
+      <t id="1011">Hızlandırıcı İskeleti</t>
+      <t id="1012">Bir hızlandırıcının iskeleti. İnşa edildiğinde kullanımdışı bir hızlandırıcıya dönüşür. Yalnızca aynı modeldeki bir hızlandırıcıyla bağlanır.</t>
+      <t id="1021">Süperotoyol Girişi İskeleti</t>
+      <t id="1022">Bir süperotoyol girişinin iskeleti. İnşa edildiğinde kullanımdışı bir süperotoyol girişine dönüşür.</t>
+      <t id="1031">Süperotoyol Çıkışı İskeleti</t>
+      <t id="1032">Bir süperotoyol çıkışının iskeleti. İnşa edildiğinde kullanımdışı bir süperotoyol çıkışına dönüşür.</t>
+      <t id="1041">Terra Sıçrama Geçidi İskeleti</t>
+      <t id="1042">Bir Terra sıçrama geçidinin iskeleti. İnşa edildiğinde kullanımdışı bir sıçrama geçidine dönüşür. Yalnızca iki tasarımdan herhangi birindeki bir Terra sıçrama geçidiyle bağlanır.</t>
+      <t id="1051">Terra Sıçrama Geçidi İskeleti II</t>
+      <t id="1052">Daha sonraki tasarıma ait bir Terra sıçrama geçidinin iskeleti. İnşa edildiğinde kullanımdışı bir sıçrama geçidine dönüşür. Yalnızca iki tasarımdan herhangi birindeki bir Terra sıçrama geçidiyle bağlanır.</t>
+      <t id="1071">Terra Hızlandırıcı İskeleti</t>
+      <t id="1072">Bir Terra hızlandırıcısının iskeleti. İnşa edildiğinde kullanımdışı bir hızlandırıcıya dönüşür. Yalnızca bir Terra hızlandırıcısıyla bağlanır.</t>
+
+      <!-- Section: Research (2000) -->
+      <t id="2001">Sıçrama Geçidi Şarjı</t>
+      <t id="2002">Bir çift sıçrama geçidini etkinleştiren enerjiyi depolar. Aynı anda beş şarj tutulabilir, harcanan bir şarj yeniden araştırılabilir.</t>
+      <t id="2003">{1972092452,2001} {20402,1}</t>
+      <t id="2004">{1972092452,2001} {20402,2}</t>
+      <t id="2005">{1972092452,2001} {20402,3}</t>
+      <t id="2006">{1972092452,2001} {20402,4}</t>
+      <t id="2007">{1972092452,2001} {20402,5}</t>
+      <t id="2008">Sıçrama Geçitlerinin Şarj Edilmesi</t>
+      <t id="2009">Bir çift sıçrama geçidinin kendisini uyandıran enerjiyi nasıl aldığı, uykudaki bir çiftin analizinden öğrenildi. Sıçrama geçidi şarjlarının kilidini açar.</t>
+      <t id="2011">Hızlandırıcı Şarjı</t>
+      <t id="2012">Bir çift hızlandırıcıyı etkinleştiren enerjiyi depolar. Aynı anda beş şarj tutulabilir, harcanan bir şarj yeniden araştırılabilir.</t>
+      <t id="2013">{1972092452,2011} {20402,1}</t>
+      <t id="2014">{1972092452,2011} {20402,2}</t>
+      <t id="2015">{1972092452,2011} {20402,3}</t>
+      <t id="2016">{1972092452,2011} {20402,4}</t>
+      <t id="2017">{1972092452,2011} {20402,5}</t>
+      <t id="2018">Hızlandırıcıların Şarj Edilmesi</t>
+      <t id="2019">Bir çift hızlandırıcının kendisini uyandıran enerjiyi nasıl aldığı, uykudaki bir çiftin analizinden öğrenildi. Hızlandırıcı şarjlarının kilidini açar.</t>
+      <t id="2021">Süperotoyol Şarjı</t>
+      <t id="2022">Bir süperotoyolu etkinleştiren enerjiyi depolar. Aynı anda beş şarj tutulabilir, harcanan bir şarj yeniden araştırılabilir.</t>
+      <t id="2023">{1972092452,2021} {20402,1}</t>
+      <t id="2024">{1972092452,2021} {20402,2}</t>
+      <t id="2025">{1972092452,2021} {20402,3}</t>
+      <t id="2026">{1972092452,2021} {20402,4}</t>
+      <t id="2027">{1972092452,2021} {20402,5}</t>
+      <t id="2028">Süperotoyolların Şarj Edilmesi</t>
+      <t id="2029">Bir süperotoyolun kendisini uyandıran enerjiyi nasıl aldığı, uykudaki bir süperotoyolun analizinden öğrenildi. Süperotoyol şarjlarının kilidini açar.</t>
+      <t id="2101">Sıçrama Geçidi İnşası</t>
+      <t id="2102">Sıçrama geçidi iskeletlerinin inşasına olanak tanır.</t>
+      <t id="2111">Hızlandırıcı İnşası</t>
+      <t id="2112">Hızlandırıcı iskeletlerinin inşasına olanak tanır.</t>
+      <t id="2121">Süperotoyol İnşası</t>
+      <t id="2122">Süperotoyol girişi ve çıkışı iskeletlerinin inşasına olanak tanır.</t>
+      <t id="2131">Terra Sıçrama Geçidi İnşası</t>
+      <t id="2132">Terra sıçrama geçidi iskeletlerinin inşasına olanak tanır.</t>
+      <t id="2141">Terra Sıçrama Geçidi II İnşası</t>
+      <t id="2142">Daha sonraki tasarıma ait Terra sıçrama geçidi iskeletlerinin inşasına olanak tanır.</t>
+      <t id="2161">Terra Hızlandırıcı İnşası</t>
+      <t id="2162">Terra hızlandırıcı iskeletlerinin inşasına olanak tanır.</t>
+      <t id="2201">Geçit Arayüzü</t>
+      <t id="2202">Kadimler'in yapıtları olan uykudaki sıçrama geçitlerinin nasıl adreslendiği ve uyandırıldığı. Sıçrama Geçitlerinin Kapatılması sırasında Terra teknolojisiyle inşa edilen hızlandırıcılar ve süperotoyollar da aynı sinyallere yanıt verir. Uykudaki bağlantıların aranmasının kilidini açar.</t>
+      <t id="2301">Sıçrama Geçidi Analizi</t>
+      <t id="2302">Uykudaki bir çift sıçrama geçidinden okunan verileri değerlendirir. İlk şarjı depolamak için gereklidir.</t>
+      <t id="2311">Hızlandırıcı Analizi</t>
+      <t id="2312">Uykudaki bir çift hızlandırıcıdan okunan verileri değerlendirir. İlk şarjı depolamak için gereklidir.</t>
+      <t id="2321">Süperotoyol Analizi</t>
+      <t id="2322">Uykudaki bir süperotoyoldan okunan verileri değerlendirir. İlk şarjı depolamak için gereklidir.</t>
+
+      <!-- Section: Map actions (3000) -->
+      <t id="3001">İnşaat alanı yerleştir: %s</t>
+      <t id="3002">Bağlantı için seç</t>
+      <t id="3003">%s ile bağla, şarjlar: %s</t>
+      <t id="3004">%s ile bağlantıyı etkinleştir, şarjlar: %s</t>
+      <t id="3005">Bağlantıyı devre dışı bırak</t>
+      <t id="3006">Sök</t>
+      <t id="3008">Seçimi kaldır</t>
+      <t id="3009">Depolanmış bir şarj gerekiyor: %s. Genel Merkezinde bir tane araştır.</t>
+
+      <!-- Section: Notifications (4000) -->
+      <t id="4001">%s yerleştirildi.</t>
+      <t id="4002">Şarj depolandı: %s. Mevcut: %s.</t>
+      <t id="4003">Bağlantı etkinleştirildi: %s ve %s.</t>
+      <t id="4004">Etkinleştirme başarısız. Şarj iade edildi.</t>
+      <t id="4005">Bağlantı devre dışı bırakıldı: %s ve %s.</t>
+      <t id="4006">%s söküldü.</t>
+      <t id="4007">Kullanılmayan malların bedeli iade edildi: %s Cr.</t>
+      <t id="4009">%s yerleştirilemedi.</t>
+      <t id="4011">Arayüzde atılım. Uykudaki bağlantıların aranmasına başlanabilir.</t>
+      <t id="4012">Veriler kurtarıldı. Diğer uç şurada: %s.</t>
+      <t id="4013">Tüm veriler kurtarıldı. %s araştırmaya hazır.</t>
+      <t id="4014">Uykudaki bağlantı canlandı. %s araştırmaya hazır.</t>
+      <t id="4015">%s araştırmaya hazır.</t>
+      <t id="4016">Yön belirlendi. Yankı şuradan geliyor: %s.</t>
+      <t id="4017">Arama alanı %s km'ye daraltıldı.</t>
+      <t id="4018">Okuma yok. Tarama, arama alanının dışına gönderildi.</t>
+      <t id="4019">Temas: %s.</t>
+      <t id="4020">%s bağlantısı etkinleştirildi: %s.</t>
+      <t id="4021">%s bağlantısı devre dışı bırakıldı: %s.</t>
+      <t id="4022">Burada %s için yer yok: çevresinde %s km boş alan gerekiyor.</t>
+      <t id="4023">Deney düzenekleri kuruldu: %s ve %s.</t>
+      <t id="4024">Veriler kurtarıldı. Diğer uç bilinmeyen uzayda. En yakın bilinen sektöre git: %s. Yolu oradan bul.</t>
+
+      <!-- Section: Missions (5000) -->
+      <t id="5001">Uykudaki Sıçrama Geçitleri</t>
+      <t id="5002">%s üzerinden geçen tüccarlar, hiçbir sinyale yanıt vermeyen, hiçbir yere çıkmayan bir sıçrama geçidinden bahsediyor. Pilotlar ondan kaçıyor, haritalar onu yok sayıyor, nereye açıldığını kimse bilmiyor. Boso Ta, en güçlü yankının ondan geldiğinden ve kayıp eşini hâlâ hatırladığından emin.\n\nKümenin herhangi bir sektöründen uzun menzil taraması göndererek yön bul: rehber yalnızca birini gösterir, yankı başkasından gelebilir. Aramayı her taramayla daralt, sonra veri depolarını tarama modunda oku.</t>
+      <t id="5011">Uykudaki Hızlandırıcılar</t>
+      <t id="5012">%s üzerinden geçen tüccarlar, karanlıkta asılı duran ve hiçbir yere çıkmayan bir hızlandırıcıdan bahsediyor. Kadimler'in eseri değil: biri onu Sıçrama Geçitlerinin Kapatılması sırasında inşa etmiş ve bir daha dönmemiş. Boso Ta, ikizinin hâlâ orada bir sinyal beklediğinden şüpheleniyor.\n\nKümenin herhangi bir sektöründen uzun menzil taraması göndererek yön bul: rehber yalnızca birini gösterir, yankı başkasından gelebilir. Aramayı her taramayla daralt, sonra veri depolarını tarama modunda oku.</t>
+      <t id="5021">Uykudaki Süperotoyol</t>
+      <t id="5022">%s üzerinden geçen tüccarlar, hiçbir yere çıkmayan bir süperotoyol girişinden bahsediyor: Sıçrama Geçitlerinin Kapatılması sırasında biri başlatmış, kimse inşa ettiğini hatırlamıyor. Boso Ta sonu olmayan bir yolu kabul etmiyor: çıkışı yolun ilerisinde bir yerde bekliyor olmalı.\n\nKümenin herhangi bir sektöründen uzun menzil taraması göndererek yön bul: rehber yalnızca birini gösterir, yankı başkasından gelebilir. Aramayı her taramayla daralt, sonra veri depolarını tarama modunda oku.</t>
+      <t id="5101">Uykudaki yapı</t>
+      <t id="5102">Veri deposu okunuyor</t>
+      <t id="5103">Bir şarj depola ve bağlantıyı etkinleştir</t>
+      <t id="5104">Kadimler'in bilgisi</t>
+      <t id="5105">Uzun menzil taraması gönder</t>
+      <t id="5106">Bilinmeyen uzaya giden yolu bul, şuradan başla</t>
+      <t id="5107">Sıçrama Geçitlerinin Kapatılması döneminin unutulmuş teknolojisi</t>
+
+      <!-- Section: Nividium gems and their production module (6000) -->
+      <t id="6001">Nividium Mücevherleri</t>
+      <t id="6002">Isı ve enerjiyle işlenerek kusursuz mücevherlere dönüştürülmüş nividium. Sıçrama geçitlerinin, hızlandırıcıların ve süperotoyolların yapılarında çok değerlidir.</t>
+      <t id="6004">Nividium Mücevheri Atölyesi</t>
+      <t id="6011">Nividium Mücevheri Üretimi</t>
+      <t id="6012">Nividium ve enerji pillerini nividium mücevherlerine dönüştürür.</t>
+      <t id="6013">Nividium Mücevherleri</t>
+
+      <!-- Section: Experiment site (7000) -->
+      <t id="7001">Deney Düzeneği</t>
+
+      <!-- Section: Inbox messages (8000) -->
+      <t id="8001">Uykudaki Yapılar</t>
+      <t id="8002">Sevgili asistanım,\n\nLaboratuvarım devreye girdiğinden beri uzun menzil taramaları bana durmadan açıklayamadığım bir şey getiriyor: hiçbir sinyale yanıt vermeyen yapılardan gelen zayıf yankılar. Bazıları bir sıçrama geçidinin izini taşıyor. Diğerleri hızlandırıcılara, hatta belki süperotoyollara benziyor ve hiçbir haritanın bağlantı göstermediği yerlerde sessizce yatıyor.\n\nHer biri hâlâ incecik bir enerji akışını koruyor, sanki doğru sözcüğü bekliyormuş gibi. Sorduğum hiç kimse onları kimin susturduğunu ya da neden bir daha uyanmadıklarını bildiğini kabul etmiyor. Ne nefis bir gizem!\n\nOnları daha yakından dinlemeyi çok isterdim, fakat aletlerim henüz buna yetecek düzeyde değil. Araştırmalarımıza Genel Merkezde devam edelim: atılan her adım onları biraz daha keskinleştiriyor ve er ya da geç bu yankılardan biri kendini ele verecek.\n\n{30201,2}</t>
+      <t id="8005">İlk Yankı</t>
+      <t id="8006">Sevgili asistanım,\n\nSonunda fısıltılardan fazlası! Geliştirilmiş aletlerim artık yankıları yalnızca saymamı değil, izlememi de sağlıyor ve en güçlüsü hiç de beklediğim gibi çıkmadı.\n\nKadimler'in bir sıçrama geçidinden geliyor: sapasağlam, enerjili ve gönderdiğim her sinyale sağır. Hiçbir harita onu göstermiyor ve hiçbir geçit onun eşi olduğunu iddia etmiyor. Dışarıda bir yerde, diğerleri yeniden açıldığında kapalı kalmış bir kapı var ve ardında neyin beklediğine dair en ufak bir fikrim yok. Muhteşem değil mi?\n\nHenüz yerini belirleyemiyorum. Tüccarların anlattıkları en iyi ipucum ve bunlar bana yalnızca pilotlarının haritasını çıkardığı bölgelerden ulaşıyor. Keşfetmeye devam et: bölgesi haritada belirdiği anda aramaya başlayacağız.\n\n{30201,2}</t>
+      <t id="8011">{1972092452,2201}</t>
+      <t id="8012">Sevgili asistanım,\n\nUykudaki bir sıçrama geçidinin canlanışına birlikte tanık olduk ve ben onun her bir atımını kaydettim.\n\nÖlçümler tam da umduğum şeyi gösteriyor: Kadimler'in yapıtları yalnızca enerjili değil, aynı zamanda adreslenebilir. Bir arayüz, bir tür el sıkışma var ve ilk kez onu tekrarlayabiliyoruz. Sıçrama Geçitlerinin Kapatılması sırasında Terra teknolojisiyle inşa edilen hızlandırıcılar ve süperotoyollar da aynı sinyallere yanıt veriyor. Yapımcıları, yazıya döktüklerinden çok daha fazlasını anlamış olmalı.\n\nDiğer uykudaki bağlantıların aranmasına başlanabilir. Tüccarlar şimdiden hiçbir yere çıkmayan bir hızlandırıcıdan ve kimsenin inşa ettiğini hatırlamadığı bir süperotoyoldan söz ediyor. Uzun menzil taramaları bizi onlara götürecek ve uyandırdığımız her biri bize kendi türünü nasıl inşa edeceğimizi öğretecek.\n\n{30201,2}</t>
+      <t id="8013">Sevgili asistanım,\n\nKrallığın Ucu'na giden sıçrama geçidini yeniden açan deneyin kayıtlarına atım atım entelektüel dokunaçlarımı odakladım ve sonuç tek kelimeyle nefis.\n\nKadimler'in yapıtları yalnızca enerjili değil, aynı zamanda adreslenebilir. Bir arayüz, bir tür el sıkışma var ve o geçidi uyandıran sinyal bunu tekrarlamamızı sağlıyor. Başkaları buna tesadüf diyebilir. Ben ise anahtar diyorum: bu ölçümler laboratuvarımdayken kendi sıçrama geçidimizi inşa etmek artık bir hayal değil, bir araştırma meselesi.\n\nDahası var. Sıçrama Geçitlerinin Kapatılması sırasında Terra teknolojisiyle inşa edilen hızlandırıcılar ve süperotoyollar da aynı sinyallere yanıt veriyor ve bazıları hiç uyandırılmadı. Tüccarlar şimdiden hiçbir yere çıkmayan bir hızlandırıcıdan ve kimsenin inşa ettiğini hatırlamadığı bir süperotoyoldan söz ediyor. Uzun menzil taramaları bizi onlara götürecek ve uyandırdığımız her biri bize kendi türünü nasıl inşa edeceğimizi öğretecek.\n\n{30201,2}</t>
+
+      <!-- Section: Options (90200) -->
+      <t id="90200">Sahneler</t>
+      <t id="90201">Etkinleştirme sahnesini oynat</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Hata Ayıklama</t>

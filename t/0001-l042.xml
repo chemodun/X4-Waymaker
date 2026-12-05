@@ -4,7 +4,145 @@
   <add sel="/language">
     <page id="1972092452" title="Waymaker" descr="" voice="no">
       <t id="1">Waymaker</t>
-      <t id="2">Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits.</t>
+      <t id="2">Odemykejte, stavějte a aktivujte skokové brány, urychlovače a superdálnice pomocí výzkumu a misí místo kreditů.</t>
+
+      <!-- Section: Frame modules (1000) -->
+      <t id="1001">Rám skokové brány</t>
+      <t id="1002">Rám skokové brány. Po dokončení stavby se z něj stane neaktivní skoková brána. Lze ji spojit pouze se skokovou bránou stejného modelu.</t>
+      <t id="1011">Rám urychlovače</t>
+      <t id="1012">Rám urychlovače. Po dokončení stavby se z něj stane neaktivní urychlovač. Lze jej spojit pouze s urychlovačem stejného modelu.</t>
+      <t id="1021">Rám vjezdu na superdálnici</t>
+      <t id="1022">Rám vjezdu na superdálnici. Po dokončení stavby se z něj stane neaktivní vjezd na superdálnici.</t>
+      <t id="1031">Rám výjezdu ze superdálnice</t>
+      <t id="1032">Rám výjezdu ze superdálnice. Po dokončení stavby se z něj stane neaktivní výjezd ze superdálnice.</t>
+      <t id="1041">Rám teranské skokové brány</t>
+      <t id="1042">Rám teranské skokové brány. Po dokončení stavby se z něj stane neaktivní skoková brána. Lze ji spojit pouze s teranskou skokovou bránou libovolné konstrukce.</t>
+      <t id="1051">Rám teranské skokové brány II</t>
+      <t id="1052">Rám teranské skokové brány pozdější konstrukce. Po dokončení stavby se z něj stane neaktivní skoková brána. Lze ji spojit pouze s teranskou skokovou bránou libovolné konstrukce.</t>
+      <t id="1071">Rám teranského urychlovače</t>
+      <t id="1072">Rám teranského urychlovače. Po dokončení stavby se z něj stane neaktivní urychlovač. Lze jej spojit pouze s teranským urychlovačem.</t>
+
+      <!-- Section: Research (2000) -->
+      <t id="2001">Náboj skokové brány</t>
+      <t id="2002">Uchovává energii, která aktivuje jeden pár skokových bran. Najednou lze mít uloženo pět nábojů, spotřebovaný náboj lze vyzkoumat znovu.</t>
+      <t id="2003">{1972092452,2001} {20402,1}</t>
+      <t id="2004">{1972092452,2001} {20402,2}</t>
+      <t id="2005">{1972092452,2001} {20402,3}</t>
+      <t id="2006">{1972092452,2001} {20402,4}</t>
+      <t id="2007">{1972092452,2001} {20402,5}</t>
+      <t id="2008">Nabíjení skokových bran</t>
+      <t id="2009">Poznatky z analýzy spícího páru: jak pár skokových bran přijímá energii, která jej probouzí. Zpřístupňuje náboje skokových bran.</t>
+      <t id="2011">Náboj urychlovače</t>
+      <t id="2012">Uchovává energii, která aktivuje jeden pár urychlovačů. Najednou lze mít uloženo pět nábojů, spotřebovaný náboj lze vyzkoumat znovu.</t>
+      <t id="2013">{1972092452,2011} {20402,1}</t>
+      <t id="2014">{1972092452,2011} {20402,2}</t>
+      <t id="2015">{1972092452,2011} {20402,3}</t>
+      <t id="2016">{1972092452,2011} {20402,4}</t>
+      <t id="2017">{1972092452,2011} {20402,5}</t>
+      <t id="2018">Nabíjení urychlovačů</t>
+      <t id="2019">Poznatky z analýzy spícího páru: jak pár urychlovačů přijímá energii, která jej probouzí. Zpřístupňuje náboje urychlovačů.</t>
+      <t id="2021">Náboj superdálnice</t>
+      <t id="2022">Uchovává energii, která aktivuje jednu superdálnici. Najednou lze mít uloženo pět nábojů, spotřebovaný náboj lze vyzkoumat znovu.</t>
+      <t id="2023">{1972092452,2021} {20402,1}</t>
+      <t id="2024">{1972092452,2021} {20402,2}</t>
+      <t id="2025">{1972092452,2021} {20402,3}</t>
+      <t id="2026">{1972092452,2021} {20402,4}</t>
+      <t id="2027">{1972092452,2021} {20402,5}</t>
+      <t id="2028">Nabíjení superdálnic</t>
+      <t id="2029">Poznatky z analýzy spící superdálnice: jak superdálnice přijímá energii, která ji probouzí. Zpřístupňuje náboje superdálnic.</t>
+      <t id="2101">Stavba skokových bran</t>
+      <t id="2102">Umožňuje stavbu rámů skokových bran.</t>
+      <t id="2111">Stavba urychlovačů</t>
+      <t id="2112">Umožňuje stavbu rámů urychlovačů.</t>
+      <t id="2121">Stavba superdálnic</t>
+      <t id="2122">Umožňuje stavbu rámů vjezdů na superdálnice a výjezdů z nich.</t>
+      <t id="2131">Stavba teranských skokových bran</t>
+      <t id="2132">Umožňuje stavbu rámů teranských skokových bran.</t>
+      <t id="2141">Stavba teranských skokových bran II</t>
+      <t id="2142">Umožňuje stavbu rámů teranských skokových bran pozdější konstrukce.</t>
+      <t id="2161">Stavba teranských urychlovačů</t>
+      <t id="2162">Umožňuje stavbu rámů teranských urychlovačů.</t>
+      <t id="2201">Rozhraní bran</t>
+      <t id="2202">Jak se oslovují a probouzejí spící skokové brány, výtvory Prastarých. Urychlovače a superdálnice postavené na teranské technologii během vypnutí skokových bran reagují na stejné signály. Zpřístupňuje hledání spících spojení.</t>
+      <t id="2301">Analýza skokových bran</t>
+      <t id="2302">Vyhodnocuje data načtená ze spícího páru skokových bran. Nutná pro uložení prvního náboje.</t>
+      <t id="2311">Analýza urychlovačů</t>
+      <t id="2312">Vyhodnocuje data načtená ze spícího páru urychlovačů. Nutná pro uložení prvního náboje.</t>
+      <t id="2321">Analýza superdálnice</t>
+      <t id="2322">Vyhodnocuje data načtená ze spící superdálnice. Nutná pro uložení prvního náboje.</t>
+
+      <!-- Section: Map actions (3000) -->
+      <t id="3001">Umístit staveniště: %s</t>
+      <t id="3002">Vybrat pro spojení</t>
+      <t id="3003">Připojit k %s, náboje: %s</t>
+      <t id="3004">Aktivovat spojení s %s, náboje: %s</t>
+      <t id="3005">Vypnout spojení</t>
+      <t id="3006">Demontovat</t>
+      <t id="3008">Zrušit výběr</t>
+      <t id="3009">Vyžaduje uložený %s. Vyzkoumejte ho na svém velitelství.</t>
+
+      <!-- Section: Notifications (4000) -->
+      <t id="4001">%s je na místě.</t>
+      <t id="4002">Náboj uložen: %s. K dispozici: %s.</t>
+      <t id="4003">Spojení aktivováno: %s a %s.</t>
+      <t id="4004">Aktivace selhala. Náboj byl vrácen.</t>
+      <t id="4005">Spojení vypnuto: %s a %s.</t>
+      <t id="4006">Demontováno: %s.</t>
+      <t id="4007">Vráceno za nevyužité zboží: %s Kr.</t>
+      <t id="4009">%s nelze umístit.</t>
+      <t id="4011">Průlom v rozhraní. Hledání spících spojení může začít.</t>
+      <t id="4012">Data obnovena. Druhý konec leží v sektoru %s.</t>
+      <t id="4013">Všechna data obnovena. Připraveno k výzkumu: %s.</t>
+      <t id="4014">Spící spojení ožilo. Připraveno k výzkumu: %s.</t>
+      <t id="4015">Připraveno k výzkumu: %s.</t>
+      <t id="4016">Zaměřeno. Ozvěna přichází ze sektoru %s.</t>
+      <t id="4017">Oblast hledání zúžena na %s km.</t>
+      <t id="4018">Žádný signál. Sken byl vyslán mimo oblast hledání.</t>
+      <t id="4019">Kontakt: %s.</t>
+      <t id="4020">%s: spojení v sektoru %s aktivováno.</t>
+      <t id="4021">%s: spojení v sektoru %s vypnuto.</t>
+      <t id="4022">%s se sem nevejde: potřebuje kolem sebe %s km volného prostoru.</t>
+      <t id="4023">Experimentální zařízení připravena: %s a %s.</t>
+      <t id="4024">Data obnovena. Druhý konec leží v neznámém prostoru. Nejbližší známý sektor je %s: leťte tam a odtud najděte cestu dál.</t>
+
+      <!-- Section: Missions (5000) -->
+      <t id="5001">Spící skokové brány</t>
+      <t id="5002">Obchodníci proletující systémem %s mluví o skokové bráně, která nereaguje na žádný signál a nikam nevede. Piloti se jí vyhýbají, mapy ji přehlížejí a nikdo neví, kam kdysi vedla. Boso Ta si je jistý, že je zdrojem jeho nejsilnější ozvěny a stále si pamatuje svůj ztracený protějšek.\n\nVyšlete sken dlouhého dosahu z kteréhokoli sektoru systému a určete směr: navádění označuje jen jeden z nich a ozvěna může jít z jiného. Zužujte hledání sken po skenu, pak přečtěte datové skrýše v režimu skenování.</t>
+      <t id="5011">Spící urychlovače</t>
+      <t id="5012">Obchodníci proletující systémem %s mluví o urychlovači, který temně visí v prostoru a nikam nevede. Není dílem Prastarých: někdo ho postavil během vypnutí skokových bran a už se pro něj nevrátil. Boso Ta tuší, že jeho dvojče tam venku stále čeká na signál.\n\nVyšlete sken dlouhého dosahu z kteréhokoli sektoru systému a určete směr: navádění označuje jen jeden z nich a ozvěna může jít z jiného. Zužujte hledání sken po skenu, pak přečtěte datové skrýše v režimu skenování.</t>
+      <t id="5021">Spící superdálnice</t>
+      <t id="5022">Obchodníci proletující systémem %s mluví o vjezdu na superdálnici, který nikam nevede, o cestě, kterou někdo začal během vypnutí skokových bran a na jejíž stavbu si nikdo nevzpomíná. Boso Ta nepřijme cestu bez konce: její výjezd musí někde dál po trase čekat.\n\nVyšlete sken dlouhého dosahu z kteréhokoli sektoru systému a určete směr: navádění označuje jen jeden z nich a ozvěna může jít z jiného. Zužujte hledání sken po skenu, pak přečtěte datové skrýše v režimu skenování.</t>
+      <t id="5101">Spící stavba</t>
+      <t id="5102">Čtení datové skrýše</t>
+      <t id="5103">Uložte náboj a aktivujte spojení</t>
+      <t id="5104">Vědění Prastarých</t>
+      <t id="5105">Vyšlete sken dlouhého dosahu</t>
+      <t id="5106">Najděte cestu do neznámého prostoru ze sektoru</t>
+      <t id="5107">Zapomenutá technologie z doby vypnutí skokových bran</t>
+
+      <!-- Section: Nividium gems and their production module (6000) -->
+      <t id="6001">Nividiové drahokamy</t>
+      <t id="6002">Nividium zušlechtěné žárem a energií v dokonalé drahokamy, ceněné pro konstrukce skokových bran, urychlovačů a superdálnic.</t>
+      <t id="6004">Brusírna nividiových drahokamů</t>
+      <t id="6011">Výroba nividiových drahokamů</t>
+      <t id="6012">Zpracovává nividium a energetické články na nividiové drahokamy.</t>
+      <t id="6013">Nividiové drahokamy</t>
+
+      <!-- Section: Experiment site (7000) -->
+      <t id="7001">Experimentální zařízení</t>
+
+      <!-- Section: Inbox messages (8000) -->
+      <t id="8001">Spící stavby</t>
+      <t id="8002">[mp:Milý asistente|fp:Milá asistentko].\n\nOd chvíle, kdy byla má laboratoř uvedena do provozu, mi skeny dlouhého dosahu stále přinášejí něco, co si nedokážu vysvětlit: slabé ozvěny staveb, které nereagují na žádný signál. Některé nesou signaturu skokové brány. Jiné vypadají jako urychlovače, možná dokonce superdálnice, a mlčky leží tam, kde žádná mapa neukazuje žádné spojení.\n\nKaždá z těchto staveb si stále uchovává pramínek energie, jako by čekala na správné slovo. Nikdo z těch, kterých jsem se ptal, nepřizná, že by věděl, kdo je umlčel nebo proč se nikdy neprobudily. Jaká lahodná záhada!\n\nVelmi rád bych naslouchal pozorněji, ale mé přístroje na to zatím nestačí. Pokračujme v našem výzkumu na velitelství: každý krok vpřed je zostří a dříve či později se některá z těchto ozvěn prozradí.\n\n{30201,2}</t>
+      <t id="8005">První ozvěna</t>
+      <t id="8006">[mp:Milý asistente|fp:Milá asistentko].\n\nKonečně něco víc než jen šepot! Mé vylepšené přístroje mi dovolují ozvěny sledovat, a ne je jen počítat, a ta nejsilnější z nich není tím, co jsem očekával.\n\nPřichází ze skokové brány Prastarých: neporušené, napájené a hluché ke každému signálu, který vyšlu. Žádná mapa ji neuvádí a žádná brána se k ní nehlásí jako její protějšek. Někde tam venku jsou dveře, které zůstaly zavřené, když se ostatní znovu otevřely, a já nemám tušení, co se za nimi skrývá. Není to úchvatné?\n\nZatím nedokážu určit, kde leží. Nejlepší stopou jsou mi vyprávění obchodníků, a ta ke mně doléhají jen z prostoru, který vaši piloti zmapovali. Pokračujte v průzkumu: jakmile bude její oblast na mapě, zahájíme pátrání.\n\n{30201,2}</t>
+      <t id="8011">{1972092452,2201}</t>
+      <t id="8012">[mp:Milý asistente|fp:Milá asistentko].\n\nByli jsme svědky toho, jak spící skoková brána ožila, a zaznamenal jsem každý její impulz.\n\nZáznamy ukazují přesně to, v co jsem doufal: výtvory Prastarých nejsou jen napájeny, jsou i oslovovány. Existuje rozhraní, jakési podání ruky, a poprvé ho dokážeme zopakovat. Urychlovače a superdálnice postavené na teranské technologii během vypnutí skokových bran reagují na stejné signály. Jejich stavitelé museli chápat víc, než kdy zapsali.\n\nHledání dalších spících spojení může začít. Obchodníci už mluví o urychlovači, který nikam nevede, a o superdálnici, na jejíž stavbu si nikdo nevzpomíná. Skeny dlouhého dosahu nás k nim dovedou a každá stavba, kterou probudíme, nás naučí stavět další svého druhu.\n\n{30201,2}</t>
+      <t id="8013">[mp:Milý asistente|fp:Milá asistentko].\n\nImpulz po impulzu jsem přiložil své intelektuální přísavky k záznamům experimentu, který znovu otevřel skokovou bránu do Hranice Království, a výsledek je lahodný.\n\nVýtvory Prastarých nejsou jen napájeny, jsou i oslovovány. Existuje rozhraní, jakési podání ruky, a signál, který tu bránu probudil, nám ho umožňuje zopakovat. Jiní tomu mohou říkat náhoda. Já tomu říkám klíč: s těmito záznamy v mé laboratoři je stavba vlastní skokové brány otázkou výzkumu, a už ne snů.\n\nA to není vše. Urychlovače a superdálnice postavené na teranské technologii během vypnutí skokových bran reagují na stejné signály a některé z nich nebyly nikdy probuzeny. Obchodníci už mluví o urychlovači, který nikam nevede, a o superdálnici, na jejíž stavbu si nikdo nevzpomíná. Skeny dlouhého dosahu nás k nim dovedou a každá stavba, kterou probudíme, nás naučí stavět další svého druhu.\n\n{30201,2}</t>
+
+      <!-- Section: Options (90200) -->
+      <t id="90200">Scény</t>
+      <t id="90201">Přehrávat scénu aktivace</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Ladění</t>

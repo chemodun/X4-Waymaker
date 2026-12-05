@@ -4,7 +4,145 @@
   <add sel="/language">
     <page id="1972092452" title="Waymaker" descr="" voice="no">
       <t id="1">Waymaker</t>
-      <t id="2">Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits.</t>
+      <t id="2">Débloquez, construisez et activez des portails de saut, des accélérateurs et des super-autoroutes grâce à la recherche et aux missions plutôt qu'avec des crédits.</t>
+
+      <!-- Section: Frame modules (1000) -->
+      <t id="1001">Ossature de portail de saut</t>
+      <t id="1002">L'ossature d'un portail de saut. Une fois construite, elle devient un portail de saut inactif. Elle ne se connecte qu'à un portail de saut du même modèle.</t>
+      <t id="1011">Ossature d'accélérateur</t>
+      <t id="1012">L'ossature d'un accélérateur. Une fois construite, elle devient un accélérateur inactif. Elle ne se connecte qu'à un accélérateur du même modèle.</t>
+      <t id="1021">Ossature d'entrée de super-autoroute</t>
+      <t id="1022">L'ossature d'une entrée de super-autoroute. Une fois construite, elle devient une entrée de super-autoroute inactive.</t>
+      <t id="1031">Ossature de sortie de super-autoroute</t>
+      <t id="1032">L'ossature d'une sortie de super-autoroute. Une fois construite, elle devient une sortie de super-autoroute inactive.</t>
+      <t id="1041">Ossature de portail de saut terrien</t>
+      <t id="1042">L'ossature d'un portail de saut terrien. Une fois construite, elle devient un portail de saut inactif. Elle ne se connecte qu'à un portail de saut terrien, quelle que soit sa conception.</t>
+      <t id="1051">Ossature de portail de saut terrien II</t>
+      <t id="1052">L'ossature d'un portail de saut terrien de conception plus récente. Une fois construite, elle devient un portail de saut inactif. Elle ne se connecte qu'à un portail de saut terrien, quelle que soit sa conception.</t>
+      <t id="1071">Ossature d'accélérateur terrien</t>
+      <t id="1072">L'ossature d'un accélérateur terrien. Une fois construite, elle devient un accélérateur inactif. Elle ne se connecte qu'à un accélérateur terrien.</t>
+
+      <!-- Section: Research (2000) -->
+      <t id="2001">Charge de portail de saut</t>
+      <t id="2002">Stocke l'énergie qui active une paire de portails de saut. Cinq charges peuvent être conservées à la fois, une charge dépensée peut être recherchée à nouveau.</t>
+      <t id="2003">{1972092452,2001} {20402,1}</t>
+      <t id="2004">{1972092452,2001} {20402,2}</t>
+      <t id="2005">{1972092452,2001} {20402,3}</t>
+      <t id="2006">{1972092452,2001} {20402,4}</t>
+      <t id="2007">{1972092452,2001} {20402,5}</t>
+      <t id="2008">Recharge des portails de saut</t>
+      <t id="2009">Comment une paire de portails de saut reçoit l'énergie qui la réveille, appris de l'analyse d'une paire dormante. Débloque les charges de portail de saut.</t>
+      <t id="2011">Charge d'accélérateur</t>
+      <t id="2012">Stocke l'énergie qui active une paire d'accélérateurs. Cinq charges peuvent être conservées à la fois, une charge dépensée peut être recherchée à nouveau.</t>
+      <t id="2013">{1972092452,2011} {20402,1}</t>
+      <t id="2014">{1972092452,2011} {20402,2}</t>
+      <t id="2015">{1972092452,2011} {20402,3}</t>
+      <t id="2016">{1972092452,2011} {20402,4}</t>
+      <t id="2017">{1972092452,2011} {20402,5}</t>
+      <t id="2018">Recharge des accélérateurs</t>
+      <t id="2019">Comment une paire d'accélérateurs reçoit l'énergie qui la réveille, appris de l'analyse d'une paire dormante. Débloque les charges d'accélérateur.</t>
+      <t id="2021">Charge de super-autoroute</t>
+      <t id="2022">Stocke l'énergie qui active une super-autoroute. Cinq charges peuvent être conservées à la fois, une charge dépensée peut être recherchée à nouveau.</t>
+      <t id="2023">{1972092452,2021} {20402,1}</t>
+      <t id="2024">{1972092452,2021} {20402,2}</t>
+      <t id="2025">{1972092452,2021} {20402,3}</t>
+      <t id="2026">{1972092452,2021} {20402,4}</t>
+      <t id="2027">{1972092452,2021} {20402,5}</t>
+      <t id="2028">Recharge des super-autoroutes</t>
+      <t id="2029">Comment une super-autoroute reçoit l'énergie qui la réveille, appris de l'analyse d'une super-autoroute dormante. Débloque les charges de super-autoroute.</t>
+      <t id="2101">Construction de portails de saut</t>
+      <t id="2102">Vous permet de construire des ossatures de portail de saut.</t>
+      <t id="2111">Construction d'accélérateurs</t>
+      <t id="2112">Vous permet de construire des ossatures d'accélérateur.</t>
+      <t id="2121">Construction de super-autoroutes</t>
+      <t id="2122">Vous permet de construire des ossatures d'entrée et de sortie de super-autoroute.</t>
+      <t id="2131">Construction de portails de saut terriens</t>
+      <t id="2132">Vous permet de construire des ossatures de portail de saut terrien.</t>
+      <t id="2141">Construction de portails de saut terriens II</t>
+      <t id="2142">Vous permet de construire des ossatures de portail de saut terrien de conception plus récente.</t>
+      <t id="2161">Construction d'accélérateurs terriens</t>
+      <t id="2162">Vous permet de construire des ossatures d'accélérateur terrien.</t>
+      <t id="2201">Interface des portails</t>
+      <t id="2202">Comment on interpelle et réveille les portails de saut dormants, constructions des Anciens. Les accélérateurs et les super-autoroutes bâtis avec la technologie terrienne pendant l'arrêt des portails répondent aux mêmes signaux. Débloque la recherche des connexions dormantes.</t>
+      <t id="2301">Analyse des portails de saut</t>
+      <t id="2302">Évalue les données lues sur une paire de portails de saut dormants. Nécessaire pour stocker la première charge.</t>
+      <t id="2311">Analyse des accélérateurs</t>
+      <t id="2312">Évalue les données lues sur une paire d'accélérateurs dormants. Nécessaire pour stocker la première charge.</t>
+      <t id="2321">Analyse des super-autoroutes</t>
+      <t id="2322">Évalue les données lues sur une super-autoroute dormante. Nécessaire pour stocker la première charge.</t>
+
+      <!-- Section: Map actions (3000) -->
+      <t id="3001">Placer un site de construction : %s</t>
+      <t id="3002">Sélectionner pour la connexion</t>
+      <t id="3003">Connecter à %s, charges : %s</t>
+      <t id="3004">Activer la connexion avec %s, charges : %s</t>
+      <t id="3005">Désactiver la connexion</t>
+      <t id="3006">Démanteler</t>
+      <t id="3008">Désélectionner</t>
+      <t id="3009">Nécessite une %s en réserve. Recherchez-en une à votre quartier général.</t>
+
+      <!-- Section: Notifications (4000) -->
+      <t id="4001">%s est en place.</t>
+      <t id="4002">Charge stockée : %s. Disponibles : %s.</t>
+      <t id="4003">Connexion activée : %s et %s.</t>
+      <t id="4004">Échec de l'activation. La charge a été restituée.</t>
+      <t id="4005">Connexion désactivée : %s et %s.</t>
+      <t id="4006">%s : démantèlement terminé.</t>
+      <t id="4007">Marchandises inutilisées remboursées : %s Cr.</t>
+      <t id="4009">Mise en place de %s impossible.</t>
+      <t id="4011">Percée sur l'interface. La recherche des connexions dormantes peut commencer.</t>
+      <t id="4012">Données récupérées. L'autre extrémité se trouve dans %s.</t>
+      <t id="4013">Toutes les données sont récupérées. Recherche disponible : %s.</t>
+      <t id="4014">La connexion dormante s'est réveillée. Recherche disponible : %s.</t>
+      <t id="4015">Recherche disponible : %s.</t>
+      <t id="4016">Relèvement effectué. L'écho provient de %s.</t>
+      <t id="4017">La zone de recherche est réduite à %s km.</t>
+      <t id="4018">Aucun relevé. Le scan a été envoyé hors de la zone de recherche.</t>
+      <t id="4019">Contact : %s.</t>
+      <t id="4020">%s : connexion activée dans %s.</t>
+      <t id="4021">%s : connexion désactivée dans %s.</t>
+      <t id="4022">Pas de place ici pour %s : il faut %s km d'espace libre autour.</t>
+      <t id="4023">Plates-formes expérimentales installées : %s et %s.</t>
+      <t id="4024">Données récupérées. L'autre extrémité se trouve dans un espace inconnu. Rendez-vous à %s, le secteur connu le plus proche, et cherchez la suite du chemin à partir de là.</t>
+
+      <!-- Section: Missions (5000) -->
+      <t id="5001">Portails de saut dormants</t>
+      <t id="5002">Les marchands de passage dans %s parlent d'un portail de saut muet qui ne mène nulle part. Les pilotes l'évitent, les cartes l'ignorent, nul ne sait où il menait. Boso Ta est certain qu'il est la source de son écho le plus fort et qu'il se souvient de son jumeau perdu.\n\nEnvoyez un scan à longue portée depuis un secteur de ce système pour un relèvement : le guidage n'en marque qu'un, l'écho peut venir d'un autre. Resserrez la zone scan après scan, puis lisez les caches de données en mode scanner.</t>
+      <t id="5011">Accélérateurs dormants</t>
+      <t id="5012">Les marchands de passage dans %s parlent d'un accélérateur éteint qui ne mène nulle part. Ce n'est pas une œuvre des Anciens : quelqu'un l'a bâti pendant l'arrêt des portails, puis l'a abandonné. Boso Ta soupçonne que son jumeau, quelque part, attend encore un signal.\n\nEnvoyez un scan à longue portée depuis un secteur de ce système pour un relèvement : le guidage n'en marque qu'un, l'écho peut venir d'un autre. Resserrez la zone scan après scan, puis lisez les caches de données en mode scanner.</t>
+      <t id="5021">Super-autoroute dormante</t>
+      <t id="5022">Les marchands de passage dans %s parlent d'une entrée de super-autoroute qui ne mène nulle part, une route commencée pendant l'arrêt des portails dont nul ne se souvient. Boso Ta refuse une route sans destination : sa sortie doit attendre quelque part plus loin.\n\nEnvoyez un scan à longue portée depuis un secteur de ce système pour un relèvement : le guidage n'en marque qu'un, l'écho peut venir d'un autre. Resserrez la zone scan après scan, puis lisez les caches de données en mode scanner.</t>
+      <t id="5101">Structure dormante</t>
+      <t id="5102">Lecture du cache de données</t>
+      <t id="5103">Stocker une charge et activer la connexion</t>
+      <t id="5104">Savoir des Anciens</t>
+      <t id="5105">Envoyer un scan à longue portée</t>
+      <t id="5106">Trouver le chemin vers l'espace inconnu depuis</t>
+      <t id="5107">Technologie oubliée de l'arrêt des portails</t>
+
+      <!-- Section: Nividium gems and their production module (6000) -->
+      <t id="6001">Gemmes de Nividium</t>
+      <t id="6002">Du Nividium raffiné par la chaleur et l'énergie en gemmes sans défaut, prisées pour les structures des portails de saut, des accélérateurs et des super-autoroutes.</t>
+      <t id="6004">Fabrique de gemmes de Nividium</t>
+      <t id="6011">Production de gemmes de Nividium</t>
+      <t id="6012">Transforme le Nividium et les photopiles en gemmes de Nividium.</t>
+      <t id="6013">Gemmes de Nividium</t>
+
+      <!-- Section: Experiment site (7000) -->
+      <t id="7001">Plate-forme expérimentale</t>
+
+      <!-- Section: Inbox messages (8000) -->
+      <t id="8001">Structures dormantes</t>
+      <t id="8002">[mp:Cher assistant|fp:Chère assistante].\n\nDepuis que mon laboratoire est opérationnel, les scans à longue portée me renvoient sans cesse quelque chose que je ne parviens pas à expliquer : de faibles échos provenant de structures qui ne répondent à aucun signal. Certaines portent la signature d'un portail de saut. D'autres ressemblent à des accélérateurs, peut-être même à des super-autoroutes, qui gisent en silence là où aucune carte n'indique de connexion.\n\nChacune d'elles conserve encore un filet d'énergie, comme si elle attendait le mot juste. Aucune des personnes que j'ai interrogées n'admet savoir qui les a réduites au silence, ni pourquoi elles ne se sont jamais réveillées. Un mystère délicieux !\n\nJ'aimerais beaucoup écouter de plus près, mais mes instruments n'en sont pas encore capables. Poursuivons nos recherches au quartier général : chaque pas en avant les affine, et tôt ou tard, l'un de ces échos finira par se trahir.\n\n{30201,2}</t>
+      <t id="8005">Premier écho</t>
+      <t id="8006">[mp:Cher assistant|fp:Chère assistante].\n\nEnfin, autre chose que des murmures ! Mes instruments améliorés me permettent de suivre les échos au lieu de simplement les compter, et le plus fort d'entre eux n'est pas du tout ce à quoi je m'attendais.\n\nIl provient d'un portail de saut des Anciens : intact, alimenté, et sourd à chaque signal que je lui envoie. Aucune carte ne le répertorie et aucun portail, nulle part, ne prétend être son partenaire. Quelque part là-bas se trouve une porte restée close quand les autres se sont rouvertes, et je n'ai aucune idée de ce qui attend derrière. N'est-ce pas merveilleux ?\n\nJe ne parviens pas encore à le localiser. Les récits des marchands sont ma meilleure piste, et ils ne me parviennent que de l'espace que vos pilotes ont cartographié. Continuez d'explorer : dès que sa région figurera sur la carte, nous lancerons la recherche.\n\n{30201,2}</t>
+      <t id="8011">{1972092452,2201}</t>
+      <t id="8012">[mp:Cher assistant|fp:Chère assistante].\n\nNous avons vu un portail de saut dormant reprendre vie, et j'en ai enregistré chaque pulsation.\n\nLes relevés montrent ce que j'espérais : les constructions des Anciens ne sont pas seulement alimentées, on s'adresse à elles. Il existe une interface, une sorte de poignée de main, et pour la première fois nous pouvons la reproduire. Les accélérateurs et les super-autoroutes bâtis avec la technologie terrienne pendant l'arrêt des portails répondent aux mêmes signaux. Leurs bâtisseurs ont dû comprendre bien plus qu'ils ne l'ont jamais écrit.\n\nLa recherche des autres connexions dormantes peut commencer. Les marchands parlent déjà d'un accélérateur qui ne mène nulle part et d'une super-autoroute que personne ne se souvient d'avoir construite. Les scans à longue portée nous mèneront jusqu'à eux, et chacun de ceux que nous réveillerons nous apprendra à construire ses semblables.\n\n{30201,2}</t>
+      <t id="8013">[mp:Cher assistant|fp:Chère assistante].\n\nJ'ai appliqué mes ventouses intellectuelles aux enregistrements de l'expérience qui a rouvert le portail de saut vers Cœur du Royaume, pulsation par pulsation, et le résultat est délicieux.\n\nLes constructions des Anciens ne sont pas seulement alimentées, on s'adresse à elles. Il existe une interface, une sorte de poignée de main, et le signal qui a réveillé ce portail nous permet de la reproduire. D'autres parleront de coïncidence. Moi, j'appelle cela une clé : avec ces relevés dans mon laboratoire, construire notre propre portail de saut est une affaire de recherche et non plus de rêves.\n\nCe n'est pas tout. Les accélérateurs et les super-autoroutes bâtis avec la technologie terrienne pendant l'arrêt des portails répondent aux mêmes signaux, et certains n'ont jamais été réveillés. Les marchands parlent déjà d'un accélérateur qui ne mène nulle part et d'une super-autoroute que personne ne se souvient d'avoir construite. Les scans à longue portée nous mèneront jusqu'à eux, et chacun de ceux que nous réveillerons nous apprendra à construire ses semblables.\n\n{30201,2}</t>
+
+      <!-- Section: Options (90200) -->
+      <t id="90200">Cinématiques</t>
+      <t id="90201">Jouer la cinématique d'activation</t>
 
       <!-- Section: Debug (90900) -->
       <t id="90900">Débogage</t>
