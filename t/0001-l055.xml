@@ -65,22 +65,22 @@
       <t id="2201">Interface de Portais</t>
       <t id="2202">Como os Portais de Salto adormecidos, construções dos Antigos, são endereçados e despertados. Os aceleradores e Supervias construídos com tecnologia Terrestre durante a Desativação dos Portais de Salto respondem aos mesmos sinais. Desbloqueia a busca por conexões adormecidas.</t>
       <t id="2301">Análise de Portais de Salto</t>
-      <t id="2302">Avalia os dados lidos de um par de Portais de Salto adormecido. Necessária para armazenar a primeira carga.</t>
+      <t id="2302">Avalia os dados lidos de um par de Portais de Salto adormecido. O par ainda guarda sua carga: a análise mostra como despertá-lo.</t>
       <t id="2311">Análise de Aceleradores</t>
-      <t id="2312">Avalia os dados lidos de um par de aceleradores adormecido. Necessária para armazenar a primeira carga.</t>
+      <t id="2312">Avalia os dados lidos de um par de aceleradores adormecido. O par ainda guarda sua carga: a análise mostra como despertá-lo.</t>
       <t id="2321">Análise de Supervias</t>
-      <t id="2322">Avalia os dados lidos de uma Supervia adormecida. Necessária para armazenar a primeira carga.</t>
+      <t id="2322">Avalia os dados lidos de uma Supervia adormecida. Ela ainda guarda sua carga: a análise mostra como despertá-la.</t>
 
       <!-- Section: Map actions (3000) -->
       <t id="3001">Posicionar local de construção: %s</t>
       <t id="3002">Selecionar para conexão</t>
       <t id="3003">Conectar a %s, cargas: %s</t>
-      <t id="3004">Ativar conexão com %s, cargas: %s</t>
+      <t id="3004">Ativar conexão com %s</t>
       <t id="3005">Desativar conexão</t>
       <t id="3006">Desmontar</t>
       <t id="3008">Desselecionar</t>
       <t id="3009">Requer uma %s armazenada. Pesquise uma no seu Quartel General.</t>
-      <t id="3010">Ativar conexão, cargas: %s</t>
+      <t id="3010">Ativar conexão</t>
       <t id="3011">Conectar à ponta selecionada, cargas: %s</t>
 
       <!-- Section: Notifications (4000) -->
@@ -106,6 +106,8 @@
       <t id="4022">Sem espaço para %s aqui: são necessários %s km de espaço livre ao redor.</t>
       <t id="4023">Plataformas de experimento montadas em %s e %s.</t>
       <t id="4024">Dados recuperados. A outra ponta fica em espaço desconhecido. Siga para %s, o setor conhecido mais próximo, e encontre o caminho a partir de lá.</t>
+      <t id="4025">A conexão adormecida ainda guarda sua carga. Ative-a no local.</t>
+      <t id="4026">Falha na ativação.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Portais de Salto adormecidos</t>
@@ -116,7 +118,7 @@
       <t id="5022">Comerciantes que passam por %s falam de uma entrada de Supervia sem destino, uma via iniciada durante a Desativação dos Portais de Salto que ninguém se lembra de ter construído. Boso Ta não aceita uma via sem fim: a saída deve estar esperando em algum ponto do caminho.\n\nEnvie uma varredura de longo alcance de qualquer setor do aglomerado para achar a direção: a orientação marca só um, e o eco pode vir de outro. Restrinja a busca a cada varredura e leia os caches de dados no modo de varredura.</t>
       <t id="5101">Estrutura adormecida</t>
       <t id="5102">Lendo o cache de dados</t>
-      <t id="5103">Armazene uma carga e ative a conexão</t>
+      <t id="5103">Ative a conexão</t>
       <t id="5104">Conhecimento dos Antigos</t>
       <t id="5105">Envie uma varredura de longo alcance</t>
       <t id="5106">Encontre o caminho para o espaço desconhecido a partir de</t>

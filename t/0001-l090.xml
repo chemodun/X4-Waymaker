@@ -65,22 +65,22 @@
       <t id="2201">Geçit Arayüzü</t>
       <t id="2202">Kadimler'in yapıtları olan uykudaki sıçrama geçitlerinin nasıl adreslendiği ve uyandırıldığı. Sıçrama Geçitlerinin Kapatılması sırasında Terra teknolojisiyle inşa edilen hızlandırıcılar ve süperotoyollar da aynı sinyallere yanıt verir. Uykudaki bağlantıların aranmasının kilidini açar.</t>
       <t id="2301">Sıçrama Geçidi Analizi</t>
-      <t id="2302">Uykudaki bir çift sıçrama geçidinden okunan verileri değerlendirir. İlk şarjı depolamak için gereklidir.</t>
+      <t id="2302">Uykudaki bir çift sıçrama geçidinden okunan verileri değerlendirir. Çift hâlâ şarjını taşıyor: analiz, onun nasıl uyandırılacağını gösterir.</t>
       <t id="2311">Hızlandırıcı Analizi</t>
-      <t id="2312">Uykudaki bir çift hızlandırıcıdan okunan verileri değerlendirir. İlk şarjı depolamak için gereklidir.</t>
+      <t id="2312">Uykudaki bir çift hızlandırıcıdan okunan verileri değerlendirir. Çift hâlâ şarjını taşıyor: analiz, onun nasıl uyandırılacağını gösterir.</t>
       <t id="2321">Süperotoyol Analizi</t>
-      <t id="2322">Uykudaki bir süperotoyoldan okunan verileri değerlendirir. İlk şarjı depolamak için gereklidir.</t>
+      <t id="2322">Uykudaki bir süperotoyoldan okunan verileri değerlendirir. Hâlâ şarjını taşıyor: analiz, onun nasıl uyandırılacağını gösterir.</t>
 
       <!-- Section: Map actions (3000) -->
       <t id="3001">İnşaat alanı yerleştir: %s</t>
       <t id="3002">Bağlantı için seç</t>
       <t id="3003">%s ile bağla, şarjlar: %s</t>
-      <t id="3004">%s ile bağlantıyı etkinleştir, şarjlar: %s</t>
+      <t id="3004">%s ile bağlantıyı etkinleştir</t>
       <t id="3005">Bağlantıyı devre dışı bırak</t>
       <t id="3006">Sök</t>
       <t id="3008">Seçimi kaldır</t>
       <t id="3009">Depolanmış bir şarj gerekiyor: %s. Genel Merkezinde bir tane araştır.</t>
-      <t id="3010">Bağlantıyı etkinleştir, şarjlar: %s</t>
+      <t id="3010">Bağlantıyı etkinleştir</t>
       <t id="3011">Seçili uca bağla, şarjlar: %s</t>
 
       <!-- Section: Notifications (4000) -->
@@ -106,6 +106,8 @@
       <t id="4022">Burada %s için yer yok: çevresinde %s km boş alan gerekiyor.</t>
       <t id="4023">Deney düzenekleri kuruldu: %s ve %s.</t>
       <t id="4024">Veriler kurtarıldı. Diğer uç bilinmeyen uzayda. En yakın bilinen sektöre git: %s. Yolu oradan bul.</t>
+      <t id="4025">Uykudaki bağlantı hâlâ şarjını taşıyor. Onu yerinde etkinleştir.</t>
+      <t id="4026">Etkinleştirme başarısız.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Uykudaki Sıçrama Geçitleri</t>
@@ -116,7 +118,7 @@
       <t id="5022">%s üzerinden geçen tüccarlar, hiçbir yere çıkmayan bir süperotoyol girişinden bahsediyor: Sıçrama Geçitlerinin Kapatılması sırasında biri başlatmış, kimse inşa ettiğini hatırlamıyor. Boso Ta sonu olmayan bir yolu kabul etmiyor: çıkışı yolun ilerisinde bir yerde bekliyor olmalı.\n\nKümenin herhangi bir sektöründen uzun menzil taraması göndererek yön bul: rehber yalnızca birini gösterir, yankı başkasından gelebilir. Aramayı her taramayla daralt, sonra veri depolarını tarama modunda oku.</t>
       <t id="5101">Uykudaki yapı</t>
       <t id="5102">Veri deposu okunuyor</t>
-      <t id="5103">Bir şarj depola ve bağlantıyı etkinleştir</t>
+      <t id="5103">Bağlantıyı etkinleştir</t>
       <t id="5104">Kadimler'in bilgisi</t>
       <t id="5105">Uzun menzil taraması gönder</t>
       <t id="5106">Bilinmeyen uzaya giden yolu bul, şuradan başla</t>

@@ -65,22 +65,22 @@
       <t id="2201">Interfejs bram</t>
       <t id="2202">Jak uśpione bramy skokowe, konstrukcje Starożytnych, są adresowane i budzone. Akceleratory i superautostrady zbudowane w oparciu o ziemską technologię podczas wyłączenia bram skokowych odpowiadają na te same sygnały. Odblokowuje poszukiwanie uśpionych połączeń.</t>
       <t id="2301">Analiza bram skokowych</t>
-      <t id="2302">Analizuje dane odczytane z uśpionej pary bram skokowych. Wymagane do zmagazynowania pierwszego ładunku.</t>
+      <t id="2302">Analizuje dane odczytane z uśpionej pary bram skokowych. Para wciąż przechowuje swój ładunek: analiza pokazuje, jak ją obudzić.</t>
       <t id="2311">Analiza akceleratorów</t>
-      <t id="2312">Analizuje dane odczytane z uśpionej pary akceleratorów. Wymagane do zmagazynowania pierwszego ładunku.</t>
+      <t id="2312">Analizuje dane odczytane z uśpionej pary akceleratorów. Para wciąż przechowuje swój ładunek: analiza pokazuje, jak ją obudzić.</t>
       <t id="2321">Analiza superautostrad</t>
-      <t id="2322">Analizuje dane odczytane z uśpionej superautostrady. Wymagane do zmagazynowania pierwszego ładunku.</t>
+      <t id="2322">Analizuje dane odczytane z uśpionej superautostrady. Wciąż przechowuje swój ładunek: analiza pokazuje, jak ją obudzić.</t>
 
       <!-- Section: Map actions (3000) -->
       <t id="3001">Umieść miejsce budowy: %s</t>
       <t id="3002">Wybierz do połączenia</t>
       <t id="3003">Połącz z %s, ładunki: %s</t>
-      <t id="3004">Aktywuj połączenie z %s, ładunki: %s</t>
+      <t id="3004">Aktywuj połączenie z %s</t>
       <t id="3005">Wyłącz połączenie</t>
       <t id="3006">Zdemontuj</t>
       <t id="3008">Odznacz</t>
       <t id="3009">Wymaga zmagazynowanego ładunku: %s. Zbadaj go w kwaterze głównej.</t>
-      <t id="3010">Aktywuj połączenie, ładunki: %s</t>
+      <t id="3010">Aktywuj połączenie</t>
       <t id="3011">Połącz z wybranym końcem, ładunki: %s</t>
 
       <!-- Section: Notifications (4000) -->
@@ -106,6 +106,8 @@
       <t id="4022">Brak tu miejsca dla obiektu %s: potrzebuje %s km wolnej przestrzeni wokół.</t>
       <t id="4023">Rozstawiono stanowiska eksperymentalne: %s i %s.</t>
       <t id="4024">Odzyskano dane. Drugi koniec leży w nieznanej przestrzeni. Udaj się do sektora %s, najbliższego znanego, i stamtąd znajdź dalszą drogę.</t>
+      <t id="4025">Uśpione połączenie wciąż przechowuje swój ładunek. Aktywuj je na miejscu.</t>
+      <t id="4026">Aktywacja nie powiodła się.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Uśpione bramy skokowe</t>
@@ -116,7 +118,7 @@
       <t id="5022">Handlarze przelatujący przez %s mówią o wjeździe na superautostradę, który prowadzi donikąd: drodze rozpoczętej podczas wyłączenia bram skokowych, której budowy nikt nie pamięta. Boso Ta nie uznaje drogi bez końca: jej zjazd musi czekać gdzieś dalej na trasie.\n\nUstal namiar skanem dalekiego zasięgu z dowolnego sektora klastra: naprowadzanie wskazuje tylko jeden, a echo może dochodzić z innego. Zawężaj obszar skan po skanie, potem odczytaj skrytki danych w trybie skanowania.</t>
       <t id="5101">Uśpiona struktura</t>
       <t id="5102">Odczyt skrytki danych</t>
-      <t id="5103">Zmagazynuj ładunek i aktywuj połączenie</t>
+      <t id="5103">Aktywuj połączenie</t>
       <t id="5104">Wiedza Starożytnych</t>
       <t id="5105">Wyślij skan dalekiego zasięgu</t>
       <t id="5106">Znajdź drogę w nieznaną przestrzeń z sektora</t>

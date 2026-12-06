@@ -65,22 +65,22 @@
       <t id="2201">Interfaz de Portales</t>
       <t id="2202">Cómo se interpelan y despiertan las Puertas de Salto inactivas, construcciones de los Antiguos. Los aceleradores y Super Puentes Hiperespaciales construidos con tecnología Terran durante la Caída de las Puertas de Salto responden a las mismas señales. Desbloquea la búsqueda de conexiones inactivas.</t>
       <t id="2301">Análisis de Puertas de Salto</t>
-      <t id="2302">Evalúa los datos leídos de un par de Puertas de Salto inactivo. Necesario para almacenar la primera carga.</t>
+      <t id="2302">Evalúa los datos leídos de un par de Puertas de Salto inactivo. El par aún conserva su carga: el análisis muestra cómo despertarlo.</t>
       <t id="2311">Análisis de Aceleradores</t>
-      <t id="2312">Evalúa los datos leídos de un par de aceleradores inactivo. Necesario para almacenar la primera carga.</t>
+      <t id="2312">Evalúa los datos leídos de un par de aceleradores inactivo. El par aún conserva su carga: el análisis muestra cómo despertarlo.</t>
       <t id="2321">Análisis de Super Puentes Hiperespaciales</t>
-      <t id="2322">Evalúa los datos leídos de un Super Puente Hiperespacial inactivo. Necesario para almacenar la primera carga.</t>
+      <t id="2322">Evalúa los datos leídos de un Super Puente Hiperespacial inactivo. Aún conserva su carga: el análisis muestra cómo despertarlo.</t>
 
       <!-- Section: Map actions (3000) -->
       <t id="3001">Colocar zona de construcción: %s</t>
       <t id="3002">Seleccionar para conexión</t>
       <t id="3003">Conectar con %s, cargas: %s</t>
-      <t id="3004">Activar conexión con %s, cargas: %s</t>
+      <t id="3004">Activar conexión con %s</t>
       <t id="3005">Desactivar conexión</t>
       <t id="3006">Desmantelar</t>
       <t id="3008">Anular selección</t>
       <t id="3009">Requiere una %s almacenada. Investiga una en tu Cuartel General.</t>
-      <t id="3010">Activar conexión, cargas: %s</t>
+      <t id="3010">Activar conexión</t>
       <t id="3011">Conectar con el extremo seleccionado, cargas: %s</t>
 
       <!-- Section: Notifications (4000) -->
@@ -106,6 +106,8 @@
       <t id="4022">No hay sitio para %s aquí: necesita %s km de espacio libre a su alrededor.</t>
       <t id="4023">Plataformas de experimentos instaladas en %s y %s.</t>
       <t id="4024">Datos recuperados. El otro extremo está en un espacio desconocido. Dirígete a %s, el sector conocido más cercano, y busca el camino desde allí.</t>
+      <t id="4025">La conexión inactiva aún conserva su carga. Actívala en el lugar.</t>
+      <t id="4026">Activación fallida.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Puertas de Salto inactivas</t>
@@ -116,7 +118,7 @@
       <t id="5022">Los comerciantes que cruzan %s hablan de una entrada de Super Puente Hiperespacial sin destino, una vía iniciada durante la Caída de las Puertas de Salto que nadie recuerda haber construido. Boso Ta no acepta una vía sin fin: su salida debe de esperar más adelante.\n\nEnvía un escaneo de largo alcance desde cualquier sector del cúmulo para fijar rumbo: la guía marca solo uno y el eco puede venir de otro. Acota la búsqueda escaneo a escaneo y lee los almacenes de datos en modo de escaneo.</t>
       <t id="5101">Estructura inactiva</t>
       <t id="5102">Leyendo el almacén de datos</t>
-      <t id="5103">Almacena una carga y activa la conexión</t>
+      <t id="5103">Activa la conexión</t>
       <t id="5104">Conocimiento de los Antiguos</t>
       <t id="5105">Envía un escaneo de largo alcance</t>
       <t id="5106">Busca el camino hacia el espacio desconocido desde</t>

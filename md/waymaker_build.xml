@@ -420,18 +420,14 @@
                 <do_if value="@$st.$story.$branches.{'$' + $end.$quest}.$state == 'experiment'">
                   <set_value name="$findId" exact="$end.$pairId" />
                   <include_actions ref="Find_End_By_Id" />
+                  <!-- a dormant pair is found charged: no charge of the player's -->
                   <do_if value="$endById != null">
-                    <set_value name="$chargeType" exact="$end.$quest" />
-                    <include_actions ref="Count_Charges" />
                     <set_value name="$labelEnd" exact="$endById.$object" />
                     <set_value name="$labelOther" exact="$end.$object" />
                     <include_actions ref="End_Label" />
-                    <set_value name="$actionText" exact="{1972092452, 3004}.[$label, $chargeCount]" />
-                    <include_actions ref="Charge_Mouseover" />
                     <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
-                      $id = 'wm_activate', $section = $section, $icon = 'poi_gate_active', $mouseover = $mouseover,
-                      $text = '%s (%s)'.[{1972092452, 3010}.[$chargeCount], $labelPlace],
-                      $active = $chargeCount gt 0, $callback = On_End_Action]" />
+                      $id = 'wm_activate', $section = $section, $icon = 'poi_gate_active', $mouseover = {1972092452, 3004}.[$label],
+                      $text = '%s (%s)'.[{1972092452, 3010}, $labelPlace], $callback = On_End_Action]" />
                   </do_if>
                 </do_if>
               </do_if>
@@ -625,8 +621,10 @@
               <do_elseif value="$action == 'wm_deselect'">
                 <set_value name="$st.$selectedId" exact="0" />
               </do_elseif>
-              <do_elseif value="$action == 'wm_activate' and $pair != null and not $end.$active and $chargeStored != null">
-                <remove_research ware="$chargeStored" />
+              <do_elseif value="$action == 'wm_activate' and $pair != null and not $end.$active and ($end.$quest? or $chargeStored != null)">
+                <do_if value="not $end.$quest?">
+                  <remove_research ware="$chargeStored" />
+                </do_if>
                 <do_if value="$type == 'shw'">
                   <set_value name="$entrance" exact="if $end.$kind == 'shw_entrance' then $end else $pair" />
                   <set_value name="$exit" exact="if $end.$kind == 'shw_entrance' then $pair else $end" />
@@ -997,6 +995,10 @@
                 <signal_cue_instantly cue="md.Waymaker_Story.Branch_Event" param="table[$type = $end.$quest, $event = 'activated']" />
               </do_if>
             </do_if>
+            <!-- a quest pair spent no charge and stays paired for the next try; any other pair gets its charge back and is freed -->
+            <do_elseif value="$end.$quest?">
+              <set_value name="$note" exact="{1972092452, 4026}" />
+            </do_elseif>
             <do_else>
               <set_value name="$chargeType" exact="$type" />
               <include_actions ref="Count_Charges" />
@@ -1004,11 +1006,8 @@
                 <set_value name="$st.$chargeReturned" exact="$chargeFree" />
                 <add_research ware="$chargeFree" />
               </do_if>
-              <!-- a quest pair stays paired for the next try; any other pair is freed -->
-              <do_if value="not $end.$quest?">
-                <set_value name="$end.$pairId" exact="0" />
-                <set_value name="$pair.$pairId" exact="0" />
-              </do_if>
+              <set_value name="$end.$pairId" exact="0" />
+              <set_value name="$pair.$pairId" exact="0" />
               <set_value name="$note" exact="{1972092452, 4004}" />
             </do_else>
             <signal_cue_instantly cue="md.Waymaker_Build.Scene_Result" param="table[$ok = $ok, $gate = @$end.$object, $pair = @$pair.$object]" />

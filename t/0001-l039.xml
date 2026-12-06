@@ -65,22 +65,22 @@
       <t id="2201">Interfaccia dei Portali</t>
       <t id="2202">Come i Portali dormienti, costruzioni degli Antichi, vengono interpellati e risvegliati. Gli acceleratori e le Super Ipervie costruiti con tecnologia Terrestre durante lo spegnimento dei Portali rispondono agli stessi segnali. Sblocca la ricerca delle connessioni dormienti.</t>
       <t id="2301">Analisi dei Portali</t>
-      <t id="2302">Valuta i dati letti da una coppia di Portali dormienti. Necessaria per immagazzinare la prima carica.</t>
+      <t id="2302">Valuta i dati letti da una coppia di Portali dormienti. La coppia conserva ancora la sua carica: l'analisi mostra come risvegliarla.</t>
       <t id="2311">Analisi degli Acceleratori</t>
-      <t id="2312">Valuta i dati letti da una coppia di acceleratori dormienti. Necessaria per immagazzinare la prima carica.</t>
+      <t id="2312">Valuta i dati letti da una coppia di acceleratori dormienti. La coppia conserva ancora la sua carica: l'analisi mostra come risvegliarla.</t>
       <t id="2321">Analisi delle Super Ipervie</t>
-      <t id="2322">Valuta i dati letti da una Super Ipervia dormiente. Necessaria per immagazzinare la prima carica.</t>
+      <t id="2322">Valuta i dati letti da una Super Ipervia dormiente. Conserva ancora la sua carica: l'analisi mostra come risvegliarla.</t>
 
       <!-- Section: Map actions (3000) -->
       <t id="3001">Posiziona un sito di costruzione: %s</t>
       <t id="3002">Seleziona per la connessione</t>
       <t id="3003">Connetti a %s, cariche: %s</t>
-      <t id="3004">Attiva la connessione con %s, cariche: %s</t>
+      <t id="3004">Attiva la connessione con %s</t>
       <t id="3005">Disattiva la connessione</t>
       <t id="3006">Smantella</t>
       <t id="3008">Deseleziona</t>
       <t id="3009">Richiede una %s immagazzinata. Ricercane una presso il tuo Quartier Generale.</t>
-      <t id="3010">Attiva la connessione, cariche: %s</t>
+      <t id="3010">Attiva la connessione</t>
       <t id="3011">Connetti all'estremità selezionata, cariche: %s</t>
 
       <!-- Section: Notifications (4000) -->
@@ -106,6 +106,8 @@
       <t id="4022">Non c'è spazio qui per %s: servono %s km di spazio libero intorno.</t>
       <t id="4023">Piattaforme sperimentali installate: %s e %s.</t>
       <t id="4024">Dati recuperati. L'altra estremità si trova nello spazio sconosciuto. Dirigiti verso %s, il settore conosciuto più vicino, e trova la strada da lì.</t>
+      <t id="4025">La connessione dormiente conserva ancora la sua carica. Attivala sul posto.</t>
+      <t id="4026">Attivazione fallita.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Portali Dormienti</t>
@@ -116,7 +118,7 @@
       <t id="5022">I mercanti di passaggio in %s parlano di un ingresso di Super Ipervia che non porta da nessuna parte, una strada iniziata durante lo spegnimento dei Portali e dimenticata da tutti. Boso Ta non accetta una strada senza meta: la sua uscita deve attendere più avanti.\n\nInvia una scansione a lungo raggio da un settore di quel sistema per un rilevamento: la guida ne segna uno solo, l'eco può venire da un altro. Restringi l'area scansione dopo scansione, poi leggi le cache dati in modalità scansione.</t>
       <t id="5101">Struttura dormiente</t>
       <t id="5102">Lettura della cache dati</t>
-      <t id="5103">Immagazzina una carica e attiva la connessione</t>
+      <t id="5103">Attiva la connessione</t>
       <t id="5104">Conoscenza degli Antichi</t>
       <t id="5105">Invia una scansione a lungo raggio</t>
       <t id="5106">Trova la via verso lo spazio sconosciuto da</t>

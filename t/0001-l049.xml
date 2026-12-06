@@ -65,22 +65,22 @@
       <t id="2201">Tor-Interface</t>
       <t id="2202">Wie ruhende Sprungtore, die Konstrukte des Alten Volks, angesprochen und erweckt werden. Die Beschleuniger und Superhighways, die während der Sprungtorabschaltung auf Basis terranischer Technologie gebaut wurden, reagieren auf dieselben Signale. Ermöglicht die Suche nach ruhenden Verbindungen.</t>
       <t id="2301">Sprungtoranalyse</t>
-      <t id="2302">Wertet die Daten aus, die von einem ruhenden Sprungtorpaar ausgelesen wurden. Erforderlich, um die erste Ladung zu speichern.</t>
+      <t id="2302">Wertet die Daten aus, die von einem ruhenden Sprungtorpaar ausgelesen wurden. Das Paar hält noch seine Ladung: Die Analyse zeigt, wie es sich erwecken lässt.</t>
       <t id="2311">Beschleunigeranalyse</t>
-      <t id="2312">Wertet die Daten aus, die von einem ruhenden Beschleunigerpaar ausgelesen wurden. Erforderlich, um die erste Ladung zu speichern.</t>
+      <t id="2312">Wertet die Daten aus, die von einem ruhenden Beschleunigerpaar ausgelesen wurden. Das Paar hält noch seine Ladung: Die Analyse zeigt, wie es sich erwecken lässt.</t>
       <t id="2321">Superhighway-Analyse</t>
-      <t id="2322">Wertet die Daten aus, die von einem ruhenden Superhighway ausgelesen wurden. Erforderlich, um die erste Ladung zu speichern.</t>
+      <t id="2322">Wertet die Daten aus, die von einem ruhenden Superhighway ausgelesen wurden. Er hält noch seine Ladung: Die Analyse zeigt, wie er sich erwecken lässt.</t>
 
       <!-- Section: Map actions (3000) -->
       <t id="3001">Baustelle platzieren: %s</t>
       <t id="3002">Für Verbindung auswählen</t>
       <t id="3003">Mit %s verbinden, Ladungen: %s</t>
-      <t id="3004">Verbindung zu %s aktivieren, Ladungen: %s</t>
+      <t id="3004">Verbindung zu %s aktivieren</t>
       <t id="3005">Verbindung abschalten</t>
       <t id="3006">Zerlegen</t>
       <t id="3008">Abwählen</t>
       <t id="3009">Benötigt eine gespeicherte %s. Erforsche eine in deinem Hauptquartier.</t>
-      <t id="3010">Verbindung aktivieren, Ladungen: %s</t>
+      <t id="3010">Verbindung aktivieren</t>
       <t id="3011">Mit ausgewähltem Ende verbinden, Ladungen: %s</t>
 
       <!-- Section: Notifications (4000) -->
@@ -106,6 +106,8 @@
       <t id="4022">Kein Platz für %s: Benötigt %s km freien Raum ringsum.</t>
       <t id="4023">Versuchsanlagen errichtet bei %s und %s.</t>
       <t id="4024">Daten geborgen. Das andere Ende liegt in unbekanntem Raum. Fliege nach %s, dem nächsten bekannten Sektor, und finde von dort den weiteren Weg.</t>
+      <t id="4025">Die ruhende Verbindung hält noch ihre Ladung. Aktiviere sie vor Ort.</t>
+      <t id="4026">Aktivierung fehlgeschlagen.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Ruhende Sprungtore</t>
@@ -116,7 +118,7 @@
       <t id="5022">Händler in %s erzählen von einer Superhighway-Einfahrt, die ins Nichts führt, einer Straße, die jemand während der Sprungtorabschaltung begann und an deren Bau sich niemand erinnert. Boso Ta duldet keine Straße ohne Ende: Ihre Ausfahrt muss irgendwo weiter vorn warten.\n\nPeile per Langstreckenscan aus einem Sektor des Clusters: Das Leitsystem markiert nur einen, das Echo kann aus einem anderen kommen. Grenze die Suche Scan für Scan ein, dann lies die Datenspeicher im Scanmodus aus.</t>
       <t id="5101">Ruhende Struktur</t>
       <t id="5102">Auslesen des Datenspeichers</t>
-      <t id="5103">Speichere eine Ladung und aktiviere die Verbindung</t>
+      <t id="5103">Aktiviere die Verbindung</t>
       <t id="5104">Wissen des Alten Volks</t>
       <t id="5105">Sende einen Langstreckenscan</t>
       <t id="5106">Finde den Weg in unbekannten Raum ab</t>

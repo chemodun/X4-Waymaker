@@ -65,22 +65,22 @@
       <t id="2201">Gateway Interface</t>
       <t id="2202">How dormant jump gates, the constructs of the Ancients, are addressed and woken. The accelerators and superhighways built on Terran technology during the Jump Gate shutdown answer to the same signals. Opens the search for dormant connections.</t>
       <t id="2301">Jump Gate Analysis</t>
-      <t id="2302">Evaluates the data read from a dormant pair of jump gates. Required to store the first charge.</t>
+      <t id="2302">Evaluates the data read from a dormant pair of jump gates. The pair still holds its charge: the analysis shows how to wake it.</t>
       <t id="2311">Accelerator Analysis</t>
-      <t id="2312">Evaluates the data read from a dormant pair of accelerators. Required to store the first charge.</t>
+      <t id="2312">Evaluates the data read from a dormant pair of accelerators. The pair still holds its charge: the analysis shows how to wake it.</t>
       <t id="2321">Superhighway Analysis</t>
-      <t id="2322">Evaluates the data read from a dormant superhighway. Required to store the first charge.</t>
+      <t id="2322">Evaluates the data read from a dormant superhighway. It still holds its charge: the analysis shows how to wake it.</t>
 
       <!-- Section: Map actions (3000) -->
       <t id="3001">Place construction site: %s</t>
       <t id="3002">Select for connection</t>
       <t id="3003">Connect to %s, charges: %s</t>
-      <t id="3004">Activate connection to %s, charges: %s</t>
+      <t id="3004">Activate connection to %s</t>
       <t id="3005">Switch off connection</t>
       <t id="3006">Dismantle</t>
       <t id="3008">Deselect</t>
       <t id="3009">Needs a stored %s. Research one at your headquarters.</t>
-      <t id="3010">Activate connection, charges: %s</t>
+      <t id="3010">Activate connection</t>
       <t id="3011">Connect to selected end, charges: %s</t>
 
       <!-- Section: Notifications (4000) -->
@@ -106,6 +106,8 @@
       <t id="4022">No room for %s here: it needs %s km of open space around it.</t>
       <t id="4023">Experiment rigs set up at %s and %s.</t>
       <t id="4024">Data recovered. The other end lies in unknown space. Head for %s, the nearest known sector, and find the way on from there.</t>
+      <t id="4025">The dormant connection still holds its charge. Activate it on site.</t>
+      <t id="4026">Activation failed.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Dormant Jump Gates</t>
@@ -116,7 +118,7 @@
       <t id="5022">Traders passing through %s speak of a superhighway entrance that leads nowhere, a road somebody began during the Jump Gate shutdown and nobody remembers building. Boso Ta will not accept a road without an end: its exit must be waiting somewhere down the line.\n\nSend a long range scan from any sector of that cluster to take a bearing: the guidance marks only one of them, and the echo may come from another. Narrow the search scan by scan, then read the data caches in scan mode.</t>
       <t id="5101">Dormant structure</t>
       <t id="5102">Reading the data cache</t>
-      <t id="5103">Store a charge and activate the connection</t>
+      <t id="5103">Activate the connection</t>
       <t id="5104">Knowledge of the Ancients</t>
       <t id="5105">Send a long range scan</t>
       <t id="5106">Find the way into unknown space from</t>

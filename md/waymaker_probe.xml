@@ -23,6 +23,36 @@
       </actions>
     </cue>
 
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "say", "<text>") shows the text on screen for 4 s -->
+    <cue name="Say" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'say'" />
+      </conditions>
+      <actions>
+        <show_help custom="event.param3" duration="4s" allowinmenu="'MapMenu PlayerInfoMenu ResearchMenu StationConfigurationMenu OptionsMenu MissionOverviewMenu InteractMenu'" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "bbox", ConvertStringToLuaID("<object>")) keeps player.entity.$WaymakerProbeBBox at the
+         bounding box gap from the player ship to the object, every 0.1 s; "bbox" without an object stops it -->
+    <cue name="BBox" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'bbox'" />
+      </conditions>
+      <actions>
+        <set_value name="player.entity.$WaymakerProbeBBoxTarget" exact="@event.param3" />
+        <remove_value name="player.entity.$WaymakerProbeBBox" />
+      </actions>
+    </cue>
+    <cue name="BBox_Tick" instantiate="true" checkinterval="100ms">
+      <conditions>
+        <check_value value="@player.entity.$WaymakerProbeBBoxTarget.exists and @player.occupiedship.exists" />
+      </conditions>
+      <actions>
+        <set_value name="player.entity.$WaymakerProbeBBox" exact="player.occupiedship.bboxdistanceto.{player.entity.$WaymakerProbeBBoxTarget}" />
+      </actions>
+    </cue>
+
     <!-- eval: AddUITriggeredEvent("WaymakerProbe", "guide") gives every mission in the rumour stage its guided sector -->
     <cue name="Guide" instantiate="true">
       <conditions>
@@ -34,7 +64,7 @@
           <set_value name="$branch" exact="player.entity.$WaymakerState.$story.$branches.{$key}" />
           <do_if value="$branch.$state == 'rumour'">
             <include_actions ref="md.Waymaker_Story.Rumour_Guide" />
-            <set_objective cue="$missionCue" action="objective.custom" customaction="{1972092452, 5105}" text="$branch.$target.cluster.name" object="$guideSector" />
+            <set_objective cue="$missionCue" action="objective.custom" customaction="{1972092452, 5105}" text="$branch.$spotA.$sector.cluster.name" object="$guideSector" />
             <debug_text text="'Waymaker probe: %s guided to %s'.[$key, $guideSector.debugname]" chance="100" filter="general" />
           </do_if>
           <do_elseif value="$branch.$state == 'search_b'">
@@ -302,6 +332,87 @@
       </actions>
     </cue>
 
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "sectorwarp", { sector = ConvertStringToLuaID("<id>") }): the player ship at the sector's core centre -->
+    <cue name="Sector_Warp" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'sectorwarp'" />
+      </conditions>
+      <actions>
+        <set_value name="$sector" exact="@event.param3.$sector" />
+        <set_value name="$ship" exact="if player.occupiedship then player.occupiedship else player.ship" />
+        <do_if value="@$sector.exists and @$ship.exists">
+          <warp object="$ship" sector="$sector">
+            <safepos value="$sector.coreposition" />
+          </warp>
+        </do_if>
+        <debug_text text="'Waymaker probe: sectorwarp to %s core %s, ship %s at %s'.[@$sector.debugname, @$sector.coreposition, @$ship.debugname, @$ship.position]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "sectorgates", { sector = ConvertStringToLuaID("<id>") }): logs the sector's gates, destinations and distance from the core centre -->
+    <cue name="Sector_Gates" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'sectorgates'" />
+      </conditions>
+      <actions>
+        <set_value name="$sector" exact="@event.param3.$sector" />
+        <find_gate name="$gates" space="$sector" multiple="true" />
+        <do_for_each name="$g" in="$gates">
+          <debug_text text="'Waymaker probe: gate %s in %s to %s, active %s, at %s, %s km from the core'.[$g.debugname, $sector.debugname, @$g.destination.sector.debugname, $g.isactive, $g.position, $g.distanceto.[$sector, $sector.coreposition] / 1000]" chance="100" filter="general" />
+        </do_for_each>
+        <debug_text text="'Waymaker probe: %s gates in %s'.[$gates.count, @$sector.debugname]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "route", { sector = ConvertStringToLuaID("<id>") }): the known route to the sector;
+         player.entity.$WaymakerProbeRoute = { hops, gate (first connection in the ship's sector), kind, approach / beyond (sector positions on its entry axis) } -->
+    <cue name="Route" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'route'" />
+      </conditions>
+      <actions>
+        <set_value name="$sector" exact="@event.param3.$sector" />
+        <set_value name="$ship" exact="if player.occupiedship then player.occupiedship else player.ship" />
+        <!-- optional $from: a sector to start from instead of the ship -->
+        <set_value name="$from" exact="if @event.param3.$from then event.param3.$from else $ship" />
+        <set_value name="$out" exact="table[$hops = -1, $count = 0]" />
+        <do_if value="@$sector.exists and @$ship.exists">
+          <set_value name="$out.$hops" exact="(if $from.isclass.sector then $from else $from.sector).gatedistance.{$sector}" />
+          <get_jump_path component="$path" multiple="true" uselocalhighways="false" refobject="$ship" useknownpath="true">
+            <start object="$from" />
+            <end object="$sector" />
+          </get_jump_path>
+          <set_value name="$out.$count" exact="$path.count" />
+          <do_for_each name="$c" in="$path" counter="$i">
+            <debug_text text="'Waymaker probe: route %s/%s %s %s in %s'.[$i, $path.count, $c.class, $c.debugname, @$c.sector.debugname]" chance="100" filter="general" />
+            <do_if value="not $out.$gate? and $c.sector == $ship.sector and $c.isclass.[class.gate, class.highwayentrygate]">
+              <set_value name="$out.$gate" exact="$c" />
+            </do_if>
+          </do_for_each>
+          <do_if value="$out.$gate?">
+            <set_value name="$g" exact="$out.$gate" />
+            <!-- vanilla move.gate: superhighway gates from behind, accelerators from the front, jump gates from either side -->
+            <do_if value="$g.isclass.highwayentrygate">
+              <set_value name="$out.$kind" exact="'shw'" />
+              <set_value name="$side" exact="-1" />
+            </do_if>
+            <do_elseif value="$g.isaccelerator">
+              <set_value name="$out.$kind" exact="'accelerator'" />
+              <set_value name="$side" exact="1" />
+            </do_elseif>
+            <do_else>
+              <set_value name="$out.$kind" exact="'gate'" />
+              <set_value name="$side" exact="if $ship.relativeposition.{$g}.z gt 0 then 1 else -1" />
+            </do_else>
+            <create_position name="$out.$approach" space="$g.sector" object="$g" value="position.[0m, 0m, (5000 * $side)m]" />
+            <create_position name="$out.$beyond" space="$g.sector" object="$g" value="position.[0m, 0m, (-3000 * $side)m]" />
+          </do_if>
+        </do_if>
+        <set_value name="player.entity.$WaymakerProbeRoute" exact="$out" />
+        <debug_text text="'Waymaker probe: route to %s, hops %s, path %s, first %s %s, approach %s'.[@$sector.debugname, $out.$hops, $out.$count, @$out.$kind, @$out.$gate.debugname, @$out.$approach]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
     <!-- eval: AddUITriggeredEvent("WaymakerProbe", "face", { plot = "$Leaks", x = 0, y = 150, z = 0 }) or { object = <luaid>, ... }:
          the player ship at that offset in the object's space, facing it; a plot group or list takes its first member -->
     <cue name="Face" instantiate="true">
@@ -438,6 +549,23 @@
       </actions>
     </cue>
 
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "spotwarp", { type = "accelerator", km = 30 }): the ship that far from the branch's end A spot -->
+    <cue name="Spot_Warp" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'spotwarp'" />
+      </conditions>
+      <actions>
+        <set_value name="$spot" exact="@player.entity.$WaymakerState.$story.$branches.{'$' + event.param3.$type}.$spotA" />
+        <set_value name="$ship" exact="if player.occupiedship then player.occupiedship else player.ship" />
+        <do_if value="$spot and @$ship.exists">
+          <warp object="$ship" sector="$spot.$sector">
+            <safepos value="position.[$spot.$pos.x + (event.param3.$km)km, $spot.$pos.y, $spot.$pos.z]" />
+          </warp>
+        </do_if>
+        <debug_text text="'Waymaker probe: spotwarp %s km from %s, ship %s'.[event.param3.$km, @$spot.$pos, @$ship.debugname]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
     <!-- eval: AddUITriggeredEvent("WaymakerProbe", "mail", "") sends the four story mails again -->
     <cue name="Mail" instantiate="true">
       <conditions>
@@ -567,6 +695,37 @@
           <reset_cue cue="if $startType == 'gate' then md.Waymaker_Story.Branch_Gate
             else if $startType == 'accelerator' then md.Waymaker_Story.Branch_Accelerator else md.Waymaker_Story.Branch_Shw" />
         </do_if>
+        <include_actions ref="md.Waymaker_Story.Start_Branch" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "reroll", "<type>"): the branch's dormant ends destroyed and dropped, its mission removed, then a new roll -->
+    <cue name="Reroll" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'reroll'" />
+      </conditions>
+      <actions>
+        <include_actions ref="md.Waymaker_Story.Ensure_Story" />
+        <set_value name="$startType" exact="event.param3" />
+        <set_value name="$branch" exact="$story.$branches.{'$' + $startType}" />
+        <set_value name="$branchCue" exact="if $startType == 'gate' then md.Waymaker_Story.Branch_Gate
+          else if $startType == 'accelerator' then md.Waymaker_Story.Branch_Accelerator else md.Waymaker_Story.Branch_Shw" />
+        <do_for_each name="$findId" in="[$branch.$endA, $branch.$endB]">
+          <include_actions ref="md.Waymaker_Build.Find_End_By_Id" />
+          <do_if value="$endById">
+            <debug_text text="'Waymaker probe: reroll drops end %s %s'.[$findId, @$endById.$object.debugname]" chance="100" filter="general" />
+            <set_value name="$cleanObject" exact="$endById.$object" />
+            <set_value name="$cleanShw" exact="$startType == 'shw'" />
+            <include_actions ref="md.Waymaker_Build.Cleanup_Object" />
+            <set_value name="$removeId" exact="$findId" />
+            <include_actions ref="md.Waymaker_Build.Remove_End" />
+          </do_if>
+        </do_for_each>
+        <do_if value="$branchCue.hasmission">
+          <remove_mission cue="$branchCue" />
+        </do_if>
+        <set_value name="$story.$branches.{'$' + $startType}" exact="table[$state = 'none', $endA = 0, $endB = 0, $progress = 0]" />
+        <reset_cue cue="$branchCue" />
         <include_actions ref="md.Waymaker_Story.Start_Branch" />
       </actions>
     </cue>
@@ -918,7 +1077,7 @@
         <set_value name="$spotSector" exact="$sectorB" />
         <include_actions ref="md.Waymaker_Story.Random_Spot" />
         <set_value name="$posB" exact="$spotPos" />
-        <include_actions ref="md.Waymaker_Story.Place_Pair" />
+        <include_actions ref="md.Waymaker_Story.Reserve_Pair" />
         <include_actions ref="md.Waymaker.ClearDebugChances" />
       </actions>
     </cue>
@@ -963,6 +1122,15 @@
       </conditions>
       <actions>
         <add_research ware="ware.{event.param3}" />
+      </actions>
+    </cue>
+
+    <cue name="Scene_Watch" instantiate="true">
+      <conditions>
+        <event_cutscene_stopped />
+      </conditions>
+      <actions>
+        <set_value name="player.entity.$WaymakerProbeSceneEnd" exact="player.age" />
       </actions>
     </cue>
   </cues>

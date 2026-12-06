@@ -65,22 +65,22 @@
       <t id="2201">Interface des portails</t>
       <t id="2202">Comment on interpelle et réveille les portails de saut dormants, constructions des Anciens. Les accélérateurs et les super-autoroutes bâtis avec la technologie terrienne pendant l'arrêt des portails répondent aux mêmes signaux. Débloque la recherche des connexions dormantes.</t>
       <t id="2301">Analyse des portails de saut</t>
-      <t id="2302">Évalue les données lues sur une paire de portails de saut dormants. Nécessaire pour stocker la première charge.</t>
+      <t id="2302">Évalue les données lues sur une paire de portails de saut dormants. La paire conserve encore sa charge : l'analyse montre comment la réveiller.</t>
       <t id="2311">Analyse des accélérateurs</t>
-      <t id="2312">Évalue les données lues sur une paire d'accélérateurs dormants. Nécessaire pour stocker la première charge.</t>
+      <t id="2312">Évalue les données lues sur une paire d'accélérateurs dormants. La paire conserve encore sa charge : l'analyse montre comment la réveiller.</t>
       <t id="2321">Analyse des super-autoroutes</t>
-      <t id="2322">Évalue les données lues sur une super-autoroute dormante. Nécessaire pour stocker la première charge.</t>
+      <t id="2322">Évalue les données lues sur une super-autoroute dormante. Elle conserve encore sa charge : l'analyse montre comment la réveiller.</t>
 
       <!-- Section: Map actions (3000) -->
       <t id="3001">Placer un site de construction : %s</t>
       <t id="3002">Sélectionner pour la connexion</t>
       <t id="3003">Connecter à %s, charges : %s</t>
-      <t id="3004">Activer la connexion avec %s, charges : %s</t>
+      <t id="3004">Activer la connexion avec %s</t>
       <t id="3005">Désactiver la connexion</t>
       <t id="3006">Démanteler</t>
       <t id="3008">Désélectionner</t>
       <t id="3009">Nécessite une %s en réserve. Recherchez-en une à votre quartier général.</t>
-      <t id="3010">Activer la connexion, charges : %s</t>
+      <t id="3010">Activer la connexion</t>
       <t id="3011">Connecter à l'extrémité sélectionnée, charges : %s</t>
 
       <!-- Section: Notifications (4000) -->
@@ -106,6 +106,8 @@
       <t id="4022">Pas de place ici pour %s : il faut %s km d'espace libre autour.</t>
       <t id="4023">Plates-formes expérimentales installées : %s et %s.</t>
       <t id="4024">Données récupérées. L'autre extrémité se trouve dans un espace inconnu. Rendez-vous à %s, le secteur connu le plus proche, et cherchez la suite du chemin à partir de là.</t>
+      <t id="4025">La connexion dormante conserve encore sa charge. Activez-la sur place.</t>
+      <t id="4026">Échec de l'activation.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Portails de saut dormants</t>
@@ -116,7 +118,7 @@
       <t id="5022">Les marchands de passage dans %s parlent d'une entrée de super-autoroute qui ne mène nulle part, une route commencée pendant l'arrêt des portails dont nul ne se souvient. Boso Ta refuse une route sans destination : sa sortie doit attendre quelque part plus loin.\n\nEnvoyez un scan à longue portée depuis un secteur de ce système pour un relèvement : le guidage n'en marque qu'un, l'écho peut venir d'un autre. Resserrez la zone scan après scan, puis lisez les caches de données en mode scanner.</t>
       <t id="5101">Structure dormante</t>
       <t id="5102">Lecture du cache de données</t>
-      <t id="5103">Stocker une charge et activer la connexion</t>
+      <t id="5103">Activer la connexion</t>
       <t id="5104">Savoir des Anciens</t>
       <t id="5105">Envoyer un scan à longue portée</t>
       <t id="5106">Trouver le chemin vers l'espace inconnu depuis</t>

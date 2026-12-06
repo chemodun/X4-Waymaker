@@ -65,22 +65,22 @@
       <t id="2201">Rozhraní bran</t>
       <t id="2202">Jak se oslovují a probouzejí spící skokové brány, výtvory Prastarých. Urychlovače a superdálnice postavené na teranské technologii během vypnutí skokových bran reagují na stejné signály. Zpřístupňuje hledání spících spojení.</t>
       <t id="2301">Analýza skokových bran</t>
-      <t id="2302">Vyhodnocuje data načtená ze spícího páru skokových bran. Nutná pro uložení prvního náboje.</t>
+      <t id="2302">Vyhodnocuje data načtená ze spícího páru skokových bran. Pár si stále drží svůj náboj: analýza ukazuje, jak jej probudit.</t>
       <t id="2311">Analýza urychlovačů</t>
-      <t id="2312">Vyhodnocuje data načtená ze spícího páru urychlovačů. Nutná pro uložení prvního náboje.</t>
+      <t id="2312">Vyhodnocuje data načtená ze spícího páru urychlovačů. Pár si stále drží svůj náboj: analýza ukazuje, jak jej probudit.</t>
       <t id="2321">Analýza superdálnice</t>
-      <t id="2322">Vyhodnocuje data načtená ze spící superdálnice. Nutná pro uložení prvního náboje.</t>
+      <t id="2322">Vyhodnocuje data načtená ze spící superdálnice. Stále si drží svůj náboj: analýza ukazuje, jak ji probudit.</t>
 
       <!-- Section: Map actions (3000) -->
       <t id="3001">Umístit staveniště: %s</t>
       <t id="3002">Vybrat pro spojení</t>
       <t id="3003">Připojit k %s, náboje: %s</t>
-      <t id="3004">Aktivovat spojení s %s, náboje: %s</t>
+      <t id="3004">Aktivovat spojení s %s</t>
       <t id="3005">Vypnout spojení</t>
       <t id="3006">Demontovat</t>
       <t id="3008">Zrušit výběr</t>
       <t id="3009">Vyžaduje uložený %s. Vyzkoumejte ho na svém velitelství.</t>
-      <t id="3010">Aktivovat spojení, náboje: %s</t>
+      <t id="3010">Aktivovat spojení</t>
       <t id="3011">Připojit k vybranému konci, náboje: %s</t>
 
       <!-- Section: Notifications (4000) -->
@@ -106,6 +106,8 @@
       <t id="4022">%s se sem nevejde: potřebuje kolem sebe %s km volného prostoru.</t>
       <t id="4023">Experimentální zařízení připravena: %s a %s.</t>
       <t id="4024">Data obnovena. Druhý konec leží v neznámém prostoru. Nejbližší známý sektor je %s: leťte tam a odtud najděte cestu dál.</t>
+      <t id="4025">Spící spojení si stále drží svůj náboj. Aktivujte jej na místě.</t>
+      <t id="4026">Aktivace selhala.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Spící skokové brány</t>
@@ -116,7 +118,7 @@
       <t id="5022">Obchodníci proletující systémem %s mluví o vjezdu na superdálnici, který nikam nevede, o cestě, kterou někdo začal během vypnutí skokových bran a na jejíž stavbu si nikdo nevzpomíná. Boso Ta nepřijme cestu bez konce: její výjezd musí někde dál po trase čekat.\n\nVyšlete sken dlouhého dosahu z kteréhokoli sektoru systému a určete směr: navádění označuje jen jeden z nich a ozvěna může jít z jiného. Zužujte hledání sken po skenu, pak přečtěte datové skrýše v režimu skenování.</t>
       <t id="5101">Spící stavba</t>
       <t id="5102">Čtení datové skrýše</t>
-      <t id="5103">Uložte náboj a aktivujte spojení</t>
+      <t id="5103">Aktivujte spojení</t>
       <t id="5104">Vědění Prastarých</t>
       <t id="5105">Vyšlete sken dlouhého dosahu</t>
       <t id="5106">Najděte cestu do neznámého prostoru ze sektoru</t>
