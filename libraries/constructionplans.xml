@@ -6,9 +6,51 @@
         <offset />
       </entry>
     </plan>
+    <plan id="wm_site_gate_r90" name="{1972092452,1001}">
+      <entry index="1" macro="wm_frame_gate_macro">
+        <offset>
+          <rotation yaw="90" />
+        </offset>
+      </entry>
+    </plan>
+    <plan id="wm_site_gate_r180" name="{1972092452,1001}">
+      <entry index="1" macro="wm_frame_gate_macro">
+        <offset>
+          <rotation yaw="180" />
+        </offset>
+      </entry>
+    </plan>
+    <plan id="wm_site_gate_rm90" name="{1972092452,1001}">
+      <entry index="1" macro="wm_frame_gate_macro">
+        <offset>
+          <rotation yaw="-90" />
+        </offset>
+      </entry>
+    </plan>
     <plan id="wm_site_accelerator" name="{1972092452,1011}">
       <entry index="1" macro="wm_frame_accelerator_macro">
         <offset />
+      </entry>
+    </plan>
+    <plan id="wm_site_accelerator_r90" name="{1972092452,1011}">
+      <entry index="1" macro="wm_frame_accelerator_macro">
+        <offset>
+          <rotation yaw="90" />
+        </offset>
+      </entry>
+    </plan>
+    <plan id="wm_site_accelerator_r180" name="{1972092452,1011}">
+      <entry index="1" macro="wm_frame_accelerator_macro">
+        <offset>
+          <rotation yaw="180" />
+        </offset>
+      </entry>
+    </plan>
+    <plan id="wm_site_accelerator_rm90" name="{1972092452,1011}">
+      <entry index="1" macro="wm_frame_accelerator_macro">
+        <offset>
+          <rotation yaw="-90" />
+        </offset>
       </entry>
     </plan>
     <plan id="wm_site_shw_entrance" name="{1972092452,1021}">
@@ -16,9 +58,51 @@
         <offset />
       </entry>
     </plan>
+    <plan id="wm_site_shw_entrance_r90" name="{1972092452,1021}">
+      <entry index="1" macro="wm_frame_shw_entrance_macro">
+        <offset>
+          <rotation yaw="90" />
+        </offset>
+      </entry>
+    </plan>
+    <plan id="wm_site_shw_entrance_r180" name="{1972092452,1021}">
+      <entry index="1" macro="wm_frame_shw_entrance_macro">
+        <offset>
+          <rotation yaw="180" />
+        </offset>
+      </entry>
+    </plan>
+    <plan id="wm_site_shw_entrance_rm90" name="{1972092452,1021}">
+      <entry index="1" macro="wm_frame_shw_entrance_macro">
+        <offset>
+          <rotation yaw="-90" />
+        </offset>
+      </entry>
+    </plan>
     <plan id="wm_site_shw_exit" name="{1972092452,1031}">
       <entry index="1" macro="wm_frame_shw_exit_macro">
         <offset />
+      </entry>
+    </plan>
+    <plan id="wm_site_shw_exit_r90" name="{1972092452,1031}">
+      <entry index="1" macro="wm_frame_shw_exit_macro">
+        <offset>
+          <rotation yaw="90" />
+        </offset>
+      </entry>
+    </plan>
+    <plan id="wm_site_shw_exit_r180" name="{1972092452,1031}">
+      <entry index="1" macro="wm_frame_shw_exit_macro">
+        <offset>
+          <rotation yaw="180" />
+        </offset>
+      </entry>
+    </plan>
+    <plan id="wm_site_shw_exit_rm90" name="{1972092452,1031}">
+      <entry index="1" macro="wm_frame_shw_exit_macro">
+        <offset>
+          <rotation yaw="-90" />
+        </offset>
       </entry>
     </plan>
     <plan id="wm_test_gems" name="{1972092452,6011}">
@@ -42,9 +126,51 @@
         <offset />
       </entry>
     </plan>
+    <plan id="wm_site_gate_ter_r90" name="{1972092452,1041}">
+      <entry index="1" macro="wm_frame_gate_ter_macro">
+        <offset>
+          <rotation yaw="90" />
+        </offset>
+      </entry>
+    </plan>
+    <plan id="wm_site_gate_ter_r180" name="{1972092452,1041}">
+      <entry index="1" macro="wm_frame_gate_ter_macro">
+        <offset>
+          <rotation yaw="180" />
+        </offset>
+      </entry>
+    </plan>
+    <plan id="wm_site_gate_ter_rm90" name="{1972092452,1041}">
+      <entry index="1" macro="wm_frame_gate_ter_macro">
+        <offset>
+          <rotation yaw="-90" />
+        </offset>
+      </entry>
+    </plan>
     <plan id="wm_site_accelerator_ter" name="{1972092452,1071}">
       <entry index="1" macro="wm_frame_accelerator_ter_macro">
         <offset />
+      </entry>
+    </plan>
+    <plan id="wm_site_accelerator_ter_r90" name="{1972092452,1071}">
+      <entry index="1" macro="wm_frame_accelerator_ter_macro">
+        <offset>
+          <rotation yaw="90" />
+        </offset>
+      </entry>
+    </plan>
+    <plan id="wm_site_accelerator_ter_r180" name="{1972092452,1071}">
+      <entry index="1" macro="wm_frame_accelerator_ter_macro">
+        <offset>
+          <rotation yaw="180" />
+        </offset>
+      </entry>
+    </plan>
+    <plan id="wm_site_accelerator_ter_rm90" name="{1972092452,1071}">
+      <entry index="1" macro="wm_frame_accelerator_ter_macro">
+        <offset>
+          <rotation yaw="-90" />
+        </offset>
       </entry>
     </plan>
   </add>

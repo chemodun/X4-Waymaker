@@ -292,6 +292,23 @@
       </actions>
     </cue>
 
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "warpobj", { ship = ConvertStringToLuaID("<id>"), object = ConvertStringToLuaID("<id>"), km = 5 }) puts any ship that far from an object -->
+    <cue name="Warp_Object" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'warpobj'" />
+      </conditions>
+      <actions>
+        <set_value name="$target" exact="@event.param3.$object" />
+        <set_value name="$ship" exact="@event.param3.$ship" />
+        <do_if value="@$target.exists and @$ship.exists">
+          <warp object="$ship" zone="$target.zone">
+            <safepos object="$target" x="(event.param3.$km)km" />
+          </warp>
+        </do_if>
+        <debug_text text="'Waymaker probe: warp %s %s km from %s'.[@$ship.debugname, @event.param3.$km, @$target.debugname]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
     <!-- eval: AddUITriggeredEvent("WaymakerProbe", "plotwarp", { obj = "$LeakStation", km = 1 }) or { sector = "$HQSector", pos = "$HQPosition" }: a spot the HQ plot stored -->
     <cue name="Plot_Warp" instantiate="true">
       <conditions>

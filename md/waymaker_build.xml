@@ -26,6 +26,9 @@
         <set_value name="$researchOfKind" exact="table[$gate = 'research_wm_build_gate', $gate_ter = 'research_wm_build_gate_ter',
           $accelerator = 'research_wm_build_accelerator',
           $accelerator_ter = 'research_wm_build_accelerator_ter', $shw_entrance = 'research_wm_build_shw', $shw_exit = 'research_wm_build_shw']" />
+        <!-- frame turns of the rotated plot mode; the suffix names the site's construction plan -->
+        <set_value name="$facings" exact="[table[$yaw = 0, $suffix = ''], table[$yaw = 90, $suffix = '_r90'],
+          table[$yaw = 180, $suffix = '_r180'], table[$yaw = -90, $suffix = '_rm90']]" />
       </actions>
     </library>
 
@@ -128,7 +131,7 @@
       </actions>
     </library>
 
-    <!-- in: $kind, $sector, $offset; out: $plotHalf, $free, $roomNeeded -->
+    <!-- in: $kind, $sector, $offset, optional $yaw (frame turn); out: $plotHalf, $free, $roomNeeded -->
     <library name="Check_Site_Spot" purpose="include_actions">
       <actions>
         <!-- set_build_plot takes half sizes around the station origin; a cube on the longest side holds the frame in 90 degree turns, one on its reach in any turn -->
@@ -137,8 +140,11 @@
           $frameMacro.boundingbox.max.x + abs($frameMacro.boundingbox.center.x),
           $frameMacro.boundingbox.max.y + abs($frameMacro.boundingbox.center.y),
           $frameMacro.boundingbox.max.z + abs($frameMacro.boundingbox.center.z)]" />
+        <do_if value="@$yaw == 90 or @$yaw == -90">
+          <set_value name="$plotHalf" exact="position.[$plotHalf.z, $plotHalf.y, $plotHalf.x]" />
+        </do_if>
         <set_value name="$plotMode" exact="@player.entity.$WaymakerConfig.$plotMode" />
-        <do_if value="$plotMode != 'frame'">
+        <do_if value="$plotMode != 'frame' and $plotMode != 'rotated'">
           <set_value name="$cubeHalf" exact="(if $plotMode == 'turn90' then [$plotHalf.x, $plotHalf.y, $plotHalf.z].max else $plotHalf.length) * 1.05" />
           <set_value name="$plotHalf" exact="position.[$cubeHalf, $cubeHalf, $cubeHalf]" />
         </do_if>
@@ -179,7 +185,21 @@
           </do_if>
         </do_for_each>
         <include_actions ref="md.Waymaker.ReadDebugChances" />
-        <debug_text text="'Waymaker: site %s in %s at %s, free radius %s, plot %s half size %s, safe position %s, gate in the way %s, free %s'.[$kind, $sector.debugname, $spot, $freeRadius, $plotMode, $plotHalf, @$freePos, @$blocker.debugname, $free]" chance="$traceChance" />
+        <debug_text text="'Waymaker: site %s turned %s in %s at %s, free radius %s, plot %s half size %s, safe position %s, gate in the way %s, free %s'.[$kind, @$yaw, $sector.debugname, $spot, $freeRadius, $plotMode, $plotHalf, @$freePos, @$blocker.debugname, $free]" chance="$traceChance" />
+        <include_actions ref="md.Waymaker.ClearDebugChances" />
+      </actions>
+    </library>
+
+    <!-- in: $site; out: $siteEmpty (the station editor dropped the frame from its plan), $siteUnstarted (no build time spent yet), $siteHasWares (build storage cargo) -->
+    <library name="Check_Site_Start" purpose="include_actions">
+      <actions>
+        <!-- the frame module and the build exist from the start: only the processor's time tells -->
+        <set_value name="$siteEmpty" exact="@$site.plannedconstruction.sequence.count == 0" />
+        <set_value name="$siteProcessor" exact="@$site.buildingprocessor" />
+        <set_value name="$siteUnstarted" exact="$siteProcessor != null and $siteProcessor.elapsedtime == 0s" />
+        <set_value name="$siteHasWares" exact="@$site.buildstorage.cargo.count gt 0" />
+        <include_actions ref="md.Waymaker.ReadDebugChances" />
+        <debug_text text="'Waymaker: site %s plan entries %s, modules %s, processor %s, elapsed %s, waiting for vessel %s, resources %s; empty %s, unstarted %s, wares %s'.[$site.debugname, @$site.plannedconstruction.sequence.count, $site.modules.all.count, @$siteProcessor.debugname, @$siteProcessor.elapsedtime, @$siteProcessor.iswaitingforconstructionvessel, @$siteProcessor.iswaitingforresources, $siteEmpty, $siteUnstarted, $siteHasWares]" chance="$traceChance" />
         <include_actions ref="md.Waymaker.ClearDebugChances" />
       </actions>
     </library>
@@ -402,6 +422,9 @@
             <set_value name="$note" exact="{1972092452, 4007}.[$refund.formatted.default]" />
             <include_actions ref="Notify" />
           </do_if>
+          <do_if value="$storage.money gt 0Cr">
+            <transfer_money from="$storage" to="faction.player" amount="$storage.money" />
+          </do_if>
           <destroy_object object="$storage" explosion="false" />
         </do_if>
         <remove_value name="$st.$sites.{$site}" />
@@ -481,19 +504,32 @@
               <do_if value="@$params.$offsetcomponent == $params.$object and $params.$offset?">
                 <set_value name="$sector" exact="$params.$object" />
                 <set_value name="$offset" exact="$params.$offset" />
+                <set_value name="$rotated" exact="@player.entity.$WaymakerConfig.$plotMode == 'rotated'" />
+                <set_value name="$siteFacings" exact="if $rotated then $facings else [$facings.{1}]" />
                 <do_for_each name="$kind" in="$kinds">
                   <do_if value="@ware.{$researchOfKind.{'$' + $kind}}.research.unlocked">
-                    <include_actions ref="Check_Site_Spot" />
                     <set_value name="$frameName" exact="ware.{'module_wm_frame_' + $kind}.name" />
-                    <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
-                      $id       = 'wm_site_' + $kind,
-                      $section  = $section,
-                      $text     = '%s: %s'.[{1001, 7833}, $frameName],
-                      $mouseover = if $free then {1972092452, 3001}.[$frameName] else {1972092452, 4022}.[$frameName, ($roomNeeded / 1km)i + 1],
-                      $icon     = 'poi_gate_active',
-                      $active   = $free,
-                      $callback = On_Place_Site,
-                    ]" />
+                    <!-- a half turn keeps the plot: one check per orientation -->
+                    <set_value name="$spotChecks" exact="table[]" />
+                    <do_for_each name="$facing" in="$siteFacings">
+                      <set_value name="$yaw" exact="$facing.$yaw" />
+                      <set_value name="$orientation" exact="if $yaw == 90 or $yaw == -90 then '$side' else '$straight'" />
+                      <do_if value="not $spotChecks.{$orientation}?">
+                        <include_actions ref="Check_Site_Spot" />
+                        <set_value name="$spotChecks.{$orientation}" exact="table[$free = $free, $roomNeeded = $roomNeeded]" />
+                      </do_if>
+                      <set_value name="$free" exact="$spotChecks.{$orientation}.$free" />
+                      <set_value name="$roomNeeded" exact="$spotChecks.{$orientation}.$roomNeeded" />
+                      <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
+                        $id       = 'wm_site_' + $kind + $facing.$suffix,
+                        $section  = $section,
+                        $text     = if $rotated then '%s: %s (%s%s)'.[{1001, 7833}, $frameName, $yaw, {1001, 109}] else '%s: %s'.[{1001, 7833}, $frameName],
+                        $mouseover = if $free then {1972092452, 3001}.[$frameName] else {1972092452, 4022}.[$frameName, ($roomNeeded / 1km)i + 1],
+                        $icon     = 'poi_gate_active',
+                        $active   = $free,
+                        $callback = On_Place_Site,
+                      ]" />
+                    </do_for_each>
                   </do_if>
                 </do_for_each>
               </do_if>
@@ -516,10 +552,19 @@
               </do_if>
             </do_if>
             <do_else>
-              <!-- a site whose frame the station editor dropped from the plan stays empty -->
-              <do_if value="$st.$sites.{$params.$object}? and @$params.$object.plannedconstruction.sequence.count == 0">
-                <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
-                  $id = 'wm_site_remove', $section = $section, $text = {1972092452, 3018}, $icon = 'poi_gate_active', $callback = On_Site_Remove]" />
+              <do_if value="$st.$sites.{$params.$object}?">
+                <set_value name="$site" exact="$params.$object" />
+                <include_actions ref="Check_Site_Start" />
+                <do_if value="$siteEmpty">
+                  <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
+                    $id = 'wm_site_remove', $section = $section, $text = {1972092452, 3018}, $icon = 'poi_gate_active', $callback = On_Site_Remove]" />
+                </do_if>
+                <do_elseif value="$siteUnstarted">
+                  <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
+                    $id = 'wm_site_cancel', $section = $section, $icon = 'poi_gate_active', $callback = On_Site_Remove,
+                    $text = {1972092452, 3019}.[ware.{'module_wm_frame_' + $st.$sites.{$site}}.name],
+                    $active = not $siteHasWares, $mouseover = if $siteHasWares then {1972092452, 3020} else '']" />
+                </do_elseif>
               </do_if>
               <set_value name="$findObject" exact="$params.$object" />
               <include_actions ref="Find_End" />
@@ -614,11 +659,16 @@
             <include_actions ref="Ensure_State" />
             <set_value name="$kind" exact="null" />
             <do_for_each name="$candidate" in="$kinds">
-              <do_if value="'wm_site_' + $candidate == @event.param.$id">
-                <set_value name="$kind" exact="$candidate" />
-              </do_if>
+              <do_for_each name="$facing" in="$facings">
+                <do_if value="'wm_site_' + $candidate + $facing.$suffix == @event.param.$id">
+                  <set_value name="$kind" exact="$candidate" />
+                  <set_value name="$yaw" exact="$facing.$yaw" />
+                  <set_value name="$plan" exact="'wm_site_' + $candidate + $facing.$suffix" />
+                </do_if>
+              </do_for_each>
             </do_for_each>
             <remove_value name="$candidate" />
+            <remove_value name="$facing" />
             <set_value name="$sector" exact="@event.param.$object" />
             <set_value name="$offset" exact="@event.param.$offset" />
             <set_value name="$free" exact="false" />
@@ -639,11 +689,11 @@
               <set_build_plot object="$site" x="$plotHalf.x" y="$plotHalf.y" z="$plotHalf.z" allowreduction="true" paid="false" />
               <set_build_plot object="$site" x="$plotHalf.x" y="$plotHalf.y" z="$plotHalf.z" allowreduction="true" paid="true" />
               <!-- the build is queued explicitly: a plan given to create_station starts none on 8.00 -->
-              <add_build_to_expand_station object="$site.buildstorage" buildobject="$site" constructionplan="'wm_site_' + $kind" result="$build" />
+              <add_build_to_expand_station object="$site.buildstorage" buildobject="$site" constructionplan="$plan" result="$build" />
               <set_value name="$st.$sites.{$site}" exact="$kind" />
               <set_value name="this.$site" exact="$site" />
               <include_actions ref="md.Waymaker.ReadDebugChances" />
-              <debug_text text="'Waymaker: site %s of kind %s placed in %s, build %s, plot %s half size %s'.[$site.debugname, $kind, $sector.debugname, $build, $plotMode, $plotHalf]" chance="$debugChance" />
+              <debug_text text="'Waymaker: site %s of kind %s placed in %s, plan %s, build %s, plot %s half size %s'.[$site.debugname, $kind, $sector.debugname, $plan, $build, $plotMode, $plotHalf]" chance="$debugChance" />
               <include_actions ref="md.Waymaker.ClearDebugChances" />
             </do_if>
             <do_else>
@@ -670,13 +720,22 @@
           <actions>
             <include_actions ref="Ensure_State" />
             <set_value name="$site" exact="@event.param.$object" />
-            <do_if value="@$site.exists and $st.$sites.{$site}? and @$site.plannedconstruction.sequence.count == 0">
+            <set_value name="$siteEmpty" exact="false" />
+            <set_value name="$siteUnstarted" exact="false" />
+            <set_value name="$siteHasWares" exact="false" />
+            <do_if value="@$site.exists and $st.$sites.{$site}?">
+              <include_actions ref="Check_Site_Start" />
+            </do_if>
+            <do_if value="$siteEmpty or ($siteUnstarted and not $siteHasWares)">
+              <set_value name="$storage" exact="@$site.buildstorage" />
               <include_actions ref="md.Waymaker.ReadDebugChances" />
-              <debug_text text="'Waymaker: empty site %s removed'.[$site.debugname]" chance="$debugChance" />
+              <debug_text text="'Waymaker: site %s removed (%s), account %s, cargo %s'.[$site.debugname, @event.param.$id, @$storage.money, @$storage.cargo.table]" chance="$debugChance" />
               <include_actions ref="md.Waymaker.ClearDebugChances" />
               <remove_value name="$st.$sites.{$site}" />
-              <set_value name="$storage" exact="@$site.buildstorage" />
               <do_if value="@$storage.exists">
+                <do_if value="$storage.money gt 0Cr">
+                  <transfer_money from="$storage" to="faction.player" amount="$storage.money" />
+                </do_if>
                 <destroy_object object="$storage" explosion="false" />
               </do_if>
               <destroy_object object="$site" explosion="false" />

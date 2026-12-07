@@ -91,7 +91,7 @@ The end of the jump gate mission, or the Boron gate opening, is followed by the 
 
 ### Building an end
 
-With a construction research done, right-click empty space in a sector on the map and choose **Build** with the frame, such as **Build: Jump Gate Frame**. Where the spot lacks open space for the end and its plot, the entry is inactive and its tooltip names the space needed. The site is a station of yours with the one frame module: as for any station you build, it needs a builder and its wares. In its station editor you can turn the frame module to set the facing of the end: the site's plot holds the frame at any angle, unless the **Plot Size** option makes it smaller. A frame turned out of its plot is removed when the change is confirmed; the site's menu then offers **Remove broken construction site**.
+With a construction research done, right-click empty space in a sector on the map and choose **Build** with the frame, such as **Build: Jump Gate Frame**. Where the spot lacks open space for the end and its plot, the entry is inactive and its tooltip names the space needed. The site is a station of yours with the one frame module: as for any station you build, it needs a builder and its wares. In its station editor you can turn the frame module to set the facing of the end: the site's plot holds the frame at any angle, unless the **Plot Size** option makes it smaller. A frame turned out of its plot is removed when the change is confirmed; the site's menu then offers **Remove broken construction site**. Until its construction starts, and as long as its build storage holds no wares, a site can also be removed from its menu, with **Remove construction site** and its frame; the money of its build storage comes back to you. With the **Plot Size** option on four facings, every **Build** entry comes four times, with the frame turned by 0, 90, 180 or -90 degrees, and the plot holds the frame in that facing only.
 
 ![The Build entries of the Waymaker group on empty space in a sector](docs/images/build_action.png)
 
@@ -120,7 +120,7 @@ All these entries, and **Activate connection** on a dormant end, show in the int
 An options page is available via the `Extension Options` menu:
 
 - **Debug Level** - the detail of the extension's log.
-- **Plot Size** - the plot of a new construction site: frame only, frame turns by 90 degrees, or frame turns at any angle (default).
+- **Plot Size** - the plot of a new construction site: frame only, frame only in four facings, frame turns by 90 degrees, or frame turns at any angle (default).
 - **Play the activation scene** - the cutscene of a new connection - on by default.
 
 ![The options page](docs/images/options.png)

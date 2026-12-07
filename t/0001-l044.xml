@@ -85,6 +85,8 @@
       <t id="3016">Same cluster as %s</t>
       <t id="3017">Not in the cluster of %s</t>
       <t id="3018">Remove broken construction site</t>
+      <t id="3019">Remove construction site: %s</t>
+      <t id="3020">Its build storage already holds wares.</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s is in place.</t>
@@ -148,10 +150,11 @@
       <t id="8013">Dear assistant.\n\nI have applied my intellectual suckers to the recordings of the experiment that reopened the jump gate to Kingdom End, pulse by pulse, and the result is delicious.\n\nThe constructs of the Ancients are not merely powered, they are addressed. There is an interface, a kind of handshake, and the signal that woke that gate lets us repeat it. Others may call it a coincidence. I call it a key: with these readings in my laboratory, building a jump gate of our own is a matter of research and no longer of dreams.\n\nThere is more. The accelerators and superhighways built on Terran technology during the Jump Gate shutdown answer to the same signals, and some of them were never woken. Traders already speak of an accelerator that leads nowhere and of a superhighway nobody remembers building. Long range scans will lead us to them, and each one we wake will teach us how to build its kind.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">The plot a new site gets. Turned in the station editor, a frame that leaves its plot is removed. A plot can also be enlarged on the map, at a price.</t>
+      <t id="90110">The plot a new site gets. Turned in the station editor, a frame that leaves its plot is removed. A plot can also be enlarged on the map, at a price. With four facings, the frame is placed in one of four turns, each with its own Build entry.</t>
       <t id="90111">Frame only</t>
       <t id="90112">Frame turns by 90 degrees</t>
       <t id="90113">Frame turns at any angle</t>
+      <t id="90114">Frame only, in four facings</t>
 
       <!-- Section: Options (90200) -->
       <t id="90200">Scenes</t>

@@ -85,6 +85,8 @@
       <t id="3016">Same cluster as %s</t>
       <t id="3017">Not in the cluster of %s</t>
       <t id="3018">Remove broken construction site</t>
+      <t id="3019">Remove construction site: %s</t>
+      <t id="3020">Its build storage already holds wares.</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s已就位。</t>
@@ -148,10 +150,11 @@
       <t id="8013">親愛的助手。\n\n我已經用我的智慧吸盤，逐個脈衝地仔細研究了那次重新開啟通往 Kingdom End 星門的實驗記錄，結果真是美妙極了。\n\n古人的造物不僅僅是被供能，它們還能被定址。存在一種介面，一種類似握手的機制，而喚醒那座星門的信號讓我們能夠重現它。別人或許會稱之為巧合。我稱之為鑰匙：有了實驗室裡的這些讀數，建造一座我們自己的星門已是研究問題，而不再是夢想。\n\n還不止這些。星門關閉期間以Terran技術建造的軌道加速器與超級高速航線也會回應相同的信號，而且其中一些從未被喚醒。商人們已經在談論一座不通往任何地方的軌道加速器，以及一條沒人記得建造過的超級高速航線。長距掃瞄會引導我們找到它們，而我們喚醒的每一個，都會教會我們如何建造同類。\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">The plot a new site gets. Turned in the station editor, a frame that leaves its plot is removed. A plot can also be enlarged on the map, at a price.</t>
+      <t id="90110">The plot a new site gets. Turned in the station editor, a frame that leaves its plot is removed. A plot can also be enlarged on the map, at a price. With four facings, the frame is placed in one of four turns, each with its own Build entry.</t>
       <t id="90111">Frame only</t>
       <t id="90112">Frame turns by 90 degrees</t>
       <t id="90113">Frame turns at any angle</t>
+      <t id="90114">Frame only, in four facings</t>
 
       <!-- Section: Options (90200) -->
       <t id="90200">過場動畫</t>

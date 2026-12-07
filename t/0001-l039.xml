@@ -85,6 +85,8 @@
       <t id="3016">Same cluster as %s</t>
       <t id="3017">Not in the cluster of %s</t>
       <t id="3018">Remove broken construction site</t>
+      <t id="3019">Remove construction site: %s</t>
+      <t id="3020">Its build storage already holds wares.</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s è in posizione.</t>
@@ -148,10 +150,11 @@
       <t id="8013">[mp:Caro|fp:Cara] assistente.\n\nHo applicato le mie ventose intellettuali alle registrazioni dell'esperimento che ha riaperto il Portale per Cuore del Regno, impulso dopo impulso, e il risultato è delizioso.\n\nLe costruzioni degli Antichi non sono semplicemente alimentate, vengono interpellate. Esiste un'interfaccia, una sorta di stretta di mano, e il segnale che ha risvegliato quel Portale ci permette di ripeterla. Altri potranno chiamarla una coincidenza. Io la chiamo una chiave: con queste letture nel mio laboratorio, costruire un Portale tutto nostro è una questione di ricerca e non più di sogni.\n\nE c'è di più. Gli acceleratori e le Super Ipervie costruiti con tecnologia Terrestre durante lo spegnimento dei Portali rispondono agli stessi segnali, e alcuni di essi non sono mai stati risvegliati. I mercanti parlano già di un acceleratore che non porta da nessuna parte e di una Super Ipervia che nessuno ricorda di aver costruito. Le scansioni a lungo raggio ci condurranno a loro, e ognuno di quelli che risveglieremo ci insegnerà a costruirne di simili.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">The plot a new site gets. Turned in the station editor, a frame that leaves its plot is removed. A plot can also be enlarged on the map, at a price.</t>
+      <t id="90110">The plot a new site gets. Turned in the station editor, a frame that leaves its plot is removed. A plot can also be enlarged on the map, at a price. With four facings, the frame is placed in one of four turns, each with its own Build entry.</t>
       <t id="90111">Frame only</t>
       <t id="90112">Frame turns by 90 degrees</t>
       <t id="90113">Frame turns at any angle</t>
+      <t id="90114">Frame only, in four facings</t>
 
       <!-- Section: Options (90200) -->
       <t id="90200">Scene</t>

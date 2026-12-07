@@ -85,6 +85,8 @@
       <t id="3016">Same cluster as %s</t>
       <t id="3017">Not in the cluster of %s</t>
       <t id="3018">Remove broken construction site</t>
+      <t id="3019">Remove construction site: %s</t>
+      <t id="3020">Its build storage already holds wares.</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s の設置が完了しました。</t>
@@ -148,10 +150,11 @@
       <t id="8013">助手や\n\n「キングダムエンド」へのジャンプゲートを再び開いた実験の記録に触手を伸ばし、脈動ひとつひとつまでじっくり調べてみたんじゃが、その結果がなんとも心躍るものでな。\n\n古代種の建造物は、ただ電力を帯びておるだけではない。呼びかけに応えるものなんじゃ。インターフェース、いわば一種のハンドシェイクがあって、あのゲートを目覚めさせた信号を使えば、それを再現できる。偶然と呼ぶ者もおるじゃろう。我が輩はこれを鍵と呼ぶ。この測定値が我が輩の研究所にある以上、我が輩ら自身のジャンプゲートを建造するのは、もはや夢ではなく研究の問題じゃ。\n\nそれだけではないぞ。ジャンプゲートの遮断期間中にテランの技術で建造された加速装置とスーパーハイウェイも、同じ信号に応答する。しかも、その中には一度も目覚めておらんものがある。交易商たちはすでに、どこにも通じておらん加速装置や、誰も造った覚えのないスーパーハイウェイの噂をしておる。長距離スキャンがそこへ導いてくれるじゃろう。ひとつ目覚めさせるたびに、その同類の造り方を学べるはずじゃ。\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">The plot a new site gets. Turned in the station editor, a frame that leaves its plot is removed. A plot can also be enlarged on the map, at a price.</t>
+      <t id="90110">The plot a new site gets. Turned in the station editor, a frame that leaves its plot is removed. A plot can also be enlarged on the map, at a price. With four facings, the frame is placed in one of four turns, each with its own Build entry.</t>
       <t id="90111">Frame only</t>
       <t id="90112">Frame turns by 90 degrees</t>
       <t id="90113">Frame turns at any angle</t>
+      <t id="90114">Frame only, in four facings</t>
 
       <!-- Section: Options (90200) -->
       <t id="90200">シーン</t>

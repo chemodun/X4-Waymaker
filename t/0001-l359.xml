@@ -85,6 +85,8 @@
       <t id="3016">Same cluster as %s</t>
       <t id="3017">Not in the cluster of %s</t>
       <t id="3018">Remove broken construction site</t>
+      <t id="3019">Remove construction site: %s</t>
+      <t id="3020">Its build storage already holds wares.</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s е на мястото си.</t>
@@ -148,10 +150,11 @@
       <t id="8013">[mp:Скъпи асистенте|fp:Скъпа асистентке],\n\nВпих интелектуалните си смукала в записите на експеримента, който отвори отново скоковия портал към Kingdom End, импулс по импулс, и резултатът е възхитителен.\n\nТворенията на Древните не просто са захранени, те са адресируеми. Съществува интерфейс, нещо като ръкостискане, а сигналът, който пробуди онзи портал, ни позволява да го повторим. Други може да го нарекат съвпадение. Аз го наричам ключ: с тези показания в моята лаборатория строежът на наш собствен скоков портал вече е въпрос на изследвания, а не на мечти.\n\nИ това не е всичко. Ускорителите и супермагистралите, построени по теранска технология по време на затварянето на скоковите портали, отговарят на същите сигнали, а някои от тях така и не са били пробудени. Търговците вече говорят за ускорител, който не води наникъде, и за супермагистрала, която никой не помни да е строил. Сканиранията на дълги разстояния ще ни отведат до тях и всяка структура, която пробудим, ще ни научи как да строим подобни на нея.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">The plot a new site gets. Turned in the station editor, a frame that leaves its plot is removed. A plot can also be enlarged on the map, at a price.</t>
+      <t id="90110">The plot a new site gets. Turned in the station editor, a frame that leaves its plot is removed. A plot can also be enlarged on the map, at a price. With four facings, the frame is placed in one of four turns, each with its own Build entry.</t>
       <t id="90111">Frame only</t>
       <t id="90112">Frame turns by 90 degrees</t>
       <t id="90113">Frame turns at any angle</t>
+      <t id="90114">Frame only, in four facings</t>
 
       <!-- Section: Options (90200) -->
       <t id="90200">Сцени</t>
