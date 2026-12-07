@@ -78,6 +78,13 @@
       <t id="3009">Depolanmış bir şarj gerekiyor: %s. Genel Merkezinde bir tane araştır.</t>
       <t id="3010">Bağlantıyı etkinleştir</t>
       <t id="3011">Seçili uca bağla, şarjlar: %s</t>
+      <t id="3012">Connect to selected end: it is in another cluster</t>
+      <t id="3013">A superhighway connects an entrance and an exit in the same cluster.</t>
+      <t id="3014">Select sector for cluster check</t>
+      <t id="3015">Deselect sector for cluster check</t>
+      <t id="3016">Same cluster as %s</t>
+      <t id="3017">Not in the cluster of %s</t>
+      <t id="3018">Remove broken construction site</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s yerleştirildi.</t>
@@ -139,6 +146,12 @@
       <t id="8011">{1972092452,2201}</t>
       <t id="8012">Sevgili asistanım,\n\nUykudaki bir sıçrama geçidinin canlanışına birlikte tanık olduk ve ben onun her bir atımını kaydettim.\n\nÖlçümler tam da umduğum şeyi gösteriyor: Kadimler'in yapıtları yalnızca enerjili değil, aynı zamanda adreslenebilir. Bir arayüz, bir tür el sıkışma var ve ilk kez onu tekrarlayabiliyoruz. Sıçrama Geçitlerinin Kapatılması sırasında Terra teknolojisiyle inşa edilen hızlandırıcılar ve süperotoyollar da aynı sinyallere yanıt veriyor. Yapımcıları, yazıya döktüklerinden çok daha fazlasını anlamış olmalı.\n\nDiğer uykudaki bağlantıların aranmasına başlanabilir. Tüccarlar şimdiden hiçbir yere çıkmayan bir hızlandırıcıdan ve kimsenin inşa ettiğini hatırlamadığı bir süperotoyoldan söz ediyor. Uzun menzil taramaları bizi onlara götürecek ve uyandırdığımız her biri bize kendi türünü nasıl inşa edeceğimizi öğretecek.\n\n{30201,2}</t>
       <t id="8013">Sevgili asistanım,\n\nKrallığın Ucu'na giden sıçrama geçidini yeniden açan deneyin kayıtlarına atım atım entelektüel dokunaçlarımı odakladım ve sonuç tek kelimeyle nefis.\n\nKadimler'in yapıtları yalnızca enerjili değil, aynı zamanda adreslenebilir. Bir arayüz, bir tür el sıkışma var ve o geçidi uyandıran sinyal bunu tekrarlamamızı sağlıyor. Başkaları buna tesadüf diyebilir. Ben ise anahtar diyorum: bu ölçümler laboratuvarımdayken kendi sıçrama geçidimizi inşa etmek artık bir hayal değil, bir araştırma meselesi.\n\nDahası var. Sıçrama Geçitlerinin Kapatılması sırasında Terra teknolojisiyle inşa edilen hızlandırıcılar ve süperotoyollar da aynı sinyallere yanıt veriyor ve bazıları hiç uyandırılmadı. Tüccarlar şimdiden hiçbir yere çıkmayan bir hızlandırıcıdan ve kimsenin inşa ettiğini hatırlamadığı bir süperotoyoldan söz ediyor. Uzun menzil taramaları bizi onlara götürecek ve uyandırdığımız her biri bize kendi türünü nasıl inşa edeceğimizi öğretecek.\n\n{30201,2}</t>
+
+      <!-- Section: Construction site options (90100) -->
+      <t id="90110">The plot a new site gets. Turned in the station editor, a frame that leaves its plot is removed. A plot can also be enlarged on the map, at a price.</t>
+      <t id="90111">Frame only</t>
+      <t id="90112">Frame turns by 90 degrees</t>
+      <t id="90113">Frame turns at any angle</t>
 
       <!-- Section: Options (90200) -->
       <t id="90200">Sahneler</t>

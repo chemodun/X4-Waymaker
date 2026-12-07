@@ -24,6 +24,7 @@
         <set_value name="$cfg" exact="table[
           $debugLevel = 'none',
           $scene = true,
+          $plotMode = 'anyangle',
         ]" />
         <do_if value="@player.entity.$WaymakerConfig == null">
           <set_value name="player.entity.$WaymakerConfig" exact="$cfg" />
@@ -59,7 +60,7 @@
           </actions>
         </cue>
 
-        <cue name="Options_Menu" instantiate="true" version="1">
+        <cue name="Options_Menu" instantiate="true" version="2">
           <conditions>
             <event_cue_signalled />
           </conditions>
@@ -92,6 +93,30 @@
             </run_actions>
 
             <run_actions ref="md.Options_Helper.Add_Title_Row">
+              <param name="title" value="{1001, 71}" />
+            </run_actions>
+            <set_value name="$plotModeOptions" exact="[
+              table[$text = {1972092452, 90111}, $value = 'frame'],
+              table[$text = {1972092452, 90112}, $value = 'turn90'],
+              table[$text = {1972092452, 90113}, $value = 'anyangle']
+            ]" />
+            <set_value name="$plotModeCurrentIndex" exact="['frame', 'turn90', 'anyangle'].indexof.{@$cfg.$plotMode}" />
+            <do_if value="$plotModeCurrentIndex == 0">
+              <set_value name="$plotModeCurrentIndex" exact="3" />
+            </do_if>
+            <run_actions ref="md.Options_Helper.Add_Dropdown">
+              <param name="id" value="'plotMode'" />
+              <param name="options" value="$plotModeOptions" />
+              <param name="currentIndex" value="$plotModeCurrentIndex" />
+              <param name="col" value="1" />
+              <param name="textColSpan" value="6" />
+              <param name="text" value="{1001, 11285}" />
+              <param name="dropdownColSpan" value="6" />
+              <param name="handle" value="Handle_Dropdown_Changed" />
+              <param name="mouseOverText" value="{1972092452, 90110}" />
+            </run_actions>
+
+            <run_actions ref="md.Options_Helper.Add_Title_Row">
               <param name="title" value="{1972092452, 90200}" />
             </run_actions>
             <run_actions ref="md.Options_Helper.Add_Checkbox">
@@ -103,6 +128,8 @@
               <param name="handle" value="Handle_Checkbox_Changed" />
             </run_actions>
 
+            <remove_value name="$plotModeOptions" />
+            <remove_value name="$plotModeCurrentIndex" />
             <remove_value name="$debugLevelOptions" />
             <remove_value name="$debugLevelIndexes" />
             <remove_value name="$debugLevelCurrentIndex" />

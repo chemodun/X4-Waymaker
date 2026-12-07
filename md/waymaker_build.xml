@@ -89,12 +89,12 @@
       </actions>
     </library>
 
-    <!-- Drops the ends whose object is gone -->
+    <!-- Drops the ends whose object is gone; optional in: $pruneGatesOnly keeps superhighway ends, whose objects a request swaps -->
     <library name="Prune_Ends" purpose="include_actions">
       <actions>
         <set_value name="$goneIds" exact="[]" />
         <do_for_each name="$candidate" in="$st.$ends">
-          <do_if value="not @$candidate.$object.exists">
+          <do_if value="not @$candidate.$object.exists and not (@$pruneGatesOnly and $typeOfKind.{'$' + $candidate.$kind} == 'shw')">
             <append_to_list name="$goneIds" exact="$candidate.$id" />
           </do_if>
         </do_for_each>
@@ -123,6 +123,83 @@
             <do_else>
               <set_value name="$canPair" exact="$endA.$kind == $endB.$kind" />
             </do_else>
+          </do_if>
+        </do_if>
+      </actions>
+    </library>
+
+    <!-- in: $kind, $sector, $offset; out: $plotHalf, $free, $roomNeeded -->
+    <library name="Check_Site_Spot" purpose="include_actions">
+      <actions>
+        <!-- set_build_plot takes half sizes around the station origin; a cube on the longest side holds the frame in 90 degree turns, one on its reach in any turn -->
+        <set_value name="$frameMacro" exact="ware.{'module_wm_frame_' + $kind}.objectmacro" />
+        <set_value name="$plotHalf" exact="position.[
+          $frameMacro.boundingbox.max.x + abs($frameMacro.boundingbox.center.x),
+          $frameMacro.boundingbox.max.y + abs($frameMacro.boundingbox.center.y),
+          $frameMacro.boundingbox.max.z + abs($frameMacro.boundingbox.center.z)]" />
+        <set_value name="$plotMode" exact="@player.entity.$WaymakerConfig.$plotMode" />
+        <do_if value="$plotMode != 'frame'">
+          <set_value name="$cubeHalf" exact="(if $plotMode == 'turn90' then [$plotHalf.x, $plotHalf.y, $plotHalf.z].max else $plotHalf.length) * 1.05" />
+          <set_value name="$plotHalf" exact="position.[$cubeHalf, $cubeHalf, $cubeHalf]" />
+        </do_if>
+        <!-- open space for the end's whole size in any facing -->
+        <set_value name="$endMacro" exact="if $kind == 'shw_entrance' then macro.shw_gate_entrance_placeholder_macro
+          else if $kind == 'shw_exit' then macro.shw_gate_exit_placeholder_macro else macro.{$macroOfKind.{'$' + $kind}}" />
+        <set_value name="$freeRadius" exact="$endMacro.boundingbox.max.length + $endMacro.boundingbox.center.length" />
+        <set_value name="$roomNeeded" exact="[$freeRadius, $plotHalf.x, $plotHalf.y, $plotHalf.z].max" />
+        <set_value name="$spot" exact="position.[$offset.x, $offset.y, $offset.z]" />
+        <get_safe_pos result="$freePos" sector="$sector" value="$spot" radius="$freeRadius" allowyaxis="false" includeplotbox="true" />
+        <set_value name="$free" exact="$freePos != null and $freePos.distanceto.{$spot} le 10m" />
+        <!-- a plot box reaching past that sphere: one sphere around each eighth of it -->
+        <do_if value="$free and $plotHalf.length gt $freeRadius">
+          <do_for_each name="$sx" in="[-1, 1]">
+            <do_for_each name="$sy" in="[-1, 1]">
+              <do_for_each name="$sz" in="[-1, 1]">
+                <do_if value="$free">
+                  <set_value name="$partSpot" exact="position.[$spot.x + $sx * $plotHalf.x / 2, $spot.y + $sy * $plotHalf.y / 2, $spot.z + $sz * $plotHalf.z / 2]" />
+                  <get_safe_pos result="$freePos" sector="$sector" value="$partSpot" radius="$plotHalf.length / 2" includeplotbox="true" />
+                  <set_value name="$free" exact="$freePos != null and $freePos.distanceto.{$partSpot} le 10m" />
+                </do_if>
+              </do_for_each>
+            </do_for_each>
+          </do_for_each>
+        </do_if>
+        <!-- the safe position does not see superhighway ends: their sphere against the end's sphere and the plot box -->
+        <find_gate name="$nearGates" space="$sector" multiple="true" />
+        <set_value name="$blocker" exact="null" />
+        <do_for_each name="$nearGate" in="$nearGates">
+          <create_position name="$nearPos" space="$sector" object="$nearGate" />
+          <set_value name="$boxGap" exact="position.[
+            [abs($nearPos.x - $spot.x) - $plotHalf.x, 0m].max,
+            [abs($nearPos.y - $spot.y) - $plotHalf.y, 0m].max,
+            [abs($nearPos.z - $spot.z) - $plotHalf.z, 0m].max].length" />
+          <do_if value="$nearPos.distanceto.{$spot} lt $freeRadius + $nearGate.size / 2 or $boxGap lt $nearGate.size / 2">
+            <set_value name="$free" exact="false" />
+            <set_value name="$blocker" exact="$nearGate" />
+          </do_if>
+        </do_for_each>
+        <include_actions ref="md.Waymaker.ReadDebugChances" />
+        <debug_text text="'Waymaker: site %s in %s at %s, free radius %s, plot %s half size %s, safe position %s, gate in the way %s, free %s'.[$kind, $sector.debugname, $spot, $freeRadius, $plotMode, $plotHalf, @$freePos, @$blocker.debugname, $free]" chance="$traceChance" />
+        <include_actions ref="md.Waymaker.ClearDebugChances" />
+      </actions>
+    </library>
+
+    <!-- in: $end; an active gate or accelerator pair no longer connected in the game (Gate Manager) is set switched off -->
+    <library name="Check_Link" purpose="include_actions">
+      <actions>
+        <do_if value="@$end.$active and $typeOfKind.{'$' + $end.$kind} != 'shw'">
+          <set_value name="$findId" exact="$end.$pairId" />
+          <include_actions ref="md.Waymaker_Build.Find_End_By_Id" />
+          <do_if value="$endById == null or @$end.$object.exit != $endById.$object">
+            <set_value name="$end.$active" exact="false" />
+            <set_value name="$end.$pairId" exact="0" />
+            <do_if value="$endById != null">
+              <set_value name="$endById.$active" exact="false" />
+              <set_value name="$endById.$pairId" exact="0" />
+            </do_if>
+            <include_actions ref="md.Waymaker.ReadDebugChances" />
+            <debug_text text="'Waymaker: %s and %s switched off outside Waymaker'.[@$end.$object.debugname, @$endById.$object.debugname]" chance="$debugChance" />
+            <include_actions ref="md.Waymaker.ClearDebugChances" />
           </do_if>
         </do_if>
       </actions>
@@ -395,27 +472,58 @@
           </conditions>
           <actions>
             <include_actions ref="Ensure_State" />
+            <set_value name="$pruneGatesOnly" exact="true" />
+            <include_actions ref="Prune_Ends" />
+            <remove_value name="$pruneGatesOnly" />
             <set_value name="$params" exact="event.param" />
             <set_value name="$section" exact="if $uix then 'waymaker_group' else 'interaction'" />
             <do_if value="$params.$object.isclass.{class.sector}">
               <do_if value="@$params.$offsetcomponent == $params.$object and $params.$offset?">
+                <set_value name="$sector" exact="$params.$object" />
+                <set_value name="$offset" exact="$params.$offset" />
                 <do_for_each name="$kind" in="$kinds">
                   <do_if value="@ware.{$researchOfKind.{'$' + $kind}}.research.unlocked">
+                    <include_actions ref="Check_Site_Spot" />
+                    <set_value name="$frameName" exact="ware.{'module_wm_frame_' + $kind}.name" />
                     <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
                       $id       = 'wm_site_' + $kind,
                       $section  = $section,
-                      $text     = '%s: %s'.[{1001, 7833}, ware.{'module_wm_frame_' + $kind}.name],
-                      $mouseover = {1972092452, 3001}.[ware.{'module_wm_frame_' + $kind}.name],
+                      $text     = '%s: %s'.[{1001, 7833}, $frameName],
+                      $mouseover = if $free then {1972092452, 3001}.[$frameName] else {1972092452, 4022}.[$frameName, ($roomNeeded / 1km)i + 1],
                       $icon     = 'poi_gate_active',
+                      $active   = $free,
                       $callback = On_Place_Site,
                     ]" />
                   </do_if>
                 </do_for_each>
               </do_if>
+              <!-- a superhighway needs both ends in one cluster: two sectors compared before a site is placed -->
+              <do_if value="@ware.research_wm_build_shw.research.unlocked">
+                <set_value name="$checkSector" exact="@$st.$clusterCheck" />
+                <do_if value="$checkSector == null">
+                  <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
+                    $id = 'wm_cluster_select', $section = $section, $text = {1972092452, 3014}, $icon = 'poi_gate_active', $callback = On_Cluster_Check]" />
+                </do_if>
+                <do_else>
+                  <do_if value="$checkSector != $params.$object">
+                    <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
+                      $id = 'wm_cluster_result', $section = $section, $icon = 'poi_gate_active', $active = false,
+                      $text = (if $checkSector.cluster == $params.$object.cluster then {1972092452, 3016} else {1972092452, 3017}).[$checkSector.knownname]]" />
+                  </do_if>
+                  <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
+                    $id = 'wm_cluster_deselect', $section = $section, $text = {1972092452, 3015}, $icon = 'poi_gate_active', $callback = On_Cluster_Check]" />
+                </do_else>
+              </do_if>
             </do_if>
             <do_else>
+              <!-- a site whose frame the station editor dropped from the plan stays empty -->
+              <do_if value="$st.$sites.{$params.$object}? and @$params.$object.plannedconstruction.sequence.count == 0">
+                <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
+                  $id = 'wm_site_remove', $section = $section, $text = {1972092452, 3018}, $icon = 'poi_gate_active', $callback = On_Site_Remove]" />
+              </do_if>
               <set_value name="$findObject" exact="$params.$object" />
               <include_actions ref="Find_End" />
+              <include_actions ref="Check_Link" />
               <do_if value="$end != null and $end.$quest?">
                 <do_if value="@$st.$story.$branches.{'$' + $end.$quest}.$state == 'experiment'">
                   <set_value name="$findId" exact="$end.$pairId" />
@@ -464,6 +572,15 @@
                           $text = '%s (%s)'.[{1972092452, 3011}.[$chargeCount], $labelPlace],
                           $active = $chargeCount gt 0, $callback = On_End_Action]" />
                       </do_if>
+                      <do_elseif value="$typeOfKind.{'$' + $endById.$kind} == 'shw' and $typeOfKind.{'$' + $end.$kind} == 'shw'
+                        and $endById.$kind != $end.$kind and $endById.$object.cluster != $end.$object.cluster">
+                        <set_value name="$labelEnd" exact="$endById.$object" />
+                        <set_value name="$labelOther" exact="$end.$object" />
+                        <include_actions ref="End_Label" />
+                        <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
+                          $id = 'wm_connect_cluster', $section = $section, $icon = 'poi_gate_active', $mouseover = {1972092452, 3013},
+                          $text = '%s (%s)'.[{1972092452, 3012}, $labelPlace], $active = false]" />
+                      </do_elseif>
                     </do_if>
                   </do_elseif>
                   <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
@@ -471,6 +588,21 @@
                 </do_else>
               </do_elseif>
             </do_else>
+          </actions>
+        </cue>
+
+        <cue name="On_Cluster_Check" instantiate="true">
+          <conditions>
+            <event_cue_signalled />
+          </conditions>
+          <actions>
+            <include_actions ref="Ensure_State" />
+            <do_if value="@event.param.$id == 'wm_cluster_select' and @event.param.$object.isclass.{class.sector}">
+              <set_value name="$st.$clusterCheck" exact="event.param.$object" />
+            </do_if>
+            <do_elseif value="@event.param.$id == 'wm_cluster_deselect'">
+              <remove_value name="$st.$clusterCheck" />
+            </do_elseif>
           </actions>
         </cue>
 
@@ -490,32 +622,10 @@
             <set_value name="$sector" exact="@event.param.$object" />
             <set_value name="$offset" exact="@event.param.$offset" />
             <set_value name="$free" exact="false" />
-            <!-- set_build_plot takes half sizes: the plot is 10 km a side -->
-            <set_value name="$plotHalf" exact="5km" />
             <do_if value="$kind != null and $offset != null and @$sector.isclass.{class.sector}">
-              <!-- open space for the end's whole size in any facing, wherever the frame sits in the plot -->
-              <set_value name="$endMacro" exact="if $kind == 'shw_entrance' then macro.shw_gate_entrance_placeholder_macro
-                else if $kind == 'shw_exit' then macro.shw_gate_exit_placeholder_macro else macro.{$macroOfKind.{'$' + $kind}}" />
-              <set_value name="$freeRadius" exact="$endMacro.boundingbox.max.length + $endMacro.boundingbox.center.length
-                + position.[$plotHalf, $plotHalf, $plotHalf].length" />
-              <set_value name="$spot" exact="position.[$offset.x, $offset.y, $offset.z]" />
-              <get_safe_pos result="$freePos" sector="$sector" value="$spot" radius="$freeRadius" allowyaxis="false" includeplotbox="true" />
-              <set_value name="$free" exact="$freePos != null and $freePos.distanceto.{$spot} le 10m" />
-              <!-- the safe position does not see superhighway ends -->
-              <find_gate name="$nearGates" space="$sector" multiple="true" />
-              <set_value name="$blocker" exact="null" />
-              <do_for_each name="$nearGate" in="$nearGates">
-                <create_position name="$nearPos" space="$sector" object="$nearGate" />
-                <do_if value="$nearPos.distanceto.{$spot} lt $freeRadius + $nearGate.size / 2">
-                  <set_value name="$free" exact="false" />
-                  <set_value name="$blocker" exact="$nearGate" />
-                </do_if>
-              </do_for_each>
-              <include_actions ref="md.Waymaker.ReadDebugChances" />
-              <debug_text text="'Waymaker: site %s in %s at %s, free radius %s, safe position %s, gate in the way %s, free %s'.[$kind, $sector.debugname, $spot, $freeRadius, @$freePos, @$blocker.debugname, $free]" chance="$traceChance" />
-              <include_actions ref="md.Waymaker.ClearDebugChances" />
+              <include_actions ref="Check_Site_Spot" />
               <do_if value="not $free">
-                <set_value name="$note" exact="{1972092452, 4022}.[ware.{'module_wm_frame_' + $kind}.name, ($freeRadius / 1km)i + 1]" />
+                <set_value name="$note" exact="{1972092452, 4022}.[ware.{'module_wm_frame_' + $kind}.name, ($roomNeeded / 1km)i + 1]" />
                 <include_actions ref="Notify" />
               </do_if>
             </do_if>
@@ -525,14 +635,15 @@
                 owner="faction.player" sector="$sector" state="componentstate.construction" rawname="ware.{'module_wm_frame_' + $kind}.name">
                 <position x="$offset.x" y="$offset.y" z="$offset.z" />
               </create_station>
-              <set_build_plot object="$site" x="$plotHalf" y="$plotHalf" z="$plotHalf" paid="false" />
-              <set_build_plot object="$site" x="$plotHalf" y="$plotHalf" z="$plotHalf" paid="true" />
+              <!-- a new station starts with a 10 km plot: a smaller one needs allowreduction -->
+              <set_build_plot object="$site" x="$plotHalf.x" y="$plotHalf.y" z="$plotHalf.z" allowreduction="true" paid="false" />
+              <set_build_plot object="$site" x="$plotHalf.x" y="$plotHalf.y" z="$plotHalf.z" allowreduction="true" paid="true" />
               <!-- the build is queued explicitly: a plan given to create_station starts none on 8.00 -->
               <add_build_to_expand_station object="$site.buildstorage" buildobject="$site" constructionplan="'wm_site_' + $kind" result="$build" />
               <set_value name="$st.$sites.{$site}" exact="$kind" />
               <set_value name="this.$site" exact="$site" />
               <include_actions ref="md.Waymaker.ReadDebugChances" />
-              <debug_text text="'Waymaker: site %s of kind %s placed in %s, build %s'.[$site.debugname, $kind, $sector.debugname, $build]" chance="$debugChance" />
+              <debug_text text="'Waymaker: site %s of kind %s placed in %s, build %s, plot %s half size %s'.[$site.debugname, $kind, $sector.debugname, $build, $plotMode, $plotHalf]" chance="$debugChance" />
               <include_actions ref="md.Waymaker.ClearDebugChances" />
             </do_if>
             <do_else>
@@ -550,6 +661,27 @@
               </actions>
             </cue>
           </cues>
+        </cue>
+
+        <cue name="On_Site_Remove" instantiate="true">
+          <conditions>
+            <event_cue_signalled />
+          </conditions>
+          <actions>
+            <include_actions ref="Ensure_State" />
+            <set_value name="$site" exact="@event.param.$object" />
+            <do_if value="@$site.exists and $st.$sites.{$site}? and @$site.plannedconstruction.sequence.count == 0">
+              <include_actions ref="md.Waymaker.ReadDebugChances" />
+              <debug_text text="'Waymaker: empty site %s removed'.[$site.debugname]" chance="$debugChance" />
+              <include_actions ref="md.Waymaker.ClearDebugChances" />
+              <remove_value name="$st.$sites.{$site}" />
+              <set_value name="$storage" exact="@$site.buildstorage" />
+              <do_if value="@$storage.exists">
+                <destroy_object object="$storage" explosion="false" />
+              </do_if>
+              <destroy_object object="$site" explosion="false" />
+            </do_if>
+          </actions>
         </cue>
 
         <!-- A built frame gives way to the real, inactive end -->
