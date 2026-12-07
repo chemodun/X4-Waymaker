@@ -4,7 +4,7 @@
   <add sel="/language">
     <page id="1972092452" title="Waymaker" descr="" voice="no">
       <t id="1">Waymaker</t>
-      <t id="2">크레딧 대신 연구와 임무를 통해 점프 게이트, 가속기, 초고속도로를 잠금 해제하고 건설하고 활성화합니다.</t>
+      <t id="2">휴면 중인 점프 게이트, 가속기, 초고속도로를 찾아 작동 원리를 연구한 뒤, 직접 건설하고 활성화합니다.</t>
 
       <!-- Section: Frame modules (1000) -->
       <t id="1001">점프 게이트 프레임</t>

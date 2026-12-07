@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <content
-  id="waymaker"
+  id="ws_3852325099"
   name="Waymaker"
   author="Chem O`Dun"
   version="100"
@@ -8,54 +8,54 @@
   save="false"
   sync="false"
   enabled="true"
-  description="Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits.">
+  description="Find dormant jump gates, accelerators and superhighways, research how they work, then build and activate your own.">
   <text language="7"
-    description="Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits."></text>
+    description="Find dormant jump gates, accelerators and superhighways, research how they work, then build and activate your own."></text>
   <!-- French -->
   <text language="33"
-    description="Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits."></text>
+    description="Trouvez des portails de saut, des accélérateurs et des super-autoroutes dormants, découvrez leur fonctionnement par la recherche, puis construisez et activez les vôtres."></text>
   <!-- Spanish -->
   <text language="34"
-    description="Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits."></text>
+    description="Encuentra Puertas de Salto, aceleradores y Super Puentes Hiperespaciales inactivos, investiga cómo funcionan y luego construye y activa los tuyos."></text>
   <!-- Italian -->
   <text language="39"
-    description="Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits."></text>
+    description="Trova Portali, acceleratori e Super Ipervie dormienti, scopri con la ricerca come funzionano, poi costruisci e attiva i tuoi."></text>
   <!-- Czech -->
   <text language="42"
-    description="Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits."></text>
+    description="Najděte spící skokové brány, urychlovače a superdálnice, prozkoumejte, jak fungují, a pak stavějte a aktivujte vlastní."></text>
   <!-- English -->
   <text language="44"
-    description="Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits."></text>
+    description="Find dormant jump gates, accelerators and superhighways, research how they work, then build and activate your own."></text>
   <!-- Polish -->
   <text language="48"
-    description="Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits."></text>
+    description="Znajdź uśpione bramy skokowe, akceleratory i superautostrady, zbadaj, jak działają, a potem buduj i aktywuj własne."></text>
   <!-- German -->
   <text language="49"
-    description="Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits."></text>
+    description="Ruhende Sprungtore, Beschleuniger und Superhighways finden, ihre Funktionsweise erforschen und dann eigene bauen und aktivieren."></text>
   <!-- Portuguese -->
   <text language="55"
-    description="Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits."></text>
+    description="Encontre Portais de Salto, aceleradores e Supervias adormecidos, pesquise como funcionam e depois construa e ative os seus."></text>
   <!-- Japanese -->
   <text language="81"
-    description="Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits."></text>
+    description="休眠中のジャンプゲート、加速装置、スーパーハイウェイを見つけ出し、その仕組みを研究し、自らの手で建造して起動する。"></text>
   <!-- Korean -->
   <text language="82"
-    description="Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits."></text>
+    description="휴면 중인 점프 게이트, 가속기, 초고속도로를 찾아 작동 원리를 연구한 뒤, 직접 건설하고 활성화합니다."></text>
   <!-- Chinese Simplified -->
   <text language="86"
-    description="Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits."></text>
+    description="寻找休眠的星门、轨道加速器和超级高速航线，研究其运作原理，然后建造并激活属于你自己的。"></text>
   <!-- Chinese Traditional -->
   <text language="88"
-    description="Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits."></text>
+    description="尋找休眠的星門、軌道加速器與超級高速航線，研究其運作原理，然後建造並啟動屬於你自己的。"></text>
   <!-- Turkish -->
   <text language="90"
-    description="Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits."></text>
+    description="Uykudaki sıçrama geçitlerini, hızlandırıcıları ve süperotoyolları bul, nasıl çalıştıklarını araştır, ardından kendine ait olanları inşa et ve etkinleştir."></text>
   <!-- Bulgarian -->
   <text language="359"
-    description="Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits."></text>
+    description="Открийте спящи скокови портали, ускорители и супермагистрали, проучете как работят и после постройте и активирайте свои собствени."></text>
   <!-- Ukrainian -->
   <text language="380"
-    description="Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits."></text>
+    description="Знаходьте сплячі стрибкові брами, прискорювачі й супермагістралі, досліджуйте, як вони працюють, а потім будуйте й активуйте власні."></text>
   <dependency version="800"></dependency>
   <dependency id="ws_2042901274" optional="false" name="SirNukes Mod Support APIs" version="195"></dependency>
   <dependency id="ws_3715253556" optional="false" name="Options Helper" version="110"></dependency>

@@ -1,11 +1,11 @@
 # Waymaker
 
-Unlock, build and activate jump gates, accelerators and superhighways through research and missions instead of credits.
+Find dormant jump gates, accelerators and superhighways, research how they work, then build and activate your own.
 
 ## Features
 
 - **Three missions, one per type**: **Dormant Jump Gates**, **Dormant Accelerators** and **Dormant Superhighway**. Each leads to a dormant pair of its type, placed at random, and waking the pair opens the construction of its type. The missions start once **Teleportation Range III** is researched.
-- **Research instead of credits**: an analysis per type, a construction research per model and the charges that activate the connections you build, all at your headquarters. No connection is bought.
+- **Research at your headquarters**: an analysis per type, a construction research per model and the charges that activate the connections you build.
 - **Built like a station**: a construction site with one frame module, its wares delivered as for any station build. When the build finishes, the frame becomes an inactive jump gate, accelerator or superhighway end in the frame's place and facing. Unused wares are refunded.
 - **Models by DLC**: the base game jump gate, accelerator, superhighway entrance and exit; with **Cradle of Humanity** the Terran jump gate and the Terran accelerator; with **Timelines** the Terran jump gate II. A further model of a type needs the type's first construction research and costs a fraction of it. An end connects only with an end of the same model; the two Terran jump gates count as one.
 - **Charges**: a stored charge is a finished charge research, up to five per type at a time. A connection of your own ends spends one, and its research can be done again. A dormant pair is found still charged: its analysis is all it needs.
@@ -51,8 +51,8 @@ Unlock, build and activate jump gates, accelerators and superhighways through re
 
 ## Installation
 
-You can download the latest version via Steam client - [Waymaker](https://steamcommunity.com/sharedfiles/filedetails/?id=)
-Or you can do it via the Nexus Mods - [Waymaker](https://www.nexusmods.com/x4foundations/mods/)
+You can download the latest version via Steam client - [Waymaker](https://steamcommunity.com/sharedfiles/filedetails/?id=3852325099)
+Or you can do it via the Nexus Mods - [Waymaker](https://www.nexusmods.com/x4foundations/mods/2655)
 
 ## Save state
 
@@ -124,6 +124,10 @@ An options page is available via the `Extension Options` menu:
 - **Play the activation scene** - the cutscene of a new connection - on by default.
 
 ![The options page](docs/images/options.png)
+
+## Video
+
+[Waymaker - Dormant Accelerators: the whole mission, flown from the first rumour to the first flight through](https://www.youtube.com/watch?v=AlZV1yvb1oY)
 
 ## Credits
 
