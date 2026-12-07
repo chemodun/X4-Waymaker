@@ -126,7 +126,8 @@ An options page is available via the `Extension Options` menu:
 
 ## Video
 
-[Waymaker - Dormant Accelerators: the whole mission, flown from the first rumour to the first flight through](https://www.youtube.com/watch?v=AlZV1yvb1oY)
+- [Waymaker - Dormant Accelerators: the whole mission, flown from the first rumour to the first flight through](https://www.youtube.com/watch?v=AlZV1yvb1oY)
+- [Waymaker - Terran Jump Gate Pair: researched, built, charged, and flown through](https://www.youtube.com/watch?v=WVuOofs-uy4)
 
 ## Credits
 
