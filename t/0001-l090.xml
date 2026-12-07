@@ -16,9 +16,7 @@
       <t id="1031">Süperotoyol Çıkışı İskeleti</t>
       <t id="1032">Bir süperotoyol çıkışının iskeleti. İnşa edildiğinde kullanımdışı bir süperotoyol çıkışına dönüşür.</t>
       <t id="1041">Terra Sıçrama Geçidi İskeleti</t>
-      <t id="1042">Bir Terra sıçrama geçidinin iskeleti. İnşa edildiğinde kullanımdışı bir sıçrama geçidine dönüşür. Yalnızca iki tasarımdan herhangi birindeki bir Terra sıçrama geçidiyle bağlanır.</t>
-      <t id="1051">Terra Sıçrama Geçidi İskeleti II</t>
-      <t id="1052">Daha sonraki tasarıma ait bir Terra sıçrama geçidinin iskeleti. İnşa edildiğinde kullanımdışı bir sıçrama geçidine dönüşür. Yalnızca iki tasarımdan herhangi birindeki bir Terra sıçrama geçidiyle bağlanır.</t>
+      <t id="1042">Bir Terra sıçrama geçidinin iskeleti. İnşa edildiğinde kullanımdışı bir sıçrama geçidine dönüşür. Yalnızca bir Terra sıçrama geçidiyle bağlanır.</t>
       <t id="1071">Terra Hızlandırıcı İskeleti</t>
       <t id="1072">Bir Terra hızlandırıcısının iskeleti. İnşa edildiğinde kullanımdışı bir hızlandırıcıya dönüşür. Yalnızca bir Terra hızlandırıcısıyla bağlanır.</t>
 
@@ -58,8 +56,6 @@
       <t id="2122">Süperotoyol girişi ve çıkışı iskeletlerinin inşasına olanak tanır.</t>
       <t id="2131">Terra Sıçrama Geçidi İnşası</t>
       <t id="2132">Terra sıçrama geçidi iskeletlerinin inşasına olanak tanır.</t>
-      <t id="2141">Terra Sıçrama Geçidi II İnşası</t>
-      <t id="2142">Daha sonraki tasarıma ait Terra sıçrama geçidi iskeletlerinin inşasına olanak tanır.</t>
       <t id="2161">Terra Hızlandırıcı İnşası</t>
       <t id="2162">Terra hızlandırıcı iskeletlerinin inşasına olanak tanır.</t>
       <t id="2201">Geçit Arayüzü</t>

@@ -16,9 +16,7 @@
       <t id="1031">Armazón de Salida de Super Puente Hiperespacial</t>
       <t id="1032">El armazón de una salida de Super Puente Hiperespacial. Una vez construido, se convierte en una salida de Super Puente Hiperespacial sin activar.</t>
       <t id="1041">Armazón de Puerta de Salto Terran</t>
-      <t id="1042">El armazón de una Puerta de Salto Terran. Una vez construido, se convierte en una Puerta de Salto sin activar. Solo se conecta con una Puerta de Salto Terran, de cualquiera de los dos diseños.</t>
-      <t id="1051">Armazón de Puerta de Salto Terran II</t>
-      <t id="1052">El armazón de una Puerta de Salto Terran del diseño posterior. Una vez construido, se convierte en una Puerta de Salto sin activar. Solo se conecta con una Puerta de Salto Terran, de cualquiera de los dos diseños.</t>
+      <t id="1042">El armazón de una Puerta de Salto Terran. Una vez construido, se convierte en una Puerta de Salto sin activar. Solo se conecta con una Puerta de Salto Terran.</t>
       <t id="1071">Armazón de Acelerador Terran</t>
       <t id="1072">El armazón de un acelerador Terran. Una vez construido, se convierte en un acelerador sin activar. Solo se conecta con un acelerador Terran.</t>
 
@@ -58,8 +56,6 @@
       <t id="2122">Permite la construcción de armazones de entrada y salida de Super Puente Hiperespacial.</t>
       <t id="2131">Construcción de Puertas de Salto Terran</t>
       <t id="2132">Permite la construcción de armazones de Puerta de Salto Terran.</t>
-      <t id="2141">Construcción de Puertas de Salto Terran II</t>
-      <t id="2142">Permite la construcción de armazones de Puerta de Salto Terran del diseño posterior.</t>
       <t id="2161">Construcción de Aceleradores Terran</t>
       <t id="2162">Permite la construcción de armazones de acelerador Terran.</t>
       <t id="2201">Interfaz de Portales</t>

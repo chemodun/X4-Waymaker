@@ -4,10 +4,8 @@
   <entry name="wm_frame_accelerator" value="extensions\waymaker\assets\structures\waymaker\wm_frame_accelerator" />
   <entry name="wm_frame_gate_ter" value="extensions\waymaker\assets\structures\waymaker\wm_frame_gate_ter" />
   <entry name="wm_frame_accelerator_ter" value="extensions\waymaker\assets\structures\waymaker\wm_frame_accelerator_ter" />
-  <entry name="wm_frame_gate_ter2" value="extensions\waymaker\assets\structures\waymaker\wm_frame_gate_ter2" />
   <entry name="wm_frame_shw_entrance" value="extensions\waymaker\assets\structures\waymaker\wm_frame_shw_entrance" />
   <entry name="wm_frame_shw_exit" value="extensions\waymaker\assets\structures\waymaker\wm_frame_shw_exit" />
-  <entry name="wm_ter_gate_02" value="extensions\waymaker\assets\props\gates\wm_ter_gate_02" />
   <entry name="wm_rig_gate" value="extensions\waymaker\assets\structures\waymaker\wm_rig_gate" />
   <entry name="wm_rig_accelerator" value="extensions\waymaker\assets\structures\waymaker\wm_rig_accelerator" />
   <entry name="wm_rig_shw_entrance" value="extensions\waymaker\assets\structures\waymaker\wm_rig_shw_entrance" />

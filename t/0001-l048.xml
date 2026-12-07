@@ -16,9 +16,7 @@
       <t id="1031">Rama zjazdu z superautostrady</t>
       <t id="1032">Rama zjazdu z superautostrady. Po ukończeniu budowy staje się nieaktywnym zjazdem z superautostrady.</t>
       <t id="1041">Rama ziemskiej bramy skokowej</t>
-      <t id="1042">Rama ziemskiej bramy skokowej. Po ukończeniu budowy staje się nieaktywną bramą skokową. Łączy się tylko z ziemską bramą skokową, dowolnej konstrukcji.</t>
-      <t id="1051">Rama ziemskiej bramy skokowej II</t>
-      <t id="1052">Rama ziemskiej bramy skokowej późniejszej konstrukcji. Po ukończeniu budowy staje się nieaktywną bramą skokową. Łączy się tylko z ziemską bramą skokową, dowolnej konstrukcji.</t>
+      <t id="1042">Rama ziemskiej bramy skokowej. Po ukończeniu budowy staje się nieaktywną bramą skokową. Łączy się tylko z ziemską bramą skokową.</t>
       <t id="1071">Rama ziemskiego akceleratora</t>
       <t id="1072">Rama ziemskiego akceleratora. Po ukończeniu budowy staje się nieaktywnym akceleratorem. Łączy się tylko z ziemskim akceleratorem.</t>
 
@@ -58,8 +56,6 @@
       <t id="2122">Pozwala budować ramy wjazdów na superautostrady i zjazdów z nich.</t>
       <t id="2131">Budowa ziemskich bram skokowych</t>
       <t id="2132">Pozwala budować ramy ziemskich bram skokowych.</t>
-      <t id="2141">Budowa ziemskich bram skokowych II</t>
-      <t id="2142">Pozwala budować ramy ziemskich bram skokowych późniejszej konstrukcji.</t>
       <t id="2161">Budowa ziemskich akceleratorów</t>
       <t id="2162">Pozwala budować ramy ziemskich akceleratorów.</t>
       <t id="2201">Interfejs bram</t>

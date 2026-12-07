@@ -16,9 +16,7 @@
       <t id="1031">Estrutura de Saída da Supervia</t>
       <t id="1032">A estrutura de uma saída da Supervia. Depois de construída, ela se torna uma saída da Supervia inativa.</t>
       <t id="1041">Estrutura de Portal de Salto Terrestre</t>
-      <t id="1042">A estrutura de um Portal de Salto Terrestre. Depois de construída, ela se torna um Portal de Salto inativo. Só se conecta a um Portal de Salto Terrestre, de qualquer um dos dois projetos.</t>
-      <t id="1051">Estrutura de Portal de Salto Terrestre II</t>
-      <t id="1052">A estrutura de um Portal de Salto Terrestre do projeto posterior. Depois de construída, ela se torna um Portal de Salto inativo. Só se conecta a um Portal de Salto Terrestre, de qualquer um dos dois projetos.</t>
+      <t id="1042">A estrutura de um Portal de Salto Terrestre. Depois de construída, ela se torna um Portal de Salto inativo. Só se conecta a um Portal de Salto Terrestre.</t>
       <t id="1071">Estrutura de Acelerador Terrestre</t>
       <t id="1072">A estrutura de um acelerador Terrestre. Depois de construída, ela se torna um acelerador inativo. Só se conecta a um acelerador Terrestre.</t>
 
@@ -58,8 +56,6 @@
       <t id="2122">Permite a construção de estruturas de entrada e saída da Supervia.</t>
       <t id="2131">Construção de Portais de Salto Terrestres</t>
       <t id="2132">Permite a construção de estruturas de Portal de Salto Terrestre.</t>
-      <t id="2141">Construção de Portais de Salto Terrestres II</t>
-      <t id="2142">Permite a construção de estruturas de Portal de Salto Terrestre do projeto posterior.</t>
       <t id="2161">Construção de Aceleradores Terrestres</t>
       <t id="2162">Permite a construção de estruturas de acelerador Terrestre.</t>
       <t id="2201">Interface de Portais</t>

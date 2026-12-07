@@ -7,7 +7,7 @@ Find dormant jump gates, accelerators and superhighways, research how they work,
 - **Three missions, one per type**: **Dormant Jump Gates**, **Dormant Accelerators** and **Dormant Superhighway**. Each leads to a dormant pair of its type, placed at random, and waking the pair opens the construction of its type. The missions start once **Teleportation Range III** is researched.
 - **Research at your headquarters**: an analysis per type, a construction research per model and the charges that activate the connections you build.
 - **Built like a station**: a construction site with one frame module, its wares delivered as for any station build. When the build finishes, the frame becomes an inactive jump gate, accelerator or superhighway end in the frame's place and facing. Unused wares are refunded.
-- **Models by DLC**: the base game jump gate, accelerator, superhighway entrance and exit; with **Cradle of Humanity** the Terran jump gate and the Terran accelerator; with **Timelines** the Terran jump gate II. A further model of a type needs the type's first construction research and costs a fraction of it. An end connects only with an end of the same model; the two Terran jump gates count as one.
+- **Models by DLC**: the base game jump gate, accelerator, superhighway entrance and exit; with **Cradle of Humanity** the Terran jump gate and the Terran accelerator. A further model of a type needs the type's first construction research and costs a fraction of it. An end connects only with an end of the same model.
 - **Charges**: a stored charge is a finished charge research, up to five per type at a time. A connection of your own ends spends one, and its research can be done again. A dormant pair is found still charged: its analysis is all it needs.
 - **Activation scene**: a short cutscene shows both ends charging and the connection coming alive. It can be skipped, or turned off in the options.
 - **Nividium Gems**: frames are built from them, and no faction makes them. The **Nividium Gem Production** module turns nividium and energy cells into gems; its blueprint comes with your first finished construction research.
@@ -47,7 +47,7 @@ Find dormant jump gates, accelerators and superhighways, research how they work,
 - **Extra UI API**: Version **1.06** or higher by [Chem O`Dun](https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659), for the Superhighway API.
   - Available on Steam: [Extra UI API](https://steamcommunity.com/sharedfiles/filedetails/?id=3839783822)
   - Available on Nexus Mods: [Extra UI API](https://www.nexusmods.com/x4foundations/mods/2602)
-- **DLCs**, all optional: **Kingdom End** opens jump gate construction through its story, **Cradle of Humanity** adds the Terran jump gate and accelerator, **Timelines** supplies the model of the Terran jump gate II.
+- **DLCs**, all optional: **Kingdom End** opens jump gate construction through its story, **Cradle of Humanity** adds the Terran jump gate and accelerator.
 
 ## Installation
 
@@ -59,7 +59,6 @@ Or you can do it via the Nexus Mods - [Waymaker](https://www.nexusmods.com/x4fou
 **No** (removing the extension does not break saves). A save made with it loads without it:
 
 - Jump gates, Terran jump gates and accelerators of every model stay, with their connections, built ones and woken ones alike: they use the game's own models. An inactive one stays inactive, and nothing activates it any more.
-- Every Terran jump gate II is gone, connected or not: its model is the extension's own. A Terran jump gate connected to one stays active but leads nowhere.
 - Superhighways stay as long as **Superhighway API** stays. Remove it as well, and every superhighway built with it is gone with both its gates, as is every inactive superhighway end.
 - Construction sites are gone, with the wares delivered to them.
 - The Nividium Gem Production module is gone from its station; the rest of the station stays.
@@ -106,7 +105,7 @@ When the build finishes, the site turns into an inactive end, with a notice such
 
 A connection spends one stored charge of its type. The charges are researched at your headquarters: **Jump Gate Charge I** to **V**, **Accelerator Charge I** to **V** and **Superhighway Charge I** to **V**. Each takes energy cells and antimatter converters. A spent charge can be researched again.
 
-Right-click one of your inactive ends and choose **Select for connection**. Then right-click another inactive end of the same type and choose **Connect to selected end, charges: n (Sector)**, its tooltip naming the selected end: the scene plays and the pair connects. A jump gate connects only with a jump gate of the same model, and an accelerator with an accelerator of the same model; the Terran jump gate and the Terran jump gate II connect with each other. A superhighway needs an entrance and an exit. Without a stored charge the entry is inactive, and its tooltip names the charge to research. **Deselect** drops the selection.
+Right-click one of your inactive ends and choose **Select for connection**. Then right-click another inactive end of the same type and choose **Connect to selected end, charges: n (Sector)**, its tooltip naming the selected end: the scene plays and the pair connects. A jump gate connects only with a jump gate of the same model, and an accelerator with an accelerator of the same model. A superhighway needs an entrance and an exit. Without a stored charge the entry is inactive, and its tooltip names the charge to research. **Deselect** drops the selection.
 
 ![Select for connection, Connect and Dismantle on an inactive jump gate](docs/images/connect_action.png)
 

@@ -65,5 +65,4 @@
   <dependency id="superhighway_api" optional="false" name="Superhighway API" version="100"></dependency>
   <dependency id="ego_dlc_boron" optional="true" name="Kingdom End"></dependency>
   <dependency id="ego_dlc_terran" optional="true" name="Cradle of Humanity"></dependency>
-  <dependency id="ego_dlc_timelines" optional="true" name="Timelines"></dependency>
 </content>

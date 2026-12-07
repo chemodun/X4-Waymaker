@@ -16,9 +16,7 @@
       <t id="1031">Telaio d'Uscita per Super Ipervia</t>
       <t id="1032">Il telaio di un'uscita di Super Ipervia. Una volta costruito, diventa un'uscita di Super Ipervia inattiva.</t>
       <t id="1041">Telaio del Portale Terrestre</t>
-      <t id="1042">Il telaio di un Portale Terrestre. Una volta costruito, diventa un Portale inattivo. Si connette solo con un Portale Terrestre, di qualsiasi progetto.</t>
-      <t id="1051">Telaio del Portale Terrestre II</t>
-      <t id="1052">Il telaio di un Portale Terrestre del progetto più recente. Una volta costruito, diventa un Portale inattivo. Si connette solo con un Portale Terrestre, di qualsiasi progetto.</t>
+      <t id="1042">Il telaio di un Portale Terrestre. Una volta costruito, diventa un Portale inattivo. Si connette solo con un Portale Terrestre.</t>
       <t id="1071">Telaio dell'Acceleratore Terrestre</t>
       <t id="1072">Il telaio di un acceleratore Terrestre. Una volta costruito, diventa un acceleratore inattivo. Si connette solo con un acceleratore Terrestre.</t>
 
@@ -58,8 +56,6 @@
       <t id="2122">Permette la costruzione di telai d'ingresso e d'uscita per Super Ipervie.</t>
       <t id="2131">Costruzione di Portali Terrestri</t>
       <t id="2132">Permette la costruzione di telai per Portali Terrestri.</t>
-      <t id="2141">Costruzione di Portali Terrestri II</t>
-      <t id="2142">Permette la costruzione di telai per Portali Terrestri del progetto più recente.</t>
       <t id="2161">Costruzione di Acceleratori Terrestri</t>
       <t id="2162">Permette la costruzione di telai per acceleratori Terrestri.</t>
       <t id="2201">Interfaccia dei Portali</t>

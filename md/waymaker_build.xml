@@ -17,13 +17,13 @@
         </do_if>
         <set_value name="$st" exact="player.entity.$WaymakerState" />
         <!-- a kind is one gate model; the wares of a DLC model exist only with its DLC -->
-        <set_value name="$kinds" exact="['gate', 'gate_ter', 'gate_ter2', 'accelerator', 'accelerator_ter', 'shw_entrance', 'shw_exit']" />
-        <set_value name="$typeOfKind" exact="table[$gate = 'gate', $gate_ter = 'gate', $gate_ter2 = 'gate',
+        <set_value name="$kinds" exact="['gate', 'gate_ter', 'accelerator', 'accelerator_ter', 'shw_entrance', 'shw_exit']" />
+        <set_value name="$typeOfKind" exact="table[$gate = 'gate', $gate_ter = 'gate',
           $accelerator = 'accelerator', $accelerator_ter = 'accelerator', $shw_entrance = 'shw', $shw_exit = 'shw']" />
-        <set_value name="$macroOfKind" exact="table[$gate = 'props_gates_anc_gate_anim_macro', $gate_ter = 'props_ter_gate_01_macro', $gate_ter2 = 'wm_ter_gate_02_macro',
+        <set_value name="$macroOfKind" exact="table[$gate = 'props_gates_anc_gate_anim_macro', $gate_ter = 'props_ter_gate_01_macro',
           $accelerator = 'props_gates_orb_accelerator_02_macro',
           $accelerator_ter = 'props_ter_accelerator_01_macro']" />
-        <set_value name="$researchOfKind" exact="table[$gate = 'research_wm_build_gate', $gate_ter = 'research_wm_build_gate_ter', $gate_ter2 = 'research_wm_build_gate_ter2',
+        <set_value name="$researchOfKind" exact="table[$gate = 'research_wm_build_gate', $gate_ter = 'research_wm_build_gate_ter',
           $accelerator = 'research_wm_build_accelerator',
           $accelerator_ter = 'research_wm_build_accelerator_ter', $shw_entrance = 'research_wm_build_shw', $shw_exit = 'research_wm_build_shw']" />
       </actions>
@@ -115,13 +115,13 @@
       <actions>
         <set_value name="$canPair" exact="false" />
         <do_if value="$endA.$id != $endB.$id and not $endA.$pairId and not $endB.$pairId and not $endA.$active and not $endB.$active">
-          <!-- one model per pair, both Terran jump gates count as one; a superhighway needs an entrance and an exit in one cluster -->
+          <!-- one model per pair; a superhighway needs an entrance and an exit in one cluster -->
           <do_if value="$typeOfKind.{'$' + $endA.$kind} == $typeOfKind.{'$' + $endB.$kind}">
             <do_if value="$typeOfKind.{'$' + $endA.$kind} == 'shw'">
               <set_value name="$canPair" exact="$endA.$kind != $endB.$kind and $endA.$object.cluster == $endB.$object.cluster" />
             </do_if>
             <do_else>
-              <set_value name="$canPair" exact="(if $endA.$kind == 'gate_ter2' then 'gate_ter' else $endA.$kind) == (if $endB.$kind == 'gate_ter2' then 'gate_ter' else $endB.$kind)" />
+              <set_value name="$canPair" exact="$endA.$kind == $endB.$kind" />
             </do_else>
           </do_if>
         </do_if>

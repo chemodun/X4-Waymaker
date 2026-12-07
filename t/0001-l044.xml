@@ -16,9 +16,7 @@
       <t id="1031">Superhighway Exit Frame</t>
       <t id="1032">The frame of a superhighway exit. Once built, it becomes an inactive superhighway exit.</t>
       <t id="1041">Terran Jump Gate Frame</t>
-      <t id="1042">The frame of a Terran jump gate. Once built, it becomes an inactive jump gate. It connects only with a Terran jump gate, of either design.</t>
-      <t id="1051">Terran Jump Gate Frame II</t>
-      <t id="1052">The frame of a Terran jump gate of the later design. Once built, it becomes an inactive jump gate. It connects only with a Terran jump gate, of either design.</t>
+      <t id="1042">The frame of a Terran jump gate. Once built, it becomes an inactive jump gate. It connects only with a Terran jump gate.</t>
       <t id="1071">Terran Accelerator Frame</t>
       <t id="1072">The frame of a Terran accelerator. Once built, it becomes an inactive accelerator. It connects only with a Terran accelerator.</t>
 
@@ -58,8 +56,6 @@
       <t id="2122">Allows the construction of superhighway entrance and exit frames.</t>
       <t id="2131">Terran Jump Gate Construction</t>
       <t id="2132">Allows the construction of Terran jump gate frames.</t>
-      <t id="2141">Terran Jump Gate II Construction</t>
-      <t id="2142">Allows the construction of Terran jump gate frames of the later design.</t>
       <t id="2161">Terran Accelerator Construction</t>
       <t id="2162">Allows the construction of Terran accelerator frames.</t>
       <t id="2201">Gateway Interface</t>

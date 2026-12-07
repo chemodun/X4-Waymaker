@@ -926,6 +926,19 @@
       </actions>
     </cue>
 
+    <!-- TEMP eval: AddUITriggeredEvent("WaymakerProbe", "free", { sector = ConvertStringToLuaID("<id>"), x = <m>, z = <m>, radius = <m> }): the site free-space test, result in player.entity.$WaymakerProbeFree -->
+    <cue name="Free" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'free'" />
+      </conditions>
+      <actions>
+        <set_value name="$spot" exact="position.[event.param3.$x * 1m, 0m, event.param3.$z * 1m]" />
+        <get_safe_pos result="$freePos" sector="event.param3.$sector" value="$spot" radius="event.param3.$radius * 1m" allowyaxis="false" includeplotbox="true" />
+        <set_value name="player.entity.$WaymakerProbeFree" exact="table[$px = event.param3.$x, $pz = event.param3.$z, $x = @$freePos.x / 1m, $z = @$freePos.z / 1m, $free = $freePos != null and $freePos.distanceto.{$spot} le 10m]" />
+        <debug_text text="'Waymaker probe: free %s at %s: safe position %s'.[event.param3.$sector.knownname, $spot, @$freePos]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
     <!-- eval: AddUITriggeredEvent("WaymakerProbe", "gems") runs the gem blueprint grant (encyclopedia entry included) -->
     <cue name="Gems" instantiate="true">
       <conditions>

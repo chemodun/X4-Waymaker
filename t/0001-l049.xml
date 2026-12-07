@@ -16,9 +16,7 @@
       <t id="1031">Superhighway-Ausfahrtsrahmen</t>
       <t id="1032">Der Rahmen einer Superhighway-Ausfahrt. Nach der Fertigstellung wird er zu einer inaktiven Superhighway-Ausfahrt.</t>
       <t id="1041">Terranischer Sprungtorrahmen</t>
-      <t id="1042">Der Rahmen eines terranischen Sprungtors. Nach der Fertigstellung wird er zu einem inaktiven Sprungtor. Er lässt sich nur mit einem terranischen Sprungtor verbinden, gleich welcher Bauart.</t>
-      <t id="1051">Terranischer Sprungtorrahmen II</t>
-      <t id="1052">Der Rahmen eines terranischen Sprungtors der späteren Bauart. Nach der Fertigstellung wird er zu einem inaktiven Sprungtor. Er lässt sich nur mit einem terranischen Sprungtor verbinden, gleich welcher Bauart.</t>
+      <t id="1042">Der Rahmen eines terranischen Sprungtors. Nach der Fertigstellung wird er zu einem inaktiven Sprungtor. Er lässt sich nur mit einem terranischen Sprungtor verbinden.</t>
       <t id="1071">Terranischer Beschleunigerrahmen</t>
       <t id="1072">Der Rahmen eines terranischen Beschleunigers. Nach der Fertigstellung wird er zu einem inaktiven Beschleuniger. Er lässt sich nur mit einem terranischen Beschleuniger verbinden.</t>
 
@@ -58,8 +56,6 @@
       <t id="2122">Erlaubt den Bau von Rahmen für Superhighway-Einfahrten und -Ausfahrten.</t>
       <t id="2131">Terranischer Sprungtorbau</t>
       <t id="2132">Erlaubt den Bau terranischer Sprungtorrahmen.</t>
-      <t id="2141">Terranischer Sprungtorbau II</t>
-      <t id="2142">Erlaubt den Bau terranischer Sprungtorrahmen der späteren Bauart.</t>
       <t id="2161">Terranischer Beschleunigerbau</t>
       <t id="2162">Erlaubt den Bau terranischer Beschleunigerrahmen.</t>
       <t id="2201">Tor-Interface</t>

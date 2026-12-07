@@ -16,9 +16,7 @@
       <t id="1031">Rám výjezdu ze superdálnice</t>
       <t id="1032">Rám výjezdu ze superdálnice. Po dokončení stavby se z něj stane neaktivní výjezd ze superdálnice.</t>
       <t id="1041">Rám teranské skokové brány</t>
-      <t id="1042">Rám teranské skokové brány. Po dokončení stavby se z něj stane neaktivní skoková brána. Lze ji spojit pouze s teranskou skokovou bránou libovolné konstrukce.</t>
-      <t id="1051">Rám teranské skokové brány II</t>
-      <t id="1052">Rám teranské skokové brány pozdější konstrukce. Po dokončení stavby se z něj stane neaktivní skoková brána. Lze ji spojit pouze s teranskou skokovou bránou libovolné konstrukce.</t>
+      <t id="1042">Rám teranské skokové brány. Po dokončení stavby se z něj stane neaktivní skoková brána. Lze ji spojit pouze s teranskou skokovou bránou.</t>
       <t id="1071">Rám teranského urychlovače</t>
       <t id="1072">Rám teranského urychlovače. Po dokončení stavby se z něj stane neaktivní urychlovač. Lze jej spojit pouze s teranským urychlovačem.</t>
 
@@ -58,8 +56,6 @@
       <t id="2122">Umožňuje stavbu rámů vjezdů na superdálnice a výjezdů z nich.</t>
       <t id="2131">Stavba teranských skokových bran</t>
       <t id="2132">Umožňuje stavbu rámů teranských skokových bran.</t>
-      <t id="2141">Stavba teranských skokových bran II</t>
-      <t id="2142">Umožňuje stavbu rámů teranských skokových bran pozdější konstrukce.</t>
       <t id="2161">Stavba teranských urychlovačů</t>
       <t id="2162">Umožňuje stavbu rámů teranských urychlovačů.</t>
       <t id="2201">Rozhraní bran</t>
