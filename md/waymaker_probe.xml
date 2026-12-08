@@ -898,7 +898,8 @@
     </cue>
 
     <!-- eval: AddUITriggeredEvent("WaymakerProbe", "refuse", <end id>) answers as a refused activation of that end;
-         or { id = <end id>, charge = "gate", lone = 1 }: with the charge mark, as if the partner were gone -->
+         or { id = <end id>, charge = "gate", lone = 1 }: with the charge mark, as if the partner were gone;
+         action = "dismantle" | "disconnect" refuses that request instead -->
     <cue name="Refuse" instantiate="true">
       <conditions>
         <event_ui_triggered screen="'WaymakerProbe'" control="'refuse'" />
@@ -918,6 +919,10 @@
           </do_if>
           <do_if value="event.param3.$lone?">
             <set_value name="$answer.$wmPairId" exact="0" />
+          </do_if>
+          <do_if value="event.param3.$action?">
+            <set_value name="$answer.$wmAction" exact="event.param3.$action" />
+            <set_value name="$answer.$wmName" exact="'end %s'.[$endId]" />
           </do_if>
         </do_if>
         <debug_text text="'Waymaker probe: refused activation: %s'.[$answer]" chance="100" filter="general" />

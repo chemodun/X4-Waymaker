@@ -742,12 +742,18 @@
                       </do_if>
                       <do_elseif value="$typeOfKind.{'$' + $endById.$kind} == 'shw' and $typeOfKind.{'$' + $end.$kind} == 'shw'
                         and $endById.$kind != $end.$kind and $endById.$object.cluster != $end.$object.cluster">
-                        <set_value name="$labelEnd" exact="$endById.$object" />
-                        <set_value name="$labelOther" exact="$end.$object" />
-                        <include_actions ref="End_Label" />
                         <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
                           $id = 'wm_connect_cluster', $section = $section, $icon = 'poi_gate_active', $mouseover = {1972092452, 3013},
-                          $text = '%s (%s)'.[{1972092452, 3012}, $labelPlace], $active = false]" />
+                          $text = {1972092452, 3012}, $active = false]" />
+                      </do_elseif>
+                      <!-- two free ends that do not match: two entrances or two exits, or different models -->
+                      <do_elseif value="not $endById.$pairId and not $endById.$active">
+                        <set_value name="$bothShw" exact="$typeOfKind.{'$' + $endById.$kind} == 'shw' and $typeOfKind.{'$' + $end.$kind} == 'shw'" />
+                        <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
+                          $id = 'wm_connect_model', $section = $section, $icon = 'poi_gate_active', $active = false,
+                          $mouseover = if $bothShw then {1972092452, 3013} else {1972092452, 3022},
+                          $text = if $bothShw then {1972092452, 3023} else {1972092452, 3021}]" />
+                        <remove_value name="$bothShw" />
                       </do_elseif>
                     </do_if>
                   </do_elseif>
@@ -1105,6 +1111,10 @@
               <set_value name="$note" exact="{1972092452, 4006}.[@$res.$wmName]" />
               <include_actions ref="Notify" />
             </do_elseif>
+            <do_elseif value="@$res.$wmAction == 'dismantle'">
+              <set_value name="$note" exact="{1972092452, 4028}.[@$res.$wmName]" />
+              <include_actions ref="Notify" />
+            </do_elseif>
             <do_elseif value="@$res.$wmAction == 'dormant'">
               <signal_cue_instantly cue="md.Waymaker_Story.Dormant_Placed" param="table[
                 $object = if $ok then @$res.$gate else null, $type = $res.$wmType, $slot = $res.$wmSlot, $kind = $res.$wmKind, $info = @$res.$info,
@@ -1157,6 +1167,10 @@
               <set_value name="$removeId" exact="$res.$wmEndId" />
               <include_actions ref="Remove_End" />
               <set_value name="$note" exact="{1972092452, 4006}.[@$res.$wmName]" />
+              <include_actions ref="Notify" />
+            </do_elseif>
+            <do_elseif value="@$res.$wmAction == 'dismantle'">
+              <set_value name="$note" exact="{1972092452, 4028}.[@$res.$wmName]" />
               <include_actions ref="Notify" />
             </do_elseif>
             <do_elseif value="@$res.$wmAction == 'dormant'">
@@ -1374,6 +1388,9 @@
             <set_value name="$pair.$pairId" exact="0" />
             <set_value name="$note" exact="if $sameSector then {1972092452, 4021}.[$typeName, $end.$object.sector.knownname] else {1972092452, 4005}.[$label, $pairLabel]" />
           </do_elseif>
+          <do_else>
+            <set_value name="$note" exact="{1972092452, 4029}" />
+          </do_else>
           <do_if value="$note != null">
             <include_actions ref="md.Waymaker_Build.Notify" />
           </do_if>
@@ -1398,6 +1415,10 @@
             <set_value name="$lone.$pairId" exact="0" />
             <set_value name="$typeName" exact="if $typeOfKind.{'$' + $lone.$kind} == 'gate' then {20001, 701} else if $typeOfKind.{'$' + $lone.$kind} == 'accelerator' then {20001, 1001} else {20001, 601}" />
             <set_value name="$note" exact="{1972092452, 4021}.[$typeName, @$lone.$object.sector.knownname]" />
+            <include_actions ref="md.Waymaker_Build.Notify" />
+          </do_elseif>
+          <do_elseif value="not $ok">
+            <set_value name="$note" exact="{1972092452, 4029}" />
             <include_actions ref="md.Waymaker_Build.Notify" />
           </do_elseif>
           <remove_value name="$lone" />

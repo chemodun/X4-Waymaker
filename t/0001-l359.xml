@@ -78,7 +78,7 @@
       <t id="3009">Нужен е съхранен заряд: %s. Изследвайте такъв в щаба си.</t>
       <t id="3010">Активиране на връзката</t>
       <t id="3011">Свързване с избрания край, заряди: %s</t>
-      <t id="3012">Connect to selected end: it is in another cluster</t>
+      <t id="3012">Cannot connect: another cluster</t>
       <t id="3013">A superhighway connects an entrance and an exit in the same cluster.</t>
       <t id="3014">Select sector for cluster check</t>
       <t id="3015">Deselect sector for cluster check</t>
@@ -87,6 +87,9 @@
       <t id="3018">Remove broken construction site</t>
       <t id="3019">Remove construction site: %s</t>
       <t id="3020">Its build storage already holds wares.</t>
+      <t id="3021">Cannot connect: different model</t>
+      <t id="3022">A connection needs two ends of the same type and model.</t>
+      <t id="3023">Cannot connect: same kind of end</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s е на мястото си.</t>
@@ -114,6 +117,8 @@
       <t id="4025">Спящата връзка все още пази своя заряд. Активирайте я на място.</t>
       <t id="4026">Активирането се провали.</t>
       <t id="4027">%s could not be put in place. Its wares were refunded: %s Cr.</t>
+      <t id="4028">%s could not be dismantled.</t>
+      <t id="4029">The connection could not be switched off.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Спящи скокови портали</t>
