@@ -75,7 +75,8 @@
       </actions>
     </cue>
 
-    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "end", { kind = "gate", sector = ConvertStringToLuaID("<id>"), x = 0, y = 0, z = 0 }) puts an end in place without a site -->
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "end", { kind = "gate", sector = ConvertStringToLuaID("<id>"), x = 0, y = 0, z = 0 }) puts an end in place without a site;
+         mode = "fail" | "lost" stages a refused or an unanswered conversion -->
     <cue name="End" instantiate="true">
       <conditions>
         <event_ui_triggered screen="'WaymakerProbe'" control="'end'" />
@@ -84,20 +85,22 @@
         <include_actions ref="md.Waymaker_Build.Ensure_State" />
         <set_value name="$kind" exact="event.param3.$kind" />
         <set_value name="$offset" exact="table[$x = (event.param3.$x)f, $y = (event.param3.$y)f, $z = (event.param3.$z)f]" />
-        <do_if value="$typeOfKind.{'$' + $kind} == 'shw'">
-          <signal_cue_instantly cue="md.Superhighway_API.Request" param="table[
-            $command = 'place_placeholder', $sector = event.param3.$sector, $offset = $offset,
-            $kind = if $kind == 'shw_entrance' then 'entrance' else 'exit',
-            $callback = md.Waymaker_Build.Shw_Result, $wmAction = 'convert', $wmKind = $kind, $wmName = $kind]" />
+        <set_value name="$conv" exact="table[$id = $st.$nextId, $kind = $kind, $name = $kind, $sector = event.param3.$sector, $offset = $offset,
+          $rotation = table[$yaw = 0, $pitch = 0, $roll = 0], $tries = 0]" />
+        <set_value name="$st.$nextId" operation="add" />
+        <!-- mode 'fail': no sector, every try is refused; mode 'lost': noted as sent, never sent -->
+        <do_if value="@event.param3.$mode == 'fail'">
+          <set_value name="$conv.$sector" exact="player.entity" />
+        </do_if>
+        <append_to_list name="$st.$conversions" exact="$conv" />
+        <do_if value="@event.param3.$mode == 'lost'">
+          <set_value name="$conv.$tries" exact="1" />
+          <set_value name="$conv.$sentAt" exact="player.age" />
         </do_if>
         <do_else>
-          <set_value name="$request" exact="table[
-            $command = 'build_gate', $sector = event.param3.$sector, $macroId = $macroOfKind.{'$' + $kind}, $offset = $offset,
-            $rotation = table[$yaw = 0, $pitch = 0, $roll = 0],
-            $callback = md.Waymaker_Build.Gma_Result, $wmAction = 'convert', $wmKind = $kind, $wmName = $kind]" />
-          <include_actions ref="md.Waymaker_Build.Gma_Send" />
+          <include_actions ref="md.Waymaker_Build.Send_Conversion" />
         </do_else>
-        <debug_text text="'Waymaker probe: end %s in %s at %s'.[$kind, @event.param3.$sector.debugname, $offset]" chance="100" filter="general" />
+        <debug_text text="'Waymaker probe: end %s in %s at %s, mode %s, conversion %s'.[$kind, @event.param3.$sector.debugname, $offset, @event.param3.$mode, $conv.$id]" chance="100" filter="general" />
       </actions>
     </cue>
 
@@ -824,21 +827,101 @@
       </cues>
     </cue>
 
-    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "refuse", <end id>) answers as a refused activation of that end -->
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "stuck", { a = <end id>, b = <end id>, age = 300, charge = 1 }) leaves two ends as an activation sent
+         age seconds ago without an answer (charge = 1 spends one); no b: end a and its partner set inactive, still paired, no time stamp -->
+    <cue name="Stuck" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'stuck'" />
+      </conditions>
+      <actions>
+        <include_actions ref="md.Waymaker_Build.Ensure_State" />
+        <set_value name="$findId" exact="event.param3.$a" />
+        <include_actions ref="md.Waymaker_Build.Find_End_By_Id" />
+        <set_value name="$endA" exact="$endById" />
+        <set_value name="$findId" exact="if event.param3.$b? then event.param3.$b else $endA.$pairId" />
+        <include_actions ref="md.Waymaker_Build.Find_End_By_Id" />
+        <set_value name="$endB" exact="$endById" />
+        <set_value name="$endA.$active" exact="false" />
+        <set_value name="$endB.$active" exact="false" />
+        <do_if value="event.param3.$b?">
+          <set_value name="$endA.$pairId" exact="$endB.$id" />
+          <set_value name="$endB.$pairId" exact="$endA.$id" />
+          <set_value name="$endA.$activateAt" exact="player.age - (event.param3.$age)s" />
+          <set_value name="$endB.$activateAt" exact="player.age - (event.param3.$age)s" />
+        </do_if>
+        <set_value name="$chargeType" exact="$typeOfKind.{'$' + $endA.$kind}" />
+        <include_actions ref="md.Waymaker_Build.Count_Charges" />
+        <do_if value="@event.param3.$charge == 1 and $chargeStored != null">
+          <remove_research ware="$chargeStored" />
+        </do_if>
+        <debug_text text="'Waymaker probe: stuck %s and %s, %s charges before, spent %s'.[$endA, $endB, $chargeCount, @event.param3.$charge == 1 and $chargeStored != null]" chance="100" filter="general" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "charges", "<type>") logs the stored charges; "ends" logs every end; "prune" drops ends as a load does -->
+    <cue name="State" instantiate="true">
+      <conditions>
+        <check_any>
+          <event_ui_triggered screen="'WaymakerProbe'" control="'charges'" />
+          <event_ui_triggered screen="'WaymakerProbe'" control="'ends'" />
+          <event_ui_triggered screen="'WaymakerProbe'" control="'prune'" />
+        </check_any>
+      </conditions>
+      <actions>
+        <include_actions ref="md.Waymaker_Build.Ensure_State" />
+        <do_if value="event.param2 == 'charges'">
+          <set_value name="$chargeType" exact="event.param3" />
+          <include_actions ref="md.Waymaker_Build.Count_Charges" />
+          <debug_text text="'Waymaker probe: %s charges stored: %s'.[$chargeType, $chargeCount]" chance="100" filter="general" />
+        </do_if>
+        <do_else>
+          <do_if value="event.param2 == 'prune'">
+            <include_actions ref="md.Waymaker_Build.Prune_Ends" />
+          </do_if>
+          <do_for_each name="$candidate" in="$st.$ends">
+            <debug_text text="'Waymaker probe: end %s, object %s, exit %s, highway %s'.[$candidate, @$candidate.$object.debugname, @$candidate.$object.exit.debugname, @$candidate.$superhighway.exists]" chance="100" filter="general" />
+          </do_for_each>
+          <debug_text text="'Waymaker probe: %s conversion(s) %s'.[$st.$conversions.count, $st.$conversions]" chance="100" filter="general" />
+        </do_else>
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "kill", ConvertStringToLuaID("<id>")) destroys any object -->
+    <cue name="Kill" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'kill'" />
+      </conditions>
+      <actions>
+        <debug_text text="'Waymaker probe: destroying %s'.[@event.param3.debugname]" chance="100" filter="general" />
+        <destroy_object object="event.param3" explosion="false" />
+      </actions>
+    </cue>
+
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "refuse", <end id>) answers as a refused activation of that end;
+         or { id = <end id>, charge = "gate", lone = 1 }: with the charge mark, as if the partner were gone -->
     <cue name="Refuse" instantiate="true">
       <conditions>
         <event_ui_triggered screen="'WaymakerProbe'" control="'refuse'" />
       </conditions>
       <actions>
+        <set_value name="$endId" exact="if typeof event.param3 == datatype.table then event.param3.$id else event.param3" />
         <set_value name="$pairId" exact="0" />
         <do_for_each name="$candidate" in="player.entity.$WaymakerState.$ends">
-          <do_if value="$candidate.$id == event.param3">
+          <do_if value="$candidate.$id == $endId">
             <set_value name="$pairId" exact="$candidate.$pairId" />
           </do_if>
         </do_for_each>
-        <debug_text text="'Waymaker probe: refused activation of end %s, pair %s'.[event.param3, $pairId]" chance="100" filter="general" />
-        <signal_cue_instantly cue="md.Waymaker_Build.Gma_Result" param="table[
-          $result = 'failed', $info = 'probe', $wmAction = 'activate', $wmEndId = event.param3, $wmPairId = $pairId]" />
+        <set_value name="$answer" exact="table[$result = 'failed', $info = 'probe', $wmAction = 'activate', $wmEndId = $endId, $wmPairId = $pairId]" />
+        <do_if value="typeof event.param3 == datatype.table">
+          <do_if value="event.param3.$charge?">
+            <set_value name="$answer.$wmCharge" exact="event.param3.$charge" />
+          </do_if>
+          <do_if value="event.param3.$lone?">
+            <set_value name="$answer.$wmPairId" exact="0" />
+          </do_if>
+        </do_if>
+        <debug_text text="'Waymaker probe: refused activation: %s'.[$answer]" chance="100" filter="general" />
+        <signal_cue_instantly cue="md.Waymaker_Build.Gma_Result" param="$answer" />
       </actions>
     </cue>
 
@@ -977,12 +1060,12 @@
         <set_value name="$kind" exact="event.param3.$kind" />
         <set_value name="$st.$gmaBusy" exact="true" />
         <set_value name="$st.$gmaSentAt" exact="player.age" />
-        <set_value name="$request" exact="table[
-          $command = 'build_gate', $sector = event.param3.$sector, $macroId = $macroOfKind.{'$' + $kind},
+        <set_value name="$conv" exact="table[$id = $st.$nextId, $kind = $kind, $name = $kind, $sector = event.param3.$sector,
           $offset = table[$x = (event.param3.$x)f, $y = (event.param3.$y)f, $z = (event.param3.$z)f],
-          $rotation = table[$yaw = 0, $pitch = 0, $roll = 0],
-          $callback = md.Waymaker_Build.Gma_Result, $wmAction = 'convert', $wmKind = $kind, $wmName = $kind]" />
-        <include_actions ref="md.Waymaker_Build.Gma_Send" />
+          $rotation = table[$yaw = 0, $pitch = 0, $roll = 0], $tries = 0]" />
+        <set_value name="$st.$nextId" operation="add" />
+        <append_to_list name="$st.$conversions" exact="$conv" />
+        <include_actions ref="md.Waymaker_Build.Send_Conversion" />
         <debug_text text="'Waymaker probe: queue busy %s since %s, queued %s'.[$st.$gmaBusy, $st.$gmaSentAt, $st.$gmaQueue.count]" chance="100" filter="general" />
       </actions>
     </cue>

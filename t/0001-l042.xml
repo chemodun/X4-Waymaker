@@ -113,6 +113,7 @@
       <t id="4024">Data obnovena. Druhý konec leží v neznámém prostoru. Nejbližší známý sektor je %s: leťte tam a odtud najděte cestu dál.</t>
       <t id="4025">Spící spojení si stále drží svůj náboj. Aktivujte jej na místě.</t>
       <t id="4026">Aktivace selhala.</t>
+      <t id="4027">%s could not be put in place. Its wares were refunded: %s Cr.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Spící skokové brány</t>

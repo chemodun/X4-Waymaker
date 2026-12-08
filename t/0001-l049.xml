@@ -113,6 +113,7 @@
       <t id="4024">Daten geborgen. Das andere Ende liegt in unbekanntem Raum. Fliege nach %s, dem nächsten bekannten Sektor, und finde von dort den weiteren Weg.</t>
       <t id="4025">Die ruhende Verbindung hält noch ihre Ladung. Aktiviere sie vor Ort.</t>
       <t id="4026">Aktivierung fehlgeschlagen.</t>
+      <t id="4027">%s could not be put in place. Its wares were refunded: %s Cr.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Ruhende Sprungtore</t>

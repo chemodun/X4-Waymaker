@@ -113,6 +113,7 @@
       <t id="4024">Dati recuperati. L'altra estremità si trova nello spazio sconosciuto. Dirigiti verso %s, il settore conosciuto più vicino, e trova la strada da lì.</t>
       <t id="4025">La connessione dormiente conserva ancora la sua carica. Attivala sul posto.</t>
       <t id="4026">Attivazione fallita.</t>
+      <t id="4027">%s could not be put in place. Its wares were refunded: %s Cr.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Portali Dormienti</t>

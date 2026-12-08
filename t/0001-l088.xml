@@ -113,6 +113,7 @@
       <t id="4024">數據已取回。另一端位於未知太空。請前往最近的已知星區%s，並從那裡繼續尋路。</t>
       <t id="4025">休眠連接仍保有充能。請前往現場啟動。</t>
       <t id="4026">啟動失敗。</t>
+      <t id="4027">%s could not be put in place. Its wares were refunded: %s Cr.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">休眠的星門</t>

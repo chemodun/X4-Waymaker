@@ -113,6 +113,7 @@
       <t id="4024">Data recovered. The other end lies in unknown space. Head for %s, the nearest known sector, and find the way on from there.</t>
       <t id="4025">The dormant connection still holds its charge. Activate it on site.</t>
       <t id="4026">Activation failed.</t>
+      <t id="4027">%s could not be put in place. Its wares were refunded: %s Cr.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Dormant Jump Gates</t>

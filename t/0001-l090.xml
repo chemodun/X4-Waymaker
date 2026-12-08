@@ -113,6 +113,7 @@
       <t id="4024">Veriler kurtarıldı. Diğer uç bilinmeyen uzayda. En yakın bilinen sektöre git: %s. Yolu oradan bul.</t>
       <t id="4025">Uykudaki bağlantı hâlâ şarjını taşıyor. Onu yerinde etkinleştir.</t>
       <t id="4026">Etkinleştirme başarısız.</t>
+      <t id="4027">%s could not be put in place. Its wares were refunded: %s Cr.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Uykudaki Sıçrama Geçitleri</t>
