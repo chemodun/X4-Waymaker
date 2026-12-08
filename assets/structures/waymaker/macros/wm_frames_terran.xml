@@ -6,7 +6,7 @@
       <identification name="{1972092452,1041}" shortname="{1972092452,1041}" makerrace="terran" description="{1972092452,1042}" />
       <build>
         <sets>
-          <set ref="waymaker_site" />
+          <set ref="waymaker_frames" />
         </sets>
       </build>
       <hull max="1000000" />
@@ -18,7 +18,7 @@
       <identification name="{1972092452,1071}" shortname="{1972092452,1071}" makerrace="terran" description="{1972092452,1072}" />
       <build>
         <sets>
-          <set ref="waymaker_site" />
+          <set ref="waymaker_frames" />
         </sets>
       </build>
       <hull max="600000" />

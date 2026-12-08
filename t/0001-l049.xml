@@ -150,9 +150,7 @@
       <t id="8013">[mp:Lieber Assistent|fp:Liebe Assistentin].\n\nIch habe meine intellektuellen Saugnäpfe Impuls für Impuls auf die Aufzeichnungen des Experiments gerichtet, welches das Sprungtor nach Königstal wieder öffnete, und das Ergebnis ist köstlich.\n\nDie Konstrukte des Alten Volks werden nicht bloß mit Energie versorgt, sie werden angesprochen. Es gibt ein Interface, eine Art Handschlag, und das Signal, das jenes Tor erweckte, erlaubt uns, ihn zu wiederholen. Andere mögen es Zufall nennen. Ich nenne es einen Schlüssel: Mit diesen Messwerten in meinem Labor ist der Bau eines eigenen Sprungtors eine Frage der Forschung und nicht länger der Träumerei.\n\nUnd es gibt noch mehr. Die Beschleuniger und Superhighways, die während der Sprungtorabschaltung auf Basis terranischer Technologie gebaut wurden, reagieren auf dieselben Signale, und einige von ihnen wurden nie erweckt. Händler erzählen bereits von einem Beschleuniger, der nirgendwohin führt, und von einem Superhighway, an dessen Bau sich niemand erinnert. Langstreckenscans werden uns zu ihnen führen, und jedes Bauwerk, das wir erwecken, wird uns lehren, seinesgleichen zu bauen.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">The plot a new site gets. Turned in the station editor, a frame that leaves its plot is removed. A plot can also be enlarged on the map, at a price. With four facings, the frame is placed in one of four turns, each with its own Build entry.</t>
-      <t id="90111">Frame only</t>
-      <t id="90112">Frame turns by 90 degrees</t>
+      <t id="90110">The plot a new site gets. In four facings, every Build entry comes four times, one per turn of the frame, and the plot just holds the frame in that facing. At any angle, the plot holds the frame however it is turned in the station editor. A frame that leaves its plot there is removed. A plot can also be enlarged on the map, at a price.</t>
       <t id="90113">Frame turns at any angle</t>
       <t id="90114">Frame only, in four facings</t>
 

@@ -150,9 +150,7 @@
       <t id="8013">[mp:Querido|fp:Querida] asistente.\n\nHe aplicado todo el intelecto de mis tentáculos a las grabaciones del experimento que reabrió la Puerta de Salto hacia Final del Reino, pulso a pulso, y el resultado es delicioso.\n\nLas construcciones de los Antiguos no solo tienen energía, sino que se las puede interpelar. Existe una interfaz, una especie de apretón de manos, y la señal que despertó aquella puerta nos permite repetirlo. Otros quizá lo llamen casualidad. Yo lo llamo una llave: con estas lecturas en mi laboratorio, construir una Puerta de Salto propia es cuestión de investigación y ya no de sueños.\n\nY hay más. Los aceleradores y Super Puentes Hiperespaciales construidos con tecnología Terran durante la Caída de las Puertas de Salto responden a las mismas señales, y algunos nunca llegaron a despertar. Los comerciantes ya hablan de un acelerador que no lleva a ningún lado y de un Super Puente Hiperespacial que nadie recuerda haber construido. Los escaneos de largo alcance nos llevarán hasta ellos, y cada uno que despertemos nos enseñará a construir otros de su clase.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">The plot a new site gets. Turned in the station editor, a frame that leaves its plot is removed. A plot can also be enlarged on the map, at a price. With four facings, the frame is placed in one of four turns, each with its own Build entry.</t>
-      <t id="90111">Frame only</t>
-      <t id="90112">Frame turns by 90 degrees</t>
+      <t id="90110">The plot a new site gets. In four facings, every Build entry comes four times, one per turn of the frame, and the plot just holds the frame in that facing. At any angle, the plot holds the frame however it is turned in the station editor. A frame that leaves its plot there is removed. A plot can also be enlarged on the map, at a price.</t>
       <t id="90113">Frame turns at any angle</t>
       <t id="90114">Frame only, in four facings</t>
 

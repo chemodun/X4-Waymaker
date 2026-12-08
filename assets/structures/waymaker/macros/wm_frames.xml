@@ -6,7 +6,7 @@
       <identification name="{1972092452,1001}" shortname="{1972092452,1001}" makerrace="argon" description="{1972092452,1002}" />
       <build>
         <sets>
-          <set ref="waymaker_site" />
+          <set ref="waymaker_frames" />
         </sets>
       </build>
       <hull max="1000000" />
@@ -18,7 +18,7 @@
       <identification name="{1972092452,1011}" shortname="{1972092452,1011}" makerrace="argon" description="{1972092452,1012}" />
       <build>
         <sets>
-          <set ref="waymaker_site" />
+          <set ref="waymaker_frames" />
         </sets>
       </build>
       <hull max="600000" />
@@ -30,7 +30,7 @@
       <identification name="{1972092452,1021}" shortname="{1972092452,1021}" makerrace="argon" description="{1972092452,1022}" />
       <build>
         <sets>
-          <set ref="waymaker_site" />
+          <set ref="waymaker_frames" />
         </sets>
       </build>
       <hull max="400000" />
@@ -42,7 +42,7 @@
       <identification name="{1972092452,1031}" shortname="{1972092452,1031}" makerrace="argon" description="{1972092452,1032}" />
       <build>
         <sets>
-          <set ref="waymaker_site" />
+          <set ref="waymaker_frames" />
         </sets>
       </build>
       <hull max="400000" />

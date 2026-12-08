@@ -24,7 +24,7 @@
         <set_value name="$cfg" exact="table[
           $debugLevel = 'none',
           $scene = true,
-          $plotMode = 'anyangle',
+          $plotMode = 'rotated',
         ]" />
         <do_if value="@player.entity.$WaymakerConfig == null">
           <set_value name="player.entity.$WaymakerConfig" exact="$cfg" />
@@ -60,7 +60,7 @@
           </actions>
         </cue>
 
-        <cue name="Options_Menu" instantiate="true" version="3">
+        <cue name="Options_Menu" instantiate="true" version="4">
           <conditions>
             <event_cue_signalled />
           </conditions>
@@ -96,15 +96,10 @@
               <param name="title" value="{1001, 71}" />
             </run_actions>
             <set_value name="$plotModeOptions" exact="[
-              table[$text = {1972092452, 90111}, $value = 'frame'],
               table[$text = {1972092452, 90114}, $value = 'rotated'],
-              table[$text = {1972092452, 90112}, $value = 'turn90'],
               table[$text = {1972092452, 90113}, $value = 'anyangle']
             ]" />
-            <set_value name="$plotModeCurrentIndex" exact="['frame', 'rotated', 'turn90', 'anyangle'].indexof.{@$cfg.$plotMode}" />
-            <do_if value="$plotModeCurrentIndex == 0">
-              <set_value name="$plotModeCurrentIndex" exact="4" />
-            </do_if>
+            <set_value name="$plotModeCurrentIndex" exact="if @$cfg.$plotMode == 'anyangle' then 2 else 1" />
             <run_actions ref="md.Options_Helper.Add_Dropdown">
               <param name="id" value="'plotMode'" />
               <param name="options" value="$plotModeOptions" />

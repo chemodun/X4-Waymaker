@@ -150,9 +150,7 @@
       <t id="8013">[mp:Drogi asystencie|fp:Droga asystentko].\n\nImpuls po impulsie przyłożyłem swoje intelektualne przyssawki do zapisów eksperymentu, który ponownie otworzył bramę skokową do Kingdom End, a wynik jest wyborny.\n\nKonstrukcje Starożytnych nie są jedynie zasilane, one są adresowane. Istnieje interfejs, rodzaj uścisku dłoni, a sygnał, który obudził tamtą bramę, pozwala nam go powtórzyć. Inni mogą nazwać to zbiegiem okoliczności. Ja nazywam to kluczem: z tymi odczytami w moim laboratorium budowa własnej bramy skokowej to kwestia badań, a już nie marzeń.\n\nTo nie wszystko. Akceleratory i superautostrady zbudowane w oparciu o ziemską technologię podczas wyłączenia bram skokowych odpowiadają na te same sygnały, a niektórych z nich nigdy nie obudzono. Handlarze już mówią o akceleratorze, który prowadzi donikąd, i o superautostradzie, której budowy nikt nie pamięta. Skany dalekiego zasięgu doprowadzą nas do nich, a każde połączenie, które obudzimy, nauczy nas, jak budować podobne.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">The plot a new site gets. Turned in the station editor, a frame that leaves its plot is removed. A plot can also be enlarged on the map, at a price. With four facings, the frame is placed in one of four turns, each with its own Build entry.</t>
-      <t id="90111">Frame only</t>
-      <t id="90112">Frame turns by 90 degrees</t>
+      <t id="90110">The plot a new site gets. In four facings, every Build entry comes four times, one per turn of the frame, and the plot just holds the frame in that facing. At any angle, the plot holds the frame however it is turned in the station editor. A frame that leaves its plot there is removed. A plot can also be enlarged on the map, at a price.</t>
       <t id="90113">Frame turns at any angle</t>
       <t id="90114">Frame only, in four facings</t>
 

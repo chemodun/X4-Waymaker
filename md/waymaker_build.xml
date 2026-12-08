@@ -134,7 +134,7 @@
     <!-- in: $kind, $sector, $offset, optional $yaw (frame turn); out: $plotHalf, $free, $roomNeeded -->
     <library name="Check_Site_Spot" purpose="include_actions">
       <actions>
-        <!-- set_build_plot takes half sizes around the station origin; a cube on the longest side holds the frame in 90 degree turns, one on its reach in any turn -->
+        <!-- set_build_plot takes half sizes around the station origin: the frame box in its facing, or a cube on the frame's reach for any turn -->
         <set_value name="$frameMacro" exact="ware.{'module_wm_frame_' + $kind}.objectmacro" />
         <set_value name="$plotHalf" exact="position.[
           $frameMacro.boundingbox.max.x + abs($frameMacro.boundingbox.center.x),
@@ -143,9 +143,9 @@
         <do_if value="@$yaw == 90 or @$yaw == -90">
           <set_value name="$plotHalf" exact="position.[$plotHalf.z, $plotHalf.y, $plotHalf.x]" />
         </do_if>
-        <set_value name="$plotMode" exact="@player.entity.$WaymakerConfig.$plotMode" />
-        <do_if value="$plotMode != 'frame' and $plotMode != 'rotated'">
-          <set_value name="$cubeHalf" exact="(if $plotMode == 'turn90' then [$plotHalf.x, $plotHalf.y, $plotHalf.z].max else $plotHalf.length) * 1.05" />
+        <set_value name="$plotMode" exact="if @player.entity.$WaymakerConfig.$plotMode == 'anyangle' then 'anyangle' else 'rotated'" />
+        <do_if value="$plotMode == 'anyangle'">
+          <set_value name="$cubeHalf" exact="$plotHalf.length * 1.05" />
           <set_value name="$plotHalf" exact="position.[$cubeHalf, $cubeHalf, $cubeHalf]" />
         </do_if>
         <!-- open space for the end's whole size in any facing -->
@@ -390,72 +390,88 @@
       </actions>
     </library>
 
-    <!-- in: $site (a registered, built site), after Ensure_State -->
+    <!-- in: $site (a registered, built site), after Ensure_State; every built frame becomes an end of its own kind, in its place and facing -->
     <library name="Convert_Built_Site" purpose="include_actions">
       <actions>
-        <set_value name="$kind" exact="$st.$sites.{$site}" />
         <set_value name="$sector" exact="$site.sector" />
-        <!-- the end takes the place and facing the player gave the frame in the station editor -->
-        <set_value name="$frame" exact="$site" />
+        <set_value name="$builtFrames" exact="[]" />
         <do_for_each name="$module" in="$site.modules.all.list">
-          <do_if value="$module.macro == macro.{'wm_frame_' + $kind + '_macro'}">
-            <set_value name="$frame" exact="$module" />
-            <break />
+          <do_if value="$module.isoperational">
+            <do_for_each name="$kind" in="$kinds">
+              <do_if value="$module.macro.id == 'wm_frame_' + $kind + '_macro'">
+                <create_position name="$pos" space="$sector" object="$module" />
+                <set_value name="$rot" exact="$module.relativerotation.{$sector}" />
+                <append_to_list name="$builtFrames" exact="table[
+                  $kind     = $kind,
+                  $name     = ware.{'module_wm_frame_' + $kind}.name,
+                  $offset   = table[$x = ($pos.x)f, $y = ($pos.y)f, $z = ($pos.z)f],
+                  $rotation = table[$yaw = ($rot.yaw)f * 57.29578, $pitch = ($rot.pitch)f * 57.29578, $roll = ($rot.roll)f * 57.29578],
+                ]" />
+              </do_if>
+            </do_for_each>
           </do_if>
         </do_for_each>
-        <create_position name="$pos" space="$sector" object="$frame" />
-        <set_value name="$rot" exact="$frame.relativerotation.{$sector}" />
-        <set_value name="$offset" exact="table[$x = ($pos.x)f, $y = ($pos.y)f, $z = ($pos.z)f]" />
-        <set_value name="$frameName" exact="ware.{'module_wm_frame_' + $kind}.name" />
         <include_actions ref="md.Waymaker.ReadDebugChances" />
-        <debug_text text="'Waymaker: site %s of kind %s built, converting at %s, rotation %s (frame %s)'.[$site.debugname, $kind, $pos, $rot, $frame.debugname]" chance="$debugChance" />
+        <debug_text text="'Waymaker: site %s (placed as %s) built with %s module(s), frames to convert: %s'.[$site.debugname, $st.$sites.{$site}, $site.modules.all.count, $builtFrames]" chance="$debugChance" />
         <include_actions ref="md.Waymaker.ClearDebugChances" />
 
-        <set_value name="$storage" exact="@$site.buildstorage" />
-        <do_if value="@$storage.exists">
-          <set_value name="$refund" exact="0Cr" />
-          <do_for_each name="$ware" valuename="$amount" in="$storage.cargo.table">
-            <set_value name="$refund" operation="add" exact="$ware.averageprice * $amount" />
-          </do_for_each>
-          <do_if value="$refund gt 0Cr">
-            <reward_player money="$refund" />
-            <set_value name="$note" exact="{1972092452, 4007}.[$refund.formatted.default]" />
-            <include_actions ref="Notify" />
-          </do_if>
-          <do_if value="$storage.money gt 0Cr">
-            <transfer_money from="$storage" to="faction.player" amount="$storage.money" />
-          </do_if>
-          <destroy_object object="$storage" explosion="false" />
-        </do_if>
-        <remove_value name="$st.$sites.{$site}" />
-        <destroy_object object="$site" explosion="false" />
-
-        <do_if value="$typeOfKind.{'$' + $kind} == 'shw'">
-          <signal_cue_instantly cue="md.Superhighway_API.Request" param="table[
-            $command  = 'place_placeholder',
-            $sector   = $sector,
-            $offset   = $offset,
-            $kind     = if $kind == 'shw_entrance' then 'entrance' else 'exit',
-            $callback = Shw_Result,
-            $wmAction = 'convert',
-            $wmKind   = $kind,
-            $wmName   = $frameName,
-          ]" />
+        <!-- a site built without a frame stays, its menu removes it -->
+        <do_if value="$builtFrames.count == 0">
+          <set_value name="$note" exact="{1972092452, 4009}.[ware.{'module_wm_frame_' + $st.$sites.{$site}}.name]" />
+          <include_actions ref="Notify" />
         </do_if>
         <do_else>
-          <set_value name="$request" exact="table[
-            $command  = 'build_gate',
-            $sector   = $sector,
-            $macroId  = $macroOfKind.{'$' + $kind},
-            $offset   = $offset,
-            $rotation = table[$yaw = ($rot.yaw)f * 57.29578, $pitch = ($rot.pitch)f * 57.29578, $roll = ($rot.roll)f * 57.29578],
-            $callback = Gma_Result,
-            $wmAction = 'convert',
-            $wmKind   = $kind,
-            $wmName   = $frameName,
-          ]" />
-          <include_actions ref="Gma_Send" />
+          <set_value name="$storage" exact="@$site.buildstorage" />
+          <do_if value="@$storage.exists">
+            <set_value name="$refund" exact="0Cr" />
+            <do_for_each name="$ware" valuename="$amount" in="$storage.cargo.table">
+              <set_value name="$refund" operation="add" exact="$ware.averageprice * $amount" />
+            </do_for_each>
+            <do_if value="$refund gt 0Cr">
+              <reward_player money="$refund" />
+              <set_value name="$note" exact="{1972092452, 4007}.[$refund.formatted.default]" />
+              <include_actions ref="Notify" />
+            </do_if>
+            <do_if value="$storage.money gt 0Cr">
+              <transfer_money from="$storage" to="faction.player" amount="$storage.money" />
+            </do_if>
+            <destroy_object object="$storage" explosion="false" />
+          </do_if>
+          <remove_value name="$st.$sites.{$site}" />
+          <destroy_object object="$site" explosion="false" />
+
+          <do_for_each name="$builtFrame" in="$builtFrames">
+            <do_if value="$typeOfKind.{'$' + $builtFrame.$kind} == 'shw'">
+              <signal_cue_instantly cue="md.Superhighway_API.Request" param="table[
+                $command  = 'place_placeholder',
+                $sector   = $sector,
+                $offset   = $builtFrame.$offset,
+                $kind     = if $builtFrame.$kind == 'shw_entrance' then 'entrance' else 'exit',
+                $callback = Shw_Result,
+                $wmAction = 'convert',
+                $wmKind   = $builtFrame.$kind,
+                $wmName   = $builtFrame.$name,
+              ]" />
+            </do_if>
+            <do_else>
+              <set_value name="$request" exact="table[
+                $command  = 'build_gate',
+                $sector   = $sector,
+                $macroId  = $macroOfKind.{'$' + $builtFrame.$kind},
+                $offset   = $builtFrame.$offset,
+                $rotation = $builtFrame.$rotation,
+                $callback = Gma_Result,
+                $wmAction = 'convert',
+                $wmKind   = $builtFrame.$kind,
+                $wmName   = $builtFrame.$name,
+              ]" />
+              <include_actions ref="Gma_Send" />
+            </do_else>
+          </do_for_each>
         </do_else>
+        <remove_value name="$builtFrames" />
+        <remove_value name="$builtFrame" />
+        <remove_value name="$module" />
       </actions>
     </library>
 
@@ -504,7 +520,7 @@
               <do_if value="@$params.$offsetcomponent == $params.$object and $params.$offset?">
                 <set_value name="$sector" exact="$params.$object" />
                 <set_value name="$offset" exact="$params.$offset" />
-                <set_value name="$rotated" exact="@player.entity.$WaymakerConfig.$plotMode == 'rotated'" />
+                <set_value name="$rotated" exact="@player.entity.$WaymakerConfig.$plotMode != 'anyangle'" />
                 <set_value name="$siteFacings" exact="if $rotated then $facings else [$facings.{1}]" />
                 <do_for_each name="$kind" in="$kinds">
                   <do_if value="@ware.{$researchOfKind.{'$' + $kind}}.research.unlocked">

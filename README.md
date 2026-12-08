@@ -17,9 +17,9 @@ Find dormant jump gates, accelerators and superhighways, research how they work,
 ## Limitations
 
 - One dormant pair per type, placed at random when its mission starts. If a dormant end disappears before its mission is done, for example removed by another mod, the mission ends and the search starts over a few minutes later with a new pair. After three failures that type stays locked.
-- A site needs open space for the end and its plot: with the default **Plot Size**, about 4 km around the spot for a jump gate, 5 to 6 km for a superhighway end and 11 km for an accelerator.
+- A site needs open space for the end and its plot: with the default **Plot Size**, about 3 km around the spot for a jump gate, 5 to 6 km for a superhighway end and 11 km for an accelerator.
 - A superhighway connects an entrance and an exit in the same cluster, and it runs one way: from the entrance to the exit. With its construction researched, **Select sector for cluster check** on a sector's menu marks it; the menu of any other sector then tells whether it lies in the same cluster.
-- A station cannot be turned in the game, so the facing of a jump gate or an accelerator comes from its frame module: turn the module in the station editor before the build. A superhighway end takes the direction of its highway.
+- A station cannot be turned in the game, so the facing of a jump gate or an accelerator comes from its frame module: pick one of the four **Build** entries of the frame or, with the **Plot Size** option on any angle, turn the module in the station editor before the build. A superhighway end takes the direction of its highway.
 - **Switch off connection** does not return the spent charge.
 - Inactive Terran accelerators, also the game's own, show no energy effects: the extension patches the Terran accelerator model so its effects follow the gate state. The patch leaves some "Failed to match the animation" lines in the game log; they are harmless.
 
@@ -91,7 +91,7 @@ The end of the jump gate mission, or the Boron gate opening, is followed by the 
 
 ### Building an end
 
-With a construction research done, right-click empty space in a sector on the map and choose **Build** with the frame, such as **Build: Jump Gate Frame**. Where the spot lacks open space for the end and its plot, the entry is inactive and its tooltip names the space needed. The site is a station of yours with the one frame module: as for any station you build, it needs a builder and its wares. In its station editor you can turn the frame module to set the facing of the end: the site's plot holds the frame at any angle, unless the **Plot Size** option makes it smaller. A frame turned out of its plot is removed when the change is confirmed; the site's menu then offers **Remove broken construction site**. Until its construction starts, and as long as its build storage holds no wares, a site can also be removed from its menu, with **Remove construction site** and its frame; the money of its build storage comes back to you. With the **Plot Size** option on four facings, every **Build** entry comes four times, with the frame turned by 0, 90, 180 or -90 degrees, and the plot holds the frame in that facing only.
+With a construction research done, right-click empty space in a sector on the map and choose **Build** with the frame, such as **Build: Jump Gate Frame (0°)**: every frame comes four times, turned by 0, 90, 180 or -90 degrees, and the site's plot holds the frame in that facing only. Where the spot lacks open space for the end and its plot, the entry is inactive and its tooltip names the space needed. The site is a station of yours with the one frame module: as for any station you build, it needs a builder and its wares. Its station editor offers no other module. With the **Plot Size** option on any angle, every frame has one **Build** entry instead, and the plot holds the frame however you turn it in the station editor. A frame turned out of its plot is removed when the change is confirmed; the site's menu then offers **Remove broken construction site**. Until its construction starts, and as long as its build storage holds no wares, a site can also be removed from its menu, with **Remove construction site** and its frame; the money of its build storage comes back to you.
 
 ![The Build entries of the Waymaker group on empty space in a sector](docs/images/build_action.png)
 
@@ -120,7 +120,7 @@ All these entries, and **Activate connection** on a dormant end, show in the int
 An options page is available via the `Extension Options` menu:
 
 - **Debug Level** - the detail of the extension's log.
-- **Plot Size** - the plot of a new construction site: frame only, frame only in four facings, frame turns by 90 degrees, or frame turns at any angle (default).
+- **Plot Size** - the plot of a new construction site: the frame only, in one of four facings (default), or the frame at any angle.
 - **Play the activation scene** - the cutscene of a new connection - on by default.
 
 ![The options page](docs/images/options.png)

@@ -150,9 +150,7 @@
       <t id="8013">Sevgili asistanım,\n\nKrallığın Ucu'na giden sıçrama geçidini yeniden açan deneyin kayıtlarına atım atım entelektüel dokunaçlarımı odakladım ve sonuç tek kelimeyle nefis.\n\nKadimler'in yapıtları yalnızca enerjili değil, aynı zamanda adreslenebilir. Bir arayüz, bir tür el sıkışma var ve o geçidi uyandıran sinyal bunu tekrarlamamızı sağlıyor. Başkaları buna tesadüf diyebilir. Ben ise anahtar diyorum: bu ölçümler laboratuvarımdayken kendi sıçrama geçidimizi inşa etmek artık bir hayal değil, bir araştırma meselesi.\n\nDahası var. Sıçrama Geçitlerinin Kapatılması sırasında Terra teknolojisiyle inşa edilen hızlandırıcılar ve süperotoyollar da aynı sinyallere yanıt veriyor ve bazıları hiç uyandırılmadı. Tüccarlar şimdiden hiçbir yere çıkmayan bir hızlandırıcıdan ve kimsenin inşa ettiğini hatırlamadığı bir süperotoyoldan söz ediyor. Uzun menzil taramaları bizi onlara götürecek ve uyandırdığımız her biri bize kendi türünü nasıl inşa edeceğimizi öğretecek.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">The plot a new site gets. Turned in the station editor, a frame that leaves its plot is removed. A plot can also be enlarged on the map, at a price. With four facings, the frame is placed in one of four turns, each with its own Build entry.</t>
-      <t id="90111">Frame only</t>
-      <t id="90112">Frame turns by 90 degrees</t>
+      <t id="90110">The plot a new site gets. In four facings, every Build entry comes four times, one per turn of the frame, and the plot just holds the frame in that facing. At any angle, the plot holds the frame however it is turned in the station editor. A frame that leaves its plot there is removed. A plot can also be enlarged on the map, at a price.</t>
       <t id="90113">Frame turns at any angle</t>
       <t id="90114">Frame only, in four facings</t>
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <macros>
-  <!-- the factory base under an own module set: frames are offered at a site only, and a site offers frames only -->
+  <!-- the factory base under an own module set that holds no module: a site's editor offers no frame, see wm_frames_base_macro -->
   <macro name="wm_site_base_macro" class="station">
     <component ref="station_gen_factory_base_01" />
     <properties>

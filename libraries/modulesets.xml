@@ -9,5 +9,13 @@
       <race ref="teladi" />
       <race ref="terran" />
     </set>
+    <set id="waymaker_frames" name="{1972092452,1}" type="factory" macro="wm_frames_base_macro" player="true" constructionvesselrequired="true">
+      <race ref="argon" />
+      <race ref="boron" />
+      <race ref="split" />
+      <race ref="paranid" />
+      <race ref="teladi" />
+      <race ref="terran" />
+    </set>
   </add>
 </diff>

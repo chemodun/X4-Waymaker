@@ -150,9 +150,7 @@
       <t id="8013">亲爱的助手。\n\n我已经用我的智慧吸盘，逐个脉冲地仔细研究了那次重新开启通往王国末路的星门的实验记录，结果真是美妙极了。\n\n古人的造物不仅仅是被供能，它们还能被寻址。存在一种接口，一种类似握手的机制，而唤醒那座星门的信号让我们能够重现它。别人或许会称之为巧合。我称之为钥匙：有了实验室里的这些读数，建造一座我们自己的星门已是研究问题，而不再是梦想。\n\n还不止这些。星门关闭期间基于Terran技术建造的轨道加速器和超级高速航线也会响应相同的信号，而且其中一些从未被唤醒。商人们已经在谈论一座不通往任何地方的轨道加速器，以及一条没人记得建造过的超级高速航线。长距扫描会引导我们找到它们，而我们唤醒的每一个，都会教会我们如何建造同类。\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">The plot a new site gets. Turned in the station editor, a frame that leaves its plot is removed. A plot can also be enlarged on the map, at a price. With four facings, the frame is placed in one of four turns, each with its own Build entry.</t>
-      <t id="90111">Frame only</t>
-      <t id="90112">Frame turns by 90 degrees</t>
+      <t id="90110">The plot a new site gets. In four facings, every Build entry comes four times, one per turn of the frame, and the plot just holds the frame in that facing. At any angle, the plot holds the frame however it is turned in the station editor. A frame that leaves its plot there is removed. A plot can also be enlarged on the map, at a price.</t>
       <t id="90113">Frame turns at any angle</t>
       <t id="90114">Frame only, in four facings</t>
 

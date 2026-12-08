@@ -9,6 +9,7 @@ pcall(ffi.cdef, "UniverseID GetPlayerID(void);")
 
 local wm = {
   configBlackboard = "$WaymakerConfig",
+  siteSet = "waymaker_site",
 }
 
 local function debugLevel()
@@ -36,7 +37,23 @@ function wm.OnSceneStarting()
   end
 end
 
+-- The engine offers a module that names no module set to every set: a site's editor lists none.
+function wm.HideSiteModules()
+  local menu = Helper.getMenu("StationConfigurationMenu")
+  if not menu or type(menu.getModules) ~= "function" or menu.wmGetModules then
+    return
+  end
+  menu.wmGetModules = menu.getModules
+  menu.getModules = function(...)
+    if menu.set == wm.siteSet then
+      return 0
+    end
+    return menu.wmGetModules(...)
+  end
+end
+
 local function init()
+  wm.HideSiteModules()
   RegisterEvent("Waymaker.SiteConverting", wm.OnSiteConverting)
   RegisterEvent("Waymaker.SceneStarting", wm.OnSceneStarting)
 end
