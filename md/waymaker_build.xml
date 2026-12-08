@@ -139,7 +139,8 @@
       </actions>
     </library>
 
-    <!-- in: $kind, $sector, $offset, optional $yaw (frame turn); out: $plotHalf, $free, $roomNeeded -->
+    <!-- in: $kind, $sector, $offset, $sectorGates (the sector's gates), optional $yaw (frame turn); out: $plotHalf, $free, $roomNeeded;
+         in/out: $wideFree, kept for the other turns of one kind at one spot, removed by the caller for any other check -->
     <library name="Check_Site_Spot" purpose="include_actions">
       <actions>
         <!-- set_build_plot takes half sizes around the station origin: the frame box in its facing, or a cube on the frame's reach for any turn -->
@@ -162,10 +163,16 @@
         <set_value name="$freeRadius" exact="$endMacro.boundingbox.max.length + $endMacro.boundingbox.center.length" />
         <set_value name="$roomNeeded" exact="[$freeRadius, $plotHalf.x, $plotHalf.y, $plotHalf.z].max" />
         <set_value name="$spot" exact="position.[$offset.x, $offset.y, $offset.z]" />
-        <get_safe_pos result="$freePos" sector="$sector" value="$spot" radius="$freeRadius" allowyaxis="false" includeplotbox="true" />
-        <set_value name="$free" exact="$freePos != null and $freePos.distanceto.{$spot} le 10m" />
-        <!-- a plot box reaching past that sphere: one sphere around each eighth of it -->
-        <do_if value="$free and $plotHalf.length gt $freeRadius">
+        <!-- one sphere around the end and the whole plot box: free there is free in any turn -->
+        <do_if value="not $wideFree?">
+          <get_safe_pos result="$freePos" sector="$sector" value="$spot" radius="[$freeRadius, $plotHalf.length].max" allowyaxis="false" includeplotbox="true" />
+          <set_value name="$wideFree" exact="$freePos != null and $freePos.distanceto.{$spot} le 10m" />
+        </do_if>
+        <set_value name="$free" exact="$wideFree" />
+        <!-- blocked there with a plot box reaching past the end's sphere: that sphere, then one around each eighth of the box -->
+        <do_if value="not $free and $plotHalf.length gt $freeRadius">
+          <get_safe_pos result="$freePos" sector="$sector" value="$spot" radius="$freeRadius" allowyaxis="false" includeplotbox="true" />
+          <set_value name="$free" exact="$freePos != null and $freePos.distanceto.{$spot} le 10m" />
           <do_for_each name="$sx" in="[-1, 1]">
             <do_for_each name="$sy" in="[-1, 1]">
               <do_for_each name="$sz" in="[-1, 1]">
@@ -179,9 +186,8 @@
           </do_for_each>
         </do_if>
         <!-- the safe position does not see superhighway ends: their sphere against the end's sphere and the plot box -->
-        <find_gate name="$nearGates" space="$sector" multiple="true" />
         <set_value name="$blocker" exact="null" />
-        <do_for_each name="$nearGate" in="$nearGates">
+        <do_for_each name="$nearGate" in="$sectorGates">
           <create_position name="$nearPos" space="$sector" object="$nearGate" />
           <set_value name="$boxGap" exact="position.[
             [abs($nearPos.x - $spot.x) - $plotHalf.x, 0m].max,
@@ -193,7 +199,7 @@
           </do_if>
         </do_for_each>
         <include_actions ref="md.Waymaker.ReadDebugChances" />
-        <debug_text text="'Waymaker: site %s turned %s in %s at %s, free radius %s, plot %s half size %s, safe position %s, gate in the way %s, free %s'.[$kind, @$yaw, $sector.debugname, $spot, $freeRadius, $plotMode, $plotHalf, @$freePos, @$blocker.debugname, $free]" chance="$traceChance" />
+        <debug_text text="'Waymaker: site %s turned %s in %s at %s, free radius %s, plot %s half size %s, whole sphere free %s, safe position %s, gate in the way %s, free %s'.[$kind, @$yaw, $sector.debugname, $spot, $freeRadius, $plotMode, $plotHalf, $wideFree, @$freePos, @$blocker.debugname, $free]" chance="$traceChance" />
         <include_actions ref="md.Waymaker.ClearDebugChances" />
       </actions>
     </library>
@@ -632,11 +638,13 @@
                 <set_value name="$offset" exact="$params.$offset" />
                 <set_value name="$rotated" exact="@player.entity.$WaymakerConfig.$plotMode != 'anyangle'" />
                 <set_value name="$siteFacings" exact="if $rotated then $facings else [$facings.{1}]" />
+                <find_gate name="$sectorGates" space="$sector" multiple="true" />
                 <do_for_each name="$kind" in="$kinds">
                   <do_if value="@ware.{$researchOfKind.{'$' + $kind}}.research.unlocked">
                     <set_value name="$frameName" exact="ware.{'module_wm_frame_' + $kind}.name" />
                     <!-- a half turn keeps the plot: one check per orientation -->
                     <set_value name="$spotChecks" exact="table[]" />
+                    <remove_value name="$wideFree" />
                     <do_for_each name="$facing" in="$siteFacings">
                       <set_value name="$yaw" exact="$facing.$yaw" />
                       <set_value name="$orientation" exact="if $yaw == 90 or $yaw == -90 then '$side' else '$straight'" />
@@ -806,6 +814,7 @@
             <set_value name="$offset" exact="@event.param.$offset" />
             <set_value name="$free" exact="false" />
             <do_if value="$kind != null and $offset != null and @$sector.isclass.{class.sector}">
+              <find_gate name="$sectorGates" space="$sector" multiple="true" />
               <include_actions ref="Check_Site_Spot" />
               <do_if value="not $free">
                 <set_value name="$note" exact="{1972092452, 4022}.[ware.{'module_wm_frame_' + $kind}.name, ($roomNeeded / 1km)i + 1]" />

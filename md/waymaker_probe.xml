@@ -1069,6 +1069,62 @@
       </actions>
     </cue>
 
+    <!-- TEMP eval: AddUITriggeredEvent("WaymakerProbe", "spotcost", { sector = ConvertStringToLuaID("<id>"), x = <m>, z = <m>, n = <menu opens>, step = <m>, compare = 1 }):
+         the sector menu's site checks for all six kinds, n times in one frame, each run step further on x; compare = 1 also runs the nine-sphere test alone
+         and counts where it differs; answers the Lua event WaymakerProbe.spotcost with "checks free differing pattern" -->
+    <cue name="Spot_Cost" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'WaymakerProbe'" control="'spotcost'" />
+      </conditions>
+      <actions>
+        <include_actions ref="md.Waymaker_Build.Ensure_State" />
+        <set_value name="$sector" exact="event.param3.$sector" />
+        <set_value name="$checks" exact="0" />
+        <set_value name="$freeCount" exact="0" />
+        <set_value name="$differing" exact="0" />
+        <set_value name="$pattern" exact="''" />
+        <do_all exact="event.param3.$n" counter="$run">
+          <set_value name="$offset" exact="position.[(event.param3.$x + ($run - 1) * @event.param3.$step) * 1m, 0m, event.param3.$z * 1m]" />
+          <find_gate name="$sectorGates" space="$sector" multiple="true" />
+          <do_for_each name="$kind" in="$kinds">
+            <remove_value name="$wideFree" />
+            <do_for_each name="$yaw" in="[0, 90]">
+              <include_actions ref="md.Waymaker_Build.Check_Site_Spot" />
+              <set_value name="$checks" operation="add" />
+              <do_if value="$free">
+                <set_value name="$freeCount" operation="add" />
+              </do_if>
+              <do_if value="@event.param3.$compare">
+                <get_safe_pos result="$oldPos" sector="$sector" value="$spot" radius="$freeRadius" allowyaxis="false" includeplotbox="true" />
+                <set_value name="$oldFree" exact="$oldPos != null and $oldPos.distanceto.{$spot} le 10m" />
+                <do_if value="$oldFree and $plotHalf.length gt $freeRadius">
+                  <do_for_each name="$sx" in="[-1, 1]">
+                    <do_for_each name="$sy" in="[-1, 1]">
+                      <do_for_each name="$sz" in="[-1, 1]">
+                        <do_if value="$oldFree">
+                          <set_value name="$partSpot" exact="position.[$spot.x + $sx * $plotHalf.x / 2, $spot.y + $sy * $plotHalf.y / 2, $spot.z + $sz * $plotHalf.z / 2]" />
+                          <get_safe_pos result="$oldPos" sector="$sector" value="$partSpot" radius="$plotHalf.length / 2" includeplotbox="true" />
+                          <set_value name="$oldFree" exact="$oldPos != null and $oldPos.distanceto.{$partSpot} le 10m" />
+                        </do_if>
+                      </do_for_each>
+                    </do_for_each>
+                  </do_for_each>
+                </do_if>
+                <set_value name="$oldFree" exact="$oldFree and $blocker == null" />
+                <do_if value="$oldFree != $free">
+                  <set_value name="$differing" operation="add" />
+                  <debug_text text="'Waymaker probe: spotcost differs, %s turned %s at %s: now %s, nine spheres %s'.[$kind, $yaw, $spot, $free, $oldFree]" chance="100" filter="general" />
+                </do_if>
+              </do_if>
+            </do_for_each>
+          </do_for_each>
+          <set_value name="$pattern" exact="$pattern + (if $free then '1' else '0')" />
+        </do_all>
+        <debug_text text="'Waymaker probe: spotcost %s, %s checks, %s free, %s differing, last of each run %s'.[$sector.knownname, $checks, $freeCount, $differing, $pattern]" chance="100" filter="general" />
+        <raise_lua_event name="'WaymakerProbe.spotcost'" param="'%s %s %s %s'.[$checks, $freeCount, $differing, $pattern]" />
+      </actions>
+    </cue>
+
     <!-- eval: AddUITriggeredEvent("WaymakerProbe", "gems") runs the gem blueprint grant (encyclopedia entry included) -->
     <cue name="Gems" instantiate="true">
       <conditions>
