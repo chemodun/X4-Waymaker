@@ -7,16 +7,22 @@
       <t id="2">Ruhende Sprungtore, Beschleuniger und Superhighways finden, ihre Funktionsweise erforschen und dann eigene bauen und aktivieren.</t>
 
       <!-- Section: Frame modules (1000) -->
+      <t id="1000">Sprungtor</t>
       <t id="1001">Sprungtorrahmen</t>
       <t id="1002">Der Rahmen eines Sprungtors. Nach der Fertigstellung wird er zu einem inaktiven Sprungtor. Er lässt sich nur mit einem Sprungtor desselben Modells verbinden.</t>
+      <t id="1010">Beschleuniger</t>
       <t id="1011">Beschleunigerrahmen</t>
       <t id="1012">Der Rahmen eines Beschleunigers. Nach der Fertigstellung wird er zu einem inaktiven Beschleuniger. Er lässt sich nur mit einem Beschleuniger desselben Modells verbinden.</t>
+      <t id="1020">Superhighway-Einfahrt</t>
       <t id="1021">Superhighway-Einfahrtsrahmen</t>
       <t id="1022">Der Rahmen einer Superhighway-Einfahrt. Nach der Fertigstellung wird er zu einer inaktiven Superhighway-Einfahrt.</t>
+      <t id="1030">Superhighway-Ausfahrt</t>
       <t id="1031">Superhighway-Ausfahrtsrahmen</t>
       <t id="1032">Der Rahmen einer Superhighway-Ausfahrt. Nach der Fertigstellung wird er zu einer inaktiven Superhighway-Ausfahrt.</t>
+      <t id="1040">Terranisches Sprungtor</t>
       <t id="1041">Terranischer Sprungtorrahmen</t>
       <t id="1042">Der Rahmen eines terranischen Sprungtors. Nach der Fertigstellung wird er zu einem inaktiven Sprungtor. Er lässt sich nur mit einem terranischen Sprungtor verbinden.</t>
+      <t id="1070">Terranischer Beschleuniger</t>
       <t id="1071">Terranischer Beschleunigerrahmen</t>
       <t id="1072">Der Rahmen eines terranischen Beschleunigers. Nach der Fertigstellung wird er zu einem inaktiven Beschleuniger. Er lässt sich nur mit einem terranischen Beschleuniger verbinden.</t>
 

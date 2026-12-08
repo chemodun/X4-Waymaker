@@ -7,16 +7,22 @@
       <t id="2">Encontre Portais de Salto, aceleradores e Supervias adormecidos, pesquise como funcionam e depois construa e ative os seus.</t>
 
       <!-- Section: Frame modules (1000) -->
+      <t id="1000">Portal de Salto</t>
       <t id="1001">Estrutura de Portal de Salto</t>
       <t id="1002">A estrutura de um Portal de Salto. Depois de construída, ela se torna um Portal de Salto inativo. Só se conecta a um Portal de Salto do mesmo modelo.</t>
+      <t id="1010">Acelerador</t>
       <t id="1011">Estrutura de Acelerador</t>
       <t id="1012">A estrutura de um acelerador. Depois de construída, ela se torna um acelerador inativo. Só se conecta a um acelerador do mesmo modelo.</t>
+      <t id="1020">Entrada da Supervia</t>
       <t id="1021">Estrutura de Entrada da Supervia</t>
       <t id="1022">A estrutura de uma entrada da Supervia. Depois de construída, ela se torna uma entrada da Supervia inativa.</t>
+      <t id="1030">Saída da Supervia</t>
       <t id="1031">Estrutura de Saída da Supervia</t>
       <t id="1032">A estrutura de uma saída da Supervia. Depois de construída, ela se torna uma saída da Supervia inativa.</t>
+      <t id="1040">Portal de Salto Terrestre</t>
       <t id="1041">Estrutura de Portal de Salto Terrestre</t>
       <t id="1042">A estrutura de um Portal de Salto Terrestre. Depois de construída, ela se torna um Portal de Salto inativo. Só se conecta a um Portal de Salto Terrestre.</t>
+      <t id="1070">Acelerador Terrestre</t>
       <t id="1071">Estrutura de Acelerador Terrestre</t>
       <t id="1072">A estrutura de um acelerador Terrestre. Depois de construída, ela se torna um acelerador inativo. Só se conecta a um acelerador Terrestre.</t>
 

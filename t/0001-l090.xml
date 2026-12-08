@@ -7,16 +7,22 @@
       <t id="2">Uykudaki sıçrama geçitlerini, hızlandırıcıları ve süperotoyolları bul, nasıl çalıştıklarını araştır, ardından kendine ait olanları inşa et ve etkinleştir.</t>
 
       <!-- Section: Frame modules (1000) -->
+      <t id="1000">Sıçrama Geçidi</t>
       <t id="1001">Sıçrama Geçidi İskeleti</t>
       <t id="1002">Bir sıçrama geçidinin iskeleti. İnşa edildiğinde kullanımdışı bir sıçrama geçidine dönüşür. Yalnızca aynı modeldeki bir sıçrama geçidiyle bağlanır.</t>
+      <t id="1010">Hızlandırıcı</t>
       <t id="1011">Hızlandırıcı İskeleti</t>
       <t id="1012">Bir hızlandırıcının iskeleti. İnşa edildiğinde kullanımdışı bir hızlandırıcıya dönüşür. Yalnızca aynı modeldeki bir hızlandırıcıyla bağlanır.</t>
+      <t id="1020">Süperotoyol Girişi</t>
       <t id="1021">Süperotoyol Girişi İskeleti</t>
       <t id="1022">Bir süperotoyol girişinin iskeleti. İnşa edildiğinde kullanımdışı bir süperotoyol girişine dönüşür.</t>
+      <t id="1030">Süperotoyol Çıkışı</t>
       <t id="1031">Süperotoyol Çıkışı İskeleti</t>
       <t id="1032">Bir süperotoyol çıkışının iskeleti. İnşa edildiğinde kullanımdışı bir süperotoyol çıkışına dönüşür.</t>
+      <t id="1040">Terra Sıçrama Geçidi</t>
       <t id="1041">Terra Sıçrama Geçidi İskeleti</t>
       <t id="1042">Bir Terra sıçrama geçidinin iskeleti. İnşa edildiğinde kullanımdışı bir sıçrama geçidine dönüşür. Yalnızca bir Terra sıçrama geçidiyle bağlanır.</t>
+      <t id="1070">Terra Hızlandırıcısı</t>
       <t id="1071">Terra Hızlandırıcı İskeleti</t>
       <t id="1072">Bir Terra hızlandırıcısının iskeleti. İnşa edildiğinde kullanımdışı bir hızlandırıcıya dönüşür. Yalnızca bir Terra hızlandırıcısıyla bağlanır.</t>
 

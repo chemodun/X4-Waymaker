@@ -7,16 +7,22 @@
       <t id="2">Najděte spící skokové brány, urychlovače a superdálnice, prozkoumejte, jak fungují, a pak stavějte a aktivujte vlastní.</t>
 
       <!-- Section: Frame modules (1000) -->
+      <t id="1000">Skoková brána</t>
       <t id="1001">Rám skokové brány</t>
       <t id="1002">Rám skokové brány. Po dokončení stavby se z něj stane neaktivní skoková brána. Lze ji spojit pouze se skokovou bránou stejného modelu.</t>
+      <t id="1010">Urychlovač</t>
       <t id="1011">Rám urychlovače</t>
       <t id="1012">Rám urychlovače. Po dokončení stavby se z něj stane neaktivní urychlovač. Lze jej spojit pouze s urychlovačem stejného modelu.</t>
+      <t id="1020">Vjezd na superdálnici</t>
       <t id="1021">Rám vjezdu na superdálnici</t>
       <t id="1022">Rám vjezdu na superdálnici. Po dokončení stavby se z něj stane neaktivní vjezd na superdálnici.</t>
+      <t id="1030">Výjezd ze superdálnice</t>
       <t id="1031">Rám výjezdu ze superdálnice</t>
       <t id="1032">Rám výjezdu ze superdálnice. Po dokončení stavby se z něj stane neaktivní výjezd ze superdálnice.</t>
+      <t id="1040">Teranská skoková brána</t>
       <t id="1041">Rám teranské skokové brány</t>
       <t id="1042">Rám teranské skokové brány. Po dokončení stavby se z něj stane neaktivní skoková brána. Lze ji spojit pouze s teranskou skokovou bránou.</t>
+      <t id="1070">Teranský urychlovač</t>
       <t id="1071">Rám teranského urychlovače</t>
       <t id="1072">Rám teranského urychlovače. Po dokončení stavby se z něj stane neaktivní urychlovač. Lze jej spojit pouze s teranským urychlovačem.</t>
 

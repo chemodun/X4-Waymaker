@@ -7,16 +7,22 @@
       <t id="2">Znajdź uśpione bramy skokowe, akceleratory i superautostrady, zbadaj, jak działają, a potem buduj i aktywuj własne.</t>
 
       <!-- Section: Frame modules (1000) -->
+      <t id="1000">Brama skokowa</t>
       <t id="1001">Rama bramy skokowej</t>
       <t id="1002">Rama bramy skokowej. Po ukończeniu budowy staje się nieaktywną bramą skokową. Łączy się tylko z bramą skokową tego samego modelu.</t>
+      <t id="1010">Akcelerator</t>
       <t id="1011">Rama akceleratora</t>
       <t id="1012">Rama akceleratora. Po ukończeniu budowy staje się nieaktywnym akceleratorem. Łączy się tylko z akceleratorem tego samego modelu.</t>
+      <t id="1020">Wjazd na superautostradę</t>
       <t id="1021">Rama wjazdu na superautostradę</t>
       <t id="1022">Rama wjazdu na superautostradę. Po ukończeniu budowy staje się nieaktywnym wjazdem na superautostradę.</t>
+      <t id="1030">Zjazd z superautostrady</t>
       <t id="1031">Rama zjazdu z superautostrady</t>
       <t id="1032">Rama zjazdu z superautostrady. Po ukończeniu budowy staje się nieaktywnym zjazdem z superautostrady.</t>
+      <t id="1040">Ziemska brama skokowa</t>
       <t id="1041">Rama ziemskiej bramy skokowej</t>
       <t id="1042">Rama ziemskiej bramy skokowej. Po ukończeniu budowy staje się nieaktywną bramą skokową. Łączy się tylko z ziemską bramą skokową.</t>
+      <t id="1070">Ziemski akcelerator</t>
       <t id="1071">Rama ziemskiego akceleratora</t>
       <t id="1072">Rama ziemskiego akceleratora. Po ukończeniu budowy staje się nieaktywnym akceleratorem. Łączy się tylko z ziemskim akceleratorem.</t>
 

@@ -7,16 +7,22 @@
       <t id="2">Trova Portali, acceleratori e Super Ipervie dormienti, scopri con la ricerca come funzionano, poi costruisci e attiva i tuoi.</t>
 
       <!-- Section: Frame modules (1000) -->
+      <t id="1000">Portale</t>
       <t id="1001">Telaio del Portale</t>
       <t id="1002">Il telaio di un Portale. Una volta costruito, diventa un Portale inattivo. Si connette solo con un Portale dello stesso modello.</t>
+      <t id="1010">Acceleratore</t>
       <t id="1011">Telaio dell'Acceleratore</t>
       <t id="1012">Il telaio di un acceleratore. Una volta costruito, diventa un acceleratore inattivo. Si connette solo con un acceleratore dello stesso modello.</t>
+      <t id="1020">Ingresso di Super Ipervia</t>
       <t id="1021">Telaio d'Ingresso per Super Ipervia</t>
       <t id="1022">Il telaio di un ingresso di Super Ipervia. Una volta costruito, diventa un ingresso di Super Ipervia inattivo.</t>
+      <t id="1030">Uscita di Super Ipervia</t>
       <t id="1031">Telaio d'Uscita per Super Ipervia</t>
       <t id="1032">Il telaio di un'uscita di Super Ipervia. Una volta costruito, diventa un'uscita di Super Ipervia inattiva.</t>
+      <t id="1040">Portale Terrestre</t>
       <t id="1041">Telaio del Portale Terrestre</t>
       <t id="1042">Il telaio di un Portale Terrestre. Una volta costruito, diventa un Portale inattivo. Si connette solo con un Portale Terrestre.</t>
+      <t id="1070">Acceleratore Terrestre</t>
       <t id="1071">Telaio dell'Acceleratore Terrestre</t>
       <t id="1072">Il telaio di un acceleratore Terrestre. Una volta costruito, diventa un acceleratore inattivo. Si connette solo con un acceleratore Terrestre.</t>
 

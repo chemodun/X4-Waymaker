@@ -7,16 +7,22 @@
       <t id="2">Encuentra Puertas de Salto, aceleradores y Super Puentes Hiperespaciales inactivos, investiga cómo funcionan y luego construye y activa los tuyos.</t>
 
       <!-- Section: Frame modules (1000) -->
+      <t id="1000">Puerta de Salto</t>
       <t id="1001">Armazón de Puerta de Salto</t>
       <t id="1002">El armazón de una Puerta de Salto. Una vez construido, se convierte en una Puerta de Salto sin activar. Solo se conecta con una Puerta de Salto del mismo modelo.</t>
+      <t id="1010">Acelerador</t>
       <t id="1011">Armazón de Acelerador</t>
       <t id="1012">El armazón de un acelerador. Una vez construido, se convierte en un acelerador sin activar. Solo se conecta con un acelerador del mismo modelo.</t>
+      <t id="1020">Entrada de Super Puente Hiperespacial</t>
       <t id="1021">Armazón de Entrada de Super Puente Hiperespacial</t>
       <t id="1022">El armazón de una entrada de Super Puente Hiperespacial. Una vez construido, se convierte en una entrada de Super Puente Hiperespacial sin activar.</t>
+      <t id="1030">Salida de Super Puente Hiperespacial</t>
       <t id="1031">Armazón de Salida de Super Puente Hiperespacial</t>
       <t id="1032">El armazón de una salida de Super Puente Hiperespacial. Una vez construido, se convierte en una salida de Super Puente Hiperespacial sin activar.</t>
+      <t id="1040">Puerta de Salto Terran</t>
       <t id="1041">Armazón de Puerta de Salto Terran</t>
       <t id="1042">El armazón de una Puerta de Salto Terran. Una vez construido, se convierte en una Puerta de Salto sin activar. Solo se conecta con una Puerta de Salto Terran.</t>
+      <t id="1070">Acelerador Terran</t>
       <t id="1071">Armazón de Acelerador Terran</t>
       <t id="1072">El armazón de un acelerador Terran. Una vez construido, se convierte en un acelerador sin activar. Solo se conecta con un acelerador Terran.</t>
 

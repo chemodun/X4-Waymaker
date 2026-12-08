@@ -7,16 +7,22 @@
       <t id="2">Find dormant jump gates, accelerators and superhighways, research how they work, then build and activate your own.</t>
 
       <!-- Section: Frame modules (1000) -->
+      <t id="1000">Jump Gate</t>
       <t id="1001">Jump Gate Frame</t>
       <t id="1002">The frame of a jump gate. Once built, it becomes an inactive jump gate. It connects only with a jump gate of the same model.</t>
+      <t id="1010">Accelerator</t>
       <t id="1011">Accelerator Frame</t>
       <t id="1012">The frame of an accelerator. Once built, it becomes an inactive accelerator. It connects only with an accelerator of the same model.</t>
+      <t id="1020">Superhighway Entrance</t>
       <t id="1021">Superhighway Entrance Frame</t>
       <t id="1022">The frame of a superhighway entrance. Once built, it becomes an inactive superhighway entrance.</t>
+      <t id="1030">Superhighway Exit</t>
       <t id="1031">Superhighway Exit Frame</t>
       <t id="1032">The frame of a superhighway exit. Once built, it becomes an inactive superhighway exit.</t>
+      <t id="1040">Terran Jump Gate</t>
       <t id="1041">Terran Jump Gate Frame</t>
       <t id="1042">The frame of a Terran jump gate. Once built, it becomes an inactive jump gate. It connects only with a Terran jump gate.</t>
+      <t id="1070">Terran Accelerator</t>
       <t id="1071">Terran Accelerator Frame</t>
       <t id="1072">The frame of a Terran accelerator. Once built, it becomes an inactive accelerator. It connects only with a Terran accelerator.</t>
 

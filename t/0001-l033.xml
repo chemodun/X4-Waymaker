@@ -7,16 +7,22 @@
       <t id="2">Trouvez des portails de saut, des accélérateurs et des super-autoroutes dormants, découvrez leur fonctionnement par la recherche, puis construisez et activez les vôtres.</t>
 
       <!-- Section: Frame modules (1000) -->
+      <t id="1000">Portail de saut</t>
       <t id="1001">Ossature de portail de saut</t>
       <t id="1002">L'ossature d'un portail de saut. Une fois construite, elle devient un portail de saut inactif. Elle ne se connecte qu'à un portail de saut du même modèle.</t>
+      <t id="1010">Accélérateur</t>
       <t id="1011">Ossature d'accélérateur</t>
       <t id="1012">L'ossature d'un accélérateur. Une fois construite, elle devient un accélérateur inactif. Elle ne se connecte qu'à un accélérateur du même modèle.</t>
+      <t id="1020">Entrée de super-autoroute</t>
       <t id="1021">Ossature d'entrée de super-autoroute</t>
       <t id="1022">L'ossature d'une entrée de super-autoroute. Une fois construite, elle devient une entrée de super-autoroute inactive.</t>
+      <t id="1030">Sortie de super-autoroute</t>
       <t id="1031">Ossature de sortie de super-autoroute</t>
       <t id="1032">L'ossature d'une sortie de super-autoroute. Une fois construite, elle devient une sortie de super-autoroute inactive.</t>
+      <t id="1040">Portail de saut terrien</t>
       <t id="1041">Ossature de portail de saut terrien</t>
       <t id="1042">L'ossature d'un portail de saut terrien. Une fois construite, elle devient un portail de saut inactif. Elle ne se connecte qu'à un portail de saut terrien.</t>
+      <t id="1070">Accélérateur terrien</t>
       <t id="1071">Ossature d'accélérateur terrien</t>
       <t id="1072">L'ossature d'un accélérateur terrien. Une fois construite, elle devient un accélérateur inactif. Elle ne se connecte qu'à un accélérateur terrien.</t>
 

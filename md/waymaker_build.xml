@@ -30,6 +30,8 @@
         <set_value name="$researchOfKind" exact="table[$gate = 'research_wm_build_gate', $gate_ter = 'research_wm_build_gate_ter',
           $accelerator = 'research_wm_build_accelerator',
           $accelerator_ter = 'research_wm_build_accelerator_ter', $shw_entrance = 'research_wm_build_shw', $shw_exit = 'research_wm_build_shw']" />
+        <!-- the kind's short name on page 1972092452, for menu labels -->
+        <set_value name="$labelOfKind" exact="table[$gate = 1000, $gate_ter = 1040, $accelerator = 1010, $accelerator_ter = 1070, $shw_entrance = 1020, $shw_exit = 1030]" />
         <!-- frame turns of the rotated plot mode; the suffix names the site's construction plan -->
         <set_value name="$facings" exact="[table[$yaw = 0, $suffix = ''], table[$yaw = 90, $suffix = '_r90'],
           table[$yaw = 180, $suffix = '_r180'], table[$yaw = -90, $suffix = '_rm90']]" />
@@ -654,11 +656,14 @@
                       </do_if>
                       <set_value name="$free" exact="$spotChecks.{$orientation}.$free" />
                       <set_value name="$roomNeeded" exact="$spotChecks.{$orientation}.$roomNeeded" />
+                      <!-- the menu cuts a long label at its end: short name, facing first; the mouseover has the whole line -->
+                      <set_value name="$kindLabel" exact="readtext.{1972092452}.{$labelOfKind.{'$' + $kind}}" />
+                      <set_value name="$turnedName" exact="if $rotated then '%s (%s%s)'.[$frameName, $yaw, {1001, 109}] else $frameName" />
                       <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
                         $id       = 'wm_site_' + $kind + $facing.$suffix,
                         $section  = $section,
-                        $text     = if $rotated then '%s: %s (%s%s)'.[{1001, 7833}, $frameName, $yaw, {1001, 109}] else '%s: %s'.[{1001, 7833}, $frameName],
-                        $mouseover = if $free then {1972092452, 3001}.[$frameName] else {1972092452, 4022}.[$frameName, ($roomNeeded / 1km)i + 1],
+                        $text     = if $rotated then '%s %s%s: %s'.[{1001, 7833}, $yaw, {1001, 109}, $kindLabel] else '%s: %s'.[{1001, 7833}, $kindLabel],
+                        $mouseover = if $free then {1972092452, 3001}.[$turnedName] else {1972092452, 4022}.[$turnedName, ($roomNeeded / 1km)i + 1],
                         $icon     = 'poi_gate_active',
                         $active   = $free,
                         $callback = On_Place_Site,
