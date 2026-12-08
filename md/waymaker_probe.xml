@@ -600,7 +600,8 @@
       </actions>
     </cue>
 
-    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "due", { type = "<type>", s = <seconds>, state = "<state>" }) moves a branch's due time (and state); "" logs only -->
+    <!-- eval: AddUITriggeredEvent("WaymakerProbe", "due", { type = "<type>", s = <seconds>, state = "<state>" }) moves a branch's due time (and state); "" logs only;
+         also set = { field = value }, root = 1 | 0, noboron = 1 | 0, event = "<Branch_Event name>" -->
     <cue name="Due" instantiate="true">
       <conditions>
         <event_ui_triggered screen="'WaymakerProbe'" control="'due'" />
@@ -614,6 +615,29 @@
           </do_if>
           <do_if value="event.param3.$state?">
             <set_value name="$probed.$state" exact="event.param3.$state" />
+          </do_if>
+          <!-- set = { key = value, ... }: any fields of the branch -->
+          <do_if value="event.param3.$set?">
+            <do_for_each name="$probeKey" valuename="$probeValue" in="event.param3.$set">
+              <set_value name="$probed.{$probeKey}" exact="$probeValue" />
+            </do_for_each>
+          </do_if>
+          <!-- root = 1 | 0 -->
+          <do_if value="event.param3.$root?">
+            <set_value name="$story.$root" exact="event.param3.$root == 1" />
+          </do_if>
+          <!-- noboron = 1 | 0: the monitor runs as in a game without the Boron story -->
+          <do_if value="event.param3.$noboron?">
+            <do_if value="event.param3.$noboron == 1">
+              <set_value name="player.entity.$WaymakerProbeNoBoron" exact="true" />
+            </do_if>
+            <do_else>
+              <remove_value name="player.entity.$WaymakerProbeNoBoron" />
+            </do_else>
+          </do_if>
+          <!-- event = "<name>": that Branch_Event for the type -->
+          <do_if value="event.param3.$event?">
+            <signal_cue_instantly cue="md.Waymaker_Story.Branch_Event" param="table[$type = event.param3.$type, $event = event.param3.$event]" />
           </do_if>
           <!-- known = true: one unknown structure of the type becomes known -->
           <do_if value="event.param3.$known?">
@@ -670,7 +694,8 @@
         <debug_text text="'Waymaker probe: due, age %s, known accelerators %s, known highways %s of them super %s, root %s, waitFor %s, mail due %s sent %s, root due %s, gate research due %s'.[player.age, $probeGates.count, $probeHighways.count, $probeShw, $story.$root, @$story.$waitFor, @$story.$mailDueAt, @$story.$waitMail, @$story.$rootDueAt, @$story.$gateResearchDueAt]" chance="100" filter="general" />
         <do_for_each name="$t" in="['gate', 'accelerator', 'shw']">
           <set_value name="$b" exact="$story.$branches.{'$' + $t}" />
-          <debug_text text="'Waymaker probe: due, %s state %s, dueAt %s, tries %s, placeId %s, ends %s %s'.[$t, $b.$state, @$b.$dueAt, @$b.$tries, @$b.$placeId, $b.$endA, $b.$endB]" chance="100" filter="general" />
+          <set_value name="$probeCue" exact="if $t == 'gate' then md.Waymaker_Story.Branch_Gate else if $t == 'accelerator' then md.Waymaker_Story.Branch_Accelerator else md.Waymaker_Story.Branch_Shw" />
+          <debug_text text="'Waymaker probe: due, %s state %s, dueAt %s, tries %s, placeId %s, ends %s %s, placeTries %s, respotB %s, spot A %s, spot B %s %s, cue %s'.[$t, $b.$state, @$b.$dueAt, @$b.$tries, @$b.$placeId, $b.$endA, $b.$endB, @$b.$placeTries, @$b.$respotB, @$b.$spotA.$sector.debugname, @$b.$spotB.$sector.debugname, @$b.$spotB.$pos, $probeCue.state]" chance="100" filter="general" />
         </do_for_each>
       </actions>
     </cue>

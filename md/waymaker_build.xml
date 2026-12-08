@@ -411,12 +411,16 @@
     <!-- in: $modelType; puts the construction researches of the further models of a type into the research tree -->
     <library name="Show_Models" purpose="include_actions">
       <actions>
+        <set_value name="$modelsShown" exact="[]" />
         <do_for_each name="$modelKind" in="$kinds">
           <set_value name="$modelResearch" exact="$researchOfKind.{'$' + $modelKind}" />
           <do_if value="$typeOfKind.{'$' + $modelKind} == $modelType and $modelResearch != 'research_wm_build_' + $modelType and @ware.{$modelResearch} != null">
             <add_encyclopedia_entry type="researchables" item="$modelResearch" />
+            <append_to_list name="$modelsShown" exact="$modelResearch" />
           </do_if>
         </do_for_each>
+        <debug_text text="'Waymaker: further models of %s in the research tree: %s'.[$modelType, $modelsShown]" chance="@$debugChance" />
+        <remove_value name="$modelsShown" />
         <remove_value name="$modelKind" />
         <remove_value name="$modelResearch" />
       </actions>

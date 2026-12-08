@@ -139,19 +139,65 @@
       </actions>
     </library>
 
-    <!-- in: $spotSector, $awayFrom (a sector of the same cluster); out: $spotPos on the side facing away from it -->
+    <!-- in: $spotSector, $awayFrom (a sector of the same cluster), optional $sideTurn (an angle off that line); out: $spotPos on the side facing away from it -->
     <library name="Far_Side" purpose="include_actions">
       <actions>
         <create_position name="$toward" object="$awayFrom" space="$spotSector" />
         <set_value name="$towardLen" exact="$spotSector.distanceto.{$awayFrom} / 1m" />
         <set_value name="$sideM" exact="0.8 * [$spotSector.coresize / 2m, 450000].min" />
+        <set_value name="$turn" exact="if $sideTurn? then $sideTurn else 0deg" />
+        <set_value name="$awayX" exact="-1 * $toward.x / 1m / $towardLen" />
+        <set_value name="$awayZ" exact="-1 * $toward.z / 1m / $towardLen" />
         <create_position name="$spotPos"
-          x="$spotSector.coreposition.x - ($toward.x / 1m * $sideM / $towardLen)m" y="0m"
-          z="$spotSector.coreposition.z - ($toward.z / 1m * $sideM / $towardLen)m" />
-        <debug_text text="'Waymaker: far side of %s from %s: toward %s, length %s, core %s at %s, spot %s'.[$spotSector.debugname, $awayFrom.debugname, $toward, $towardLen, $spotSector.coresize, $spotSector.coreposition, $spotPos]" chance="@$traceChance" />
+          x="$spotSector.coreposition.x + (($awayX * cos($turn) - $awayZ * sin($turn)) * $sideM)m" y="0m"
+          z="$spotSector.coreposition.z + (($awayX * sin($turn) + $awayZ * cos($turn)) * $sideM)m" />
+        <debug_text text="'Waymaker: far side of %s from %s: toward %s, length %s, turn %s, core %s at %s, spot %s'.[$spotSector.debugname, $awayFrom.debugname, $toward, $towardLen, $turn, $spotSector.coresize, $spotSector.coreposition, $spotPos]" chance="@$traceChance" />
         <remove_value name="$toward" />
         <remove_value name="$towardLen" />
         <remove_value name="$sideM" />
+        <remove_value name="$turn" />
+        <remove_value name="$awayX" />
+        <remove_value name="$awayZ" />
+        <remove_value name="$sideTurn" />
+      </actions>
+    </library>
+
+    <!-- in: $branch, $type; out: $otherB, a sector for end B other than the planned one (null when none fits), and $spotPos in it -->
+    <library name="Other_Sector_B" purpose="include_actions">
+      <actions>
+        <set_value name="$otherB" exact="null" />
+        <set_value name="$fromA" exact="$branch.$spotA.$sector" />
+        <find_sector name="$reachable" space="player.galaxy" reachablefrom="player.entity" multiple="true" />
+        <set_value name="$fits" exact="[]" />
+        <set_value name="$fitsMulti" exact="[]" />
+        <do_for_each name="$s" in="$reachable">
+          <do_if value="$s != $fromA and $s != $branch.$spotB.$sector and (not $s.owner or faction.player.relation.{faction.player.relationto.{$s.owner}}.uivalue ge -10)">
+            <do_if value="if $type == 'shw' then $s.cluster == $fromA.cluster else ($s.cluster != $fromA.cluster and $fromA.gatedistance.{$s} ge 3)">
+              <append_to_list name="$fits" exact="$s" />
+              <find_sector name="$siblings" space="$s.cluster" multiple="true" />
+              <do_if value="$siblings.count gt 1">
+                <append_to_list name="$fitsMulti" exact="$s" />
+              </do_if>
+            </do_if>
+          </do_if>
+        </do_for_each>
+        <do_if value="$fits.count gt 0">
+          <set_value name="$otherB" exact="if $fitsMulti.count gt 0 then $fitsMulti.random else $fits.random" />
+          <set_value name="$spotSector" exact="$otherB" />
+          <do_if value="$type == 'shw'">
+            <set_value name="$awayFrom" exact="$fromA" />
+            <include_actions ref="md.Waymaker_Story.Far_Side" />
+          </do_if>
+          <do_else>
+            <include_actions ref="md.Waymaker_Story.Random_Spot" />
+          </do_else>
+        </do_if>
+        <remove_value name="$fromA" />
+        <remove_value name="$reachable" />
+        <remove_value name="$fits" />
+        <remove_value name="$fitsMulti" />
+        <remove_value name="$siblings" />
+        <remove_value name="$s" />
       </actions>
     </library>
 
@@ -287,6 +333,10 @@
         <set_value name="$boronState" exact="@md.Setup_DLC_Boron.Boron_Gates_Open_KingdomEnd.state" />
         <!-- `$boronState?` is true for a null, so the cue is asked as vanilla asks a DLC -->
         <set_value name="$hasBoron" exact="@md.Setup_DLC_Boron.Boron_Gates_Open_KingdomEnd.exists == true" />
+        <!-- TEMP: probe path, goes with waymaker_probe.xml -->
+        <do_if value="@player.entity.$WaymakerProbeNoBoron">
+          <set_value name="$hasBoron" exact="false" />
+        </do_if>
         <include_actions ref="Recover_Branches" />
         <set_value name="$waitFor" exact="''" />
         <!-- nothing starts before the HQ can research and the player can teleport far -->
@@ -349,6 +399,8 @@
                 </do_if>
                 <do_elseif value="player.age ge $story.$gateResearchDueAt">
                   <set_value name="$story.$branches.$gate.$state" exact="'done'" />
+                  <!-- no search of its own, so nothing of the branch has to run -->
+                  <cancel_cue cue="md.Waymaker_Story.Branch_Gate" />
                   <do_if value="not ware.research_wm_analysis_gate.research.unlocked">
                     <add_research ware="ware.research_wm_analysis_gate" />
                   </do_if>
@@ -469,32 +521,30 @@
           <set_value name="$recovered" exact="$story.$branches.{'$' + $recoverType}" />
           <set_value name="$recoverTries" exact="if $recovered.$tries? then $recovered.$tries else 0" />
           <do_if value="$recovered.$state == 'failed' and $recoverTries lt 3">
-            <!-- an end still marked for the quest was never shown to the player -->
-            <set_value name="$leftovers" exact="[]" />
+            <!-- an end found for the quest stays with the player as a plain inactive end -->
+            <set_value name="$leftovers" exact="0" />
             <do_for_each name="$candidate" in="$st.$ends">
               <do_if value="@$candidate.$quest == $recoverType">
-                <append_to_list name="$leftovers" exact="$candidate" />
+                <remove_value name="$candidate.$quest" />
+                <set_value name="$leftovers" operation="add" />
               </do_if>
             </do_for_each>
-            <do_for_each name="$leftover" in="$leftovers">
-              <set_value name="$cleanObject" exact="@$leftover.$object" />
-              <set_value name="$cleanShw" exact="$recoverType == 'shw'" />
-              <set_value name="$removeId" exact="$leftover.$id" />
-              <include_actions ref="md.Waymaker_Build.Remove_End" />
-              <include_actions ref="md.Waymaker_Build.Cleanup_Object" />
-            </do_for_each>
+            <set_value name="$branchCue" exact="if $recoverType == 'gate' then md.Waymaker_Story.Branch_Gate
+              else if $recoverType == 'accelerator' then md.Waymaker_Story.Branch_Accelerator else md.Waymaker_Story.Branch_Shw" />
+            <!-- without the Boron story the jump gate search is the only way to the root -->
+            <set_value name="$onlyWay" exact="$recoverType == 'gate' and not $hasBoron and not $story.$root" />
             <include_actions ref="md.Waymaker.ReadDebugChances" />
-            <do_if value="$recoverTries ge 2">
+            <do_if value="$recoverTries ge 2 and not $onlyWay">
               <set_value name="$story.$branches.{'$' + $recoverType}" exact="table[$state = 'failed', $endA = 0, $endB = 0, $progress = 0, $tries = 3]" />
-              <debug_text text="'Waymaker: branch %s failed three times and stays closed'.[$recoverType]" filter="error" />
+              <cancel_cue cue="$branchCue" />
+              <debug_text text="'Waymaker: branch %s failed three times and stays closed, %s end(s) left to the player'.[$recoverType, $leftovers]" filter="error" />
             </do_if>
             <do_else>
-              <set_value name="$retryWait" min="5min" max="10min" />
+              <set_value name="$retryWait" min="if $recoverTries ge 2 then 30min else 5min" max="if $recoverTries ge 2 then 60min else 10min" />
               <set_value name="$story.$branches.{'$' + $recoverType}" exact="table[$state = 'none', $endA = 0, $endB = 0, $progress = 0,
-                $tries = $recoverTries + 1, $dueAt = player.age + $retryWait, $placeId = if $recovered.$placeId? then $recovered.$placeId else 0]" />
-              <reset_cue cue="if $recoverType == 'gate' then md.Waymaker_Story.Branch_Gate
-                else if $recoverType == 'accelerator' then md.Waymaker_Story.Branch_Accelerator else md.Waymaker_Story.Branch_Shw" />
-              <debug_text text="'Waymaker: branch %s was %s, %s leftover end(s) removed, try %s in %s min'.[$recoverType, $recovered.$state, $leftovers.count, $recoverTries + 2, ($retryWait / 1min)i]" chance="$debugChance" />
+                $tries = [$recoverTries + 1, 2].min, $dueAt = player.age + $retryWait, $placeId = if $recovered.$placeId? then $recovered.$placeId else 0]" />
+              <reset_cue cue="$branchCue" />
+              <debug_text text="'Waymaker: branch %s was %s after %s failure(s), %s end(s) left to the player, next try in %s min%s'.[$recoverType, $recovered.$state, $recoverTries + 1, $leftovers, ($retryWait / 1min)i, if $recoverTries ge 2 then ' (the only way to the root, never closed)' else '']" chance="$debugChance" />
             </do_else>
             <include_actions ref="md.Waymaker.ClearDebugChances" />
           </do_if>
@@ -503,7 +553,8 @@
         <remove_value name="$recovered" />
         <remove_value name="$recoverTries" />
         <remove_value name="$leftovers" />
-        <remove_value name="$leftover" />
+        <remove_value name="$branchCue" />
+        <remove_value name="$onlyWay" />
         <remove_value name="$candidate" />
         <remove_value name="$retryWait" />
       </actions>
@@ -732,7 +783,7 @@
           </actions>
         </cue>
 
-        <!-- A DLC added to a running game opens its candidates -->
+        <!-- Repairs what a save cannot carry: a lost request answer, pruned ends, researches of a DLC or version added since -->
         <cue name="On_Loaded" instantiate="true">
           <conditions>
             <event_game_loaded />
@@ -759,6 +810,14 @@
                 <include_actions ref="md.Waymaker_Build.Show_Charges" />
               </do_if>
             </do_for_each>
+            <!-- further models of a DLC added after the base research -->
+            <include_actions ref="md.Waymaker.ReadDebugChances" />
+            <do_for_each name="$modelType" in="['gate', 'accelerator', 'shw']">
+              <do_if value="ware.{'research_wm_build_' + $modelType}.research.unlocked">
+                <include_actions ref="md.Waymaker_Build.Show_Models" />
+              </do_if>
+            </do_for_each>
+            <include_actions ref="md.Waymaker.ClearDebugChances" />
           </actions>
         </cue>
 
@@ -793,19 +852,34 @@
               </do_if>
             </do_if>
             <do_elseif value="@$placed.$object.exists">
-              <set_value name="$newObject" exact="$placed.$object" />
-              <set_value name="$newKind" exact="$placed.$kind" />
-              <include_actions ref="md.Waymaker_Build.Register_End" />
-              <set_value name="$end.$quest" exact="$placed.$type" />
-              <set_value name="$branch.{if $placed.$slot == 'a' then '$endA' else '$endB'}" exact="$end.$id" />
+              <set_value name="$endById" exact="null" />
               <do_if value="$placed.$slot == 'b'">
                 <set_value name="$findId" exact="$branch.$endA" />
                 <include_actions ref="md.Waymaker_Build.Find_End_By_Id" />
-                <set_value name="$endById.$pairId" exact="$end.$id" />
-                <set_value name="$end.$pairId" exact="$branch.$endA" />
               </do_if>
-              <debug_text text="'Waymaker: branch %s, end %s is %s'.[$placed.$type, $placed.$slot, $newObject.debugname]" chance="$debugChance" />
-              <signal_cue_instantly cue="Branch_Event" param="table[$type = $placed.$type, $event = 'located', $object = $newObject]" />
+              <do_if value="$placed.$slot == 'b' and $endById == null">
+                <!-- end A went while end B was placed: the quest closes as for any lost end -->
+                <debug_text text="'Waymaker: branch %s, end B %s placed but end A is gone, end B removed'.[$placed.$type, $placed.$object.debugname]" filter="error" />
+                <set_value name="$cleanObject" exact="$placed.$object" />
+                <set_value name="$cleanShw" exact="$placed.$type == 'shw'" />
+                <include_actions ref="md.Waymaker_Build.Cleanup_Object" />
+                <include_actions ref="Check_Branches" />
+              </do_if>
+              <do_else>
+                <set_value name="$firstEnd" exact="$endById" />
+                <set_value name="$newObject" exact="$placed.$object" />
+                <set_value name="$newKind" exact="$placed.$kind" />
+                <include_actions ref="md.Waymaker_Build.Register_End" />
+                <set_value name="$end.$quest" exact="$placed.$type" />
+                <set_value name="$branch.{if $placed.$slot == 'a' then '$endA' else '$endB'}" exact="$end.$id" />
+                <do_if value="$placed.$slot == 'b'">
+                  <set_value name="$firstEnd.$pairId" exact="$end.$id" />
+                  <set_value name="$end.$pairId" exact="$branch.$endA" />
+                </do_if>
+                <remove_value name="$firstEnd" />
+                <debug_text text="'Waymaker: branch %s, end %s is %s'.[$placed.$type, $placed.$slot, $newObject.debugname]" chance="$debugChance" />
+                <signal_cue_instantly cue="Branch_Event" param="table[$type = $placed.$type, $event = 'located', $object = $newObject]" />
+              </do_else>
             </do_elseif>
             <do_else>
               <set_value name="$branch.$placeFailed" exact="true" />
@@ -1082,7 +1156,7 @@
           </actions>
         </cue>
 
-        <!-- a placement without an answer, or a failed one, goes again; the third closes the quest -->
+        <!-- a placement without an answer, or a failed one, goes again, three times a spot; end B gets a second spot, then another sector, before the quest closes -->
         <cue name="Locate_Watch" checkinterval="5s" instantiate="true">
           <conditions>
             <check_value value="['locate_a', 'locate_b'].indexof.{@player.entity.$WaymakerState.$story.$branches.{$key}.$state}" />
@@ -1091,10 +1165,46 @@
           <actions>
             <set_value name="$branch" exact="player.entity.$WaymakerState.$story.$branches.{$key}" />
             <set_value name="$slot" exact="if $branch.$state == 'locate_a' then 'a' else 'b'" />
-            <do_if value="$branch.$placeTries ge 3">
-              <set_value name="$branch.$state" exact="'failed'" />
-              <debug_text text="'Waymaker: branch %s, end %s could not be placed, its quest is closed'.[$type, $slot]" filter="error" />
-              <signal_cue_instantly cue="md.Waymaker_Story.Branch_Event" param="table[$type = $type, $event = 'lost']" />
+            <do_if value="@$branch.$placeTries ge 3">
+              <set_value name="$respot" exact="if $slot == 'b' then (if $branch.$respotB? then $branch.$respotB else 0) + 1 else 0" />
+              <set_value name="$newSpotB" exact="null" />
+              <include_actions ref="md.Waymaker.ReadDebugChances" />
+              <do_if value="$respot == 1">
+                <set_value name="$spotSector" exact="$branch.$spotB.$sector" />
+                <do_if value="$type == 'shw'">
+                  <set_value name="$awayFrom" exact="$branch.$spotA.$sector" />
+                  <set_value name="$sideTurn" min="20deg" max="45deg" />
+                  <set_value name="$sideTurn" exact="$sideTurn * [-1, 1].random" />
+                  <include_actions ref="md.Waymaker_Story.Far_Side" />
+                </do_if>
+                <do_else>
+                  <include_actions ref="md.Waymaker_Story.Random_Spot" />
+                </do_else>
+                <set_value name="$newSpotB" exact="table[$sector = $spotSector, $pos = $spotPos]" />
+              </do_if>
+              <do_elseif value="$respot == 2">
+                <include_actions ref="md.Waymaker_Story.Other_Sector_B" />
+                <do_if value="$otherB">
+                  <set_value name="$newSpotB" exact="table[$sector = $otherB, $pos = $spotPos]" />
+                </do_if>
+                <remove_value name="$otherB" />
+              </do_elseif>
+              <do_if value="$newSpotB != null">
+                <set_value name="$branch.$respotB" exact="$respot" />
+                <set_value name="$branch.$spotB" exact="$newSpotB" />
+                <remove_value name="$branch.$placeTries" />
+                <debug_text text="'Waymaker: branch %s, end B could not be placed, %s: %s'.[$type, if $respot == 1 then 'second spot in its sector' else 'another sector', $newSpotB.$sector.debugname]" chance="$debugChance" />
+                <include_actions ref="md.Waymaker.ClearDebugChances" />
+                <include_actions ref="md.Waymaker_Story.Place_End" />
+              </do_if>
+              <do_else>
+                <include_actions ref="md.Waymaker.ClearDebugChances" />
+                <set_value name="$branch.$state" exact="'failed'" />
+                <debug_text text="'Waymaker: branch %s, end %s could not be placed, its quest fails'.[$type, $slot]" filter="error" />
+                <signal_cue_instantly cue="md.Waymaker_Story.Branch_Event" param="table[$type = $type, $event = 'lost']" />
+              </do_else>
+              <remove_value name="$respot" />
+              <remove_value name="$newSpotB" />
             </do_if>
             <do_else>
               <include_actions ref="md.Waymaker_Story.Place_End" />
@@ -1188,6 +1298,12 @@
             <add_encyclopedia_entry type="researchables" item="$research.id" />
             <set_value name="$note" exact="{1972092452, 4014}.[$research.name]" />
             <include_actions ref="md.Waymaker_Build.Notify" />
+            <!-- a finished quest needs no watcher -->
+            <cancel_cue cue="Found" />
+            <cancel_cue cue="Guide_Watch" />
+            <cancel_cue cue="Download" />
+            <cancel_cue cue="Locate_Watch" />
+            <cancel_cue cue="Activation_Watch" />
           </actions>
           <cues>
             <!-- the rigs stay through the activation scene -->
