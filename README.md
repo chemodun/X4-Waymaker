@@ -55,6 +55,10 @@ Find dormant jump gates, accelerators and superhighways, research how they work,
 You can download the latest version via Steam client - [Waymaker](https://steamcommunity.com/sharedfiles/filedetails/?id=3852325099)
 Or you can do it via the Nexus Mods - [Waymaker](https://www.nexusmods.com/x4foundations/mods/2655)
 
+### Without superhighways
+
+On Nexus Mods a second file, **waymaker_wo_shw**, holds the same mod without the requirement for **Superhighway API**, and so for **Extra UI API**. Without Superhighway API installed, the **Dormant Superhighway** mission never starts and no superhighway frame is offered; everything else works the same. Both files install into the same `waymaker` folder: use one of them. If Superhighway API is installed later, the superhighway part switches on.
+
 ## Save state
 
 **No** (removing the extension does not break saves). A save made with it loads without it:

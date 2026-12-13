@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<content
+  id="ws_3852325099"
+  name="Waymaker (without superhighways)"
+  author="Chem O`Dun"
+  version="100"
+  date="2026-11-25"
+  save="false"
+  sync="false"
+  enabled="true"
+  description="Find dormant jump gates and accelerators, research how they work, then build and activate your own. Without superhighways.">
+  <text language="7"
+    description="Find dormant jump gates and accelerators, research how they work, then build and activate your own. Without superhighways."></text>
+  <!-- French -->
+  <text language="33"
+    description="Trouvez des portails de saut et des accélérateurs dormants, découvrez leur fonctionnement par la recherche, puis construisez et activez les vôtres. Sans super-autoroutes."></text>
+  <!-- Spanish -->
+  <text language="34"
+    description="Encuentra Puertas de Salto y aceleradores inactivos, investiga cómo funcionan y luego construye y activa los tuyos. Sin Super Puentes Hiperespaciales."></text>
+  <!-- Italian -->
+  <text language="39"
+    description="Trova Portali e acceleratori dormienti, scopri con la ricerca come funzionano, poi costruisci e attiva i tuoi. Senza Super Ipervie."></text>
+  <!-- Czech -->
+  <text language="42"
+    description="Najděte spící skokové brány a urychlovače, prozkoumejte, jak fungují, a pak stavějte a aktivujte vlastní. Bez superdálnic."></text>
+  <!-- English -->
+  <text language="44"
+    description="Find dormant jump gates and accelerators, research how they work, then build and activate your own. Without superhighways."></text>
+  <!-- Polish -->
+  <text language="48"
+    description="Znajdź uśpione bramy skokowe i akceleratory, zbadaj, jak działają, a potem buduj i aktywuj własne. Bez superautostrad."></text>
+  <!-- German -->
+  <text language="49"
+    description="Ruhende Sprungtore und Beschleuniger finden, ihre Funktionsweise erforschen und dann eigene bauen und aktivieren. Ohne Superhighways."></text>
+  <!-- Portuguese -->
+  <text language="55"
+    description="Encontre Portais de Salto e aceleradores adormecidos, pesquise como funcionam e depois construa e ative os seus. Sem Supervias."></text>
+  <!-- Japanese -->
+  <text language="81"
+    description="休眠中のジャンプゲートと加速装置を見つけ出し、その仕組みを研究し、自らの手で建造して起動する。スーパーハイウェイなし。"></text>
+  <!-- Korean -->
+  <text language="82"
+    description="휴면 중인 점프 게이트와 가속기를 찾아 작동 원리를 연구한 뒤, 직접 건설하고 활성화합니다. 초고속도로 제외."></text>
+  <!-- Chinese Simplified -->
+  <text language="86"
+    description="寻找休眠的星门和轨道加速器，研究其运作原理，然后建造并激活属于你自己的。不含超级高速航线。"></text>
+  <!-- Chinese Traditional -->
+  <text language="88"
+    description="尋找休眠的星門與軌道加速器，研究其運作原理，然後建造並啟動屬於你自己的。不含超級高速航線。"></text>
+  <!-- Turkish -->
+  <text language="90"
+    description="Uykudaki sıçrama geçitlerini ve hızlandırıcıları bul, nasıl çalıştıklarını araştır, ardından kendine ait olanları inşa et ve etkinleştir. Süperotoyollar olmadan."></text>
+  <!-- Bulgarian -->
+  <text language="359"
+    description="Открийте спящи скокови портали и ускорители, проучете как работят и после постройте и активирайте свои собствени. Без супермагистрали."></text>
+  <!-- Ukrainian -->
+  <text language="380"
+    description="Знаходьте сплячі стрибкові брами й прискорювачі, досліджуйте, як вони працюють, а потім будуйте й активуйте власні. Без супермагістралей."></text>
+  <dependency version="800"></dependency>
+  <dependency id="ws_2042901274" optional="false" name="SirNukes Mod Support APIs" version="195"></dependency>
+  <dependency id="ws_3715253556" optional="false" name="Options Helper" version="110"></dependency>
+  <dependency id="ws_3770927339" optional="false" name="Print Extension List" version="100"></dependency>
+  <dependency id="ws_3823580916" optional="false" name="Lua Log API" version="100"></dependency>
+  <dependency id="ws_3588643062" optional="false" name="Gate Manage API" version="102"></dependency>
+  <dependency id="ego_dlc_boron" optional="true" name="Kingdom End"></dependency>
+  <dependency id="ego_dlc_terran" optional="true" name="Cradle of Humanity"></dependency>
+</content>

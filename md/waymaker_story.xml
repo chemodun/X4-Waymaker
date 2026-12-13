@@ -214,10 +214,10 @@
           <do_if value="$story.$branches.$gate.$state == 'done'">
             <set_value name="$note" exact="{1972092452, 4011}" />
             <include_actions ref="md.Waymaker_Build.Notify" />
-            <set_value name="$mailText" exact="{1972092452, 8012}" />
+            <set_value name="$mailText" exact="if $hasShw then {1972092452, 8012} else {1972092452, 8014}" />
           </do_if>
           <do_else>
-            <set_value name="$mailText" exact="{1972092452, 8013}" />
+            <set_value name="$mailText" exact="if $hasShw then {1972092452, 8013} else {1972092452, 8015}" />
           </do_else>
           <include_actions ref="md.Waymaker_Story.Mail" />
         </do_if>
@@ -432,7 +432,7 @@
             <!-- the other search keeps its distance -->
             <do_if value="$startedNow">
               <do_for_each name="$monitorType" in="['accelerator', 'shw']">
-                <do_if value="$story.$branches.{'$' + $monitorType}.$state == 'none' and $story.$branches.{'$' + $monitorType}.$dueAt lt player.age + 5min">
+                <do_if value="$story.$branches.{'$' + $monitorType}.$state == 'none' and $story.$branches.{'$' + $monitorType}.$dueAt? and $story.$branches.{'$' + $monitorType}.$dueAt lt player.age + 5min">
                   <set_value name="$story.$branches.{'$' + $monitorType}.$dueAt" min="player.age + 5min" max="player.age + 10min" />
                 </do_if>
               </do_for_each>
@@ -461,7 +461,7 @@
       <actions>
         <do_for_each name="$scheduleType" in="['accelerator', 'shw']">
           <set_value name="$scheduled" exact="$story.$branches.{'$' + $scheduleType}" />
-          <do_if value="$scheduled.$state == 'none' and not $scheduled.$dueAt?">
+          <do_if value="$scheduled.$state == 'none' and not $scheduled.$dueAt? and ($hasShw or $scheduleType != 'shw')">
             <set_value name="$otherDue" exact="@$story.$branches.{if $scheduleType == 'shw' then '$accelerator' else '$shw'}.$dueAt" />
             <set_value name="$wait" min="10min" max="30min" />
             <do_while value="$otherDue != null and $otherDue - player.age - $wait lt 5min and $otherDue - player.age - $wait gt -5min">
@@ -484,7 +484,12 @@
     <library name="Try_Start" purpose="include_actions">
       <actions>
         <set_value name="$starting" exact="$story.$branches.{'$' + $startType}" />
-        <do_if value="$starting.$state == 'none' and (not $starting.$dueAt? or player.age ge $starting.$dueAt)">
+        <do_if value="$startType == 'shw' and not $hasShw">
+          <do_if value="$starting.$state == 'none'">
+            <set_value name="$waitFor" exact="(if $waitFor == '' then '' else $waitFor + ', ') + 'Superhighway API (not installed: no superhighway search)'" />
+          </do_if>
+        </do_if>
+        <do_elseif value="$starting.$state == 'none' and (not $starting.$dueAt? or player.age ge $starting.$dueAt)">
           <set_value name="$kindKnown" exact="true" />
           <do_if value="$startType == 'accelerator'">
             <find_gate name="$knownOnes" space="player.galaxy" accelerator="true" active="true" known="true" multiple="true" />
@@ -509,7 +514,7 @@
           <remove_value name="$kindKnown" />
           <remove_value name="$knownOnes" />
           <remove_value name="$knownOne" />
-        </do_if>
+        </do_elseif>
         <remove_value name="$starting" />
       </actions>
     </library>
@@ -568,13 +573,18 @@
           <!-- an end exists from its finding on -->
           <set_value name="$needA" exact="['scan_a', 'locate_b', 'search_b', 'scan_b', 'analysis', 'experiment'].indexof.{$checked.$state} gt 0" />
           <set_value name="$needB" exact="['search_b', 'scan_b', 'analysis', 'experiment'].indexof.{$checked.$state} gt 0" />
-          <do_if value="$needA">
-            <set_value name="$findId" exact="$checked.$endA" />
-            <include_actions ref="md.Waymaker_Build.Find_End_By_Id" />
-            <set_value name="$checkedA" exact="$endById" />
-            <set_value name="$findId" exact="$checked.$endB" />
-            <include_actions ref="md.Waymaker_Build.Find_End_By_Id" />
-            <do_if value="$checkedA == null or ($needB and $endById == null)">
+          <!-- a superhighway search under way ends when Superhighway API is gone -->
+          <set_value name="$lostNow" exact="$checkType == 'shw' and not $hasShw and ['none', 'done', 'failed'].indexof.{$checked.$state} == 0" />
+          <do_if value="$needA or $lostNow">
+            <do_if value="not $lostNow">
+              <set_value name="$findId" exact="$checked.$endA" />
+              <include_actions ref="md.Waymaker_Build.Find_End_By_Id" />
+              <set_value name="$checkedA" exact="$endById" />
+              <set_value name="$findId" exact="$checked.$endB" />
+              <include_actions ref="md.Waymaker_Build.Find_End_By_Id" />
+              <set_value name="$lostNow" exact="$checkedA == null or ($needB and $endById == null)" />
+            </do_if>
+            <do_if value="$lostNow">
               <set_value name="$checked.$state" exact="'failed'" />
               <remove_value name="$checked.$target" />
               <set_value name="$branch" exact="$checked" />
@@ -587,7 +597,7 @@
               </do_for_each>
               <signal_cue_instantly cue="md.Waymaker_Story.Branch_Event" param="table[$type = $checkType, $event = 'lost']" />
               <include_actions ref="md.Waymaker.ReadDebugChances" />
-              <debug_text text="'Waymaker: branch %s lost a dormant end, its quest is closed'.[$checkType]" chance="$debugChance" />
+              <debug_text text="'Waymaker: branch %s %s, its quest is closed'.[$checkType, if $checkType == 'shw' and not $hasShw then 'has no Superhighway API' else 'lost a dormant end']" chance="$debugChance" />
               <include_actions ref="md.Waymaker.ClearDebugChances" />
             </do_if>
           </do_if>
@@ -595,6 +605,7 @@
         <remove_value name="$checked" />
         <remove_value name="$needA" />
         <remove_value name="$needB" />
+        <remove_value name="$lostNow" />
         <remove_value name="$checkedA" />
         <remove_value name="$candidate" />
       </actions>
@@ -796,6 +807,11 @@
               <set_value name="$st.$gmaBusy" exact="false" />
               <include_actions ref="md.Waymaker.ReadDebugChances" />
               <debug_text text="'Waymaker: a request sent before the save got no answer, %s queued request(s) go on'.[$st.$gmaQueue.count]" chance="$debugChance" />
+              <include_actions ref="md.Waymaker.ClearDebugChances" />
+            </do_if>
+            <do_if value="not $hasShw">
+              <include_actions ref="md.Waymaker.ReadDebugChances" />
+              <debug_text text="'Waymaker: Superhighway API is not installed, superhighways are off'" chance="$debugChance" />
               <include_actions ref="md.Waymaker.ClearDebugChances" />
             </do_if>
             <include_actions ref="md.Waymaker_Build.Prune_Ends" />
