@@ -97,6 +97,9 @@
       <t id="3022">A connection needs two ends of the same type and model.</t>
       <t id="3023">Cannot connect: same kind of end</t>
 
+      <!-- Section: Station editor (3100) -->
+      <t id="3101">A saved plan cannot be loaded here: this construction site takes only its frame.</t>
+
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s yerleştirildi.</t>
       <t id="4002">Şarj depolandı: %s. Mevcut: %s.</t>

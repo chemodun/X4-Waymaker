@@ -12,7 +12,7 @@ Find dormant jump gates, accelerators and superhighways, research how they work,
 - **Activation scene**: a short cutscene shows both ends charging and the connection coming alive. It can be skipped, or turned off in the options.
 - **Nividium Gems**: frames are built from them, and no faction makes them. The **Nividium Gem Production** module turns nividium and energy cells into gems; its blueprint comes with your first finished construction research.
 - **Kingdom End**: with the DLC, the Boron story's gate opening unlocks jump gate construction in place of the jump gate mission.
-- **Kept apart from normal stations**: frames are offered only on a Waymaker site, and a site offers nothing but frames.
+- **Kept apart from normal stations**: frames are offered only on a Waymaker site, and a site offers nothing but frames. A saved construction plan cannot be loaded on a site.
 
 ## Limitations
 

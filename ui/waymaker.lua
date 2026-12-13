@@ -10,6 +10,7 @@ pcall(ffi.cdef, "UniverseID GetPlayerID(void);")
 local wm = {
   configBlackboard = "$WaymakerConfig",
   siteSet = "waymaker_site",
+  textPage = 1972092452,
 }
 
 local function debugLevel()
@@ -37,23 +38,43 @@ function wm.OnSceneStarting()
   end
 end
 
--- The engine offers a module that names no module set to every set: a site's editor lists none.
-function wm.HideSiteModules()
+-- A site's editor keeps the frame as its only module: it lists no module and loads no saved plan.
+function wm.PatchSiteEditor()
   local menu = Helper.getMenu("StationConfigurationMenu")
-  if not menu or type(menu.getModules) ~= "function" or menu.wmGetModules then
+  if not menu or menu.wmPatched then
     return
   end
-  menu.wmGetModules = menu.getModules
-  menu.getModules = function(...)
-    if menu.set == wm.siteSet then
-      return 0
+  menu.wmPatched = true
+
+  -- The engine offers a module that names no module set to every set.
+  if type(menu.getModules) == "function" then
+    menu.wmGetModules = menu.getModules
+    menu.getModules = function(...)
+      if menu.set == wm.siteSet then
+        return 0
+      end
+      return menu.wmGetModules(...)
     end
-    return menu.wmGetModules(...)
+  end
+
+  -- A saved plan would replace the frame.
+  if type(menu.updateConstructionPlans) == "function" then
+    menu.wmUpdateConstructionPlans = menu.updateConstructionPlans
+    menu.updateConstructionPlans = function(...)
+      menu.wmUpdateConstructionPlans(...)
+      if menu.set == wm.siteSet then
+        local reason = ReadText(wm.textPage, 3101)
+        for _, plan in ipairs(menu.constructionplans) do
+          plan.active = false
+          plan.mouseovertext = reason
+        end
+      end
+    end
   end
 end
 
 local function init()
-  wm.HideSiteModules()
+  wm.PatchSiteEditor()
   RegisterEvent("Waymaker.SiteConverting", wm.OnSiteConverting)
   RegisterEvent("Waymaker.SceneStarting", wm.OnSceneStarting)
 end
