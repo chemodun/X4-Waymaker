@@ -337,10 +337,6 @@
         <set_value name="$boronState" exact="@md.Setup_DLC_Boron.Boron_Gates_Open_KingdomEnd.state" />
         <!-- `$boronState?` is true for a null, so the cue is asked as vanilla asks a DLC -->
         <set_value name="$hasBoron" exact="@md.Setup_DLC_Boron.Boron_Gates_Open_KingdomEnd.exists == true" />
-        <!-- TEMP: probe path, goes with waymaker_probe.xml -->
-        <do_if value="@player.entity.$WaymakerProbeNoBoron">
-          <set_value name="$hasBoron" exact="false" />
-        </do_if>
         <include_actions ref="Recover_Branches" />
         <set_value name="$waitFor" exact="''" />
         <!-- nothing starts before the HQ can research and the player can teleport far -->
@@ -1008,14 +1004,7 @@
         <!-- One long range scan is one step: cluster to sector, then a smaller search area each time, then the contact -->
         <cue name="Scan_Sent" instantiate="true">
           <conditions>
-            <check_any>
-              <event_long_range_scan_sent object="player.entity" />
-              <!-- TEMP: probe path, goes with waymaker_probe.xml -->
-              <check_all>
-                <event_cue_signalled cue="md.Waymaker_Story.Branch_Event" />
-                <check_value value="event.param.$type == $type and event.param.$event == 'scan'" />
-              </check_all>
-            </check_any>
+            <event_long_range_scan_sent object="player.entity" />
             <check_value value="['rumour', 'search_a'].indexof.{@player.entity.$WaymakerState.$story.$branches.{$key}.$state}" />
           </conditions>
           <actions>
@@ -1120,11 +1109,7 @@
         <cue name="Download" checkinterval="1s" instantiate="true">
           <conditions>
             <check_value value="['scan_a', 'scan_b'].indexof.{@player.entity.$WaymakerState.$story.$branches.{$key}.$state}" />
-            <check_any>
-              <check_value value="player.activity == activity.scan" />
-              <!-- TEMP: probe path, goes with waymaker_probe.xml -->
-              <check_value value="@player.entity.$WaymakerProbeScan" />
-            </check_any>
+            <check_value value="player.activity == activity.scan" />
             <check_value value="@player.entity.$WaymakerState.$story.$branches.{$key}.$target.sector == player.sector" />
             <check_value value="player.entity.distanceto.{player.entity.$WaymakerState.$story.$branches.{$key}.$target} le 5km" />
           </conditions>
