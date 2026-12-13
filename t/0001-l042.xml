@@ -84,21 +84,21 @@
       <t id="3009">Vyžaduje uložený %s. Vyzkoumejte ho na svém velitelství.</t>
       <t id="3010">Aktivovat spojení</t>
       <t id="3011">Připojit k vybranému konci, náboje: %s</t>
-      <t id="3012">Cannot connect: another cluster</t>
-      <t id="3013">A superhighway connects an entrance and an exit in the same cluster.</t>
-      <t id="3014">Select sector for cluster check</t>
-      <t id="3015">Deselect sector for cluster check</t>
-      <t id="3016">Same cluster as %s</t>
-      <t id="3017">Not in the cluster of %s</t>
-      <t id="3018">Remove broken construction site</t>
-      <t id="3019">Remove construction site: %s</t>
-      <t id="3020">Its build storage already holds wares.</t>
-      <t id="3021">Cannot connect: different model</t>
-      <t id="3022">A connection needs two ends of the same type and model.</t>
-      <t id="3023">Cannot connect: same kind of end</t>
+      <t id="3012">Nelze připojit: jiný systém</t>
+      <t id="3013">Superdálnice spojuje vjezd a výjezd ve stejném systému \(shluku\).</t>
+      <t id="3014">Vybrat sektor k porovnání systémů</t>
+      <t id="3015">Odznačit sektor k porovnání systémů</t>
+      <t id="3016">Stejný systém jako %s</t>
+      <t id="3017">Jiný systém než %s</t>
+      <t id="3018">Odstranit vadné staveniště</t>
+      <t id="3019">Odstranit staveniště: %s</t>
+      <t id="3020">Jeho stavební sklad už obsahuje zboží.</t>
+      <t id="3021">Nelze připojit: jiný model</t>
+      <t id="3022">Spojení vyžaduje dva konce stejného typu a modelu.</t>
+      <t id="3023">Nelze připojit: stejný druh konce</t>
 
       <!-- Section: Station editor (3100) -->
-      <t id="3101">A saved plan cannot be loaded here: this construction site takes only its frame.</t>
+      <t id="3101">Uložený projekt sem nelze nahrát: toto staveniště přijme pouze svůj rám.</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s je na místě.</t>
@@ -125,9 +125,9 @@
       <t id="4024">Data obnovena. Druhý konec leží v neznámém prostoru. Nejbližší známý sektor je %s: leťte tam a odtud najděte cestu dál.</t>
       <t id="4025">Spící spojení si stále drží svůj náboj. Aktivujte jej na místě.</t>
       <t id="4026">Aktivace selhala.</t>
-      <t id="4027">%s could not be put in place. Its wares were refunded: %s Cr.</t>
-      <t id="4028">%s could not be dismantled.</t>
-      <t id="4029">The connection could not be switched off.</t>
+      <t id="4027">%s nelze umístit. Vráceno za zboží: %s Kr.</t>
+      <t id="4028">%s nelze demontovat.</t>
+      <t id="4029">Spojení nelze vypnout.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Spící skokové brány</t>
@@ -162,16 +162,16 @@
       <t id="8006">[mp:Milý asistente|fp:Milá asistentko].\n\nKonečně něco víc než jen šepot! Mé vylepšené přístroje mi dovolují ozvěny sledovat, a ne je jen počítat, a ta nejsilnější z nich není tím, co jsem očekával.\n\nPřichází ze skokové brány Prastarých: neporušené, napájené a hluché ke každému signálu, který vyšlu. Žádná mapa ji neuvádí a žádná brána se k ní nehlásí jako její protějšek. Někde tam venku jsou dveře, které zůstaly zavřené, když se ostatní znovu otevřely, a já nemám tušení, co se za nimi skrývá. Není to úchvatné?\n\nZatím nedokážu určit, kde leží. Nejlepší stopou jsou mi vyprávění obchodníků, a ta ke mně doléhají jen z prostoru, který vaši piloti zmapovali. Pokračujte v průzkumu: jakmile bude její oblast na mapě, zahájíme pátrání.\n\n{30201,2}</t>
       <t id="8011">{1972092452,2201}</t>
       <t id="8012">[mp:Milý asistente|fp:Milá asistentko].\n\nByli jsme svědky toho, jak spící skoková brána ožila, a zaznamenal jsem každý její impulz.\n\nZáznamy ukazují přesně to, v co jsem doufal: výtvory Prastarých nejsou jen napájeny, jsou i oslovovány. Existuje rozhraní, jakési podání ruky, a poprvé ho dokážeme zopakovat. Urychlovače a superdálnice postavené na teranské technologii během vypnutí skokových bran reagují na stejné signály. Jejich stavitelé museli chápat víc, než kdy zapsali.\n\nHledání dalších spících spojení může začít. Obchodníci už mluví o urychlovači, který nikam nevede, a o superdálnici, na jejíž stavbu si nikdo nevzpomíná. Skeny dlouhého dosahu nás k nim dovedou a každá stavba, kterou probudíme, nás naučí stavět další svého druhu.\n\n{30201,2}</t>
-      <t id="8013">[mp:Milý asistente|fp:Milá asistentko].\n\nImpulz po impulzu jsem přiložil své intelektuální přísavky k záznamům experimentu, který znovu otevřel skokovou bránu do Hranice Království, a výsledek je lahodný.\n\nVýtvory Prastarých nejsou jen napájeny, jsou i oslovovány. Existuje rozhraní, jakési podání ruky, a signál, který tu bránu probudil, nám ho umožňuje zopakovat. Jiní tomu mohou říkat náhoda. Já tomu říkám klíč: s těmito záznamy v mé laboratoři je stavba vlastní skokové brány otázkou výzkumu, a už ne snů.\n\nA to není vše. Urychlovače a superdálnice postavené na teranské technologii během vypnutí skokových bran reagují na stejné signály a některé z nich nebyly nikdy probuzeny. Obchodníci už mluví o urychlovači, který nikam nevede, a o superdálnici, na jejíž stavbu si nikdo nevzpomíná. Skeny dlouhého dosahu nás k nim dovedou a každá stavba, kterou probudíme, nás naučí stavět další svého druhu.\n\n{30201,2}</t>
-      <t id="8014">Dear assistant.\n\nWe have watched a dormant jump gate come alive, and I recorded every pulse of it.\n\nThe readings show what I had hoped for: the constructs of the Ancients are not merely powered, they are addressed. There is an interface, a kind of handshake, and for the first time we can repeat it. The accelerators and superhighways built on Terran technology during the Jump Gate shutdown answer to the same signals. Their builders must have understood more than they ever wrote down.\n\nThe search for the other dormant connections can begin. Traders already speak of an accelerator that leads nowhere. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
-      <t id="8015">Dear assistant.\n\nI have applied my intellectual suckers to the recordings of the experiment that reopened the jump gate to Kingdom End, pulse by pulse, and the result is delicious.\n\nThe constructs of the Ancients are not merely powered, they are addressed. There is an interface, a kind of handshake, and the signal that woke that gate lets us repeat it. Others may call it a coincidence. I call it a key: with these readings in my laboratory, building a jump gate of our own is a matter of research and no longer of dreams.\n\nThere is more. The accelerators and superhighways built on Terran technology during the Jump Gate shutdown answer to the same signals, and some of them were never woken. Traders already speak of an accelerator that leads nowhere. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
-      <t id="8016">Forgotten Superhighway</t>
-      <t id="8017">Dear assistant.\n\nThe traders have a new tale: a superhighway nobody remembers building, lying silent where no chart shows one. I wager it answers to the same handshake as the jump gate. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
+      <t id="8013">[mp:Milý asistente|fp:Milá asistentko].\n\nImpulz po impulzu jsem přiložil své intelektuální přísavky k záznamům experimentu, který znovu otevřel skokovou bránu do Hranic Království, a výsledek je lahodný.\n\nVýtvory Prastarých nejsou jen napájeny, jsou i oslovovány. Existuje rozhraní, jakési podání ruky, a signál, který tu bránu probudil, nám ho umožňuje zopakovat. Jiní tomu mohou říkat náhoda. Já tomu říkám klíč: s těmito záznamy v mé laboratoři je stavba vlastní skokové brány otázkou výzkumu, a už ne snů.\n\nA to není vše. Urychlovače a superdálnice postavené na teranské technologii během vypnutí skokových bran reagují na stejné signály a některé z nich nebyly nikdy probuzeny. Obchodníci už mluví o urychlovači, který nikam nevede, a o superdálnici, na jejíž stavbu si nikdo nevzpomíná. Skeny dlouhého dosahu nás k nim dovedou a každá stavba, kterou probudíme, nás naučí stavět další svého druhu.\n\n{30201,2}</t>
+      <t id="8014">[mp:Milý asistente|fp:Milá asistentko].\n\nByli jsme svědky toho, jak spící skoková brána ožila, a zaznamenal jsem každý její impulz.\n\nZáznamy ukazují přesně to, v co jsem doufal: výtvory Prastarých nejsou jen napájeny, jsou i oslovovány. Existuje rozhraní, jakési podání ruky, a poprvé ho dokážeme zopakovat. Urychlovače a superdálnice postavené na teranské technologii během vypnutí skokových bran reagují na stejné signály. Jejich stavitelé museli chápat víc, než kdy zapsali.\n\nHledání dalších spících spojení může začít. Obchodníci už mluví o urychlovači, který nikam nevede. Skeny dlouhého dosahu nás k němu dovedou, a až ho probudíme, naučí nás stavět další svého druhu.\n\n{30201,2}</t>
+      <t id="8015">[mp:Milý asistente|fp:Milá asistentko].\n\nImpulz po impulzu jsem přiložil své intelektuální přísavky k záznamům experimentu, který znovu otevřel skokovou bránu do Hranic Království, a výsledek je lahodný.\n\nVýtvory Prastarých nejsou jen napájeny, jsou i oslovovány. Existuje rozhraní, jakési podání ruky, a signál, který tu bránu probudil, nám ho umožňuje zopakovat. Jiní tomu mohou říkat náhoda. Já tomu říkám klíč: s těmito záznamy v mé laboratoři je stavba vlastní skokové brány otázkou výzkumu, a už ne snů.\n\nA to není vše. Urychlovače a superdálnice postavené na teranské technologii během vypnutí skokových bran reagují na stejné signály a některé z nich nebyly nikdy probuzeny. Obchodníci už mluví o urychlovači, který nikam nevede. Skeny dlouhého dosahu nás k němu dovedou, a až ho probudíme, naučí nás stavět další svého druhu.\n\n{30201,2}</t>
+      <t id="8016">Zapomenutá superdálnice</t>
+      <t id="8017">[mp:Milý asistente|fp:Milá asistentko].\n\nObchodníci si vyprávějí novou historku: o superdálnici, na jejíž stavbu si nikdo nevzpomíná a která mlčky leží tam, kde žádná mapa žádnou neukazuje. Vsadím se, že reaguje na stejné podání ruky jako skoková brána. Skeny dlouhého dosahu nás k ní dovedou, a až ji probudíme, naučí nás stavět další svého druhu.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">The plot a new site gets. In four facings, every Build entry comes four times, one per turn of the frame, and the plot just holds the frame in that facing. At any angle, the plot holds the frame however it is turned in the station editor. A frame that leaves its plot there is removed. A plot can also be enlarged on the map, at a price.</t>
-      <t id="90113">Frame turns at any angle</t>
-      <t id="90114">Frame only, in four facings</t>
+      <t id="90110">Parcela, kterou dostane nové staveniště. Ve čtyřech natočeních se každá položka „Stavět“ objeví čtyřikrát, jednou pro každé otočení rámu, a parcela pojme přesně rám v tomto natočení. V libovolném úhlu pojme parcela rám, ať jej v editoru stanice otočíte jakkoli. Rám, který tam svou parcelu opustí, bude odstraněn. Parcelu lze také za poplatek zvětšit na mapě.</t>
+      <t id="90113">Rám se otáčí v libovolném úhlu</t>
+      <t id="90114">Jen rám, ve čtyřech natočeních</t>
 
       <!-- Section: Options (90200) -->
       <t id="90200">Scény</t>

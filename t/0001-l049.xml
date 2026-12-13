@@ -84,21 +84,21 @@
       <t id="3009">Benötigt eine gespeicherte %s. Erforsche eine in deinem Hauptquartier.</t>
       <t id="3010">Verbindung aktivieren</t>
       <t id="3011">Mit ausgewähltem Ende verbinden, Ladungen: %s</t>
-      <t id="3012">Cannot connect: another cluster</t>
-      <t id="3013">A superhighway connects an entrance and an exit in the same cluster.</t>
-      <t id="3014">Select sector for cluster check</t>
-      <t id="3015">Deselect sector for cluster check</t>
-      <t id="3016">Same cluster as %s</t>
-      <t id="3017">Not in the cluster of %s</t>
-      <t id="3018">Remove broken construction site</t>
-      <t id="3019">Remove construction site: %s</t>
-      <t id="3020">Its build storage already holds wares.</t>
-      <t id="3021">Cannot connect: different model</t>
-      <t id="3022">A connection needs two ends of the same type and model.</t>
-      <t id="3023">Cannot connect: same kind of end</t>
+      <t id="3012">Nicht verbindbar: anderes System</t>
+      <t id="3013">Ein Superhighway verbindet eine Einfahrt und eine Ausfahrt im selben System \(Cluster\).</t>
+      <t id="3014">Sektor für Systemprüfung auswählen</t>
+      <t id="3015">Sektor für Systemprüfung abwählen</t>
+      <t id="3016">Gleiches System wie %s</t>
+      <t id="3017">Anderes System als %s</t>
+      <t id="3018">Defekte Baustelle entfernen</t>
+      <t id="3019">Baustelle entfernen: %s</t>
+      <t id="3020">Ihr Baulager enthält bereits Waren.</t>
+      <t id="3021">Nicht verbindbar: anderes Modell</t>
+      <t id="3022">Eine Verbindung benötigt zwei Enden desselben Typs und Modells.</t>
+      <t id="3023">Nicht verbindbar: zwei gleiche Enden</t>
 
       <!-- Section: Station editor (3100) -->
-      <t id="3101">A saved plan cannot be loaded here: this construction site takes only its frame.</t>
+      <t id="3101">Ein gespeicherter Plan kann hier nicht geladen werden: Diese Baustelle nimmt nur ihren Rahmen auf.</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s ist errichtet.</t>
@@ -125,17 +125,17 @@
       <t id="4024">Daten geborgen. Das andere Ende liegt in unbekanntem Raum. Fliege nach %s, dem nächsten bekannten Sektor, und finde von dort den weiteren Weg.</t>
       <t id="4025">Die ruhende Verbindung hält noch ihre Ladung. Aktiviere sie vor Ort.</t>
       <t id="4026">Aktivierung fehlgeschlagen.</t>
-      <t id="4027">%s could not be put in place. Its wares were refunded: %s Cr.</t>
-      <t id="4028">%s could not be dismantled.</t>
-      <t id="4029">The connection could not be switched off.</t>
+      <t id="4027">%s konnte nicht errichtet werden. Die Waren wurden erstattet: %s Cr.</t>
+      <t id="4028">%s konnte nicht zerlegt werden.</t>
+      <t id="4029">Die Verbindung konnte nicht abgeschaltet werden.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Ruhende Sprungtore</t>
-      <t id="5002">Händler in %s erzählen von einem Sprungtor, das auf kein Signal reagiert und ins Nichts führt. Piloten meiden es, Karten ignorieren es, niemand weiß, wohin es einst führte. Boso Ta ist sicher: Es ist die Quelle seines stärksten Echos und gedenkt noch seines verlorenen Partners.\n\nPeile per Langstreckenscan aus einem Sektor des Clusters: Das Leitsystem markiert nur einen, das Echo kann aus einem anderen kommen. Grenze die Suche Scan für Scan ein, dann lies die Datenspeicher im Scanmodus aus.</t>
+      <t id="5002">Händler in %s erzählen von einem Sprungtor, das auf kein Signal reagiert und ins Nichts führt. Piloten meiden es, Karten ignorieren es, niemand weiß, wohin es einst führte. Boso Ta ist sicher: Es ist die Quelle seines stärksten Echos und gedenkt noch seines verlorenen Partners.\n\nPeile per Langstreckenscan aus einem Sektor des Systems: Das Leitsystem markiert nur einen, das Echo kann aus einem anderen kommen. Grenze die Suche Scan für Scan ein, dann lies die Datenspeicher im Scanmodus aus.</t>
       <t id="5011">Ruhende Beschleuniger</t>
-      <t id="5012">Händler in %s erzählen von einem Beschleuniger, der dunkel daliegt und ins Nichts führt. Er ist kein Werk des Alten Volks: Jemand baute ihn während der Sprungtorabschaltung und kehrte nie zurück. Boso Ta vermutet, sein Zwilling warte noch irgendwo dort draußen auf ein Signal.\n\nPeile per Langstreckenscan aus einem Sektor des Clusters: Das Leitsystem markiert nur einen, das Echo kann aus einem anderen kommen. Grenze die Suche Scan für Scan ein, dann lies die Datenspeicher im Scanmodus aus.</t>
+      <t id="5012">Händler in %s erzählen von einem Beschleuniger, der dunkel daliegt und ins Nichts führt. Er ist kein Werk des Alten Volks: Jemand baute ihn während der Sprungtorabschaltung und kehrte nie zurück. Boso Ta vermutet, sein Zwilling warte noch irgendwo dort draußen auf ein Signal.\n\nPeile per Langstreckenscan aus einem Sektor des Systems: Das Leitsystem markiert nur einen, das Echo kann aus einem anderen kommen. Grenze die Suche Scan für Scan ein, dann lies die Datenspeicher im Scanmodus aus.</t>
       <t id="5021">Ruhender Superhighway</t>
-      <t id="5022">Händler in %s erzählen von einer Superhighway-Einfahrt, die ins Nichts führt, einer Straße, die jemand während der Sprungtorabschaltung begann und an deren Bau sich niemand erinnert. Boso Ta duldet keine Straße ohne Ende: Ihre Ausfahrt muss irgendwo weiter vorn warten.\n\nPeile per Langstreckenscan aus einem Sektor des Clusters: Das Leitsystem markiert nur einen, das Echo kann aus einem anderen kommen. Grenze die Suche Scan für Scan ein, dann lies die Datenspeicher im Scanmodus aus.</t>
+      <t id="5022">Händler in %s erzählen von einer Superhighway-Einfahrt, die ins Nichts führt, einer Straße, die jemand während der Sprungtorabschaltung begann und an deren Bau sich niemand erinnert. Boso Ta duldet keine Straße ohne Ende: Ihre Ausfahrt muss irgendwo weiter vorn warten.\n\nPeile per Langstreckenscan aus einem Sektor des Systems: Das Leitsystem markiert nur einen, das Echo kann aus einem anderen kommen. Grenze die Suche Scan für Scan ein, dann lies die Datenspeicher im Scanmodus aus.</t>
       <t id="5101">Ruhende Struktur</t>
       <t id="5102">Auslesen des Datenspeichers</t>
       <t id="5103">Aktiviere die Verbindung</t>
@@ -163,15 +163,15 @@
       <t id="8011">{1972092452,2201}</t>
       <t id="8012">[mp:Lieber Assistent|fp:Liebe Assistentin].\n\nWir haben gesehen, wie ein ruhendes Sprungtor zum Leben erwachte, und ich habe jeden seiner Impulse aufgezeichnet.\n\nDie Messwerte zeigen, was ich mir erhofft hatte: Die Konstrukte des Alten Volks werden nicht bloß mit Energie versorgt, sie werden angesprochen. Es gibt ein Interface, eine Art Handschlag, und zum ersten Mal können wir ihn wiederholen. Die Beschleuniger und Superhighways, die während der Sprungtorabschaltung auf Basis terranischer Technologie gebaut wurden, reagieren auf dieselben Signale. Ihre Erbauer müssen mehr verstanden haben, als sie je niedergeschrieben haben.\n\nDie Suche nach den anderen ruhenden Verbindungen kann beginnen. Händler erzählen bereits von einem Beschleuniger, der nirgendwohin führt, und von einem Superhighway, an dessen Bau sich niemand erinnert. Langstreckenscans werden uns zu ihnen führen, und jedes Bauwerk, das wir erwecken, wird uns lehren, seinesgleichen zu bauen.\n\n{30201,2}</t>
       <t id="8013">[mp:Lieber Assistent|fp:Liebe Assistentin].\n\nIch habe meine intellektuellen Saugnäpfe Impuls für Impuls auf die Aufzeichnungen des Experiments gerichtet, welches das Sprungtor nach Königstal wieder öffnete, und das Ergebnis ist köstlich.\n\nDie Konstrukte des Alten Volks werden nicht bloß mit Energie versorgt, sie werden angesprochen. Es gibt ein Interface, eine Art Handschlag, und das Signal, das jenes Tor erweckte, erlaubt uns, ihn zu wiederholen. Andere mögen es Zufall nennen. Ich nenne es einen Schlüssel: Mit diesen Messwerten in meinem Labor ist der Bau eines eigenen Sprungtors eine Frage der Forschung und nicht länger der Träumerei.\n\nUnd es gibt noch mehr. Die Beschleuniger und Superhighways, die während der Sprungtorabschaltung auf Basis terranischer Technologie gebaut wurden, reagieren auf dieselben Signale, und einige von ihnen wurden nie erweckt. Händler erzählen bereits von einem Beschleuniger, der nirgendwohin führt, und von einem Superhighway, an dessen Bau sich niemand erinnert. Langstreckenscans werden uns zu ihnen führen, und jedes Bauwerk, das wir erwecken, wird uns lehren, seinesgleichen zu bauen.\n\n{30201,2}</t>
-      <t id="8014">Dear assistant.\n\nWe have watched a dormant jump gate come alive, and I recorded every pulse of it.\n\nThe readings show what I had hoped for: the constructs of the Ancients are not merely powered, they are addressed. There is an interface, a kind of handshake, and for the first time we can repeat it. The accelerators and superhighways built on Terran technology during the Jump Gate shutdown answer to the same signals. Their builders must have understood more than they ever wrote down.\n\nThe search for the other dormant connections can begin. Traders already speak of an accelerator that leads nowhere. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
-      <t id="8015">Dear assistant.\n\nI have applied my intellectual suckers to the recordings of the experiment that reopened the jump gate to Kingdom End, pulse by pulse, and the result is delicious.\n\nThe constructs of the Ancients are not merely powered, they are addressed. There is an interface, a kind of handshake, and the signal that woke that gate lets us repeat it. Others may call it a coincidence. I call it a key: with these readings in my laboratory, building a jump gate of our own is a matter of research and no longer of dreams.\n\nThere is more. The accelerators and superhighways built on Terran technology during the Jump Gate shutdown answer to the same signals, and some of them were never woken. Traders already speak of an accelerator that leads nowhere. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
-      <t id="8016">Forgotten Superhighway</t>
-      <t id="8017">Dear assistant.\n\nThe traders have a new tale: a superhighway nobody remembers building, lying silent where no chart shows one. I wager it answers to the same handshake as the jump gate. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
+      <t id="8014">[mp:Lieber Assistent|fp:Liebe Assistentin].\n\nWir haben gesehen, wie ein ruhendes Sprungtor zum Leben erwachte, und ich habe jeden seiner Impulse aufgezeichnet.\n\nDie Messwerte zeigen, was ich mir erhofft hatte: Die Konstrukte des Alten Volks werden nicht bloß mit Energie versorgt, sie werden angesprochen. Es gibt ein Interface, eine Art Handschlag, und zum ersten Mal können wir ihn wiederholen. Die Beschleuniger und Superhighways, die während der Sprungtorabschaltung auf Basis terranischer Technologie gebaut wurden, reagieren auf dieselben Signale. Ihre Erbauer müssen mehr verstanden haben, als sie je niedergeschrieben haben.\n\nDie Suche nach den anderen ruhenden Verbindungen kann beginnen. Händler erzählen bereits von einem Beschleuniger, der nirgendwohin führt. Langstreckenscans werden uns zu ihm führen, und wenn wir ihn erwecken, wird er uns lehren, seinesgleichen zu bauen.\n\n{30201,2}</t>
+      <t id="8015">[mp:Lieber Assistent|fp:Liebe Assistentin].\n\nIch habe meine intellektuellen Saugnäpfe Impuls für Impuls auf die Aufzeichnungen des Experiments gerichtet, welches das Sprungtor nach Königstal wieder öffnete, und das Ergebnis ist köstlich.\n\nDie Konstrukte des Alten Volks werden nicht bloß mit Energie versorgt, sie werden angesprochen. Es gibt ein Interface, eine Art Handschlag, und das Signal, das jenes Tor erweckte, erlaubt uns, ihn zu wiederholen. Andere mögen es Zufall nennen. Ich nenne es einen Schlüssel: Mit diesen Messwerten in meinem Labor ist der Bau eines eigenen Sprungtors eine Frage der Forschung und nicht länger der Träumerei.\n\nUnd es gibt noch mehr. Die Beschleuniger und Superhighways, die während der Sprungtorabschaltung auf Basis terranischer Technologie gebaut wurden, reagieren auf dieselben Signale, und einige von ihnen wurden nie erweckt. Händler erzählen bereits von einem Beschleuniger, der nirgendwohin führt. Langstreckenscans werden uns zu ihm führen, und wenn wir ihn erwecken, wird er uns lehren, seinesgleichen zu bauen.\n\n{30201,2}</t>
+      <t id="8016">Vergessener Superhighway</t>
+      <t id="8017">[mp:Lieber Assistent|fp:Liebe Assistentin].\n\nDie Händler erzählen eine neue Geschichte: von einem Superhighway, an dessen Bau sich niemand erinnert und der still dort liegt, wo keine Karte einen verzeichnet. Ich wette, er reagiert auf denselben Handschlag wie das Sprungtor. Langstreckenscans werden uns zu ihm führen, und wenn wir ihn erwecken, wird er uns lehren, seinesgleichen zu bauen.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">The plot a new site gets. In four facings, every Build entry comes four times, one per turn of the frame, and the plot just holds the frame in that facing. At any angle, the plot holds the frame however it is turned in the station editor. A frame that leaves its plot there is removed. A plot can also be enlarged on the map, at a price.</t>
-      <t id="90113">Frame turns at any angle</t>
-      <t id="90114">Frame only, in four facings</t>
+      <t id="90110">Der Bauplatz, den eine neue Baustelle erhält. In vier Ausrichtungen erscheint jeder Eintrag „Bauen“ viermal, einmal pro Drehung des Rahmens, und der Bauplatz fasst genau den Rahmen in dieser Ausrichtung. In beliebigem Winkel fasst der Bauplatz den Rahmen, wie auch immer du ihn im Stations-Editor drehst. Ein Rahmen, der dort seinen Bauplatz verlässt, wird entfernt. Ein Bauplatz kann gegen Gebühr auch auf der Karte vergrößert werden.</t>
+      <t id="90113">Rahmen in beliebigem Winkel drehbar</t>
+      <t id="90114">Nur Rahmen, in vier Ausrichtungen</t>
 
       <!-- Section: Options (90200) -->
       <t id="90200">Zwischensequenzen</t>

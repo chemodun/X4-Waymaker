@@ -84,21 +84,21 @@
       <t id="3009">필요: 저장된 %s. 본부에서 연구하세요.</t>
       <t id="3010">연결 활성화</t>
       <t id="3011">선택한 끝에 연결, 충전: %s</t>
-      <t id="3012">Cannot connect: another cluster</t>
-      <t id="3013">A superhighway connects an entrance and an exit in the same cluster.</t>
-      <t id="3014">Select sector for cluster check</t>
-      <t id="3015">Deselect sector for cluster check</t>
-      <t id="3016">Same cluster as %s</t>
-      <t id="3017">Not in the cluster of %s</t>
-      <t id="3018">Remove broken construction site</t>
-      <t id="3019">Remove construction site: %s</t>
-      <t id="3020">Its build storage already holds wares.</t>
-      <t id="3021">Cannot connect: different model</t>
-      <t id="3022">A connection needs two ends of the same type and model.</t>
-      <t id="3023">Cannot connect: same kind of end</t>
+      <t id="3012">연결 불가: 다른 성계</t>
+      <t id="3013">초고속도로는 같은 성계\(성단\) 안의 입구와 출구를 연결합니다.</t>
+      <t id="3014">성계 확인용 섹터 선택</t>
+      <t id="3015">성계 확인용 섹터 선택 취소</t>
+      <t id="3016">성계 일치: %s</t>
+      <t id="3017">성계 불일치: %s</t>
+      <t id="3018">고장 난 건설 부지 제거</t>
+      <t id="3019">건설 부지 제거: %s</t>
+      <t id="3020">건축 저장소에 이미 물품이 있습니다.</t>
+      <t id="3021">연결 불가: 다른 모델</t>
+      <t id="3022">연결하려면 종류와 모델이 같은 두 끝이 필요합니다.</t>
+      <t id="3023">연결 불가: 같은 종류의 끝</t>
 
       <!-- Section: Station editor (3100) -->
-      <t id="3101">A saved plan cannot be loaded here: this construction site takes only its frame.</t>
+      <t id="3101">저장된 계획은 여기서 불러올 수 없습니다. 이 건설 부지에는 프레임만 놓을 수 있습니다.</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s 설치 완료.</t>
@@ -125,9 +125,9 @@
       <t id="4024">데이터 복구 완료. 반대쪽 끝은 미확인 우주에 있습니다. 가장 가까운 알려진 섹터인 %s에 가서, 그곳에서 이어지는 길을 찾으세요.</t>
       <t id="4025">휴면 연결은 아직 충전을 보유하고 있습니다. 현장에서 활성화하십시오.</t>
       <t id="4026">활성화 실패.</t>
-      <t id="4027">%s could not be put in place. Its wares were refunded: %s Cr.</t>
-      <t id="4028">%s could not be dismantled.</t>
-      <t id="4029">The connection could not be switched off.</t>
+      <t id="4027">%s 설치 불가. 물품 환급: %s Cr.</t>
+      <t id="4028">%s 분해 불가.</t>
+      <t id="4029">연결 끄기 불가.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">휴면 점프 게이트</t>
@@ -163,15 +163,15 @@
       <t id="8011">{1972092452,2201}</t>
       <t id="8012">보좌관,\n\n우리는 휴면 점프 게이트가 깨어나는 것을 지켜보았고, 저는 그 맥동 하나하나를 모두 기록했습니다.\n\n측정값은 제가 바라던 바를 보여 줍니다. 고대인의 구조물은 단지 동력을 품고 있는 것이 아니라, 호출에 응답합니다. 일종의 핸드셰이크 같은 인터페이스가 있고, 처음으로 우리가 그것을 재현할 수 있게 되었습니다. 점프 게이트 폐쇄 기간에 테란 기술로 건설된 가속기와 초고속도로도 같은 신호에 응답합니다. 그것들을 만든 이들은 기록으로 남긴 것보다 훨씬 많은 것을 이해하고 있었음이 틀림없습니다.\n\n이제 다른 휴면 연결의 탐색을 시작할 수 있습니다. 상인들은 벌써 어디로도 이어지지 않는 가속기와 아무도 지은 기억이 없는 초고속도로에 대해 이야기하고 있습니다. 장거리 스캔이 우리를 그곳으로 이끌 것이고, 우리가 깨우는 하나하나가 같은 종류를 짓는 법을 가르쳐 줄 것입니다.\n\n{30201,2}</t>
       <t id="8013">보좌관,\n\n킹덤 엔드로 가는 점프 게이트를 다시 연 실험의 기록에 제 지적 흡판을 사용해 맥동 하나하나까지 살펴보았는데, 그 결과가 참으로 맛있습니다.\n\n고대인의 구조물은 단지 동력을 품고 있는 것이 아니라, 호출에 응답합니다. 일종의 핸드셰이크 같은 인터페이스가 있고, 그 게이트를 깨운 신호로 우리는 그것을 재현할 수 있습니다. 누군가는 우연이라 부르겠지요. 저는 열쇠라 부르겠습니다. 이 측정값이 제 실험실에 있는 이상, 우리만의 점프 게이트를 건설하는 것은 더 이상 꿈이 아니라 연구의 문제입니다.\n\n그뿐만이 아닙니다. 점프 게이트 폐쇄 기간에 테란 기술로 건설된 가속기와 초고속도로도 같은 신호에 응답하며, 그중 일부는 한 번도 깨어나지 않았습니다. 상인들은 벌써 어디로도 이어지지 않는 가속기와 아무도 지은 기억이 없는 초고속도로에 대해 이야기하고 있습니다. 장거리 스캔이 우리를 그곳으로 이끌 것이고, 우리가 깨우는 하나하나가 같은 종류를 짓는 법을 가르쳐 줄 것입니다.\n\n{30201,2}</t>
-      <t id="8014">Dear assistant.\n\nWe have watched a dormant jump gate come alive, and I recorded every pulse of it.\n\nThe readings show what I had hoped for: the constructs of the Ancients are not merely powered, they are addressed. There is an interface, a kind of handshake, and for the first time we can repeat it. The accelerators and superhighways built on Terran technology during the Jump Gate shutdown answer to the same signals. Their builders must have understood more than they ever wrote down.\n\nThe search for the other dormant connections can begin. Traders already speak of an accelerator that leads nowhere. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
-      <t id="8015">Dear assistant.\n\nI have applied my intellectual suckers to the recordings of the experiment that reopened the jump gate to Kingdom End, pulse by pulse, and the result is delicious.\n\nThe constructs of the Ancients are not merely powered, they are addressed. There is an interface, a kind of handshake, and the signal that woke that gate lets us repeat it. Others may call it a coincidence. I call it a key: with these readings in my laboratory, building a jump gate of our own is a matter of research and no longer of dreams.\n\nThere is more. The accelerators and superhighways built on Terran technology during the Jump Gate shutdown answer to the same signals, and some of them were never woken. Traders already speak of an accelerator that leads nowhere. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
-      <t id="8016">Forgotten Superhighway</t>
-      <t id="8017">Dear assistant.\n\nThe traders have a new tale: a superhighway nobody remembers building, lying silent where no chart shows one. I wager it answers to the same handshake as the jump gate. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
+      <t id="8014">보좌관,\n\n우리는 휴면 점프 게이트가 깨어나는 것을 지켜보았고, 저는 그 맥동 하나하나를 모두 기록했습니다.\n\n측정값은 제가 바라던 바를 보여 줍니다. 고대인의 구조물은 단지 동력을 품고 있는 것이 아니라, 호출에 응답합니다. 일종의 핸드셰이크 같은 인터페이스가 있고, 처음으로 우리가 그것을 재현할 수 있게 되었습니다. 점프 게이트 폐쇄 기간에 테란 기술로 건설된 가속기와 초고속도로도 같은 신호에 응답합니다. 그것들을 만든 이들은 기록으로 남긴 것보다 훨씬 많은 것을 이해하고 있었음이 틀림없습니다.\n\n이제 다른 휴면 연결의 탐색을 시작할 수 있습니다. 상인들은 벌써 어디로도 이어지지 않는 가속기에 대해 이야기하고 있습니다. 장거리 스캔이 우리를 그곳으로 이끌 것이고, 그것을 깨우면 같은 종류를 짓는 법을 알게 될 것입니다.\n\n{30201,2}</t>
+      <t id="8015">보좌관,\n\n킹덤 엔드로 가는 점프 게이트를 다시 연 실험의 기록에 제 지적 흡판을 사용해 맥동 하나하나까지 살펴보았는데, 그 결과가 참으로 맛있습니다.\n\n고대인의 구조물은 단지 동력을 품고 있는 것이 아니라, 호출에 응답합니다. 일종의 핸드셰이크 같은 인터페이스가 있고, 그 게이트를 깨운 신호로 우리는 그것을 재현할 수 있습니다. 누군가는 우연이라 부르겠지요. 저는 열쇠라 부르겠습니다. 이 측정값이 제 실험실에 있는 이상, 우리만의 점프 게이트를 건설하는 것은 더 이상 꿈이 아니라 연구의 문제입니다.\n\n그뿐만이 아닙니다. 점프 게이트 폐쇄 기간에 테란 기술로 건설된 가속기와 초고속도로도 같은 신호에 응답하며, 그중 일부는 한 번도 깨어나지 않았습니다. 상인들은 벌써 어디로도 이어지지 않는 가속기에 대해 이야기하고 있습니다. 장거리 스캔이 우리를 그곳으로 이끌 것이고, 그것을 깨우면 같은 종류를 짓는 법을 알게 될 것입니다.\n\n{30201,2}</t>
+      <t id="8016">잊힌 초고속도로</t>
+      <t id="8017">보좌관,\n\n상인들 사이에 새로운 이야기가 돌고 있습니다. 아무도 지은 기억이 없는 초고속도로가 어떤 지도에도 나와 있지 않은 곳에 조용히 놓여 있다는군요. 장담하건대 그것도 점프 게이트와 같은 핸드셰이크에 응답할 겁니다. 장거리 스캔이 우리를 그곳으로 이끌 것이고, 그것을 깨우면 같은 종류를 짓는 법을 알게 될 것입니다.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">The plot a new site gets. In four facings, every Build entry comes four times, one per turn of the frame, and the plot just holds the frame in that facing. At any angle, the plot holds the frame however it is turned in the station editor. A frame that leaves its plot there is removed. A plot can also be enlarged on the map, at a price.</t>
-      <t id="90113">Frame turns at any angle</t>
-      <t id="90114">Frame only, in four facings</t>
+      <t id="90110">새 건설 부지에 할당되는 부지입니다. '4방향'에서는 모든 '건설' 항목이 프레임 방향마다 하나씩 네 번 나타나고, 부지는 그 방향의 프레임에 꼭 맞습니다. '임의 각도'에서는 스테이션 수정 화면에서 프레임을 어떻게 돌려도 부지 안에 들어갑니다. 그곳에서 부지를 벗어난 프레임은 제거됩니다. 부지는 지도에서 요금을 내고 확장할 수도 있습니다.</t>
+      <t id="90113">프레임 임의 각도 회전</t>
+      <t id="90114">프레임만, 4방향</t>
 
       <!-- Section: Options (90200) -->
       <t id="90200">장면</t>

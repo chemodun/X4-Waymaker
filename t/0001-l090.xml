@@ -84,21 +84,21 @@
       <t id="3009">Depolanmış bir şarj gerekiyor: %s. Genel Merkezinde bir tane araştır.</t>
       <t id="3010">Bağlantıyı etkinleştir</t>
       <t id="3011">Seçili uca bağla, şarjlar: %s</t>
-      <t id="3012">Cannot connect: another cluster</t>
-      <t id="3013">A superhighway connects an entrance and an exit in the same cluster.</t>
-      <t id="3014">Select sector for cluster check</t>
-      <t id="3015">Deselect sector for cluster check</t>
-      <t id="3016">Same cluster as %s</t>
-      <t id="3017">Not in the cluster of %s</t>
-      <t id="3018">Remove broken construction site</t>
-      <t id="3019">Remove construction site: %s</t>
-      <t id="3020">Its build storage already holds wares.</t>
-      <t id="3021">Cannot connect: different model</t>
-      <t id="3022">A connection needs two ends of the same type and model.</t>
-      <t id="3023">Cannot connect: same kind of end</t>
+      <t id="3012">Bağlanamaz: farklı sistem</t>
+      <t id="3013">Bir süperotoyol, aynı sistem \(küme\) içindeki bir giriş ile bir çıkışı birbirine bağlar.</t>
+      <t id="3014">Sistem kontrolü için sektörü seç</t>
+      <t id="3015">Sistem kontrolü için seçimi kaldır</t>
+      <t id="3016">%s ile aynı sistemde</t>
+      <t id="3017">%s ile aynı sistemde değil</t>
+      <t id="3018">Bozuk inşaat alanını kaldır</t>
+      <t id="3019">İnşaat alanını kaldır: %s</t>
+      <t id="3020">İnşaat Deposunda zaten mal bulunuyor.</t>
+      <t id="3021">Bağlanamaz: farklı model</t>
+      <t id="3022">Bir bağlantı için aynı tür ve modelde iki uç gerekir.</t>
+      <t id="3023">Bağlanamaz: aynı tür uçlar</t>
 
       <!-- Section: Station editor (3100) -->
-      <t id="3101">A saved plan cannot be loaded here: this construction site takes only its frame.</t>
+      <t id="3101">Kaydedilmiş bir plan buraya yüklenemez: bu inşaat alanı yalnızca kendi iskeletini kabul eder.</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s yerleştirildi.</t>
@@ -125,17 +125,17 @@
       <t id="4024">Veriler kurtarıldı. Diğer uç bilinmeyen uzayda. En yakın bilinen sektöre git: %s. Yolu oradan bul.</t>
       <t id="4025">Uykudaki bağlantı hâlâ şarjını taşıyor. Onu yerinde etkinleştir.</t>
       <t id="4026">Etkinleştirme başarısız.</t>
-      <t id="4027">%s could not be put in place. Its wares were refunded: %s Cr.</t>
-      <t id="4028">%s could not be dismantled.</t>
-      <t id="4029">The connection could not be switched off.</t>
+      <t id="4027">%s yerleştirilemedi. Malların bedeli iade edildi: %s Cr.</t>
+      <t id="4028">%s sökülemedi.</t>
+      <t id="4029">Bağlantı devre dışı bırakılamadı.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Uykudaki Sıçrama Geçitleri</t>
-      <t id="5002">%s üzerinden geçen tüccarlar, hiçbir sinyale yanıt vermeyen, hiçbir yere çıkmayan bir sıçrama geçidinden bahsediyor. Pilotlar ondan kaçıyor, haritalar onu yok sayıyor, nereye açıldığını kimse bilmiyor. Boso Ta, en güçlü yankının ondan geldiğinden ve kayıp eşini hâlâ hatırladığından emin.\n\nKümenin herhangi bir sektöründen uzun menzil taraması göndererek yön bul: rehber yalnızca birini gösterir, yankı başkasından gelebilir. Aramayı her taramayla daralt, sonra veri depolarını tarama modunda oku.</t>
+      <t id="5002">%s üzerinden geçen tüccarlar, hiçbir sinyale yanıt vermeyen, hiçbir yere çıkmayan bir sıçrama geçidinden bahsediyor. Pilotlar ondan kaçıyor, haritalar onu yok sayıyor, nereye açıldığını kimse bilmiyor. Boso Ta, en güçlü yankının ondan geldiğinden ve kayıp eşini hâlâ hatırladığından emin.\n\nSistemin herhangi bir sektöründen uzun menzil taraması göndererek yön bul: rehber yalnızca birini gösterir, yankı başkasından gelebilir. Aramayı her taramayla daralt, sonra veri depolarını tarama modunda oku.</t>
       <t id="5011">Uykudaki Hızlandırıcılar</t>
-      <t id="5012">%s üzerinden geçen tüccarlar, karanlıkta asılı duran ve hiçbir yere çıkmayan bir hızlandırıcıdan bahsediyor. Kadimler'in eseri değil: biri onu Sıçrama Geçitlerinin Kapatılması sırasında inşa etmiş ve bir daha dönmemiş. Boso Ta, ikizinin hâlâ orada bir sinyal beklediğinden şüpheleniyor.\n\nKümenin herhangi bir sektöründen uzun menzil taraması göndererek yön bul: rehber yalnızca birini gösterir, yankı başkasından gelebilir. Aramayı her taramayla daralt, sonra veri depolarını tarama modunda oku.</t>
+      <t id="5012">%s üzerinden geçen tüccarlar, karanlıkta asılı duran ve hiçbir yere çıkmayan bir hızlandırıcıdan bahsediyor. Kadimler'in eseri değil: biri onu Sıçrama Geçitlerinin Kapatılması sırasında inşa etmiş ve bir daha dönmemiş. Boso Ta, ikizinin hâlâ orada bir sinyal beklediğinden şüpheleniyor.\n\nSistemin herhangi bir sektöründen uzun menzil taraması göndererek yön bul: rehber yalnızca birini gösterir, yankı başkasından gelebilir. Aramayı her taramayla daralt, sonra veri depolarını tarama modunda oku.</t>
       <t id="5021">Uykudaki Süperotoyol</t>
-      <t id="5022">%s üzerinden geçen tüccarlar, hiçbir yere çıkmayan bir süperotoyol girişinden bahsediyor: Sıçrama Geçitlerinin Kapatılması sırasında biri başlatmış, kimse inşa ettiğini hatırlamıyor. Boso Ta sonu olmayan bir yolu kabul etmiyor: çıkışı yolun ilerisinde bir yerde bekliyor olmalı.\n\nKümenin herhangi bir sektöründen uzun menzil taraması göndererek yön bul: rehber yalnızca birini gösterir, yankı başkasından gelebilir. Aramayı her taramayla daralt, sonra veri depolarını tarama modunda oku.</t>
+      <t id="5022">%s üzerinden geçen tüccarlar, hiçbir yere çıkmayan bir süperotoyol girişinden bahsediyor: Sıçrama Geçitlerinin Kapatılması sırasında biri başlatmış, kimse inşa ettiğini hatırlamıyor. Boso Ta sonu olmayan bir yolu kabul etmiyor: çıkışı yolun ilerisinde bir yerde bekliyor olmalı.\n\nSistemin herhangi bir sektöründen uzun menzil taraması göndererek yön bul: rehber yalnızca birini gösterir, yankı başkasından gelebilir. Aramayı her taramayla daralt, sonra veri depolarını tarama modunda oku.</t>
       <t id="5101">Uykudaki yapı</t>
       <t id="5102">Veri deposu okunuyor</t>
       <t id="5103">Bağlantıyı etkinleştir</t>
@@ -163,15 +163,15 @@
       <t id="8011">{1972092452,2201}</t>
       <t id="8012">Sevgili asistanım,\n\nUykudaki bir sıçrama geçidinin canlanışına birlikte tanık olduk ve ben onun her bir atımını kaydettim.\n\nÖlçümler tam da umduğum şeyi gösteriyor: Kadimler'in yapıtları yalnızca enerjili değil, aynı zamanda adreslenebilir. Bir arayüz, bir tür el sıkışma var ve ilk kez onu tekrarlayabiliyoruz. Sıçrama Geçitlerinin Kapatılması sırasında Terra teknolojisiyle inşa edilen hızlandırıcılar ve süperotoyollar da aynı sinyallere yanıt veriyor. Yapımcıları, yazıya döktüklerinden çok daha fazlasını anlamış olmalı.\n\nDiğer uykudaki bağlantıların aranmasına başlanabilir. Tüccarlar şimdiden hiçbir yere çıkmayan bir hızlandırıcıdan ve kimsenin inşa ettiğini hatırlamadığı bir süperotoyoldan söz ediyor. Uzun menzil taramaları bizi onlara götürecek ve uyandırdığımız her biri bize kendi türünü nasıl inşa edeceğimizi öğretecek.\n\n{30201,2}</t>
       <t id="8013">Sevgili asistanım,\n\nKrallığın Ucu'na giden sıçrama geçidini yeniden açan deneyin kayıtlarına atım atım entelektüel dokunaçlarımı odakladım ve sonuç tek kelimeyle nefis.\n\nKadimler'in yapıtları yalnızca enerjili değil, aynı zamanda adreslenebilir. Bir arayüz, bir tür el sıkışma var ve o geçidi uyandıran sinyal bunu tekrarlamamızı sağlıyor. Başkaları buna tesadüf diyebilir. Ben ise anahtar diyorum: bu ölçümler laboratuvarımdayken kendi sıçrama geçidimizi inşa etmek artık bir hayal değil, bir araştırma meselesi.\n\nDahası var. Sıçrama Geçitlerinin Kapatılması sırasında Terra teknolojisiyle inşa edilen hızlandırıcılar ve süperotoyollar da aynı sinyallere yanıt veriyor ve bazıları hiç uyandırılmadı. Tüccarlar şimdiden hiçbir yere çıkmayan bir hızlandırıcıdan ve kimsenin inşa ettiğini hatırlamadığı bir süperotoyoldan söz ediyor. Uzun menzil taramaları bizi onlara götürecek ve uyandırdığımız her biri bize kendi türünü nasıl inşa edeceğimizi öğretecek.\n\n{30201,2}</t>
-      <t id="8014">Dear assistant.\n\nWe have watched a dormant jump gate come alive, and I recorded every pulse of it.\n\nThe readings show what I had hoped for: the constructs of the Ancients are not merely powered, they are addressed. There is an interface, a kind of handshake, and for the first time we can repeat it. The accelerators and superhighways built on Terran technology during the Jump Gate shutdown answer to the same signals. Their builders must have understood more than they ever wrote down.\n\nThe search for the other dormant connections can begin. Traders already speak of an accelerator that leads nowhere. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
-      <t id="8015">Dear assistant.\n\nI have applied my intellectual suckers to the recordings of the experiment that reopened the jump gate to Kingdom End, pulse by pulse, and the result is delicious.\n\nThe constructs of the Ancients are not merely powered, they are addressed. There is an interface, a kind of handshake, and the signal that woke that gate lets us repeat it. Others may call it a coincidence. I call it a key: with these readings in my laboratory, building a jump gate of our own is a matter of research and no longer of dreams.\n\nThere is more. The accelerators and superhighways built on Terran technology during the Jump Gate shutdown answer to the same signals, and some of them were never woken. Traders already speak of an accelerator that leads nowhere. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
-      <t id="8016">Forgotten Superhighway</t>
-      <t id="8017">Dear assistant.\n\nThe traders have a new tale: a superhighway nobody remembers building, lying silent where no chart shows one. I wager it answers to the same handshake as the jump gate. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
+      <t id="8014">Sevgili asistanım,\n\nUykudaki bir sıçrama geçidinin canlanışına birlikte tanık olduk ve ben onun her bir atımını kaydettim.\n\nÖlçümler tam da umduğum şeyi gösteriyor: Kadimler'in yapıtları yalnızca enerjili değil, aynı zamanda adreslenebilir. Bir arayüz, bir tür el sıkışma var ve ilk kez onu tekrarlayabiliyoruz. Sıçrama Geçitlerinin Kapatılması sırasında Terra teknolojisiyle inşa edilen hızlandırıcılar ve süperotoyollar da aynı sinyallere yanıt veriyor. Yapımcıları, yazıya döktüklerinden çok daha fazlasını anlamış olmalı.\n\nDiğer uykudaki bağlantıların aranmasına başlanabilir. Tüccarlar şimdiden hiçbir yere çıkmayan bir hızlandırıcıdan söz ediyor. Uzun menzil taramaları bizi ona götürecek ve onu uyandırmak bize türünü nasıl inşa edeceğimizi öğretecek.\n\n{30201,2}</t>
+      <t id="8015">Sevgili asistanım,\n\nKrallığın Ucu'na giden sıçrama geçidini yeniden açan deneyin kayıtlarına atım atım entelektüel dokunaçlarımı odakladım ve sonuç tek kelimeyle nefis.\n\nKadimler'in yapıtları yalnızca enerjili değil, aynı zamanda adreslenebilir. Bir arayüz, bir tür el sıkışma var ve o geçidi uyandıran sinyal bunu tekrarlamamızı sağlıyor. Başkaları buna tesadüf diyebilir. Ben ise anahtar diyorum: bu ölçümler laboratuvarımdayken kendi sıçrama geçidimizi inşa etmek artık bir hayal değil, bir araştırma meselesi.\n\nDahası var. Sıçrama Geçitlerinin Kapatılması sırasında Terra teknolojisiyle inşa edilen hızlandırıcılar ve süperotoyollar da aynı sinyallere yanıt veriyor ve bazıları hiç uyandırılmadı. Tüccarlar şimdiden hiçbir yere çıkmayan bir hızlandırıcıdan söz ediyor. Uzun menzil taramaları bizi ona götürecek ve onu uyandırmak bize türünü nasıl inşa edeceğimizi öğretecek.\n\n{30201,2}</t>
+      <t id="8016">Unutulmuş Süperotoyol</t>
+      <t id="8017">Sevgili asistanım,\n\nTüccarların yeni bir hikâyesi var: kimsenin inşa ettiğini hatırlamadığı bir süperotoyol, hiçbir haritanın göstermediği bir yerde sessizce yatıyor. Bahse girerim, sıçrama geçidiyle aynı el sıkışmaya yanıt veriyordur. Uzun menzil taramaları bizi ona götürecek ve onu uyandırmak bize türünü nasıl inşa edeceğimizi öğretecek.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">The plot a new site gets. In four facings, every Build entry comes four times, one per turn of the frame, and the plot just holds the frame in that facing. At any angle, the plot holds the frame however it is turned in the station editor. A frame that leaves its plot there is removed. A plot can also be enlarged on the map, at a price.</t>
-      <t id="90113">Frame turns at any angle</t>
-      <t id="90114">Frame only, in four facings</t>
+      <t id="90110">Yeni bir inşaat alanına verilen arazi. "Dört yönde" seçildiğinde her inşa seçeneği, iskeletin her dönüşü için bir kez olmak üzere dört kez görünür ve arazi iskeleti yalnızca o yönde kapsar. "Her açıda" seçildiğinde arazi, istasyon editöründe nasıl döndürülürse döndürülsün iskeleti kapsar. Orada arazisinin dışına taşan bir iskelet kaldırılır. Arazi ayrıca haritada ücret karşılığında genişletilebilir.</t>
+      <t id="90113">İskelet her açıda döner</t>
+      <t id="90114">Yalnızca iskelet, dört yönde</t>
 
       <!-- Section: Options (90200) -->
       <t id="90200">Sahneler</t>

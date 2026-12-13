@@ -84,21 +84,21 @@
       <t id="3009">Nécessite une %s en réserve. Recherchez-en une à votre quartier général.</t>
       <t id="3010">Activer la connexion</t>
       <t id="3011">Connecter à l'extrémité sélectionnée, charges : %s</t>
-      <t id="3012">Cannot connect: another cluster</t>
-      <t id="3013">A superhighway connects an entrance and an exit in the same cluster.</t>
-      <t id="3014">Select sector for cluster check</t>
-      <t id="3015">Deselect sector for cluster check</t>
-      <t id="3016">Same cluster as %s</t>
-      <t id="3017">Not in the cluster of %s</t>
-      <t id="3018">Remove broken construction site</t>
-      <t id="3019">Remove construction site: %s</t>
-      <t id="3020">Its build storage already holds wares.</t>
-      <t id="3021">Cannot connect: different model</t>
-      <t id="3022">A connection needs two ends of the same type and model.</t>
-      <t id="3023">Cannot connect: same kind of end</t>
+      <t id="3012">Connexion impossible : autre système</t>
+      <t id="3013">Une super-autoroute relie une entrée et une sortie situées dans le même système \(cluster\).</t>
+      <t id="3014">Sélectionner pour comparer le système</t>
+      <t id="3015">Désélectionner le secteur comparé</t>
+      <t id="3016">Même système que %s</t>
+      <t id="3017">Hors du système de %s</t>
+      <t id="3018">Supprimer le site de construction défaillant</t>
+      <t id="3019">Supprimer le site de construction : %s</t>
+      <t id="3020">Son stockage de construction contient déjà des marchandises.</t>
+      <t id="3021">Connexion impossible : autre modèle</t>
+      <t id="3022">Une connexion nécessite deux extrémités de même type et de même modèle.</t>
+      <t id="3023">Connexion impossible : même extrémité</t>
 
       <!-- Section: Station editor (3100) -->
-      <t id="3101">A saved plan cannot be loaded here: this construction site takes only its frame.</t>
+      <t id="3101">Impossible de charger un plan enregistré ici : ce site de construction n'accepte que son ossature.</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s est en place.</t>
@@ -125,9 +125,9 @@
       <t id="4024">Données récupérées. L'autre extrémité se trouve dans un espace inconnu. Rendez-vous à %s, le secteur connu le plus proche, et cherchez la suite du chemin à partir de là.</t>
       <t id="4025">La connexion dormante conserve encore sa charge. Activez-la sur place.</t>
       <t id="4026">Échec de l'activation.</t>
-      <t id="4027">%s could not be put in place. Its wares were refunded: %s Cr.</t>
-      <t id="4028">%s could not be dismantled.</t>
-      <t id="4029">The connection could not be switched off.</t>
+      <t id="4027">Mise en place de %s impossible. Ses marchandises ont été remboursées : %s Cr.</t>
+      <t id="4028">%s : démantèlement impossible.</t>
+      <t id="4029">La connexion n'a pas pu être désactivée.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Portails de saut dormants</t>
@@ -163,15 +163,15 @@
       <t id="8011">{1972092452,2201}</t>
       <t id="8012">[mp:Cher assistant|fp:Chère assistante].\n\nNous avons vu un portail de saut dormant reprendre vie, et j'en ai enregistré chaque pulsation.\n\nLes relevés montrent ce que j'espérais : les constructions des Anciens ne sont pas seulement alimentées, on s'adresse à elles. Il existe une interface, une sorte de poignée de main, et pour la première fois nous pouvons la reproduire. Les accélérateurs et les super-autoroutes bâtis avec la technologie terrienne pendant l'arrêt des portails répondent aux mêmes signaux. Leurs bâtisseurs ont dû comprendre bien plus qu'ils ne l'ont jamais écrit.\n\nLa recherche des autres connexions dormantes peut commencer. Les marchands parlent déjà d'un accélérateur qui ne mène nulle part et d'une super-autoroute que personne ne se souvient d'avoir construite. Les scans à longue portée nous mèneront jusqu'à eux, et chacun de ceux que nous réveillerons nous apprendra à construire ses semblables.\n\n{30201,2}</t>
       <t id="8013">[mp:Cher assistant|fp:Chère assistante].\n\nJ'ai appliqué mes ventouses intellectuelles aux enregistrements de l'expérience qui a rouvert le portail de saut vers Cœur du Royaume, pulsation par pulsation, et le résultat est délicieux.\n\nLes constructions des Anciens ne sont pas seulement alimentées, on s'adresse à elles. Il existe une interface, une sorte de poignée de main, et le signal qui a réveillé ce portail nous permet de la reproduire. D'autres parleront de coïncidence. Moi, j'appelle cela une clé : avec ces relevés dans mon laboratoire, construire notre propre portail de saut est une affaire de recherche et non plus de rêves.\n\nCe n'est pas tout. Les accélérateurs et les super-autoroutes bâtis avec la technologie terrienne pendant l'arrêt des portails répondent aux mêmes signaux, et certains n'ont jamais été réveillés. Les marchands parlent déjà d'un accélérateur qui ne mène nulle part et d'une super-autoroute que personne ne se souvient d'avoir construite. Les scans à longue portée nous mèneront jusqu'à eux, et chacun de ceux que nous réveillerons nous apprendra à construire ses semblables.\n\n{30201,2}</t>
-      <t id="8014">Dear assistant.\n\nWe have watched a dormant jump gate come alive, and I recorded every pulse of it.\n\nThe readings show what I had hoped for: the constructs of the Ancients are not merely powered, they are addressed. There is an interface, a kind of handshake, and for the first time we can repeat it. The accelerators and superhighways built on Terran technology during the Jump Gate shutdown answer to the same signals. Their builders must have understood more than they ever wrote down.\n\nThe search for the other dormant connections can begin. Traders already speak of an accelerator that leads nowhere. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
-      <t id="8015">Dear assistant.\n\nI have applied my intellectual suckers to the recordings of the experiment that reopened the jump gate to Kingdom End, pulse by pulse, and the result is delicious.\n\nThe constructs of the Ancients are not merely powered, they are addressed. There is an interface, a kind of handshake, and the signal that woke that gate lets us repeat it. Others may call it a coincidence. I call it a key: with these readings in my laboratory, building a jump gate of our own is a matter of research and no longer of dreams.\n\nThere is more. The accelerators and superhighways built on Terran technology during the Jump Gate shutdown answer to the same signals, and some of them were never woken. Traders already speak of an accelerator that leads nowhere. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
-      <t id="8016">Forgotten Superhighway</t>
-      <t id="8017">Dear assistant.\n\nThe traders have a new tale: a superhighway nobody remembers building, lying silent where no chart shows one. I wager it answers to the same handshake as the jump gate. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
+      <t id="8014">[mp:Cher assistant|fp:Chère assistante].\n\nNous avons vu un portail de saut dormant reprendre vie, et j'en ai enregistré chaque pulsation.\n\nLes relevés montrent ce que j'espérais : les constructions des Anciens ne sont pas seulement alimentées, on s'adresse à elles. Il existe une interface, une sorte de poignée de main, et pour la première fois nous pouvons la reproduire. Les accélérateurs et les super-autoroutes bâtis avec la technologie terrienne pendant l'arrêt des portails répondent aux mêmes signaux. Leurs bâtisseurs ont dû comprendre bien plus qu'ils ne l'ont jamais écrit.\n\nLa recherche des autres connexions dormantes peut commencer. Les marchands parlent déjà d'un accélérateur qui ne mène nulle part. Les scans à longue portée nous mèneront jusqu'à lui, et le réveiller nous apprendra à construire ses semblables.\n\n{30201,2}</t>
+      <t id="8015">[mp:Cher assistant|fp:Chère assistante].\n\nJ'ai appliqué mes ventouses intellectuelles aux enregistrements de l'expérience qui a rouvert le portail de saut vers Cœur du Royaume, pulsation par pulsation, et le résultat est délicieux.\n\nLes constructions des Anciens ne sont pas seulement alimentées, on s'adresse à elles. Il existe une interface, une sorte de poignée de main, et le signal qui a réveillé ce portail nous permet de la reproduire. D'autres parleront de coïncidence. Moi, j'appelle cela une clé : avec ces relevés dans mon laboratoire, construire notre propre portail de saut est une affaire de recherche et non plus de rêves.\n\nCe n'est pas tout. Les accélérateurs et les super-autoroutes bâtis avec la technologie terrienne pendant l'arrêt des portails répondent aux mêmes signaux, et certains n'ont jamais été réveillés. Les marchands parlent déjà d'un accélérateur qui ne mène nulle part. Les scans à longue portée nous mèneront jusqu'à lui, et le réveiller nous apprendra à construire ses semblables.\n\n{30201,2}</t>
+      <t id="8016">Super-autoroute oubliée</t>
+      <t id="8017">[mp:Cher assistant|fp:Chère assistante].\n\nLes marchands ont une nouvelle histoire : une super-autoroute que personne ne se souvient d'avoir construite, qui gît en silence là où aucune carte n'en indique. Je parie qu'elle répond à la même poignée de main que le portail de saut. Les scans à longue portée nous mèneront jusqu'à elle, et la réveiller nous apprendra à construire ses semblables.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">The plot a new site gets. In four facings, every Build entry comes four times, one per turn of the frame, and the plot just holds the frame in that facing. At any angle, the plot holds the frame however it is turned in the station editor. A frame that leaves its plot there is removed. A plot can also be enlarged on the map, at a price.</t>
-      <t id="90113">Frame turns at any angle</t>
-      <t id="90114">Frame only, in four facings</t>
+      <t id="90110">Le terrain attribué à un nouveau site. En quatre orientations, chaque entrée « Construire » apparaît quatre fois, une par rotation de l'ossature, et le terrain contient juste l'ossature dans cette orientation. À tout angle, le terrain contient l'ossature quelle que soit sa rotation dans l'éditeur de stations ; si elle y sort de son terrain, elle est retirée. Un terrain peut aussi être agrandi sur la carte, moyennant finance.</t>
+      <t id="90113">Ossature orientable à tout angle</t>
+      <t id="90114">Ossature seule, en quatre orientations</t>
 
       <!-- Section: Options (90200) -->
       <t id="90200">Cinématiques</t>

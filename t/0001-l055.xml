@@ -65,7 +65,7 @@
       <t id="2161">Construção de Aceleradores Terrestres</t>
       <t id="2162">Permite a construção de estruturas de acelerador Terrestre.</t>
       <t id="2201">Interface de Portais</t>
-      <t id="2202">Como os Portais de Salto adormecidos, construções dos Antigos, são endereçados e despertados. Os aceleradores e Supervias construídos com tecnologia Terrestre durante a Desativação dos Portais de Salto respondem aos mesmos sinais. Desbloqueia a busca por conexões adormecidas.</t>
+      <t id="2202">Como os Portais de Salto adormecidos, construções dos Antigos, são endereçados e despertados. Os aceleradores e Supervias construídos com tecnologia Terrestre durante o Desligamento dos Portais de Salto respondem aos mesmos sinais. Desbloqueia a busca por conexões adormecidas.</t>
       <t id="2301">Análise de Portais de Salto</t>
       <t id="2302">Avalia os dados lidos de um par de Portais de Salto adormecido. O par ainda guarda sua carga: a análise mostra como despertá-lo.</t>
       <t id="2311">Análise de Aceleradores</t>
@@ -84,21 +84,21 @@
       <t id="3009">Requer uma %s armazenada. Pesquise uma no seu Quartel General.</t>
       <t id="3010">Ativar conexão</t>
       <t id="3011">Conectar à ponta selecionada, cargas: %s</t>
-      <t id="3012">Cannot connect: another cluster</t>
-      <t id="3013">A superhighway connects an entrance and an exit in the same cluster.</t>
-      <t id="3014">Select sector for cluster check</t>
-      <t id="3015">Deselect sector for cluster check</t>
-      <t id="3016">Same cluster as %s</t>
-      <t id="3017">Not in the cluster of %s</t>
-      <t id="3018">Remove broken construction site</t>
-      <t id="3019">Remove construction site: %s</t>
-      <t id="3020">Its build storage already holds wares.</t>
-      <t id="3021">Cannot connect: different model</t>
-      <t id="3022">A connection needs two ends of the same type and model.</t>
-      <t id="3023">Cannot connect: same kind of end</t>
+      <t id="3012">Impossível conectar: outro sistema</t>
+      <t id="3013">Uma Supervia liga uma entrada e uma saída no mesmo sistema \(agrupamento\).</t>
+      <t id="3014">Selecionar para comparar sistema</t>
+      <t id="3015">Desselecionar setor de comparação</t>
+      <t id="3016">Mesmo sistema que %s</t>
+      <t id="3017">Fora do sistema de %s</t>
+      <t id="3018">Remover local de construção com falha</t>
+      <t id="3019">Remover local de construção: %s</t>
+      <t id="3020">O Armazenamento de Construção já contém produtos.</t>
+      <t id="3021">Impossível conectar: outro modelo</t>
+      <t id="3022">Uma conexão precisa de duas pontas do mesmo tipo e modelo.</t>
+      <t id="3023">Impossível conectar: pontas iguais</t>
 
       <!-- Section: Station editor (3100) -->
-      <t id="3101">A saved plan cannot be loaded here: this construction site takes only its frame.</t>
+      <t id="3101">Não é possível abrir um plano salvo aqui: este local de construção aceita apenas a sua estrutura.</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s está em posição.</t>
@@ -125,24 +125,24 @@
       <t id="4024">Dados recuperados. A outra ponta fica em espaço desconhecido. Siga para %s, o setor conhecido mais próximo, e encontre o caminho a partir de lá.</t>
       <t id="4025">A conexão adormecida ainda guarda sua carga. Ative-a no local.</t>
       <t id="4026">Falha na ativação.</t>
-      <t id="4027">%s could not be put in place. Its wares were refunded: %s Cr.</t>
-      <t id="4028">%s could not be dismantled.</t>
-      <t id="4029">The connection could not be switched off.</t>
+      <t id="4027">Não foi possível posicionar %s. Os produtos foram reembolsados: %s Cr.</t>
+      <t id="4028">Não foi possível desmontar %s.</t>
+      <t id="4029">Não foi possível desativar a conexão.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Portais de Salto adormecidos</t>
-      <t id="5002">Comerciantes que passam por %s falam de um Portal de Salto que não responde a sinais nem leva a lugar algum. Os pilotos o evitam, os mapas o ignoram e ninguém sabe aonde levava. Boso Ta garante que é a fonte do seu eco mais forte e que ainda se lembra do seu par perdido.\n\nEnvie uma varredura de longo alcance de qualquer setor do aglomerado para achar a direção: a orientação marca só um, e o eco pode vir de outro. Restrinja a busca a cada varredura e leia os caches de dados no modo de varredura.</t>
+      <t id="5002">Comerciantes que passam por %s falam de um Portal de Salto que não responde a sinais nem leva a lugar algum. Os pilotos o evitam, os mapas o ignoram e ninguém sabe aonde levava. Boso Ta garante que é a fonte do seu eco mais forte e que ainda se lembra do seu par perdido.\n\nEnvie uma varredura de longo alcance de qualquer setor do sistema para achar a direção: a orientação marca só um, e o eco pode vir de outro. Restrinja a busca a cada varredura e leia os caches de dados no modo de varredura.</t>
       <t id="5011">Aceleradores adormecidos</t>
-      <t id="5012">Comerciantes que passam por %s falam de um acelerador apagado que não leva a lugar algum. Não é obra dos Antigos: alguém o construiu durante a Desativação dos Portais de Salto e nunca voltou por ele. Boso Ta suspeita que seu gêmeo ainda esteja por aí, esperando um sinal.\n\nEnvie uma varredura de longo alcance de qualquer setor do aglomerado para achar a direção: a orientação marca só um, e o eco pode vir de outro. Restrinja a busca a cada varredura e leia os caches de dados no modo de varredura.</t>
+      <t id="5012">Comerciantes que passam por %s falam de um acelerador apagado que não leva a lugar algum. Não é obra dos Antigos: alguém o construiu durante o Desligamento dos Portais de Salto e nunca voltou por ele. Boso Ta suspeita que seu gêmeo ainda esteja por aí, esperando um sinal.\n\nEnvie uma varredura de longo alcance de qualquer setor do sistema para achar a direção: a orientação marca só um, e o eco pode vir de outro. Restrinja a busca a cada varredura e leia os caches de dados no modo de varredura.</t>
       <t id="5021">Supervia adormecida</t>
-      <t id="5022">Comerciantes que passam por %s falam de uma entrada de Supervia sem destino, uma via iniciada durante a Desativação dos Portais de Salto que ninguém se lembra de ter construído. Boso Ta não aceita uma via sem fim: a saída deve estar esperando em algum ponto do caminho.\n\nEnvie uma varredura de longo alcance de qualquer setor do aglomerado para achar a direção: a orientação marca só um, e o eco pode vir de outro. Restrinja a busca a cada varredura e leia os caches de dados no modo de varredura.</t>
+      <t id="5022">Comerciantes que passam por %s falam de uma entrada de Supervia sem destino, uma via iniciada durante o Desligamento dos Portais de Salto que ninguém se lembra de ter construído. Boso Ta não aceita uma via sem fim: a saída deve estar esperando em algum ponto do caminho.\n\nEnvie uma varredura de longo alcance de qualquer setor do sistema para achar a direção: a orientação marca só um, e o eco pode vir de outro. Restrinja a busca a cada varredura e leia os caches de dados no modo de varredura.</t>
       <t id="5101">Estrutura adormecida</t>
       <t id="5102">Lendo o cache de dados</t>
       <t id="5103">Ative a conexão</t>
       <t id="5104">Conhecimento dos Antigos</t>
       <t id="5105">Envie uma varredura de longo alcance</t>
       <t id="5106">Encontre o caminho para o espaço desconhecido a partir de</t>
-      <t id="5107">Tecnologia esquecida da Desativação dos Portais de Salto</t>
+      <t id="5107">Tecnologia esquecida do Desligamento dos Portais de Salto</t>
 
       <!-- Section: Nividium gems and their production module (6000) -->
       <t id="6001">Gemas de Nividium</t>
@@ -161,17 +161,17 @@
       <t id="8005">Primeiro eco</t>
       <t id="8006">[mp:Prezado|fp:Prezada] assistente.\n\nFinalmente, algo mais do que sussurros! Meus instrumentos aprimorados me permitem seguir os ecos em vez de apenas contá-los, e o mais forte não é o que eu esperava.\n\nEle vem de um Portal de Salto dos Antigos: intacto, energizado e surdo a todos os sinais que envio. Nenhum mapa o registra e nenhum outro portal afirma ser seu par. Em algum lugar lá fora existe uma porta que permaneceu fechada quando as outras se reabriram, e não faço ideia do que espera atrás dela. Não é maravilhoso?\n\nAinda não consigo localizá-lo. As histórias dos comerciantes são minha melhor pista, e elas só me chegam do espaço que seus pilotos mapearam. Continue explorando: assim que a região dele estiver no mapa, iniciaremos a busca.\n\n{30201,2}</t>
       <t id="8011">{1972092452,2201}</t>
-      <t id="8012">[mp:Prezado|fp:Prezada] assistente.\n\nVimos um Portal de Salto adormecido ganhar vida, e eu registrei cada pulso dele.\n\nAs leituras mostram exatamente o que eu esperava: as construções dos Antigos não estão apenas energizadas, elas são endereçáveis. Existe uma interface, uma espécie de aperto de mão, e pela primeira vez podemos repeti-lo. Os aceleradores e Supervias construídos com tecnologia Terrestre durante a Desativação dos Portais de Salto respondem aos mesmos sinais. Seus construtores devem ter compreendido mais do que jamais registraram.\n\nA busca pelas outras conexões adormecidas pode começar. Os comerciantes já falam de um acelerador que não leva a lugar algum e de uma Supervia que ninguém se lembra de ter construído. As varreduras de longo alcance nos levarão até eles, e cada um que despertarmos nos ensinará a construir outros da sua espécie.\n\n{30201,2}</t>
-      <t id="8013">[mp:Prezado|fp:Prezada] assistente.\n\nApliquei minhas ventosas intelectuais às gravações do experimento que reabriu o Portal de Salto para Fim do Reino, pulso a pulso, e o resultado é delicioso.\n\nAs construções dos Antigos não estão apenas energizadas, elas são endereçáveis. Existe uma interface, uma espécie de aperto de mão, e o sinal que despertou aquele portal nos permite repeti-lo. Outros podem chamar isso de coincidência. Eu chamo de chave: com essas leituras no meu laboratório, construir um Portal de Salto próprio é uma questão de pesquisa, e não mais de sonhos.\n\nE há mais. Os aceleradores e Supervias construídos com tecnologia Terrestre durante a Desativação dos Portais de Salto respondem aos mesmos sinais, e alguns deles nunca foram despertados. Os comerciantes já falam de um acelerador que não leva a lugar algum e de uma Supervia que ninguém se lembra de ter construído. As varreduras de longo alcance nos levarão até eles, e cada um que despertarmos nos ensinará a construir outros da sua espécie.\n\n{30201,2}</t>
-      <t id="8014">Dear assistant.\n\nWe have watched a dormant jump gate come alive, and I recorded every pulse of it.\n\nThe readings show what I had hoped for: the constructs of the Ancients are not merely powered, they are addressed. There is an interface, a kind of handshake, and for the first time we can repeat it. The accelerators and superhighways built on Terran technology during the Jump Gate shutdown answer to the same signals. Their builders must have understood more than they ever wrote down.\n\nThe search for the other dormant connections can begin. Traders already speak of an accelerator that leads nowhere. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
-      <t id="8015">Dear assistant.\n\nI have applied my intellectual suckers to the recordings of the experiment that reopened the jump gate to Kingdom End, pulse by pulse, and the result is delicious.\n\nThe constructs of the Ancients are not merely powered, they are addressed. There is an interface, a kind of handshake, and the signal that woke that gate lets us repeat it. Others may call it a coincidence. I call it a key: with these readings in my laboratory, building a jump gate of our own is a matter of research and no longer of dreams.\n\nThere is more. The accelerators and superhighways built on Terran technology during the Jump Gate shutdown answer to the same signals, and some of them were never woken. Traders already speak of an accelerator that leads nowhere. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
-      <t id="8016">Forgotten Superhighway</t>
-      <t id="8017">Dear assistant.\n\nThe traders have a new tale: a superhighway nobody remembers building, lying silent where no chart shows one. I wager it answers to the same handshake as the jump gate. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
+      <t id="8012">[mp:Prezado|fp:Prezada] assistente.\n\nVimos um Portal de Salto adormecido ganhar vida, e eu registrei cada pulso dele.\n\nAs leituras mostram exatamente o que eu esperava: as construções dos Antigos não estão apenas energizadas, elas são endereçáveis. Existe uma interface, uma espécie de aperto de mão, e pela primeira vez podemos repeti-lo. Os aceleradores e Supervias construídos com tecnologia Terrestre durante o Desligamento dos Portais de Salto respondem aos mesmos sinais. Seus construtores devem ter compreendido mais do que jamais registraram.\n\nA busca pelas outras conexões adormecidas pode começar. Os comerciantes já falam de um acelerador que não leva a lugar algum e de uma Supervia que ninguém se lembra de ter construído. As varreduras de longo alcance nos levarão até eles, e cada um que despertarmos nos ensinará a construir outros da sua espécie.\n\n{30201,2}</t>
+      <t id="8013">[mp:Prezado|fp:Prezada] assistente.\n\nApliquei minhas ventosas intelectuais às gravações do experimento que reabriu o Portal de Salto para Fim do Reino, pulso a pulso, e o resultado é delicioso.\n\nAs construções dos Antigos não estão apenas energizadas, elas são endereçáveis. Existe uma interface, uma espécie de aperto de mão, e o sinal que despertou aquele portal nos permite repeti-lo. Outros podem chamar isso de coincidência. Eu chamo de chave: com essas leituras no meu laboratório, construir um Portal de Salto próprio é uma questão de pesquisa, e não mais de sonhos.\n\nE há mais. Os aceleradores e Supervias construídos com tecnologia Terrestre durante o Desligamento dos Portais de Salto respondem aos mesmos sinais, e alguns deles nunca foram despertados. Os comerciantes já falam de um acelerador que não leva a lugar algum e de uma Supervia que ninguém se lembra de ter construído. As varreduras de longo alcance nos levarão até eles, e cada um que despertarmos nos ensinará a construir outros da sua espécie.\n\n{30201,2}</t>
+      <t id="8014">[mp:Prezado|fp:Prezada] assistente.\n\nVimos um Portal de Salto adormecido ganhar vida, e eu registrei cada pulso dele.\n\nAs leituras mostram exatamente o que eu esperava: as construções dos Antigos não estão apenas energizadas, elas são endereçáveis. Existe uma interface, uma espécie de aperto de mão, e pela primeira vez podemos repeti-lo. Os aceleradores e Supervias construídos com tecnologia Terrestre durante o Desligamento dos Portais de Salto respondem aos mesmos sinais. Seus construtores devem ter compreendido mais do que jamais registraram.\n\nA busca pelas outras conexões adormecidas pode começar. Os comerciantes já falam de um acelerador que não leva a lugar algum. As varreduras de longo alcance nos levarão até ele, e despertá-lo nos ensinará a construir outros da sua espécie.\n\n{30201,2}</t>
+      <t id="8015">[mp:Prezado|fp:Prezada] assistente.\n\nApliquei minhas ventosas intelectuais às gravações do experimento que reabriu o Portal de Salto para Fim do Reino, pulso a pulso, e o resultado é delicioso.\n\nAs construções dos Antigos não estão apenas energizadas, elas são endereçáveis. Existe uma interface, uma espécie de aperto de mão, e o sinal que despertou aquele portal nos permite repeti-lo. Outros podem chamar isso de coincidência. Eu chamo de chave: com essas leituras no meu laboratório, construir um Portal de Salto próprio é uma questão de pesquisa, e não mais de sonhos.\n\nE há mais. Os aceleradores e Supervias construídos com tecnologia Terrestre durante o Desligamento dos Portais de Salto respondem aos mesmos sinais, e alguns deles nunca foram despertados. Os comerciantes já falam de um acelerador que não leva a lugar algum. As varreduras de longo alcance nos levarão até ele, e despertá-lo nos ensinará a construir outros da sua espécie.\n\n{30201,2}</t>
+      <t id="8016">Supervia esquecida</t>
+      <t id="8017">[mp:Prezado|fp:Prezada] assistente.\n\nOs comerciantes têm uma nova história: uma Supervia que ninguém se lembra de ter construído, jazendo em silêncio onde nenhum mapa mostra uma. Aposto que ela responde ao mesmo aperto de mão que o Portal de Salto. As varreduras de longo alcance nos levarão até ela, e despertá-la nos ensinará a construir outras da sua espécie.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">The plot a new site gets. In four facings, every Build entry comes four times, one per turn of the frame, and the plot just holds the frame in that facing. At any angle, the plot holds the frame however it is turned in the station editor. A frame that leaves its plot there is removed. A plot can also be enlarged on the map, at a price.</t>
-      <t id="90113">Frame turns at any angle</t>
-      <t id="90114">Frame only, in four facings</t>
+      <t id="90110">O terreno que um novo local recebe. Em quatro orientações, cada entrada "Construir" aparece quatro vezes, uma por giro da estrutura, e o terreno contém apenas a estrutura nessa orientação. Em qualquer ângulo, o terreno contém a estrutura como quer que ela esteja girada no editor de estações; se ali a estrutura sair do seu terreno, ela é removida. Um terreno também pode ser ampliado no mapa, mediante pagamento.</t>
+      <t id="90113">A estrutura gira em qualquer ângulo</t>
+      <t id="90114">Só a estrutura, em quatro orientações</t>
 
       <!-- Section: Options (90200) -->
       <t id="90200">Cenas</t>

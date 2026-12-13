@@ -84,21 +84,21 @@
       <t id="3009">Wymaga zmagazynowanego ładunku: %s. Zbadaj go w kwaterze głównej.</t>
       <t id="3010">Aktywuj połączenie</t>
       <t id="3011">Połącz z wybranym końcem, ładunki: %s</t>
-      <t id="3012">Cannot connect: another cluster</t>
-      <t id="3013">A superhighway connects an entrance and an exit in the same cluster.</t>
-      <t id="3014">Select sector for cluster check</t>
-      <t id="3015">Deselect sector for cluster check</t>
-      <t id="3016">Same cluster as %s</t>
-      <t id="3017">Not in the cluster of %s</t>
-      <t id="3018">Remove broken construction site</t>
-      <t id="3019">Remove construction site: %s</t>
-      <t id="3020">Its build storage already holds wares.</t>
-      <t id="3021">Cannot connect: different model</t>
-      <t id="3022">A connection needs two ends of the same type and model.</t>
-      <t id="3023">Cannot connect: same kind of end</t>
+      <t id="3012">Nie można połączyć: inny system</t>
+      <t id="3013">Superautostrada łączy wjazd i zjazd w tym samym systemie \(klastrze\).</t>
+      <t id="3014">Wybierz sektor do sprawdzenia systemu</t>
+      <t id="3015">Odznacz sektor do sprawdzenia systemu</t>
+      <t id="3016">Ten sam system co %s</t>
+      <t id="3017">Inny system niż %s</t>
+      <t id="3018">Usuń wadliwe miejsce budowy</t>
+      <t id="3019">Usuń miejsce budowy: %s</t>
+      <t id="3020">Jego magazyn budowlany zawiera już towary.</t>
+      <t id="3021">Nie można połączyć: inny model</t>
+      <t id="3022">Połączenie wymaga dwóch końców tego samego typu i modelu.</t>
+      <t id="3023">Nie można połączyć: ten sam typ końca</t>
 
       <!-- Section: Station editor (3100) -->
-      <t id="3101">A saved plan cannot be loaded here: this construction site takes only its frame.</t>
+      <t id="3101">Nie można tu wczytać zapisanego planu: to miejsce budowy przyjmuje tylko swoją ramę.</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">Obiekt %s został ustawiony.</t>
@@ -125,17 +125,17 @@
       <t id="4024">Odzyskano dane. Drugi koniec leży w nieznanej przestrzeni. Udaj się do sektora %s, najbliższego znanego, i stamtąd znajdź dalszą drogę.</t>
       <t id="4025">Uśpione połączenie wciąż przechowuje swój ładunek. Aktywuj je na miejscu.</t>
       <t id="4026">Aktywacja nie powiodła się.</t>
-      <t id="4027">%s could not be put in place. Its wares were refunded: %s Cr.</t>
-      <t id="4028">%s could not be dismantled.</t>
-      <t id="4029">The connection could not be switched off.</t>
+      <t id="4027">Nie udało się ustawić obiektu %s. Zwrot za towary: %s Kr.</t>
+      <t id="4028">Nie udało się zdemontować obiektu %s.</t>
+      <t id="4029">Nie udało się wyłączyć połączenia.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Uśpione bramy skokowe</t>
-      <t id="5002">Handlarze przelatujący przez %s mówią o bramie skokowej głuchej na każdy sygnał, prowadzącej donikąd. Piloci jej unikają, mapy ją pomijają, nikt nie wie, dokąd kiedyś wiodła. Boso Ta jest pewien, że to źródło jego najsilniejszego echa i że wciąż pamięta utraconą partnerkę.\n\nUstal namiar skanem dalekiego zasięgu z dowolnego sektora klastra: naprowadzanie wskazuje tylko jeden, a echo może dochodzić z innego. Zawężaj obszar skan po skanie, potem odczytaj skrytki danych w trybie skanowania.</t>
+      <t id="5002">Handlarze przelatujący przez %s mówią o bramie skokowej głuchej na każdy sygnał, prowadzącej donikąd. Piloci jej unikają, mapy ją pomijają, nikt nie wie, dokąd kiedyś wiodła. Boso Ta jest pewien, że to źródło jego najsilniejszego echa i że wciąż pamięta utraconą partnerkę.\n\nUstal namiar skanem dalekiego zasięgu z dowolnego sektora systemu: naprowadzanie wskazuje tylko jeden, a echo może dochodzić z innego. Zawężaj obszar skan po skanie, potem odczytaj skrytki danych w trybie skanowania.</t>
       <t id="5011">Uśpione akceleratory</t>
-      <t id="5012">Handlarze przelatujący przez %s mówią o akceleratorze, który wisi ciemny i prowadzi donikąd. To nie dzieło Starożytnych: ktoś zbudował go podczas wyłączenia bram skokowych i nigdy po niego nie wrócił. Boso Ta podejrzewa, że jego bliźniak wciąż gdzieś czeka na sygnał.\n\nUstal namiar skanem dalekiego zasięgu z dowolnego sektora klastra: naprowadzanie wskazuje tylko jeden, a echo może dochodzić z innego. Zawężaj obszar skan po skanie, potem odczytaj skrytki danych w trybie skanowania.</t>
+      <t id="5012">Handlarze przelatujący przez %s mówią o akceleratorze, który wisi ciemny i prowadzi donikąd. To nie dzieło Starożytnych: ktoś zbudował go podczas wyłączenia bram skokowych i nigdy po niego nie wrócił. Boso Ta podejrzewa, że jego bliźniak wciąż gdzieś czeka na sygnał.\n\nUstal namiar skanem dalekiego zasięgu z dowolnego sektora systemu: naprowadzanie wskazuje tylko jeden, a echo może dochodzić z innego. Zawężaj obszar skan po skanie, potem odczytaj skrytki danych w trybie skanowania.</t>
       <t id="5021">Uśpiona superautostrada</t>
-      <t id="5022">Handlarze przelatujący przez %s mówią o wjeździe na superautostradę, który prowadzi donikąd: drodze rozpoczętej podczas wyłączenia bram skokowych, której budowy nikt nie pamięta. Boso Ta nie uznaje drogi bez końca: jej zjazd musi czekać gdzieś dalej na trasie.\n\nUstal namiar skanem dalekiego zasięgu z dowolnego sektora klastra: naprowadzanie wskazuje tylko jeden, a echo może dochodzić z innego. Zawężaj obszar skan po skanie, potem odczytaj skrytki danych w trybie skanowania.</t>
+      <t id="5022">Handlarze przelatujący przez %s mówią o wjeździe na superautostradę, który prowadzi donikąd: drodze rozpoczętej podczas wyłączenia bram skokowych, której budowy nikt nie pamięta. Boso Ta nie uznaje drogi bez końca: jej zjazd musi czekać gdzieś dalej na trasie.\n\nUstal namiar skanem dalekiego zasięgu z dowolnego sektora systemu: naprowadzanie wskazuje tylko jeden, a echo może dochodzić z innego. Zawężaj obszar skan po skanie, potem odczytaj skrytki danych w trybie skanowania.</t>
       <t id="5101">Uśpiona struktura</t>
       <t id="5102">Odczyt skrytki danych</t>
       <t id="5103">Aktywuj połączenie</t>
@@ -163,15 +163,15 @@
       <t id="8011">{1972092452,2201}</t>
       <t id="8012">[mp:Drogi asystencie|fp:Droga asystentko].\n\nByliśmy świadkami, jak uśpiona brama skokowa budzi się do życia, a ja zarejestrowałem każdy jej impuls.\n\nOdczyty pokazują to, na co liczyłem: konstrukcje Starożytnych nie są jedynie zasilane, one są adresowane. Istnieje interfejs, rodzaj uścisku dłoni, i po raz pierwszy potrafimy go powtórzyć. Akceleratory i superautostrady zbudowane w oparciu o ziemską technologię podczas wyłączenia bram skokowych odpowiadają na te same sygnały. Ich budowniczowie musieli rozumieć więcej, niż kiedykolwiek zapisali.\n\nMożemy rozpocząć poszukiwanie pozostałych uśpionych połączeń. Handlarze już mówią o akceleratorze, który prowadzi donikąd, i o superautostradzie, której budowy nikt nie pamięta. Skany dalekiego zasięgu doprowadzą nas do nich, a każde połączenie, które obudzimy, nauczy nas, jak budować podobne.\n\n{30201,2}</t>
       <t id="8013">[mp:Drogi asystencie|fp:Droga asystentko].\n\nImpuls po impulsie przyłożyłem swoje intelektualne przyssawki do zapisów eksperymentu, który ponownie otworzył bramę skokową do Kingdom End, a wynik jest wyborny.\n\nKonstrukcje Starożytnych nie są jedynie zasilane, one są adresowane. Istnieje interfejs, rodzaj uścisku dłoni, a sygnał, który obudził tamtą bramę, pozwala nam go powtórzyć. Inni mogą nazwać to zbiegiem okoliczności. Ja nazywam to kluczem: z tymi odczytami w moim laboratorium budowa własnej bramy skokowej to kwestia badań, a już nie marzeń.\n\nTo nie wszystko. Akceleratory i superautostrady zbudowane w oparciu o ziemską technologię podczas wyłączenia bram skokowych odpowiadają na te same sygnały, a niektórych z nich nigdy nie obudzono. Handlarze już mówią o akceleratorze, który prowadzi donikąd, i o superautostradzie, której budowy nikt nie pamięta. Skany dalekiego zasięgu doprowadzą nas do nich, a każde połączenie, które obudzimy, nauczy nas, jak budować podobne.\n\n{30201,2}</t>
-      <t id="8014">Dear assistant.\n\nWe have watched a dormant jump gate come alive, and I recorded every pulse of it.\n\nThe readings show what I had hoped for: the constructs of the Ancients are not merely powered, they are addressed. There is an interface, a kind of handshake, and for the first time we can repeat it. The accelerators and superhighways built on Terran technology during the Jump Gate shutdown answer to the same signals. Their builders must have understood more than they ever wrote down.\n\nThe search for the other dormant connections can begin. Traders already speak of an accelerator that leads nowhere. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
-      <t id="8015">Dear assistant.\n\nI have applied my intellectual suckers to the recordings of the experiment that reopened the jump gate to Kingdom End, pulse by pulse, and the result is delicious.\n\nThe constructs of the Ancients are not merely powered, they are addressed. There is an interface, a kind of handshake, and the signal that woke that gate lets us repeat it. Others may call it a coincidence. I call it a key: with these readings in my laboratory, building a jump gate of our own is a matter of research and no longer of dreams.\n\nThere is more. The accelerators and superhighways built on Terran technology during the Jump Gate shutdown answer to the same signals, and some of them were never woken. Traders already speak of an accelerator that leads nowhere. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
-      <t id="8016">Forgotten Superhighway</t>
-      <t id="8017">Dear assistant.\n\nThe traders have a new tale: a superhighway nobody remembers building, lying silent where no chart shows one. I wager it answers to the same handshake as the jump gate. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
+      <t id="8014">[mp:Drogi asystencie|fp:Droga asystentko].\n\nByliśmy świadkami, jak uśpiona brama skokowa budzi się do życia, a ja zarejestrowałem każdy jej impuls.\n\nOdczyty pokazują to, na co liczyłem: konstrukcje Starożytnych nie są jedynie zasilane, one są adresowane. Istnieje interfejs, rodzaj uścisku dłoni, i po raz pierwszy potrafimy go powtórzyć. Akceleratory i superautostrady zbudowane w oparciu o ziemską technologię podczas wyłączenia bram skokowych odpowiadają na te same sygnały. Ich budowniczowie musieli rozumieć więcej, niż kiedykolwiek zapisali.\n\nMożemy rozpocząć poszukiwanie pozostałych uśpionych połączeń. Handlarze już mówią o akceleratorze, który prowadzi donikąd. Skany dalekiego zasięgu doprowadzą nas do niego, a jego przebudzenie nauczy nas, jak budować podobne.\n\n{30201,2}</t>
+      <t id="8015">[mp:Drogi asystencie|fp:Droga asystentko].\n\nImpuls po impulsie przyłożyłem swoje intelektualne przyssawki do zapisów eksperymentu, który ponownie otworzył bramę skokową do Kingdom End, a wynik jest wyborny.\n\nKonstrukcje Starożytnych nie są jedynie zasilane, one są adresowane. Istnieje interfejs, rodzaj uścisku dłoni, a sygnał, który obudził tamtą bramę, pozwala nam go powtórzyć. Inni mogą nazwać to zbiegiem okoliczności. Ja nazywam to kluczem: z tymi odczytami w moim laboratorium budowa własnej bramy skokowej to kwestia badań, a już nie marzeń.\n\nTo nie wszystko. Akceleratory i superautostrady zbudowane w oparciu o ziemską technologię podczas wyłączenia bram skokowych odpowiadają na te same sygnały, a niektórych z nich nigdy nie obudzono. Handlarze już mówią o akceleratorze, który prowadzi donikąd. Skany dalekiego zasięgu doprowadzą nas do niego, a jego przebudzenie nauczy nas, jak budować podobne.\n\n{30201,2}</t>
+      <t id="8016">Zapomniana superautostrada</t>
+      <t id="8017">[mp:Drogi asystencie|fp:Droga asystentko].\n\nHandlarze mają nową opowieść: o superautostradzie, której budowy nikt nie pamięta, spoczywającej w milczeniu tam, gdzie żadna mapa jej nie wskazuje. Założę się, że odpowiada na ten sam uścisk dłoni co brama skokowa. Skany dalekiego zasięgu doprowadzą nas do niej, a jej przebudzenie nauczy nas, jak budować podobne.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">The plot a new site gets. In four facings, every Build entry comes four times, one per turn of the frame, and the plot just holds the frame in that facing. At any angle, the plot holds the frame however it is turned in the station editor. A frame that leaves its plot there is removed. A plot can also be enlarged on the map, at a price.</t>
-      <t id="90113">Frame turns at any angle</t>
-      <t id="90114">Frame only, in four facings</t>
+      <t id="90110">Działka, którą otrzymuje nowe miejsce budowy. W czterech kierunkach każda pozycja „Budowa” pojawia się cztery razy, po jednej na każdy obrót ramy, a działka mieści dokładnie ramę w tym kierunku. Pod dowolnym kątem działka mieści ramę, jakkolwiek obrócisz ją w edytorze stacji. Rama, która opuści tam swoją działkę, zostanie usunięta. Działkę można też powiększyć na mapie, za opłatą.</t>
+      <t id="90113">Rama obraca się pod dowolnym kątem</t>
+      <t id="90114">Tylko rama, w czterech kierunkach</t>
 
       <!-- Section: Options (90200) -->
       <t id="90200">Przerywniki filmowe</t>

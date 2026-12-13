@@ -84,21 +84,21 @@
       <t id="3009">需要已储存的%s。请在你的总部进行研究。</t>
       <t id="3010">激活连接</t>
       <t id="3011">连接至所选端，充能：%s</t>
-      <t id="3012">Cannot connect: another cluster</t>
-      <t id="3013">A superhighway connects an entrance and an exit in the same cluster.</t>
-      <t id="3014">Select sector for cluster check</t>
-      <t id="3015">Deselect sector for cluster check</t>
-      <t id="3016">Same cluster as %s</t>
-      <t id="3017">Not in the cluster of %s</t>
-      <t id="3018">Remove broken construction site</t>
-      <t id="3019">Remove construction site: %s</t>
-      <t id="3020">Its build storage already holds wares.</t>
-      <t id="3021">Cannot connect: different model</t>
-      <t id="3022">A connection needs two ends of the same type and model.</t>
-      <t id="3023">Cannot connect: same kind of end</t>
+      <t id="3012">无法连接：不同星系</t>
+      <t id="3013">超级高速航线连接同一星系\(星团\)内的入口与出口。</t>
+      <t id="3014">选择星区以检查星系</t>
+      <t id="3015">取消选择用于星系检查的星区</t>
+      <t id="3016">与%s位于同一星系</t>
+      <t id="3017">与%s不在同一星系</t>
+      <t id="3018">移除破损的建设工地</t>
+      <t id="3019">移除建设工地：%s</t>
+      <t id="3020">其建材仓库中已有货物。</t>
+      <t id="3021">无法连接：型号不同</t>
+      <t id="3022">连接需要类型与型号均相同的两端。</t>
+      <t id="3023">无法连接：两端种类相同</t>
 
       <!-- Section: Station editor (3100) -->
-      <t id="3101">A saved plan cannot be loaded here: this construction site takes only its frame.</t>
+      <t id="3101">无法在此载入已保存的计划：此建设工地只能容纳其框架。</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s已就位。</t>
@@ -125,17 +125,17 @@
       <t id="4024">数据已取回。另一端位于未知空间。请前往最近的已知星区%s，并从那里继续寻路。</t>
       <t id="4025">休眠连接仍保有充能。请前往现场激活。</t>
       <t id="4026">激活失败。</t>
-      <t id="4027">%s could not be put in place. Its wares were refunded: %s Cr.</t>
-      <t id="4028">%s could not be dismantled.</t>
-      <t id="4029">The connection could not be switched off.</t>
+      <t id="4027">%s无法就位。其货物已退款：%s Cr。</t>
+      <t id="4028">%s无法拆除。</t>
+      <t id="4029">无法关闭连接。</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">休眠的星门</t>
-      <t id="5002">途经%s的商人们谈起一座不回应任何信号、也不通往任何地方的星门。飞行员避开它，星图不记载它，也没人说得清它曾通往何处。博索塔确信它正是他所捕捉到的最强回响的来源，而且它仍记得自己失落的另一端。\n\n从该星群的任一星区发送长距扫描以测定方位：导航只会标记其中一个星区，而回响可能来自另一个。逐次扫描以缩小搜索范围，然后在扫描模式下读取数据缓存。</t>
+      <t id="5002">途经%s的商人们谈起一座不回应任何信号、也不通往任何地方的星门。飞行员避开它，星图不记载它，也没人说得清它曾通往何处。博索塔确信它正是他所捕捉到的最强回响的来源，而且它仍记得自己失落的另一端。\n\n从该星系的任一星区发送长距扫描以测定方位：导航只会标记其中一个星区，而回响可能来自另一个。逐次扫描以缩小搜索范围，然后在扫描模式下读取数据缓存。</t>
       <t id="5011">休眠的轨道加速器</t>
-      <t id="5012">途经%s的商人们谈起一座黯淡悬浮、不通往任何地方的轨道加速器。它并非古人的造物：有人在星门关闭期间建造了它，之后再也没有回来过。博索塔怀疑它的孪生加速器仍在某处，等待着一个信号。\n\n从该星群的任一星区发送长距扫描以测定方位：导航只会标记其中一个星区，而回响可能来自另一个。逐次扫描以缩小搜索范围，然后在扫描模式下读取数据缓存。</t>
+      <t id="5012">途经%s的商人们谈起一座黯淡悬浮、不通往任何地方的轨道加速器。它并非古人的造物：有人在星门关闭期间建造了它，之后再也没有回来过。博索塔怀疑它的孪生加速器仍在某处，等待着一个信号。\n\n从该星系的任一星区发送长距扫描以测定方位：导航只会标记其中一个星区，而回响可能来自另一个。逐次扫描以缩小搜索范围，然后在扫描模式下读取数据缓存。</t>
       <t id="5021">休眠的超级高速航线</t>
-      <t id="5022">途经%s的商人们谈起一个不通往任何地方的超级高速航线入口，那是有人在星门关闭期间动工、却无人记得建造过的航道。博索塔不能接受一条没有尽头的航道：它的出口一定在航线远方的某处等待着。\n\n从该星群的任一星区发送长距扫描以测定方位：导航只会标记其中一个星区，而回响可能来自另一个。逐次扫描以缩小搜索范围，然后在扫描模式下读取数据缓存。</t>
+      <t id="5022">途经%s的商人们谈起一个不通往任何地方的超级高速航线入口，那是有人在星门关闭期间动工、却无人记得建造过的航道。博索塔不能接受一条没有尽头的航道：它的出口一定在航线远方的某处等待着。\n\n从该星系的任一星区发送长距扫描以测定方位：导航只会标记其中一个星区，而回响可能来自另一个。逐次扫描以缩小搜索范围，然后在扫描模式下读取数据缓存。</t>
       <t id="5101">休眠结构</t>
       <t id="5102">读取数据缓存</t>
       <t id="5103">激活连接</t>
@@ -163,15 +163,15 @@
       <t id="8011">{1972092452,2201}</t>
       <t id="8012">亲爱的助手。\n\n我们亲眼看着一座休眠的星门苏醒过来，而我记录下了它的每一次脉冲。\n\n读数显示了我所期望的结果：古人的造物不仅仅是被供能，它们还能被寻址。存在一种接口，一种类似握手的机制，而我们第一次能够重现它。星门关闭期间基于Terran技术建造的轨道加速器和超级高速航线也会响应相同的信号。它们的建造者所理解的，一定比他们写下来的更多。\n\n对其他休眠连接的搜索可以开始了。商人们已经在谈论一座不通往任何地方的轨道加速器，以及一条没人记得建造过的超级高速航线。长距扫描会引导我们找到它们，而我们唤醒的每一个，都会教会我们如何建造同类。\n\n{30201,2}</t>
       <t id="8013">亲爱的助手。\n\n我已经用我的智慧吸盘，逐个脉冲地仔细研究了那次重新开启通往王国末路的星门的实验记录，结果真是美妙极了。\n\n古人的造物不仅仅是被供能，它们还能被寻址。存在一种接口，一种类似握手的机制，而唤醒那座星门的信号让我们能够重现它。别人或许会称之为巧合。我称之为钥匙：有了实验室里的这些读数，建造一座我们自己的星门已是研究问题，而不再是梦想。\n\n还不止这些。星门关闭期间基于Terran技术建造的轨道加速器和超级高速航线也会响应相同的信号，而且其中一些从未被唤醒。商人们已经在谈论一座不通往任何地方的轨道加速器，以及一条没人记得建造过的超级高速航线。长距扫描会引导我们找到它们，而我们唤醒的每一个，都会教会我们如何建造同类。\n\n{30201,2}</t>
-      <t id="8014">Dear assistant.\n\nWe have watched a dormant jump gate come alive, and I recorded every pulse of it.\n\nThe readings show what I had hoped for: the constructs of the Ancients are not merely powered, they are addressed. There is an interface, a kind of handshake, and for the first time we can repeat it. The accelerators and superhighways built on Terran technology during the Jump Gate shutdown answer to the same signals. Their builders must have understood more than they ever wrote down.\n\nThe search for the other dormant connections can begin. Traders already speak of an accelerator that leads nowhere. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
-      <t id="8015">Dear assistant.\n\nI have applied my intellectual suckers to the recordings of the experiment that reopened the jump gate to Kingdom End, pulse by pulse, and the result is delicious.\n\nThe constructs of the Ancients are not merely powered, they are addressed. There is an interface, a kind of handshake, and the signal that woke that gate lets us repeat it. Others may call it a coincidence. I call it a key: with these readings in my laboratory, building a jump gate of our own is a matter of research and no longer of dreams.\n\nThere is more. The accelerators and superhighways built on Terran technology during the Jump Gate shutdown answer to the same signals, and some of them were never woken. Traders already speak of an accelerator that leads nowhere. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
-      <t id="8016">Forgotten Superhighway</t>
-      <t id="8017">Dear assistant.\n\nThe traders have a new tale: a superhighway nobody remembers building, lying silent where no chart shows one. I wager it answers to the same handshake as the jump gate. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
+      <t id="8014">亲爱的助手。\n\n我们亲眼看着一座休眠的星门苏醒过来，而我记录下了它的每一次脉冲。\n\n读数显示了我所期望的结果：古人的造物不仅仅是被供能，它们还能被寻址。存在一种接口，一种类似握手的机制，而我们第一次能够重现它。星门关闭期间基于Terran技术建造的轨道加速器和超级高速航线也会响应相同的信号。它们的建造者所理解的，一定比他们写下来的更多。\n\n对其他休眠连接的搜索可以开始了。商人们已经在谈论一座不通往任何地方的轨道加速器。长距扫描会引导我们找到它，而唤醒它将教会我们如何建造同类。\n\n{30201,2}</t>
+      <t id="8015">亲爱的助手。\n\n我已经用我的智慧吸盘，逐个脉冲地仔细研究了那次重新开启通往王国末路的星门的实验记录，结果真是美妙极了。\n\n古人的造物不仅仅是被供能，它们还能被寻址。存在一种接口，一种类似握手的机制，而唤醒那座星门的信号让我们能够重现它。别人或许会称之为巧合。我称之为钥匙：有了实验室里的这些读数，建造一座我们自己的星门已是研究问题，而不再是梦想。\n\n还不止这些。星门关闭期间基于Terran技术建造的轨道加速器和超级高速航线也会响应相同的信号，而且其中一些从未被唤醒。商人们已经在谈论一座不通往任何地方的轨道加速器。长距扫描会引导我们找到它，而唤醒它将教会我们如何建造同类。\n\n{30201,2}</t>
+      <t id="8016">被遗忘的超级高速航线</t>
+      <t id="8017">亲爱的助手。\n\n商人们又有了新传闻：一条没人记得建造过的超级高速航线，静静地躺在没有任何星图标出它的地方。我敢打赌，它也会响应与星门相同的握手。长距扫描会引导我们找到它，而唤醒它将教会我们如何建造同类。\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">The plot a new site gets. In four facings, every Build entry comes four times, one per turn of the frame, and the plot just holds the frame in that facing. At any angle, the plot holds the frame however it is turned in the station editor. A frame that leaves its plot there is removed. A plot can also be enlarged on the map, at a price.</t>
-      <t id="90113">Frame turns at any angle</t>
-      <t id="90114">Frame only, in four facings</t>
+      <t id="90110">新建设工地所获得的建筑规划。在“四个朝向”下，每个“建造”条目会出现四次，框架的每个朝向各一次，建筑规划恰好容纳该朝向的框架。在“任意角度”下，无论框架在空间站配置界面中如何旋转，建筑规划都能容纳它；在那里超出建筑规划的框架会被移除。建筑规划也可以在地图上付费扩大。</t>
+      <t id="90113">框架可任意角度旋转</t>
+      <t id="90114">仅框架，四个朝向</t>
 
       <!-- Section: Options (90200) -->
       <t id="90200">过场动画</t>

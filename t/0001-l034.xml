@@ -84,21 +84,21 @@
       <t id="3009">Requiere una %s almacenada. Investiga una en tu Cuartel General.</t>
       <t id="3010">Activar conexión</t>
       <t id="3011">Conectar con el extremo seleccionado, cargas: %s</t>
-      <t id="3012">Cannot connect: another cluster</t>
-      <t id="3013">A superhighway connects an entrance and an exit in the same cluster.</t>
-      <t id="3014">Select sector for cluster check</t>
-      <t id="3015">Deselect sector for cluster check</t>
-      <t id="3016">Same cluster as %s</t>
-      <t id="3017">Not in the cluster of %s</t>
-      <t id="3018">Remove broken construction site</t>
-      <t id="3019">Remove construction site: %s</t>
-      <t id="3020">Its build storage already holds wares.</t>
-      <t id="3021">Cannot connect: different model</t>
-      <t id="3022">A connection needs two ends of the same type and model.</t>
-      <t id="3023">Cannot connect: same kind of end</t>
+      <t id="3012">Imposible conectar: otro sistema</t>
+      <t id="3013">Un Super Puente Hiperespacial conecta una entrada y una salida del mismo sistema \(cluster\).</t>
+      <t id="3014">Seleccionar para comparar sistema</t>
+      <t id="3015">Anular la comparación de sistema</t>
+      <t id="3016">Mismo sistema que %s</t>
+      <t id="3017">Fuera del sistema de %s</t>
+      <t id="3018">Eliminar zona de construcción fallida</t>
+      <t id="3019">Eliminar zona de construcción: %s</t>
+      <t id="3020">Su Almacenamiento de Construcción ya contiene mercancías.</t>
+      <t id="3021">Imposible conectar: otro modelo</t>
+      <t id="3022">Una conexión necesita dos extremos del mismo tipo y modelo.</t>
+      <t id="3023">Imposible conectar: extremos iguales</t>
 
       <!-- Section: Station editor (3100) -->
-      <t id="3101">A saved plan cannot be loaded here: this construction site takes only its frame.</t>
+      <t id="3101">Aquí no se puede cargar un plan guardado: esta zona de construcción solo admite su armazón.</t>
 
       <!-- Section: Notifications (4000) -->
       <t id="4001">%s está en posición.</t>
@@ -125,17 +125,17 @@
       <t id="4024">Datos recuperados. El otro extremo está en un espacio desconocido. Dirígete a %s, el sector conocido más cercano, y busca el camino desde allí.</t>
       <t id="4025">La conexión inactiva aún conserva su carga. Actívala en el lugar.</t>
       <t id="4026">Activación fallida.</t>
-      <t id="4027">%s could not be put in place. Its wares were refunded: %s Cr.</t>
-      <t id="4028">%s could not be dismantled.</t>
-      <t id="4029">The connection could not be switched off.</t>
+      <t id="4027">No se pudo colocar %s. Se han reembolsado sus mercancías: %s Cr.</t>
+      <t id="4028">No se pudo desmantelar %s.</t>
+      <t id="4029">No se pudo desactivar la conexión.</t>
 
       <!-- Section: Missions (5000) -->
       <t id="5001">Puertas de Salto inactivas</t>
-      <t id="5002">Los comerciantes que cruzan %s hablan de una Puerta de Salto que no responde a señales ni lleva a ningún lado. Los pilotos la evitan, los mapas la ignoran y nadie sabe adónde llevaba. Boso Ta asegura que de ella viene su eco más fuerte y que aún recuerda a su pareja perdida.\n\nEnvía un escaneo de largo alcance desde cualquier sector del cúmulo para fijar rumbo: la guía marca solo uno y el eco puede venir de otro. Acota la búsqueda escaneo a escaneo y lee los almacenes de datos en modo de escaneo.</t>
+      <t id="5002">Los comerciantes que cruzan %s hablan de una Puerta de Salto que no responde a señales ni lleva a ningún lado. Los pilotos la evitan, los mapas la ignoran y nadie sabe adónde llevaba. Boso Ta asegura que de ella viene su eco más fuerte y que aún recuerda a su pareja perdida.\n\nEnvía un escaneo de largo alcance desde cualquier sector del sistema para fijar rumbo: la guía marca solo uno y el eco puede venir de otro. Acota la búsqueda escaneo a escaneo y lee los almacenes de datos en modo de escaneo.</t>
       <t id="5011">Aceleradores inactivos</t>
-      <t id="5012">Los comerciantes que cruzan %s hablan de un acelerador apagado que no lleva a ningún lado. No es obra de los Antiguos: alguien lo construyó durante la Caída de las Puertas de Salto y nunca volvió por él. Boso Ta sospecha que su gemelo sigue ahí fuera, esperando una señal.\n\nEnvía un escaneo de largo alcance desde cualquier sector del cúmulo para fijar rumbo: la guía marca solo uno y el eco puede venir de otro. Acota la búsqueda escaneo a escaneo y lee los almacenes de datos en modo de escaneo.</t>
+      <t id="5012">Los comerciantes que cruzan %s hablan de un acelerador apagado que no lleva a ningún lado. No es obra de los Antiguos: alguien lo construyó durante la Caída de las Puertas de Salto y nunca volvió por él. Boso Ta sospecha que su gemelo sigue ahí fuera, esperando una señal.\n\nEnvía un escaneo de largo alcance desde cualquier sector del sistema para fijar rumbo: la guía marca solo uno y el eco puede venir de otro. Acota la búsqueda escaneo a escaneo y lee los almacenes de datos en modo de escaneo.</t>
       <t id="5021">Super Puente Hiperespacial inactivo</t>
-      <t id="5022">Los comerciantes que cruzan %s hablan de una entrada de Super Puente Hiperespacial sin destino, una vía iniciada durante la Caída de las Puertas de Salto que nadie recuerda haber construido. Boso Ta no acepta una vía sin fin: su salida debe de esperar más adelante.\n\nEnvía un escaneo de largo alcance desde cualquier sector del cúmulo para fijar rumbo: la guía marca solo uno y el eco puede venir de otro. Acota la búsqueda escaneo a escaneo y lee los almacenes de datos en modo de escaneo.</t>
+      <t id="5022">Los comerciantes que cruzan %s hablan de una entrada de Super Puente Hiperespacial sin destino, una vía iniciada durante la Caída de las Puertas de Salto que nadie recuerda haber construido. Boso Ta no acepta una vía sin fin: su salida debe de esperar más adelante.\n\nEnvía un escaneo de largo alcance desde cualquier sector del sistema para fijar rumbo: la guía marca solo uno y el eco puede venir de otro. Acota la búsqueda escaneo a escaneo y lee los almacenes de datos en modo de escaneo.</t>
       <t id="5101">Estructura inactiva</t>
       <t id="5102">Leyendo el almacén de datos</t>
       <t id="5103">Activa la conexión</t>
@@ -163,15 +163,15 @@
       <t id="8011">{1972092452,2201}</t>
       <t id="8012">[mp:Querido|fp:Querida] asistente.\n\nHemos visto cómo una Puerta de Salto inactiva cobraba vida, y he registrado cada uno de sus pulsos.\n\nLas lecturas muestran lo que yo tanto anhelaba: las construcciones de los Antiguos no solo tienen energía, sino que se las puede interpelar. Existe una interfaz, una especie de apretón de manos, y por primera vez podemos repetirlo. Los aceleradores y Super Puentes Hiperespaciales construidos con tecnología Terran durante la Caída de las Puertas de Salto responden a las mismas señales. Sus constructores debieron de entender más de lo que jamás dejaron por escrito.\n\nPuede comenzar la búsqueda de las demás conexiones inactivas. Los comerciantes ya hablan de un acelerador que no lleva a ningún lado y de un Super Puente Hiperespacial que nadie recuerda haber construido. Los escaneos de largo alcance nos llevarán hasta ellos, y cada uno que despertemos nos enseñará a construir otros de su clase.\n\n{30201,2}</t>
       <t id="8013">[mp:Querido|fp:Querida] asistente.\n\nHe aplicado todo el intelecto de mis tentáculos a las grabaciones del experimento que reabrió la Puerta de Salto hacia Final del Reino, pulso a pulso, y el resultado es delicioso.\n\nLas construcciones de los Antiguos no solo tienen energía, sino que se las puede interpelar. Existe una interfaz, una especie de apretón de manos, y la señal que despertó aquella puerta nos permite repetirlo. Otros quizá lo llamen casualidad. Yo lo llamo una llave: con estas lecturas en mi laboratorio, construir una Puerta de Salto propia es cuestión de investigación y ya no de sueños.\n\nY hay más. Los aceleradores y Super Puentes Hiperespaciales construidos con tecnología Terran durante la Caída de las Puertas de Salto responden a las mismas señales, y algunos nunca llegaron a despertar. Los comerciantes ya hablan de un acelerador que no lleva a ningún lado y de un Super Puente Hiperespacial que nadie recuerda haber construido. Los escaneos de largo alcance nos llevarán hasta ellos, y cada uno que despertemos nos enseñará a construir otros de su clase.\n\n{30201,2}</t>
-      <t id="8014">Dear assistant.\n\nWe have watched a dormant jump gate come alive, and I recorded every pulse of it.\n\nThe readings show what I had hoped for: the constructs of the Ancients are not merely powered, they are addressed. There is an interface, a kind of handshake, and for the first time we can repeat it. The accelerators and superhighways built on Terran technology during the Jump Gate shutdown answer to the same signals. Their builders must have understood more than they ever wrote down.\n\nThe search for the other dormant connections can begin. Traders already speak of an accelerator that leads nowhere. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
-      <t id="8015">Dear assistant.\n\nI have applied my intellectual suckers to the recordings of the experiment that reopened the jump gate to Kingdom End, pulse by pulse, and the result is delicious.\n\nThe constructs of the Ancients are not merely powered, they are addressed. There is an interface, a kind of handshake, and the signal that woke that gate lets us repeat it. Others may call it a coincidence. I call it a key: with these readings in my laboratory, building a jump gate of our own is a matter of research and no longer of dreams.\n\nThere is more. The accelerators and superhighways built on Terran technology during the Jump Gate shutdown answer to the same signals, and some of them were never woken. Traders already speak of an accelerator that leads nowhere. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
-      <t id="8016">Forgotten Superhighway</t>
-      <t id="8017">Dear assistant.\n\nThe traders have a new tale: a superhighway nobody remembers building, lying silent where no chart shows one. I wager it answers to the same handshake as the jump gate. Long range scans will lead us to it, and waking it will teach us how to build its kind.\n\n{30201,2}</t>
+      <t id="8014">[mp:Querido|fp:Querida] asistente.\n\nHemos visto cómo una Puerta de Salto inactiva cobraba vida, y he registrado cada uno de sus pulsos.\n\nLas lecturas muestran lo que yo tanto anhelaba: las construcciones de los Antiguos no solo tienen energía, sino que se las puede interpelar. Existe una interfaz, una especie de apretón de manos, y por primera vez podemos repetirlo. Los aceleradores y Super Puentes Hiperespaciales construidos con tecnología Terran durante la Caída de las Puertas de Salto responden a las mismas señales. Sus constructores debieron de entender más de lo que jamás dejaron por escrito.\n\nPuede comenzar la búsqueda de las demás conexiones inactivas. Los comerciantes ya hablan de un acelerador que no lleva a ningún lado. Los escaneos de largo alcance nos llevarán hasta él, y despertarlo nos enseñará a construir otros de su clase.\n\n{30201,2}</t>
+      <t id="8015">[mp:Querido|fp:Querida] asistente.\n\nHe aplicado todo el intelecto de mis tentáculos a las grabaciones del experimento que reabrió la Puerta de Salto hacia Final del Reino, pulso a pulso, y el resultado es delicioso.\n\nLas construcciones de los Antiguos no solo tienen energía, sino que se las puede interpelar. Existe una interfaz, una especie de apretón de manos, y la señal que despertó aquella puerta nos permite repetirlo. Otros quizá lo llamen casualidad. Yo lo llamo una llave: con estas lecturas en mi laboratorio, construir una Puerta de Salto propia es cuestión de investigación y ya no de sueños.\n\nY hay más. Los aceleradores y Super Puentes Hiperespaciales construidos con tecnología Terran durante la Caída de las Puertas de Salto responden a las mismas señales, y algunos nunca llegaron a despertar. Los comerciantes ya hablan de un acelerador que no lleva a ningún lado. Los escaneos de largo alcance nos llevarán hasta él, y despertarlo nos enseñará a construir otros de su clase.\n\n{30201,2}</t>
+      <t id="8016">Super Puente Hiperespacial olvidado</t>
+      <t id="8017">[mp:Querido|fp:Querida] asistente.\n\nLos comerciantes traen un nuevo relato: un Super Puente Hiperespacial que nadie recuerda haber construido, que yace en silencio donde ningún mapa muestra ninguno. Apuesto a que responde al mismo apretón de manos que la Puerta de Salto. Los escaneos de largo alcance nos llevarán hasta él, y despertarlo nos enseñará a construir otros de su clase.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">The plot a new site gets. In four facings, every Build entry comes four times, one per turn of the frame, and the plot just holds the frame in that facing. At any angle, the plot holds the frame however it is turned in the station editor. A frame that leaves its plot there is removed. A plot can also be enlarged on the map, at a price.</t>
-      <t id="90113">Frame turns at any angle</t>
-      <t id="90114">Frame only, in four facings</t>
+      <t id="90110">La parcela que recibe una nueva zona. En cuatro orientaciones, cada entrada "Construir" aparece cuatro veces, una por cada giro del armazón, y la parcela solo contiene el armazón en esa orientación. En cualquier ángulo, la parcela contiene el armazón sea cual sea su giro en el Editor de Estación; si allí el armazón se sale de su parcela, se elimina. Una parcela también puede ampliarse en el mapa, pagando su precio.</t>
+      <t id="90113">El armazón gira en cualquier ángulo</t>
+      <t id="90114">Solo armazón, en cuatro orientaciones</t>
 
       <!-- Section: Options (90200) -->
       <t id="90200">Escenas</t>
