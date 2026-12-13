@@ -39,12 +39,12 @@ Find dormant jump gates, accelerators and superhighways, research how they work,
 - **Lua Log API**: Version **1.00** or higher by [Chem O`Dun](https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659).
   - Available on Steam: [Lua Log API](https://steamcommunity.com/sharedfiles/filedetails/?id=3823580916)
   - Available on Nexus Mods: [Lua Log API](https://www.nexusmods.com/x4foundations/mods/2473)
-- **Gate Manage API**: Version **1.02** or higher by [Chem O`Dun](https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659), which builds and connects the jump gates and accelerators.
+- **Gate Manage API**: Version **1.03** or higher by [Chem O`Dun](https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659), which builds and connects the jump gates and accelerators.
   - Available on Steam: [Gate Manage API](https://steamcommunity.com/sharedfiles/filedetails/?id=3588643062)
   - Available on Nexus Mods: [Gate Manage API](https://www.nexusmods.com/x4foundations/mods/1856)
 - **Superhighway API**: Version **1.00** or higher by [Chem O`Dun](https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659), which builds the superhighways. It needs **Extra UI API** **1.06** or higher.
-  - Available on Steam: [Superhighway API](https://steamcommunity.com/sharedfiles/filedetails/?id=)
-  - Available on Nexus Mods: [Superhighway API](https://www.nexusmods.com/x4foundations/mods/)
+  - Available on Steam: [Superhighway API](https://steamcommunity.com/sharedfiles/filedetails/?id=3855834509)
+  - Available on Nexus Mods: [Superhighway API](https://www.nexusmods.com/x4foundations/mods/2667)
 - **Extra UI API**: Version **1.06** or higher by [Chem O`Dun](https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659), for the Superhighway API.
   - Available on Steam: [Extra UI API](https://steamcommunity.com/sharedfiles/filedetails/?id=3839783822)
   - Available on Nexus Mods: [Extra UI API](https://www.nexusmods.com/x4foundations/mods/2602)
