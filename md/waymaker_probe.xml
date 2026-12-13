@@ -601,7 +601,7 @@
     </cue>
 
     <!-- eval: AddUITriggeredEvent("WaymakerProbe", "due", { type = "<type>", s = <seconds>, state = "<state>" }) moves a branch's due time (and state); "" logs only;
-         also set = { field = value }, root = 1 | 0, noboron = 1 | 0, event = "<Branch_Event name>" -->
+         also set = { field = value }, root = 1 | 0, noboron = 1 | 0, noshw = 1 | 0, shwmail = <seconds>, event = "<Branch_Event name>" -->
     <cue name="Due" instantiate="true">
       <conditions>
         <event_ui_triggered screen="'WaymakerProbe'" control="'due'" />
@@ -634,6 +634,19 @@
             <do_else>
               <remove_value name="player.entity.$WaymakerProbeNoBoron" />
             </do_else>
+          </do_if>
+          <!-- noshw = 1 | 0: runs as without Superhighway API -->
+          <do_if value="event.param3.$noshw?">
+            <do_if value="event.param3.$noshw == 1">
+              <set_value name="player.entity.$WaymakerProbeNoShw" exact="true" />
+            </do_if>
+            <do_else>
+              <remove_value name="player.entity.$WaymakerProbeNoShw" />
+            </do_else>
+          </do_if>
+          <!-- shwmail = <seconds>: moves the superhighway rumour mail -->
+          <do_if value="event.param3.$shwmail? and $story.$shwMailDueAt?">
+            <set_value name="$story.$shwMailDueAt" exact="player.age + (event.param3.$shwmail)s" />
           </do_if>
           <!-- event = "<name>": that Branch_Event for the type -->
           <do_if value="event.param3.$event?">
@@ -691,7 +704,7 @@
             <set_value name="$probeShw" operation="add" />
           </do_if>
         </do_for_each>
-        <debug_text text="'Waymaker probe: due, age %s, known accelerators %s, known highways %s of them super %s, root %s, waitFor %s, mail due %s sent %s, root due %s, gate research due %s'.[player.age, $probeGates.count, $probeHighways.count, $probeShw, $story.$root, @$story.$waitFor, @$story.$mailDueAt, @$story.$waitMail, @$story.$rootDueAt, @$story.$gateResearchDueAt]" chance="100" filter="general" />
+        <debug_text text="'Waymaker probe: due, age %s, known accelerators %s, known highways %s of them super %s, root %s, waitFor %s, mail due %s sent %s, root due %s, gate research due %s, hasShw %s, shw untold %s, shw mail due %s'.[player.age, $probeGates.count, $probeHighways.count, $probeShw, $story.$root, @$story.$waitFor, @$story.$mailDueAt, @$story.$waitMail, @$story.$rootDueAt, @$story.$gateResearchDueAt, @$hasShw, @$story.$shwUntold, @$story.$shwMailDueAt]" chance="100" filter="general" />
         <do_for_each name="$t" in="['gate', 'accelerator', 'shw']">
           <set_value name="$b" exact="$story.$branches.{'$' + $t}" />
           <set_value name="$probeCue" exact="if $t == 'gate' then md.Waymaker_Story.Branch_Gate else if $t == 'accelerator' then md.Waymaker_Story.Branch_Accelerator else md.Waymaker_Story.Branch_Shw" />

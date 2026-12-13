@@ -219,6 +219,10 @@
           <do_else>
             <set_value name="$mailText" exact="if $hasShw then {1972092452, 8013} else {1972092452, 8015}" />
           </do_else>
+          <!-- a superhighway search that opens later gets its own mail -->
+          <do_if value="not $hasShw">
+            <set_value name="$story.$shwUntold" exact="true" />
+          </do_if>
           <include_actions ref="md.Waymaker_Story.Mail" />
         </do_if>
       </actions>
@@ -419,6 +423,12 @@
               </do_else>
             </do_if>
             <include_actions ref="Schedule_Branches" />
+            <do_if value="$hasShw and $story.$shwMailDueAt? and player.age ge $story.$shwMailDueAt">
+              <remove_value name="$story.$shwMailDueAt" />
+              <set_value name="$mailTitle" exact="{1972092452, 8016}" />
+              <set_value name="$mailText" exact="{1972092452, 8017}" />
+              <include_actions ref="md.Waymaker_Story.Mail" />
+            </do_if>
             <!-- one start per run, in no fixed order -->
             <set_value name="$startedNow" exact="false" />
             <do_for_each name="$monitorType" in="if [true, false].random then ['accelerator', 'shw'] else ['shw', 'accelerator']">
@@ -470,6 +480,11 @@
             <set_value name="$scheduled.$dueAt" exact="player.age + $wait" />
             <include_actions ref="md.Waymaker.ReadDebugChances" />
             <debug_text text="'Waymaker: branch %s is due in %s min'.[$scheduleType, ($wait / 1min)i]" chance="$debugChance" />
+            <do_if value="$scheduleType == 'shw' and $story.$shwUntold?">
+              <remove_value name="$story.$shwUntold" />
+              <set_value name="$story.$shwMailDueAt" min="player.age + 2min" max="player.age + 6min" />
+              <debug_text text="'Waymaker: the superhighway rumour mail is due in %s min'.[(($story.$shwMailDueAt - player.age) / 1min)i]" chance="$debugChance" />
+            </do_if>
             <include_actions ref="md.Waymaker.ClearDebugChances" />
           </do_if>
         </do_for_each>

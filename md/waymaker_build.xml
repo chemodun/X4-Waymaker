@@ -22,6 +22,10 @@
         </do_if>
         <!-- superhighways are offered, searched and built only with Superhighway API installed -->
         <set_value name="$hasShw" exact="@md.Superhighway_API.Request != null" />
+        <!-- TEMP: probe path, goes with waymaker_probe.xml -->
+        <do_if value="@player.entity.$WaymakerProbeNoShw">
+          <set_value name="$hasShw" exact="false" />
+        </do_if>
         <!-- a kind is one gate model; the wares of a DLC model exist only with its DLC -->
         <set_value name="$kinds" exact="['gate', 'gate_ter', 'accelerator', 'accelerator_ter', 'shw_entrance', 'shw_exit']" />
         <set_value name="$typeOfKind" exact="table[$gate = 'gate', $gate_ter = 'gate',
