@@ -855,6 +855,7 @@
           </conditions>
           <actions>
             <include_actions ref="Run_Monitor" />
+            <include_actions ref="md.Waymaker_Build.Prune_Shw_Ends" />
             <include_actions ref="Check_Branches" />
           </actions>
         </cue>

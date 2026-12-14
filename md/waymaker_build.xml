@@ -126,6 +126,37 @@
       </actions>
     </library>
 
+    <!-- A superhighway end whose object stays gone from one call to a later one is dropped; a request swaps the object within frames -->
+    <library name="Prune_Shw_Ends" purpose="include_actions">
+      <actions>
+        <set_value name="$goneIds" exact="[]" />
+        <do_for_each name="$candidate" in="$st.$ends">
+          <do_if value="$typeOfKind.{'$' + $candidate.$kind} == 'shw'">
+            <do_if value="@$candidate.$object.exists">
+              <remove_value name="$candidate.$goneAt" />
+            </do_if>
+            <do_elseif value="not $candidate.$goneAt?">
+              <set_value name="$candidate.$goneAt" exact="player.age" />
+            </do_elseif>
+            <do_elseif value="player.age - $candidate.$goneAt ge 20s">
+              <append_to_list name="$goneIds" exact="$candidate.$id" />
+            </do_elseif>
+          </do_if>
+        </do_for_each>
+        <do_for_each name="$removeId" in="$goneIds">
+          <include_actions ref="md.Waymaker_Build.Remove_End" />
+        </do_for_each>
+        <do_if value="$goneIds.count gt 0">
+          <include_actions ref="md.Waymaker.ReadDebugChances" />
+          <debug_text text="'Waymaker: superhighway ends without an object dropped: %s'.[$goneIds]" chance="$debugChance" />
+          <include_actions ref="md.Waymaker.ClearDebugChances" />
+        </do_if>
+        <remove_value name="$goneIds" />
+        <remove_value name="$candidate" />
+        <remove_value name="$removeId" />
+      </actions>
+    </library>
+
     <!-- in: $endA, $endB, out: $canPair -->
     <library name="Check_Pair" purpose="include_actions">
       <actions>
