@@ -654,7 +654,6 @@
                 <set_value name="$sector" exact="$params.$object" />
                 <set_value name="$offset" exact="$params.$offset" />
                 <set_value name="$rotated" exact="@player.entity.$WaymakerConfig.$plotMode != 'anyangle'" />
-                <set_value name="$siteFacings" exact="if $rotated then $facings else [$facings.{1}]" />
                 <find_gate name="$sectorGates" space="$sector" multiple="true" />
                 <do_for_each name="$kind" in="$kinds">
                   <do_if value="@ware.{$researchOfKind.{'$' + $kind}}.research.unlocked and ($hasShw or $typeOfKind.{'$' + $kind} != 'shw')">
@@ -662,7 +661,10 @@
                     <!-- a half turn keeps the plot: one check per orientation -->
                     <set_value name="$spotChecks" exact="table[]" />
                     <remove_value name="$wideFree" />
-                    <do_for_each name="$facing" in="$siteFacings">
+                    <!-- a superhighway end takes the direction of its highway: one entry, no turn -->
+                    <set_value name="$isShw" exact="$typeOfKind.{'$' + $kind} == 'shw'" />
+                    <set_value name="$turned" exact="$rotated and not $isShw" />
+                    <do_for_each name="$facing" in="if $turned then $facings else [$facings.{1}]">
                       <set_value name="$yaw" exact="$facing.$yaw" />
                       <set_value name="$orientation" exact="if $yaw == 90 or $yaw == -90 then '$side' else '$straight'" />
                       <do_if value="not $spotChecks.{$orientation}?">
@@ -673,12 +675,13 @@
                       <set_value name="$roomNeeded" exact="$spotChecks.{$orientation}.$roomNeeded" />
                       <!-- the menu cuts a long label at its end: short name, facing first; the mouseover has the whole line -->
                       <set_value name="$kindLabel" exact="readtext.{1972092452}.{$labelOfKind.{'$' + $kind}}" />
-                      <set_value name="$turnedName" exact="if $rotated then '%s (%s%s)'.[$frameName, $yaw, {1001, 109}] else $frameName" />
+                      <set_value name="$turnedName" exact="if $turned then '%s (%s%s)'.[$frameName, $yaw, {1001, 109}] else $frameName" />
                       <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
                         $id       = 'wm_site_' + $kind + $facing.$suffix,
                         $section  = $section,
-                        $text     = if $rotated then '%s %s%s: %s'.[{1001, 7833}, $yaw, {1001, 109}, $kindLabel] else '%s: %s'.[{1001, 7833}, $kindLabel],
-                        $mouseover = if $free then {1972092452, 3001}.[$turnedName] else {1972092452, 4022}.[$turnedName, ($roomNeeded / 1km)i + 1],
+                        $text     = if $turned then '%s %s%s: %s'.[{1001, 7833}, $yaw, {1001, 109}, $kindLabel] else '%s: %s'.[{1001, 7833}, $kindLabel],
+                        $mouseover = (if $free then {1972092452, 3001}.[$turnedName] else {1972092452, 4022}.[$turnedName, ($roomNeeded / 1km)i + 1])
+                          + (if $isShw then '\n' + {1972092452, 3024} else ''),
                         $icon     = 'poi_gate_active',
                         $active   = $free,
                         $callback = On_Place_Site,

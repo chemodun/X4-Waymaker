@@ -96,6 +96,7 @@
       <t id="3021">Non collegabile: altro modello</t>
       <t id="3022">Una connessione richiede due estremità dello stesso tipo e modello.</t>
       <t id="3023">Non collegabile: estremità uguali</t>
+      <t id="3024">Orientamento automatico: l'estremità si allinea alla sua Super Ipervia quando viene collegata.</t>
 
       <!-- Section: Station editor (3100) -->
       <t id="3101">Qui non è possibile caricare un piano salvato: questo sito di costruzione accetta solo il suo telaio.</t>

@@ -96,6 +96,7 @@
       <t id="3021">Cannot connect: different model</t>
       <t id="3022">A connection needs two ends of the same type and model.</t>
       <t id="3023">Cannot connect: same kind of end</t>
+      <t id="3024">Self-aligning: the end turns along its superhighway when it is connected.</t>
 
       <!-- Section: Station editor (3100) -->
       <t id="3101">A saved plan cannot be loaded here: this construction site takes only its frame.</t>

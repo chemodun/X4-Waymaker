@@ -96,6 +96,7 @@
       <t id="3021">Imposible conectar: otro modelo</t>
       <t id="3022">Una conexión necesita dos extremos del mismo tipo y modelo.</t>
       <t id="3023">Imposible conectar: extremos iguales</t>
+      <t id="3024">Orientación automática: el extremo se alinea con su Super Puente Hiperespacial al conectarse.</t>
 
       <!-- Section: Station editor (3100) -->
       <t id="3101">Aquí no se puede cargar un plan guardado: esta zona de construcción solo admite su armazón.</t>

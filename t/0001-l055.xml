@@ -96,6 +96,7 @@
       <t id="3021">Impossível conectar: outro modelo</t>
       <t id="3022">Uma conexão precisa de duas pontas do mesmo tipo e modelo.</t>
       <t id="3023">Impossível conectar: pontas iguais</t>
+      <t id="3024">Orientação automática: a ponta se alinha à sua Supervia ao ser conectada.</t>
 
       <!-- Section: Station editor (3100) -->
       <t id="3101">Não é possível abrir um plano salvo aqui: este local de construção aceita apenas a sua estrutura.</t>

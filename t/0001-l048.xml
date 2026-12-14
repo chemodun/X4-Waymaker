@@ -96,6 +96,7 @@
       <t id="3021">Nie można połączyć: inny model</t>
       <t id="3022">Połączenie wymaga dwóch końców tego samego typu i modelu.</t>
       <t id="3023">Nie można połączyć: ten sam typ końca</t>
+      <t id="3024">Automatyczna orientacja: po połączeniu koniec ustawia się wzdłuż swojej superautostrady.</t>
 
       <!-- Section: Station editor (3100) -->
       <t id="3101">Nie można tu wczytać zapisanego planu: to miejsce budowy przyjmuje tylko swoją ramę.</t>

@@ -96,6 +96,7 @@
       <t id="3021">Bağlanamaz: farklı model</t>
       <t id="3022">Bir bağlantı için aynı tür ve modelde iki uç gerekir.</t>
       <t id="3023">Bağlanamaz: aynı tür uçlar</t>
+      <t id="3024">Kendiliğinden yönlenir: uç, bağlandığında süperotoyolu boyunca hizalanır.</t>
 
       <!-- Section: Station editor (3100) -->
       <t id="3101">Kaydedilmiş bir plan buraya yüklenemez: bu inşaat alanı yalnızca kendi iskeletini kabul eder.</t>

@@ -96,6 +96,7 @@
       <t id="3021">Nelze připojit: jiný model</t>
       <t id="3022">Spojení vyžaduje dva konce stejného typu a modelu.</t>
       <t id="3023">Nelze připojit: stejný druh konce</t>
+      <t id="3024">Automatické natočení: konec se po připojení natočí podle své superdálnice.</t>
 
       <!-- Section: Station editor (3100) -->
       <t id="3101">Uložený projekt sem nelze nahrát: toto staveniště přijme pouze svůj rám.</t>

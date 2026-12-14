@@ -96,6 +96,7 @@
       <t id="3021">Connexion impossible : autre modèle</t>
       <t id="3022">Une connexion nécessite deux extrémités de même type et de même modèle.</t>
       <t id="3023">Connexion impossible : même extrémité</t>
+      <t id="3024">Orientation automatique : l'extrémité s'aligne sur sa super-autoroute une fois connectée.</t>
 
       <!-- Section: Station editor (3100) -->
       <t id="3101">Impossible de charger un plan enregistré ici : ce site de construction n'accepte que son ossature.</t>

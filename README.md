@@ -6,7 +6,7 @@ Find dormant jump gates, accelerators and superhighways, research how they work,
 
 - **Three missions, one per type**: **Dormant Jump Gates**, **Dormant Accelerators** and **Dormant Superhighway**. Each leads to a dormant pair of its type, placed at random, and waking the pair opens the construction of its type. The missions start once **Teleportation Range III** is researched.
 - **Research at your headquarters**: an analysis per type, a construction research per model and the charges that activate the connections you build.
-- **Built like a station**: a construction site with one frame module, its wares delivered as for any station build. When the build finishes, the frame becomes an inactive jump gate, accelerator or superhighway end in the frame's place and facing. Unused wares are refunded.
+- **Built like a station**: a construction site with one frame module, its wares delivered as for any station build. When the build finishes, the frame becomes an inactive jump gate, accelerator or superhighway end in the frame's place: a jump gate or an accelerator in the frame's facing, a superhighway end self-aligning. Unused wares are refunded.
 - **Models by DLC**: the base game jump gate, accelerator, superhighway entrance and exit; with **Cradle of Humanity** the Terran jump gate and the Terran accelerator. A further model of a type needs the type's first construction research and costs a fraction of it. An end connects only with an end of the same model.
 - **Charges**: a stored charge is a finished charge research, up to five per type at a time. A connection of your own ends spends one, and its research can be done again. A dormant pair is found still charged: its analysis is all it needs.
 - **Activation scene**: a short cutscene shows both ends charging and the connection coming alive. It can be skipped, or turned off in the options.
@@ -16,13 +16,24 @@ Find dormant jump gates, accelerators and superhighways, research how they work,
 
 ## Limitations
 
-- One dormant pair per type, placed at random when its mission starts. If a dormant end disappears before its mission is done, for example removed by another mod, the mission ends and the search starts over a few minutes later with a new pair. After three failures that type stays locked.
-- A site needs open space for the end and its plot: with the default **Plot Size**, about 3 km around the spot for a jump gate, 5 to 6 km for a superhighway end and 11 km for an accelerator.
-- A superhighway connects an entrance and an exit in the same cluster, and it runs one way: from the entrance to the exit. With its construction researched, **Select sector for cluster check** on a sector's menu marks it; the menu of any other sector then tells whether it lies in the same cluster.
-- A station cannot be turned in the game, so the facing of a jump gate or an accelerator comes from its frame module: pick one of the four **Build** entries of the frame or, with the **Plot Size** option on any angle, turn the module in the station editor before the build. A superhighway end takes the direction of its highway.
-- Choosing the facing: a ship coming out of a jump gate built at 0° flies towards +z, which is up on the map while the map is not turned. A connection reads best when a ship comes out heading away from the sector it just left, so pick the facing by where the gate's sector lies on the map relative to its partner's sector: above it 0°, below it 180°, to the right 90°, to the left -90°. The same goes for accelerators and superhighway ends, though there the frame's shape on the construction site already shows the direction.
-- **Switch off connection** does not return the spent charge.
-- Inactive Terran accelerators, also the game's own, show no energy effects: the extension patches the Terran accelerator model so its effects follow the gate state. The patch leaves some "Failed to match the animation" lines in the game log; they are harmless.
+- **One dormant pair per type**, placed at random when its mission starts. If a dormant end disappears before its mission is done, for example removed by another mod, the mission ends and the search starts over a few minutes later with a new pair. After three failures that type stays locked.
+- **Open space**: a site needs open space for the end and its plot. With the default **Plot Size**, around the spot:
+  - about 3 km for a jump gate;
+  - 5 to 6 km for a superhighway end;
+  - 11 km for an accelerator.
+- **Superhighways**: a superhighway connects an entrance and an exit in the same system (cluster), and it runs one way: from the entrance to the exit. With its construction researched, **Select sector for system check** on a sector's menu marks it; the menu of any other sector then tells whether it lies in the same system.
+- **Facing**: a station cannot be turned in the game, so the facing comes from the frame module:
+  - a jump gate or an accelerator: pick one of the four **Build** entries of the frame or, with the **Plot Size** option on any angle, turn the module in the station editor before the build;
+  - a superhighway end is self-aligning: it has one **Build** entry without a facing, and when it is connected it turns along its superhighway.
+- **Choosing the facing**: a ship coming out of a jump gate built at 0° flies towards +z, which is up on the map while the map is not turned. A connection reads best when a ship comes out heading away from the sector it just left, so pick the facing by where the gate's sector lies on the map relative to its partner's sector:
+  - above it: 0°;
+  - below it: 180°;
+  - to the right: 90°;
+  - to the left: -90°.
+
+  The same goes for accelerators, though there the frame's shape on the construction site already shows the direction.
+- **No refund**: **Switch off connection** does not return the spent charge.
+- **Terran accelerators**: inactive ones, also the game's own, show no energy effects: the extension patches the Terran accelerator model so its effects follow the gate state. The patch leaves some "Failed to match the animation" lines in the game log; they are harmless.
 
 ## Requirements
 
@@ -76,9 +87,19 @@ The debug log of that first load shows `Macro '...' in savegame does not exist. 
 
 ### Unlocking a type
 
-Nothing starts before research is available at the headquarters and **Teleportation Range III** is researched. Then, without **Kingdom End**, the **Dormant Jump Gates** mission starts. With it, jump gate construction opens after the Kingdom End story has opened the Boron gates, also in a game where it already has.
+Nothing starts before research is available at the headquarters and **Teleportation Range III** is researched. Then:
 
-Nothing appears the moment its condition is met. Boso Ta's messages and each new mission follow a few minutes later, at a random time: the first message 3 to 7 minutes after research becomes available, the jump gate mission and the breakthrough 2 to 6 minutes after their trigger, a mission whose region was unknown 1 to 3 minutes after you chart it. With the Boron DLC, Jump Gate Construction becomes available 1 to 3 minutes after the breakthrough message. The steps inside a running mission react at once.
+- Without **Kingdom End**, the **Dormant Jump Gates** mission starts.
+- With it, jump gate construction opens after the Kingdom End story has opened the Boron gates, also in a game where it already has.
+
+Nothing appears the moment its condition is met. Boso Ta's messages and each new mission follow a few minutes later, at a random time:
+
+- the first message: 3 to 7 minutes after research becomes available;
+- the jump gate mission and the breakthrough: 2 to 6 minutes after their trigger;
+- a mission whose region was unknown: 1 to 3 minutes after you chart it;
+- with the Boron DLC, Jump Gate Construction: 1 to 3 minutes after the breakthrough message.
+
+The steps inside a running mission react at once.
 
 ![Boso Ta's Gateway Interface message in the inbox](docs/images/inbox_mail.png)
 
@@ -92,17 +113,39 @@ Each mission leads to a dormant pair of its type, placed at random when the miss
 
 ![Jump Gate Construction and the wares it takes](docs/images/research_details.png)
 
-The end of the jump gate mission, or the Boron gate opening, is followed by the **Gateway Interface** breakthrough: it opens the way to the **Dormant Accelerators** and **Dormant Superhighway** missions. They do not start at once or together: each follows 10 to 30 minutes later, in no fixed order and at least five minutes apart. The accelerator mission also waits until you know at least one accelerator, the superhighway mission until you know at least one superhighway.
+The end of the jump gate mission, or the Boron gate opening, is followed by the **Gateway Interface** breakthrough: it opens the way to the **Dormant Accelerators** and **Dormant Superhighway** missions. They do not start at once or together:
+
+- each follows 10 to 30 minutes later, in no fixed order and at least five minutes apart;
+- the accelerator mission also waits until you know at least one accelerator;
+- the superhighway mission waits until you know at least one superhighway.
 
 ### Building an end
 
-With a construction research done, right-click empty space in a sector on the map and choose a **Build** entry, such as **Build 0°: Jump Gate**: every frame comes four times, turned by 0, 90, 180 or -90 degrees, and the site's plot holds the frame in that facing only. Where the spot lacks open space for the end and its plot, the entry is inactive and its tooltip names the space needed. The site is a station of yours with the one frame module: as for any station you build, it needs a builder and its wares. Its station editor offers no other module. With the **Plot Size** option on any angle, every frame has one **Build** entry instead, and the plot holds the frame however you turn it in the station editor. A frame turned out of its plot is removed when the change is confirmed; the site's menu then offers **Remove broken construction site**. Until its construction starts, and as long as its build storage holds no wares, a site can also be removed from its menu, with **Remove construction site** and its frame; the money of its build storage comes back to you.
+With a construction research done, right-click empty space in a sector on the map and choose a **Build** entry:
+
+- **Jump gate or accelerator**: the frame comes four times, such as **Build 0°: Jump Gate**, turned by 0, 90, 180 or -90 degrees. The site's plot holds the frame in that facing only.
+- **Superhighway**: the frame comes once, as **Build: Superhighway Entrance** or **Build: Superhighway Exit**. The end is self-aligning, as its tooltip says.
+- **Inactive entry**: the spot lacks open space for the end and its plot. Its tooltip names the space needed.
 
 ![The Build entries of the Waymaker group on empty space in a sector](docs/images/build_action.png)
 
+The site is a station of yours with the one frame module: as for any station you build, it needs a builder and its wares. Its station editor offers no other module.
+
 ![A Jump Gate Frame site in the station editor](docs/images/station_editor.png)
 
-A frame takes advanced electronics, claytronics, energy cells, field coils and hull parts in amounts far beyond any station module, plus Nividium Gems. A Terran frame takes computronic substrate and silicon carbide in place of the first four, at the same value. The station editor shows the exact amounts. Plan the gems early: only your own **Nividium Gem Production** makes them.
+With the **Plot Size** option on any angle:
+
+- Every frame has one **Build** entry instead, and the plot holds the frame however you turn it in the station editor.
+- A frame turned out of its plot is removed when the change is confirmed; the site's menu then offers **Remove broken construction site**.
+
+Until its construction starts, and as long as its build storage holds no wares, a site can also be removed from its menu, with **Remove construction site** and its frame; the money of its build storage comes back to you.
+
+A frame takes its wares in amounts far beyond any station module; the station editor shows the exact amounts:
+
+- **A base game frame**: advanced electronics, claytronics, energy cells, field coils and hull parts, plus Nividium Gems.
+- **A Terran frame**: computronic substrate and silicon carbide in place of the first four, at the same value.
+
+Plan the gems early: only your own **Nividium Gem Production** makes them.
 
 When the build finishes, the site turns into an inactive end, with a notice such as "Inactive Jump Gate (TME-049) is in place.", and the unused wares are refunded in credits. A station editor open on the site at that moment closes. An inactive end shows a dark icon on the map, as the game's own inactive gates do, and lights up under the mouse.
 
@@ -110,13 +153,33 @@ When the build finishes, the site turns into an inactive end, with a notice such
 
 A connection spends one stored charge of its type. The charges are researched at your headquarters: **Jump Gate Charge I** to **V**, **Accelerator Charge I** to **V** and **Superhighway Charge I** to **V**. Each takes energy cells and antimatter converters. A spent charge can be researched again.
 
-Right-click one of your inactive ends and choose **Select for connection**. Then right-click another inactive end of the same type and choose **Connect to selected end, charges: n (Sector)**, its tooltip naming the selected end: the scene plays and the pair connects. A jump gate connects only with a jump gate of the same model, and an accelerator with an accelerator of the same model. A superhighway needs an entrance and an exit in one cluster. An end that cannot connect to the selected one shows an inactive **Cannot connect** entry that names the reason: a different model, the same kind of superhighway end, or another cluster. Without a stored charge the entry is inactive, and its tooltip names the charge to research. **Deselect** drops the selection.
+To connect two ends:
+
+1. Right-click one of your inactive ends and choose **Select for connection**.
+2. Right-click another inactive end of the same type and choose **Connect to selected end, charges: n (Sector)**, its tooltip naming the selected end.
+3. The scene plays and the pair connects.
+
+**Deselect** drops the selection.
+
+What connects:
+
+- A jump gate connects only with a jump gate of the same model, and an accelerator with an accelerator of the same model.
+- A superhighway needs an entrance and an exit in one system.
+
+When the entry is inactive:
+
+- **Cannot connect**: the end cannot connect to the selected one, and the entry names the reason: a different model, the same kind of superhighway end, or another system.
+- Without a stored charge, its tooltip names the charge to research.
 
 ![Select for connection, Connect and Dismantle on an inactive jump gate](docs/images/connect_action.png)
 
 ![The activation scene at a Terran jump gate](docs/images/activation_scene.png)
 
-On a connected end, **Switch off connection** disconnects both ends; each can then be connected again, to the other or to another end. A pair disconnected by another mod, such as Gate Manager, counts as switched off once the menu of one of its ends opens. On an inactive end, **Dismantle** removes it.
+Later on:
+
+- **Switch off connection**, on a connected end, disconnects both ends; each can then be connected again, to the other or to another end.
+- A pair disconnected by another mod, such as Gate Manager, counts as switched off once the menu of one of its ends opens.
+- **Dismantle**, on an inactive end, removes it.
 
 All these entries, and **Activate connection** on a dormant end, show in the interact menu of an end in flight as well. Building needs the map.
 

@@ -96,6 +96,7 @@
       <t id="3021">Nicht verbindbar: anderes Modell</t>
       <t id="3022">Eine Verbindung benötigt zwei Enden desselben Typs und Modells.</t>
       <t id="3023">Nicht verbindbar: zwei gleiche Enden</t>
+      <t id="3024">Selbstausrichtend: Das Ende richtet sich beim Verbinden an seinem Superhighway aus.</t>
 
       <!-- Section: Station editor (3100) -->
       <t id="3101">Ein gespeicherter Plan kann hier nicht geladen werden: Diese Baustelle nimmt nur ihren Rahmen auf.</t>
