@@ -243,14 +243,19 @@
       </actions>
     </library>
 
-    <!-- in: $chargeType; hands back the charge of an activation that did not happen -->
+    <!-- in: $chargeType, optional $chargeWareId (the charge the activation took); hands back the charge of an activation that did not happen -->
     <library name="Return_Charge" purpose="include_actions">
       <actions>
         <include_actions ref="md.Waymaker_Build.Count_Charges" />
-        <do_if value="$chargeFree != null">
-          <set_value name="$st.$chargeReturned" exact="$chargeFree" />
-          <add_research ware="$chargeFree" />
+        <!-- the charge taken, not the first free one: that one may be in research -->
+        <set_value name="$chargeBack" exact="if @$chargeWareId != null and @ware.{$chargeWareId} != null and not @ware.{$chargeWareId}.research.unlocked
+          then ware.{$chargeWareId} else $chargeFree" />
+        <do_if value="$chargeBack != null">
+          <set_value name="$st.$chargeReturned" exact="$chargeBack" />
+          <add_research ware="$chargeBack" />
         </do_if>
+        <remove_value name="$chargeBack" />
+        <remove_value name="$chargeWareId" />
       </actions>
     </library>
 
@@ -273,13 +278,16 @@
               <set_value name="$endById.$pairId" exact="0" />
             </do_if>
             <set_value name="$chargeType" exact="$typeOfKind.{'$' + $end.$kind}" />
+            <set_value name="$chargeWareId" exact="@$end.$chargeWareId" />
             <include_actions ref="md.Waymaker_Build.Return_Charge" />
             <set_value name="$note" exact="{1972092452, 4004}" />
             <include_actions ref="md.Waymaker_Build.Notify" />
           </do_else>
           <remove_value name="$end.$activateAt" />
+          <remove_value name="$end.$chargeWareId" />
           <do_if value="$endById != null">
             <remove_value name="$endById.$activateAt" />
+            <remove_value name="$endById.$chargeWareId" />
           </do_if>
           <include_actions ref="md.Waymaker.ReadDebugChances" />
           <debug_text text="'Waymaker: activation of %s and %s got no answer, %s'.[@$end.$object.debugname, @$endById.$object.debugname, if $linked then 'they are connected: set active' else 'pair freed, charge returned']" chance="$debugChance" />
@@ -489,6 +497,7 @@
         <do_if value="$builtFrames.count == 0">
           <set_value name="$note" exact="{1972092452, 4009}.[ware.{'module_wm_frame_' + $st.$sites.{$site}}.name]" />
           <include_actions ref="Notify" />
+          <raise_lua_event name="'Waymaker.SiteKept'" param="$site" />
         </do_if>
         <do_else>
           <set_value name="$storage" exact="@$site.buildstorage" />
@@ -675,6 +684,7 @@
                         $callback = On_Place_Site,
                       ]" />
                     </do_for_each>
+                    <remove_value name="$wideFree" />
                   </do_if>
                 </do_for_each>
               </do_if>
@@ -826,7 +836,9 @@
             <set_value name="$free" exact="false" />
             <do_if value="$kind != null and $offset != null and @$sector.isclass.{class.sector}">
               <find_gate name="$sectorGates" space="$sector" multiple="true" />
+              <remove_value name="$wideFree" />
               <include_actions ref="Check_Site_Spot" />
+              <remove_value name="$wideFree" />
               <do_if value="not $free">
                 <set_value name="$note" exact="{1972092452, 4022}.[ware.{'module_wm_frame_' + $kind}.name, ($roomNeeded / 1km)i + 1]" />
                 <include_actions ref="Notify" />
@@ -1013,11 +1025,23 @@
               <do_elseif value="$action == 'wm_deselect'">
                 <set_value name="$st.$selectedId" exact="0" />
               </do_elseif>
+              <!-- a quest pair connected in the game already (Gate Manager) is activated as it stands -->
+              <do_elseif value="$action == 'wm_activate' and $pair != null and not $end.$active and $end.$quest? and $type != 'shw'
+                and @$end.$object.exit != null and @$end.$object.exit == @$pair.$object">
+                <include_actions ref="md.Waymaker.ReadDebugChances" />
+                <debug_text text="'Waymaker: quest pair %s and %s is connected already, taken as activated'.[$end.$object.debugname, $pair.$object.debugname]" chance="$debugChance" />
+                <include_actions ref="md.Waymaker.ClearDebugChances" />
+                <set_value name="$res" exact="table[$wmAction = 'activate', $result = 'success']" />
+                <set_value name="$ok" exact="true" />
+                <include_actions ref="Apply_Result" />
+              </do_elseif>
               <do_elseif value="$action == 'wm_activate' and $pair != null and not $end.$active and ($end.$quest? or $chargeStored != null)">
                 <do_if value="not $end.$quest?">
                   <remove_research ware="$chargeStored" />
                   <set_value name="$end.$activateAt" exact="player.age" />
                   <set_value name="$pair.$activateAt" exact="player.age" />
+                  <set_value name="$end.$chargeWareId" exact="$chargeStored.id" />
+                  <set_value name="$pair.$chargeWareId" exact="$chargeStored.id" />
                 </do_if>
                 <do_if value="$type == 'shw'">
                   <set_value name="$entrance" exact="if $end.$kind == 'shw_entrance' then $end else $pair" />
@@ -1045,6 +1069,7 @@
                 </do_else>
                 <do_if value="not $end.$quest?">
                   <set_value name="$request.$wmCharge" exact="$type" />
+                  <set_value name="$request.$wmChargeWareId" exact="$chargeStored.id" />
                 </do_if>
                 <include_actions ref="md.Waymaker.Ensure_Config" />
                 <do_if value="player.entity.$WaymakerConfig.$scene and Scene.state == cuestate.waiting">
@@ -1055,7 +1080,43 @@
                 </do_else>
               </do_elseif>
               <do_elseif value="$action == 'wm_disconnect' and $end.$active and ($pair != null or $end.$superhighway?)">
-                <do_if value="$type == 'shw'">
+                <!-- the highway went without its gates: each gate left gives way to a placeholder -->
+                <do_if value="$type == 'shw' and not @$end.$superhighway.exists">
+                  <set_value name="$note" exact="{1972092452, 4021}.[{20001, 601}, @$end.$object.sector.knownname]" />
+                  <do_for_each name="$orphan" in="[$end, $pair]">
+                    <do_if value="$orphan != null">
+                      <set_value name="$orphan.$active" exact="false" />
+                      <set_value name="$orphan.$pairId" exact="0" />
+                      <remove_value name="$orphan.$superhighway" />
+                      <do_if value="@$orphan.$object.exists">
+                        <set_value name="$orphanSector" exact="$orphan.$object.sector" />
+                        <create_position name="$orphanPos" space="$orphanSector" object="$orphan.$object" />
+                        <signal_cue_instantly cue="md.Superhighway_API.Request" param="table[
+                          $command  = 'place_placeholder',
+                          $sector   = $orphanSector,
+                          $offset   = table[$x = ($orphanPos.x)f, $y = ($orphanPos.y)f, $z = ($orphanPos.z)f],
+                          $kind     = if $orphan.$kind == 'shw_entrance' then 'entrance' else 'exit',
+                          $callback = Shw_Result,
+                          $wmAction = 'restore',
+                          $wmEndId  = $orphan.$id,
+                        ]" />
+                        <destroy_object object="$orphan.$object" explosion="false" />
+                      </do_if>
+                      <do_else>
+                        <set_value name="$removeId" exact="$orphan.$id" />
+                        <include_actions ref="Remove_End" />
+                      </do_else>
+                    </do_if>
+                  </do_for_each>
+                  <include_actions ref="md.Waymaker.ReadDebugChances" />
+                  <debug_text text="'Waymaker: superhighway of end %s is gone, its gates give way to placeholders'.[$end.$id]" chance="$debugChance" />
+                  <include_actions ref="md.Waymaker.ClearDebugChances" />
+                  <include_actions ref="Notify" />
+                  <remove_value name="$orphan" />
+                  <remove_value name="$orphanSector" />
+                  <remove_value name="$orphanPos" />
+                </do_if>
+                <do_elseif value="$type == 'shw'">
                   <signal_cue_instantly cue="md.Superhighway_API.Request" param="table[
                     $command           = 'remove_superhighway',
                     $superhighway      = $end.$superhighway,
@@ -1065,7 +1126,7 @@
                     $wmEndId           = if $end.$kind == 'shw_entrance' then $end.$id else @$pair.$id,
                     $wmPairId          = if $end.$kind == 'shw_entrance' then @$pair.$id else $end.$id,
                   ]" />
-                </do_if>
+                </do_elseif>
                 <do_else>
                   <set_value name="$request" exact="table[
                     $command    = 'disconnect_gates',
@@ -1187,6 +1248,16 @@
               <set_value name="$resObject" exact="@$res.$placeholder" />
               <include_actions ref="Conversion_Result" />
             </do_if>
+            <do_elseif value="@$res.$wmAction == 'restore' and $end != null">
+              <do_if value="$ok and @$res.$placeholder.exists">
+                <set_value name="$end.$object" exact="$res.$placeholder" />
+              </do_if>
+              <do_else>
+                <debug_text text="'Waymaker: end %s got no placeholder for its lost superhighway gate (%s), the end is dropped'.[$end.$id, @$res.$info]" filter="error" />
+                <set_value name="$removeId" exact="$end.$id" />
+                <include_actions ref="Remove_End" />
+              </do_else>
+            </do_elseif>
             <do_elseif value="@$res.$wmAction == 'dismantle' and $ok">
               <set_value name="$removeId" exact="$res.$wmEndId" />
               <include_actions ref="Remove_End" />
@@ -1396,6 +1467,7 @@
             <!-- still paired: Check_Activation has not freed it and returned the charge -->
             <do_elseif value="$end.$pairId == $pair.$id">
               <set_value name="$chargeType" exact="$type" />
+              <set_value name="$chargeWareId" exact="@$res.$wmChargeWareId" />
               <include_actions ref="md.Waymaker_Build.Return_Charge" />
               <set_value name="$end.$pairId" exact="0" />
               <set_value name="$pair.$pairId" exact="0" />
@@ -1403,6 +1475,8 @@
             </do_elseif>
             <remove_value name="$end.$activateAt" />
             <remove_value name="$pair.$activateAt" />
+            <remove_value name="$end.$chargeWareId" />
+            <remove_value name="$pair.$chargeWareId" />
             <signal_cue_instantly cue="md.Waymaker_Build.Scene_Result" param="table[$ok = $ok, $gate = @$end.$object, $pair = @$pair.$object]" />
           </do_if>
           <do_elseif value="$ok">
@@ -1425,12 +1499,14 @@
           <do_if value="$res.$wmAction == 'activate'">
             <do_if value="not $ok and $res.$wmCharge? and ($lone == null or $lone.$activateAt?)">
               <set_value name="$chargeType" exact="$res.$wmCharge" />
+              <set_value name="$chargeWareId" exact="@$res.$wmChargeWareId" />
               <include_actions ref="md.Waymaker_Build.Return_Charge" />
               <set_value name="$note" exact="{1972092452, 4004}" />
               <include_actions ref="md.Waymaker_Build.Notify" />
             </do_if>
             <do_if value="$lone != null">
               <remove_value name="$lone.$activateAt" />
+              <remove_value name="$lone.$chargeWareId" />
             </do_if>
             <signal_cue_instantly cue="md.Waymaker_Build.Scene_Result" param="table[$ok = false]" />
           </do_if>

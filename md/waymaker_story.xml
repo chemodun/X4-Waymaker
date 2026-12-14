@@ -1132,17 +1132,24 @@
               <do_else>
                 <set_value name="$findId" exact="$branch.$endA" />
                 <include_actions ref="md.Waymaker_Build.Find_End_By_Id" />
-                <set_value name="$branch.$target" exact="$endById.$object" />
-                <set_value name="$branch.$state" exact="'analysis'" />
-                <set_value name="$research" exact="ware.{'research_wm_analysis_' + $type}" />
-                <add_encyclopedia_entry type="researchables" item="$research.id" />
-                <include_actions ref="md.Waymaker_Story.Next_Step" />
-                <set_objective cue="$missionCue" step="$branch.$missionStep" action="objective.research" text="$research.name" updatebriefing="true" />
-                <set_value name="$note" exact="{1972092452, 4013}.[$research.name]" />
-                <include_actions ref="md.Waymaker_Build.Notify" />
-                <do_if value="$research.research.unlocked">
-                  <signal_cue_instantly cue="md.Waymaker_Story.Branch_Event" param="table[$type = $type, $event = 'analysed']" />
+                <do_if value="$endById == null">
+                  <!-- end A went while end B was read: the quest closes as for any lost end -->
+                  <include_actions ref="md.Waymaker_Story.Ensure_Story" />
+                  <include_actions ref="md.Waymaker_Story.Check_Branches" />
                 </do_if>
+                <do_else>
+                  <set_value name="$branch.$target" exact="$endById.$object" />
+                  <set_value name="$branch.$state" exact="'analysis'" />
+                  <set_value name="$research" exact="ware.{'research_wm_analysis_' + $type}" />
+                  <add_encyclopedia_entry type="researchables" item="$research.id" />
+                  <include_actions ref="md.Waymaker_Story.Next_Step" />
+                  <set_objective cue="$missionCue" step="$branch.$missionStep" action="objective.research" text="$research.name" updatebriefing="true" />
+                  <set_value name="$note" exact="{1972092452, 4013}.[$research.name]" />
+                  <include_actions ref="md.Waymaker_Build.Notify" />
+                  <do_if value="$research.research.unlocked">
+                    <signal_cue_instantly cue="md.Waymaker_Story.Branch_Event" param="table[$type = $type, $event = 'analysed']" />
+                  </do_if>
+                </do_else>
               </do_else>
             </do_else>
           </actions>

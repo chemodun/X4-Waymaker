@@ -11,6 +11,7 @@ local wm = {
   configBlackboard = "$WaymakerConfig",
   siteSet = "waymaker_site",
   textPage = 1972092452,
+  converting = {},
 }
 
 local function debugLevel()
@@ -20,14 +21,28 @@ local function debugLevel()
 end
 
 -- The build editor keeps calling into its station: a site removed under it takes the game down.
-function wm.OnSiteConverting(_, site)
-  local menu = Helper.getMenu("StationConfigurationMenu")
-  if menu and menu.shown and menu.container and menu.container == ConvertIDTo64Bit(site) then
+local function closeConvertingEditor(menu)
+  if menu.shown and menu.container and wm.converting[tostring(menu.container)] then
     menu.closeMenu("close")
     if debugLevel() ~= "none" then
       UIDebug("Waymaker: build editor closed, its site is being converted")
     end
+    return true
   end
+  return false
+end
+
+function wm.OnSiteConverting(_, site)
+  wm.converting[tostring(ConvertIDTo64Bit(site))] = true
+  local menu = Helper.getMenu("StationConfigurationMenu")
+  if menu then
+    closeConvertingEditor(menu)
+  end
+end
+
+-- A site built without a frame stays and takes its editor again.
+function wm.OnSiteKept(_, site)
+  wm.converting[tostring(ConvertIDTo64Bit(site))] = nil
 end
 
 -- A map left open under the cutscene can come back without its holomap.
@@ -71,11 +86,23 @@ function wm.PatchSiteEditor()
       end
     end
   end
+
+  -- An editor opened on a site between its last build and its conversion closes on its first update.
+  if type(menu.onUpdate) == "function" then
+    menu.wmOnUpdate = menu.onUpdate
+    menu.onUpdate = function(...)
+      if closeConvertingEditor(menu) then
+        return
+      end
+      return menu.wmOnUpdate(...)
+    end
+  end
 end
 
 local function init()
   wm.PatchSiteEditor()
   RegisterEvent("Waymaker.SiteConverting", wm.OnSiteConverting)
+  RegisterEvent("Waymaker.SiteKept", wm.OnSiteKept)
   RegisterEvent("Waymaker.SceneStarting", wm.OnSceneStarting)
 end
 
