@@ -170,7 +170,7 @@
       <t id="8017">[mp:Caro|fp:Cara] assistente.\n\nI mercanti hanno una nuova storia: una Super Ipervia che nessuno ricorda di aver costruito, che giace silenziosa dove nessuna mappa ne indica una. Scommetto che risponde alla stessa stretta di mano del Portale. Le scansioni a lungo raggio ce la faranno trovare, e risvegliarla ci insegnerà a costruirne di simili.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">Il lotto assegnato a un nuovo sito. In quattro orientamenti, ogni voce "Costruisci" compare quattro volte, una per ogni rotazione del telaio, e il lotto contiene solo il telaio in quell'orientamento. A qualsiasi angolo, il lotto contiene il telaio comunque sia ruotato nell'Editor di Stazioni; se lì il telaio esce dal suo lotto, viene rimosso. Un lotto può anche essere ingrandito sulla mappa, a pagamento.</t>
+      <t id="90110">Il lotto assegnato a un nuovo sito. In quattro orientamenti, ogni voce "Costruisci" di un Portale o di un Acceleratore compare quattro volte, una per ogni rotazione del telaio, e il lotto contiene solo il telaio in quell'orientamento. A qualsiasi angolo, il lotto contiene il telaio comunque sia ruotato nell'Editor di Stazioni; se lì il telaio esce dal suo lotto, viene rimosso. Un lotto può anche essere ingrandito sulla mappa, a pagamento.</t>
       <t id="90113">Il telaio ruota a qualsiasi angolo</t>
       <t id="90114">Solo il telaio, quattro orientamenti</t>
 

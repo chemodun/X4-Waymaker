@@ -170,7 +170,7 @@
       <t id="8017">Sevgili asistanım,\n\nTüccarların yeni bir hikâyesi var: kimsenin inşa ettiğini hatırlamadığı bir süperotoyol, hiçbir haritanın göstermediği bir yerde sessizce yatıyor. Bahse girerim, sıçrama geçidiyle aynı el sıkışmaya yanıt veriyordur. Uzun menzil taramaları bizi ona götürecek ve onu uyandırmak bize türünü nasıl inşa edeceğimizi öğretecek.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">Yeni bir inşaat alanına verilen arazi. "Dört yönde" seçildiğinde her inşa seçeneği, iskeletin her dönüşü için bir kez olmak üzere dört kez görünür ve arazi iskeleti yalnızca o yönde kapsar. "Her açıda" seçildiğinde arazi, istasyon editöründe nasıl döndürülürse döndürülsün iskeleti kapsar. Orada arazisinin dışına taşan bir iskelet kaldırılır. Arazi ayrıca haritada ücret karşılığında genişletilebilir.</t>
+      <t id="90110">Yeni bir inşaat alanına verilen arazi. "Dört yönde" seçildiğinde bir Sıçrama Geçidi veya Hızlandırıcının her inşa seçeneği, iskeletin her dönüşü için bir kez olmak üzere dört kez görünür ve arazi iskeleti yalnızca o yönde kapsar. "Her açıda" seçildiğinde arazi, istasyon editöründe nasıl döndürülürse döndürülsün iskeleti kapsar. Orada arazisinin dışına taşan bir iskelet kaldırılır. Arazi ayrıca haritada ücret karşılığında genişletilebilir.</t>
       <t id="90113">İskelet her açıda döner</t>
       <t id="90114">Yalnızca iskelet, dört yönde</t>
 

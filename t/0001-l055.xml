@@ -170,7 +170,7 @@
       <t id="8017">[mp:Prezado|fp:Prezada] assistente.\n\nOs comerciantes têm uma nova história: uma Supervia que ninguém se lembra de ter construído, jazendo em silêncio onde nenhum mapa mostra uma. Aposto que ela responde ao mesmo aperto de mão que o Portal de Salto. As varreduras de longo alcance nos levarão até ela, e despertá-la nos ensinará a construir outras da sua espécie.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">O terreno que um novo local recebe. Em quatro orientações, cada entrada "Construir" aparece quatro vezes, uma por giro da estrutura, e o terreno contém apenas a estrutura nessa orientação. Em qualquer ângulo, o terreno contém a estrutura como quer que ela esteja girada no editor de estações; se ali a estrutura sair do seu terreno, ela é removida. Um terreno também pode ser ampliado no mapa, mediante pagamento.</t>
+      <t id="90110">O terreno que um novo local recebe. Em quatro orientações, cada entrada "Construir" de um Portal de Salto ou de um Acelerador aparece quatro vezes, uma por giro da estrutura, e o terreno contém apenas a estrutura nessa orientação. Em qualquer ângulo, o terreno contém a estrutura como quer que ela esteja girada no editor de estações; se ali a estrutura sair do seu terreno, ela é removida. Um terreno também pode ser ampliado no mapa, mediante pagamento.</t>
       <t id="90113">A estrutura gira em qualquer ângulo</t>
       <t id="90114">Só a estrutura, em quatro orientações</t>
 

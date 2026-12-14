@@ -170,7 +170,7 @@
       <t id="8017">[mp:Querido|fp:Querida] asistente.\n\nLos comerciantes traen un nuevo relato: un Super Puente Hiperespacial que nadie recuerda haber construido, que yace en silencio donde ningún mapa muestra ninguno. Apuesto a que responde al mismo apretón de manos que la Puerta de Salto. Los escaneos de largo alcance nos llevarán hasta él, y despertarlo nos enseñará a construir otros de su clase.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">La parcela que recibe una nueva zona. En cuatro orientaciones, cada entrada "Construir" aparece cuatro veces, una por cada giro del armazón, y la parcela solo contiene el armazón en esa orientación. En cualquier ángulo, la parcela contiene el armazón sea cual sea su giro en el Editor de Estación; si allí el armazón se sale de su parcela, se elimina. Una parcela también puede ampliarse en el mapa, pagando su precio.</t>
+      <t id="90110">La parcela que recibe una nueva zona. En cuatro orientaciones, cada entrada "Construir" de una Puerta de Salto o de un Acelerador aparece cuatro veces, una por cada giro del armazón, y la parcela solo contiene el armazón en esa orientación. En cualquier ángulo, la parcela contiene el armazón sea cual sea su giro en el Editor de Estación; si allí el armazón se sale de su parcela, se elimina. Una parcela también puede ampliarse en el mapa, pagando su precio.</t>
       <t id="90113">El armazón gira en cualquier ángulo</t>
       <t id="90114">Solo armazón, en cuatro orientaciones</t>
 

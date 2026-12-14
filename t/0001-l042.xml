@@ -170,7 +170,7 @@
       <t id="8017">[mp:Milý asistente|fp:Milá asistentko].\n\nObchodníci si vyprávějí novou historku: o superdálnici, na jejíž stavbu si nikdo nevzpomíná a která mlčky leží tam, kde žádná mapa žádnou neukazuje. Vsadím se, že reaguje na stejné podání ruky jako skoková brána. Skeny dlouhého dosahu nás k ní dovedou, a až ji probudíme, naučí nás stavět další svého druhu.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">Parcela, kterou dostane nové staveniště. Ve čtyřech natočeních se každá položka „Stavět“ objeví čtyřikrát, jednou pro každé otočení rámu, a parcela pojme přesně rám v tomto natočení. V libovolném úhlu pojme parcela rám, ať jej v editoru stanice otočíte jakkoli. Rám, který tam svou parcelu opustí, bude odstraněn. Parcelu lze také za poplatek zvětšit na mapě.</t>
+      <t id="90110">Parcela, kterou dostane nové staveniště. Ve čtyřech natočeních se každá položka „Stavět“ skokové brány nebo urychlovače objeví čtyřikrát, jednou pro každé otočení rámu, a parcela pojme přesně rám v tomto natočení. V libovolném úhlu pojme parcela rám, ať jej v editoru stanice otočíte jakkoli. Rám, který tam svou parcelu opustí, bude odstraněn. Parcelu lze také za poplatek zvětšit na mapě.</t>
       <t id="90113">Rám se otáčí v libovolném úhlu</t>
       <t id="90114">Jen rám, ve čtyřech natočeních</t>
 

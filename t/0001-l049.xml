@@ -170,7 +170,7 @@
       <t id="8017">[mp:Lieber Assistent|fp:Liebe Assistentin].\n\nDie Händler erzählen eine neue Geschichte: von einem Superhighway, an dessen Bau sich niemand erinnert und der still dort liegt, wo keine Karte einen verzeichnet. Ich wette, er reagiert auf denselben Handschlag wie das Sprungtor. Langstreckenscans werden uns zu ihm führen, und wenn wir ihn erwecken, wird er uns lehren, seinesgleichen zu bauen.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">Der Bauplatz, den eine neue Baustelle erhält. In vier Ausrichtungen erscheint jeder Eintrag „Bauen“ viermal, einmal pro Drehung des Rahmens, und der Bauplatz fasst genau den Rahmen in dieser Ausrichtung. In beliebigem Winkel fasst der Bauplatz den Rahmen, wie auch immer du ihn im Stations-Editor drehst. Ein Rahmen, der dort seinen Bauplatz verlässt, wird entfernt. Ein Bauplatz kann gegen Gebühr auch auf der Karte vergrößert werden.</t>
+      <t id="90110">Der Bauplatz, den eine neue Baustelle erhält. In vier Ausrichtungen erscheint jeder Eintrag „Bauen“ eines Sprungtors oder Beschleunigers viermal, einmal pro Drehung des Rahmens, und der Bauplatz fasst genau den Rahmen in dieser Ausrichtung. In beliebigem Winkel fasst der Bauplatz den Rahmen, wie auch immer du ihn im Stations-Editor drehst. Ein Rahmen, der dort seinen Bauplatz verlässt, wird entfernt. Ein Bauplatz kann gegen Gebühr auch auf der Karte vergrößert werden.</t>
       <t id="90113">Rahmen in beliebigem Winkel drehbar</t>
       <t id="90114">Nur Rahmen, in vier Ausrichtungen</t>
 

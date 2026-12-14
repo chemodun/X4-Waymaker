@@ -170,7 +170,7 @@
       <t id="8017">[mp:Drogi asystencie|fp:Droga asystentko].\n\nHandlarze mają nową opowieść: o superautostradzie, której budowy nikt nie pamięta, spoczywającej w milczeniu tam, gdzie żadna mapa jej nie wskazuje. Założę się, że odpowiada na ten sam uścisk dłoni co brama skokowa. Skany dalekiego zasięgu doprowadzą nas do niej, a jej przebudzenie nauczy nas, jak budować podobne.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">Działka, którą otrzymuje nowe miejsce budowy. W czterech kierunkach każda pozycja „Budowa” pojawia się cztery razy, po jednej na każdy obrót ramy, a działka mieści dokładnie ramę w tym kierunku. Pod dowolnym kątem działka mieści ramę, jakkolwiek obrócisz ją w edytorze stacji. Rama, która opuści tam swoją działkę, zostanie usunięta. Działkę można też powiększyć na mapie, za opłatą.</t>
+      <t id="90110">Działka, którą otrzymuje nowe miejsce budowy. W czterech kierunkach każda pozycja „Budowa” bramy skokowej lub akceleratora pojawia się cztery razy, po jednej na każdy obrót ramy, a działka mieści dokładnie ramę w tym kierunku. Pod dowolnym kątem działka mieści ramę, jakkolwiek obrócisz ją w edytorze stacji. Rama, która opuści tam swoją działkę, zostanie usunięta. Działkę można też powiększyć na mapie, za opłatą.</t>
       <t id="90113">Rama obraca się pod dowolnym kątem</t>
       <t id="90114">Tylko rama, w czterech kierunkach</t>
 

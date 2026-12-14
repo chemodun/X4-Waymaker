@@ -170,7 +170,7 @@
       <t id="8017">[mp:Cher assistant|fp:Chère assistante].\n\nLes marchands ont une nouvelle histoire : une super-autoroute que personne ne se souvient d'avoir construite, qui gît en silence là où aucune carte n'en indique. Je parie qu'elle répond à la même poignée de main que le portail de saut. Les scans à longue portée nous mèneront jusqu'à elle, et la réveiller nous apprendra à construire ses semblables.\n\n{30201,2}</t>
 
       <!-- Section: Construction site options (90100) -->
-      <t id="90110">Le terrain attribué à un nouveau site. En quatre orientations, chaque entrée « Construire » apparaît quatre fois, une par rotation de l'ossature, et le terrain contient juste l'ossature dans cette orientation. À tout angle, le terrain contient l'ossature quelle que soit sa rotation dans l'éditeur de stations ; si elle y sort de son terrain, elle est retirée. Un terrain peut aussi être agrandi sur la carte, moyennant finance.</t>
+      <t id="90110">Le terrain attribué à un nouveau site. En quatre orientations, chaque entrée « Construire » d'un portail de saut ou d'un accélérateur apparaît quatre fois, une par rotation de l'ossature, et le terrain contient juste l'ossature dans cette orientation. À tout angle, le terrain contient l'ossature quelle que soit sa rotation dans l'éditeur de stations ; si elle y sort de son terrain, elle est retirée. Un terrain peut aussi être agrandi sur la carte, moyennant finance.</t>
       <t id="90113">Ossature orientable à tout angle</t>
       <t id="90114">Ossature seule, en quatre orientations</t>
 
