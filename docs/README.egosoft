@@ -1,0 +1,239 @@
+[size=140][u]Waymaker[/u][/size]
+
+Find dormant jump gates, accelerators and superhighways, research how they work, then build and activate your own.
+
+[size=130][u]Features[/u][/size]
+[list]
+[*] [b]Three missions, one per type[/b]: [b]Dormant Jump Gates[/b], [b]Dormant Accelerators[/b] and [b]Dormant Superhighway[/b]. Each leads to a dormant pair of its type, placed at random, and waking the pair opens the construction of its type. The missions start once [b]Teleportation Range III[/b] is researched.
+[*] [b]Research at your headquarters[/b]: an analysis per type, a construction research per model and the charges that activate the connections you build.
+[*] [b]Built like a station[/b]: a construction site with one frame module, its wares delivered as for any station build. When the build finishes, the frame becomes an inactive jump gate, accelerator or superhighway end in the frame's place: a jump gate or an accelerator in the frame's facing, a superhighway end self-aligning. Unused wares are refunded.
+[*] [b]Models by DLC[/b]: the base game jump gate, accelerator, superhighway entrance and exit; with [b]Cradle of Humanity[/b] the Terran jump gate and the Terran accelerator. A further model of a type needs the type's first construction research and costs a fraction of it. An end connects only with an end of the same model.
+[*] [b]Charges[/b]: a stored charge is a finished charge research, up to five per type at a time. A connection of your own ends spends one, and its research can be done again. A dormant pair is found still charged: its analysis is all it needs.
+[*] [b]Activation scene[/b]: a short cutscene shows both ends charging and the connection coming alive. It can be skipped, or turned off in the options.
+[*] [b]Nividium Gems[/b]: frames are built from them, and no faction makes them. The [b]Nividium Gem Production[/b] module turns nividium and energy cells into gems; its blueprint comes with your first finished construction research.
+[*] [b]Kingdom End[/b]: with the DLC, the Boron story's gate opening unlocks jump gate construction in place of the jump gate mission.
+[*] [b]Kept apart from normal stations[/b]: frames are offered only on a Waymaker site, and a site offers nothing but frames. A saved construction plan cannot be loaded on a site.
+[/list]
+[size=130][u]Limitations[/u][/size]
+[list]
+[*] [b]One dormant pair per type[/b], placed at random when its mission starts. If a dormant end disappears before its mission is done, for example removed by another mod, the mission ends and the search starts over a few minutes later with a new pair. After three failures that type stays locked.
+[*] [b]Open space[/b]: a site needs open space for the end and its plot. With the default [b]Plot Size[/b], around the spot:
+[list]
+[*] about 3 km for a jump gate;
+[*] 5 to 6 km for a superhighway end;
+[*] 11 km for an accelerator.
+[/list]
+[*] [b]Superhighways[/b]: a superhighway connects an entrance and an exit in the same system (cluster), and it runs one way: from the entrance to the exit. With its construction researched, [b]Select sector for system check[/b] on a sector's menu marks it; the menu of any other sector then tells whether it lies in the same system.
+[*] [b]Facing[/b]: a station cannot be turned in the game, so the facing comes from the frame module:
+[list]
+[*] a jump gate or an accelerator: pick one of the four [b]Build[/b] entries of the frame or, with the [b]Plot Size[/b] option on any angle, turn the module in the station editor before the build;
+[*] a superhighway end is self-aligning: it has one [b]Build[/b] entry without a facing, and when it is connected it turns along its superhighway.
+[/list]
+[*] [b]Choosing the facing[/b]: a ship coming out of a jump gate built at 0° flies towards +z, which is up on the map while the map is not turned. A connection reads best when a ship comes out heading away from the sector it just left, so pick the facing by where the gate's sector lies on the map relative to its partner's sector:
+[list]
+[*] above it: 0°;
+[*] below it: 180°;
+[*] to the right: 90°;
+[*] to the left: -90°.
+[/list]
+[/list]
+  The same goes for accelerators, though there the frame's shape on the construction site already shows the direction.
+[list][*] [b]No refund[/b]: [b]Switch off connection[/b] does not return the spent charge.
+[*] [b]Terran accelerators[/b]: inactive ones, also the game's own, show no energy effects: the extension patches the Terran accelerator model so its effects follow the gate state. The patch leaves some "Failed to match the animation" lines in the game log; they are harmless.
+[/list]
+[size=130][u]Requirements[/u][/size]
+[list]
+[*] [b]X4: Foundations[/b]: Version [b]8.00[/b] or higher.
+[*] [b]Mod Support APIs[/b]: Version [b]1.95[/b] or higher by [url=https://next.nexusmods.com/profile/sirnukes?gameId=2659]SirNukes[/url].
+[list]
+[*] Available on Steam: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2042901274]SirNukes Mod Support APIs[/url]
+[*] Available on Nexus Mods: [url=https://www.nexusmods.com/x4foundations/mods/503]Mod Support APIs[/url]
+[/list]
+[*] [b]Options Helper[/b]: Version [b]1.10[/b] or higher by [url=https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659]Chem O`Dun[/url].
+[list]
+[*] Available on Steam: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3715253556]Options Helper[/url]
+[*] Available on Nexus Mods: [url=https://www.nexusmods.com/x4foundations/mods/2089]Options Helper[/url]
+[/list]
+[*] [b]Print Extension List[/b]: Version [b]1.00[/b] or higher by [url=https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659]Chem O`Dun[/url].
+[list]
+[*] Available on Steam: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3770927339]Print Extension List[/url]
+[*] Available on Nexus Mods: [url=https://www.nexusmods.com/x4foundations/mods/2191]Print Extension List[/url]
+[/list]
+[*] [b]Lua Log API[/b]: Version [b]1.00[/b] or higher by [url=https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659]Chem O`Dun[/url].
+[list]
+[*] Available on Steam: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3823580916]Lua Log API[/url]
+[*] Available on Nexus Mods: [url=https://www.nexusmods.com/x4foundations/mods/2473]Lua Log API[/url]
+[/list]
+[*] [b]Gate Manage API[/b]: Version [b]1.03[/b] or higher by [url=https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659]Chem O`Dun[/url], which builds and connects the jump gates and accelerators.
+[list]
+[*] Available on Steam: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3588643062]Gate Manage API[/url]
+[*] Available on Nexus Mods: [url=https://www.nexusmods.com/x4foundations/mods/1856]Gate Manage API[/url]
+[/list]
+[*] [b]Superhighway API[/b]: Version [b]1.00[/b] or higher by [url=https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659]Chem O`Dun[/url], which builds the superhighways. It needs [b]Extra UI API[/b] [b]1.06[/b] or higher.
+[list]
+[*] Available on Steam: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3855834509]Superhighway API[/url]
+[*] Available on Nexus Mods: [url=https://www.nexusmods.com/x4foundations/mods/2667]Superhighway API[/url]
+[/list]
+[*] [b]Extra UI API[/b]: Version [b]1.06[/b] or higher by [url=https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659]Chem O`Dun[/url], for the Superhighway API.
+[list]
+[*] Available on Steam: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3839783822]Extra UI API[/url]
+[*] Available on Nexus Mods: [url=https://www.nexusmods.com/x4foundations/mods/2602]Extra UI API[/url]
+[/list]
+[*] [b]DLCs[/b], all optional: [b]Kingdom End[/b] opens jump gate construction through its story, [b]Cradle of Humanity[/b] adds the Terran jump gate and accelerator.
+[/list]
+[size=130][u]Installation[/u][/size]
+
+You can download the latest version via Steam client - [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3852325099]Waymaker[/url]
+Or you can do it via the Nexus Mods - [url=https://www.nexusmods.com/x4foundations/mods/2655]Waymaker[/url]
+
+[size=125][u]Without superhighways[/u][/size]
+
+On Nexus Mods a second file, [b]waymaker_wo_shw[/b], holds the same mod without the requirement for [b]Superhighway API[/b], and so for [b]Extra UI API[/b]. Without Superhighway API installed, the [b]Dormant Superhighway[/b] mission never starts and no superhighway frame is offered; everything else works the same. Both files install into the same [b]waymaker[/b] folder: use one of them. If Superhighway API is installed later, the superhighway part switches on.
+
+[size=130][u]Save state[/u][/size]
+
+[b]No[/b] (removing the extension does not break saves). A save made with it loads without it:
+[list]
+[*] Jump gates, Terran jump gates and accelerators of every model stay, with their connections, built ones and woken ones alike: they use the game's own models. An inactive one stays inactive, and nothing activates it any more.
+[*] Superhighways stay as long as [b]Superhighway API[/b] stays. Remove it as well, and every superhighway built with it is gone with both its gates, as is every inactive superhighway end.
+[*] Construction sites are gone, with the wares delivered to them.
+[*] The Nividium Gem Production module is gone from its station; the rest of the station stays.
+[*] A running mission ends. Its dormant jump gates and accelerators stay as inactive ones, its dormant superhighway ends as long as Superhighway API stays; the experiment rigs are gone.
+[*] The research of the extension, its charges included, is gone.
+[/list]
+The debug log of that first load shows [b]Macro '...' in savegame does not exist. Skipping component(s).[/b] and [b]Import() Error importing value of script data type ware[/b] errors for the extension's objects and wares; they are expected and stop once the game is saved again without the extension.
+
+[size=130][u]Usage[/u][/size]
+
+[size=125][u]Unlocking a type[/u][/size]
+
+Nothing starts before research is available at the headquarters and [b]Teleportation Range III[/b] is researched. Then:
+[list]
+[*] Without [b]Kingdom End[/b], the [b]Dormant Jump Gates[/b] mission starts.
+[*] With it, jump gate construction opens after the Kingdom End story has opened the Boron gates, also in a game where it already has.
+[/list]
+Nothing appears the moment its condition is met. Boso Ta's messages and each new mission follow a few minutes later, at a random time:
+[list]
+[*] the first message: 3 to 7 minutes after research becomes available;
+[*] the jump gate mission and the breakthrough: 2 to 6 minutes after their trigger;
+[*] a mission whose region was unknown: 1 to 3 minutes after you chart it;
+[*] with the Boron DLC, Jump Gate Construction: 1 to 3 minutes after the breakthrough message.
+[/list]
+The steps inside a running mission react at once.
+
+[spoiler][img]https://raw.githubusercontent.com/chemodun/X4-Waymaker/refs/heads/main/docs/images/inbox_mail.png[/img][/spoiler]
+
+Each mission leads to a dormant pair of its type, placed at random when the mission starts; its objectives and guidance show each step. The last one is [b]Activate connection[/b] on either dormant end: the scene plays, the pair connects and the construction research of the type shows.
+
+[spoiler][img]https://raw.githubusercontent.com/chemodun/X4-Waymaker/refs/heads/main/docs/images/mission.png[/img][/spoiler]
+
+[spoiler][img]https://raw.githubusercontent.com/chemodun/X4-Waymaker/refs/heads/main/docs/images/activate_action.png[/img][/spoiler]
+
+[spoiler][img]https://raw.githubusercontent.com/chemodun/X4-Waymaker/refs/heads/main/docs/images/research_tree.png[/img][/spoiler]
+
+[spoiler][img]https://raw.githubusercontent.com/chemodun/X4-Waymaker/refs/heads/main/docs/images/research_details.png[/img][/spoiler]
+
+The end of the jump gate mission, or the Boron gate opening, is followed by the [b]Gateway Interface[/b] breakthrough: it opens the way to the [b]Dormant Accelerators[/b] and [b]Dormant Superhighway[/b] missions. They do not start at once or together:
+[list]
+[*] each follows 10 to 30 minutes later, in no fixed order and at least five minutes apart;
+[*] the accelerator mission also waits until you know at least one accelerator;
+[*] the superhighway mission waits until you know at least one superhighway.
+[/list]
+[size=125][u]Building an end[/u][/size]
+
+With a construction research done, right-click empty space in a sector on the map and choose a [b]Build[/b] entry:
+[list]
+[*] [b]Jump gate or accelerator[/b]: the frame comes four times, such as [b]Build 0°: Jump Gate[/b], turned by 0, 90, 180 or -90 degrees. The site's plot holds the frame in that facing only.
+[*] [b]Superhighway[/b]: the frame comes once, as [b]Build: Superhighway Entrance[/b] or [b]Build: Superhighway Exit[/b]. The end is self-aligning, as its tooltip says.
+[*] [b]Inactive entry[/b]: the spot lacks open space for the end and its plot. Its tooltip names the space needed.
+[/list]
+[spoiler][img]https://raw.githubusercontent.com/chemodun/X4-Waymaker/refs/heads/main/docs/images/build_action.png[/img][/spoiler]
+
+The site is a station of yours with the one frame module: as for any station you build, it needs a builder and its wares. Its station editor offers no other module.
+
+[spoiler][img]https://raw.githubusercontent.com/chemodun/X4-Waymaker/refs/heads/main/docs/images/station_editor.png[/img][/spoiler]
+
+With the [b]Plot Size[/b] option on any angle:
+[list]
+[*] Every frame has one [b]Build[/b] entry instead, and the plot holds the frame however you turn it in the station editor.
+[*] A frame turned out of its plot is removed when the change is confirmed; the site's menu then offers [b]Remove broken construction site[/b].
+[/list]
+Until its construction starts, and as long as its build storage holds no wares, a site can also be removed from its menu, with [b]Remove construction site[/b] and its frame; the money of its build storage comes back to you.
+
+A frame takes its wares in amounts far beyond any station module; the station editor shows the exact amounts:
+[list]
+[*] [b]A base game frame[/b]: advanced electronics, claytronics, energy cells, field coils and hull parts, plus Nividium Gems.
+[*] [b]A Terran frame[/b]: computronic substrate and silicon carbide in place of the first four, at the same value.
+[/list]
+Plan the gems early: only your own [b]Nividium Gem Production[/b] makes them.
+
+When the build finishes, the site turns into an inactive end, with a notice such as "Inactive Jump Gate (TME-049) is in place.", and the unused wares are refunded in credits. A station editor open on the site at that moment closes. An inactive end shows a dark icon on the map, as the game's own inactive gates do, and lights up under the mouse.
+
+[size=125][u]Connecting two ends[/u][/size]
+
+A connection spends one stored charge of its type. The charges are researched at your headquarters: [b]Jump Gate Charge I[/b] to [b]V[/b], [b]Accelerator Charge I[/b] to [b]V[/b] and [b]Superhighway Charge I[/b] to [b]V[/b]. Each takes energy cells and antimatter converters. A spent charge can be researched again.
+
+To connect two ends:
+[list=1]
+[*] Right-click one of your inactive ends and choose [b]Select for connection[/b].
+[*] Right-click another inactive end of the same type and choose [b]Connect to selected end, charges: n (Sector)[/b], its tooltip naming the selected end.
+[*] The scene plays and the pair connects.
+[/list]
+[b]Deselect[/b] drops the selection.
+
+What connects:
+[list]
+[*] A jump gate connects only with a jump gate of the same model, and an accelerator with an accelerator of the same model.
+[*] A superhighway needs an entrance and an exit in one system.
+[/list]
+When the entry is inactive:
+[list]
+[*] [b]Cannot connect[/b]: the end cannot connect to the selected one, and the entry names the reason: a different model, the same kind of superhighway end, or another system.
+[*] Without a stored charge, its tooltip names the charge to research.
+[/list]
+[spoiler][img]https://raw.githubusercontent.com/chemodun/X4-Waymaker/refs/heads/main/docs/images/connect_action.png[/img][/spoiler]
+
+[spoiler][img]https://raw.githubusercontent.com/chemodun/X4-Waymaker/refs/heads/main/docs/images/activation_scene.png[/img][/spoiler]
+
+Later on:
+[list]
+[*] [b]Switch off connection[/b], on a connected end, disconnects both ends; each can then be connected again, to the other or to another end.
+[*] A pair disconnected by another mod, such as Gate Manager, counts as switched off once the menu of one of its ends opens.
+[*] [b]Dismantle[/b], on an inactive end, removes it.
+[/list]
+All these entries, and [b]Activate connection[/b] on a dormant end, show in the interact menu of an end in flight as well. Building needs the map.
+
+[size=130][u]Options[/u][/size]
+
+An options page is available via the [b]Extension Options[/b] menu:
+[list]
+[*] [b]Debug Level[/b] - the detail of the extension's log.
+[*] [b]Plot Size[/b] - the plot of a new construction site: the frame only, in one of four facings (default), or the frame at any angle.
+[*] [b]Play the activation scene[/b] - the cutscene of a new connection - on by default.
+[/list]
+[spoiler][img]https://raw.githubusercontent.com/chemodun/X4-Waymaker/refs/heads/main/docs/images/options.png[/img][/spoiler]
+
+[size=130][u]Video[/u][/size]
+[list]
+[*] [url=https://www.youtube.com/watch?v=AlZV1yvb1oY]Waymaker - Dormant Accelerators: the whole mission, flown from the first rumour to the first flight through[/url]
+[*] [url=https://www.youtube.com/watch?v=WVuOofs-uy4]Waymaker - Terran Jump Gate Pair: researched, built, charged, and flown through[/url]
+[/list]
+[size=130][u]Credits[/u][/size]
+[list]
+[*] Author: Chem O`Dun, on [url=https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659]Nexus Mods[/url] and [url=https://steamcommunity.com/id/chemodun/myworkshopfiles/?appid=392160]Steam Workshop[/url]
+[*] [i]"X4: Foundations"[/i] is a trademark of [url=https://www.egosoft.com]Egosoft[/url].
+[/list]
+[size=130][u]Acknowledgements[/u][/size]
+[list]
+[*] [url=https://www.egosoft.com]EGOSOFT[/url] - for the X series.
+[*] [url=https://next.nexusmods.com/profile/sirnukes?gameId=2659]SirNukes[/url] - for the Mod Support APIs that power the UI hooks.
+[/list]
+[size=130][u]Changelog[/u][/size]
+
+[size=125][u][1.00] - 2026-12-14[/u][/size]
+[list]
+[*] [b]Added[/b]
+[list]
+[*] Initial public version
+[/list]
+[/list]
