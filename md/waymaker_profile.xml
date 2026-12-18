@@ -25,6 +25,8 @@
           $accelerator_ter = 'research_wm_build_accelerator_ter', $shw_entrance = 'research_wm_build_shw', $shw_exit = 'research_wm_build_shw']" />
         <!-- the kind's short name on page 1972092452, for menu labels -->
         <set_value name="$labelOfKind" exact="table[$gate = 1000, $gate_ter = 1040, $accelerator = 1010, $accelerator_ter = 1070, $shw_entrance = 1020, $shw_exit = 1030]" />
+        <!-- a type's name in the notices of a connection inside one sector -->
+        <set_value name="$typeNameOf" exact="table[$gate = {20001, 701}, $accelerator = {20001, 1001}, $shw = {20001, 601}]" />
       </actions>
     </library>
 

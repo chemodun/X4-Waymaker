@@ -811,7 +811,7 @@
         </cue>
 
         <!-- Repairs what a save cannot carry: a lost request answer, pruned ends, researches of a DLC or version added since -->
-        <cue name="On_Loaded" instantiate="true">
+        <cue name="On_Loaded" instantiate="true" version="2">
           <conditions>
             <event_game_loaded />
           </conditions>
@@ -1241,7 +1241,7 @@
           </actions>
         </cue>
 
-        <cue name="Analysed" instantiate="true">
+        <cue name="Analysed" instantiate="true" version="2">
           <conditions>
             <check_any>
               <check_all>

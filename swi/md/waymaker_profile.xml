@@ -17,6 +17,8 @@
         <set_value name="$researchOfKind" exact="table[$gate = 'research_wm_build_gate']" />
         <!-- the kind's short name on page 1972092452, for menu labels -->
         <set_value name="$labelOfKind" exact="table[$gate = 1000]" />
+        <!-- a type's name in the notices of a connection inside one sector; vanilla's says Jump Gate -->
+        <set_value name="$typeNameOf" exact="table[$gate = {1972092452, 1000}]" />
       </actions>
     </library>
 

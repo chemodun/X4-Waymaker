@@ -1413,7 +1413,7 @@
         </cue>
 
         <!-- The charge researches and the blueprints of the construction researches -->
-        <cue name="On_Research" instantiate="true">
+        <cue name="On_Research" instantiate="true" version="2">
           <conditions>
             <event_player_research_unlocked />
           </conditions>
@@ -1471,7 +1471,7 @@
           <set_value name="$label" exact="'%s (%s)'.[@$end.$object.knownname, @$end.$object.sector.knownname]" />
           <set_value name="$pairLabel" exact="'%s (%s)'.[@$pair.$object.knownname, @$pair.$object.sector.knownname]" />
           <set_value name="$sameSector" exact="@$end.$object.sector != null and @$end.$object.sector == @$pair.$object.sector" />
-          <set_value name="$typeName" exact="if $type == 'gate' then {20001, 701} else if $type == 'accelerator' then {20001, 1001} else {20001, 601}" />
+          <set_value name="$typeName" exact="$typeNameOf.{'$' + $type}" />
           <set_value name="$note" exact="null" />
           <do_if value="$res.$wmAction == 'activate'">
             <do_if value="$ok">
@@ -1537,7 +1537,7 @@
           <do_elseif value="$ok and $lone != null">
             <set_value name="$lone.$active" exact="false" />
             <set_value name="$lone.$pairId" exact="0" />
-            <set_value name="$typeName" exact="if $typeOfKind.{'$' + $lone.$kind} == 'gate' then {20001, 701} else if $typeOfKind.{'$' + $lone.$kind} == 'accelerator' then {20001, 1001} else {20001, 601}" />
+            <set_value name="$typeName" exact="$typeNameOf.{'$' + $typeOfKind.{'$' + $lone.$kind}}" />
             <set_value name="$note" exact="{1972092452, 4021}.[$typeName, @$lone.$object.sector.knownname]" />
             <include_actions ref="md.Waymaker_Build.Notify" />
           </do_elseif>
