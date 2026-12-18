@@ -21,6 +21,8 @@
       <t id="2007">{1972092452,2001} {20402,5}</t>
       <t id="2008">Ładowanie latarni skokowych</t>
       <t id="2009">Wiedza o tym, jak para latarni skokowych przyjmuje energię, która ją budzi, zdobyta dzięki analizie uśpionej pary. Odblokowuje ładunki latarni skokowych.</t>
+      <t id="2011">(not used)</t>
+      <t id="2021">(not used)</t>
       <t id="2101">Budowa latarni skokowych</t>
       <t id="2102">Pozwala budować ramy latarni skokowych.</t>
       <t id="2201">Interfejs latarni</t>
@@ -94,6 +96,7 @@
       <t id="5104">Wiedza o zaginionych latarniach</t>
       <t id="5105">Wyślij skan dalekiego zasięgu</t>
       <t id="5106">Znajdź drogę w nieznaną przestrzeń z sektora</t>
+      <t id="5107">(not used)</t>
 
       <!-- Section: Nividium gems and their production module (6000) -->
 
@@ -107,7 +110,11 @@
       <t id="8006">[mp:Szanowny Panie|fp:Szanowna Pani],\n\nUdoskonalone czujniki potrafią teraz śledzić echa, a nie tylko je liczyć, a najsilniejsze z nich pochodzi z latarni skokowej: nienaruszonej, zasilanej i głuchej na każde nasze wezwanie. Żadna mapa jej nie wymienia i żadna latarnia nie podaje się za jej partnerkę.\n\nNie potrafimy jej jeszcze zlokalizować. Opowieści handlarzy są naszym najlepszym tropem, a docierają do nas tylko z przestrzeni, którą zbadali [mp:Pana|fp:Pani] piloci. Prosimy dalej prowadzić eksplorację: gdy tylko jej region znajdzie się na mapie, możemy rozpocząć poszukiwania.</t>
       <t id="8011">{1972092452,2201}</t>
       <t id="8012">[mp:Szanowny Panie|fp:Szanowna Pani],\n\nWidzieliśmy, jak uśpiona latarnia skokowa budzi się do życia, i zapisaliśmy każdy jej impuls.\n\nZapisy potwierdzają to, co notatki dawnego projektu jedynie sugerowały: te latarnie nie są jedynie zasilane, one są adresowane. Istnieje interfejs, rodzaj uścisku dłoni, i teraz potrafimy go powtórzyć. Ci, którzy je rozmieścili, rozumieli nadprzestrzeń lepiej niż jakakolwiek mapa, którą po sobie zostawili.\n\nKażda latarnia skokowa, którą zbudujemy, odpowie na ten sam uścisk dłoni.</t>
+      <t id="8013">(not used)</t>
       <t id="8014">[mp:Szanowny Panie|fp:Szanowna Pani],\n\nWidzieliśmy, jak uśpiona latarnia skokowa budzi się do życia, i zapisaliśmy każdy jej impuls.\n\nZapisy potwierdzają to, co notatki dawnego projektu jedynie sugerowały: te latarnie nie są jedynie zasilane, one są adresowane. Istnieje interfejs, rodzaj uścisku dłoni, i teraz potrafimy go powtórzyć. Ci, którzy je rozmieścili, rozumieli nadprzestrzeń lepiej niż jakakolwiek mapa, którą po sobie zostawili.\n\nKażda latarnia skokowa, którą zbudujemy, odpowie na ten sam uścisk dłoni.</t>
+      <t id="8015">(not used)</t>
+      <t id="8016">(not used)</t>
+      <t id="8017">(not used)</t>
 
       <!-- Section: Construction site options (90100) -->
       <t id="90110">Działka, którą otrzymuje nowe miejsce budowy. W czterech kierunkach każda pozycja „Budowa” latarni skokowej pojawia się cztery razy, po jednej na każdy obrót ramy, a działka mieści dokładnie ramę w tym kierunku. Pod dowolnym kątem działka mieści ramę, jakkolwiek obrócisz ją w edytorze stacji. Rama, która opuści tam swoją działkę, zostanie usunięta. Działkę można też powiększyć na mapie, za opłatą.</t>

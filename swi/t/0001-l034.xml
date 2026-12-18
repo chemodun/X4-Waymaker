@@ -21,6 +21,8 @@
       <t id="2007">{1972092452,2001} {20402,5}</t>
       <t id="2008">Energización de Balizas de Salto</t>
       <t id="2009">Cómo un par de Balizas de Salto recibe la energía que lo despierta, aprendido del análisis de un par inactivo. Desbloquea las cargas de Baliza de Salto.</t>
+      <t id="2011">(not used)</t>
+      <t id="2021">(not used)</t>
       <t id="2101">Construcción de Balizas de Salto</t>
       <t id="2102">Permite la construcción de armazones de Baliza de Salto.</t>
       <t id="2201">Interfaz de Balizas</t>
@@ -94,6 +96,7 @@
       <t id="5104">Conocimiento de las Balizas Perdidas</t>
       <t id="5105">Envía un escaneo de largo alcance</t>
       <t id="5106">Busca el camino hacia el espacio desconocido desde</t>
+      <t id="5107">(not used)</t>
 
       <!-- Section: Nividium gems and their production module (6000) -->
 
@@ -107,7 +110,11 @@
       <t id="8006">[mp:Señor|fp:Señora],\n\nLos sensores afinados ya pueden seguir los ecos en lugar de solo contarlos, y el más fuerte procede de una Baliza de Salto: intacta, con energía y sorda a todas nuestras llamadas. Ningún mapa la registra y ninguna baliza afirma ser su pareja.\n\nTodavía no podemos situarla. Las historias de los comerciantes son nuestra mejor pista, y solo nos llegan del espacio que sus pilotos han cartografiado. Siga explorando: en cuanto su región aparezca en el mapa, podremos empezar la búsqueda.</t>
       <t id="8011">{1972092452,2201}</t>
       <t id="8012">[mp:Señor|fp:Señora],\n\nHemos visto la Baliza de Salto inactiva volver a la vida y hemos registrado cada uno de sus pulsos.\n\nLas grabaciones confirman lo que las notas del antiguo proyecto solo insinuaban: estas balizas no solo tienen energía, sino que se las puede interpelar. Existe una interfaz, una especie de apretón de manos, y ahora podemos repetirlo. Quienes las colocaron entendían el hiperespacio mejor que cualquier mapa que dejaran.\n\nToda Baliza de Salto que construyamos responderá al mismo apretón de manos.</t>
+      <t id="8013">(not used)</t>
       <t id="8014">[mp:Señor|fp:Señora],\n\nHemos visto la Baliza de Salto inactiva volver a la vida y hemos registrado cada uno de sus pulsos.\n\nLas grabaciones confirman lo que las notas del antiguo proyecto solo insinuaban: estas balizas no solo tienen energía, sino que se las puede interpelar. Existe una interfaz, una especie de apretón de manos, y ahora podemos repetirlo. Quienes las colocaron entendían el hiperespacio mejor que cualquier mapa que dejaran.\n\nToda Baliza de Salto que construyamos responderá al mismo apretón de manos.</t>
+      <t id="8015">(not used)</t>
+      <t id="8016">(not used)</t>
+      <t id="8017">(not used)</t>
 
       <!-- Section: Construction site options (90100) -->
       <t id="90110">La parcela que recibe una nueva zona. En cuatro orientaciones, cada entrada "Construir" de una Baliza de Salto aparece cuatro veces, una por cada giro del armazón, y la parcela solo contiene el armazón en esa orientación. En cualquier ángulo, la parcela contiene el armazón sea cual sea su giro en el Editor de Estación; si allí el armazón se sale de su parcela, se elimina. Una parcela también puede ampliarse en el mapa, pagando su precio.</t>

@@ -21,6 +21,8 @@
       <t id="2007">{1972092452,2001} {20402,5}</t>
       <t id="2008">Ricarica dei Fari di Salto</t>
       <t id="2009">Come una coppia di Fari di Salto assorbe l'energia che la risveglia, appreso dall'analisi di una coppia dormiente. Sblocca le cariche dei Fari di Salto.</t>
+      <t id="2011">(not used)</t>
+      <t id="2021">(not used)</t>
       <t id="2101">Costruzione di Fari di Salto</t>
       <t id="2102">Permette la costruzione di telai per Fari di Salto.</t>
       <t id="2201">Interfaccia dei Fari</t>
@@ -94,6 +96,7 @@
       <t id="5104">Conoscenza dei Fari Perduti</t>
       <t id="5105">Invia una scansione a lungo raggio</t>
       <t id="5106">Trova la via verso lo spazio sconosciuto da</t>
+      <t id="5107">(not used)</t>
 
       <!-- Section: Nividium gems and their production module (6000) -->
 
@@ -107,7 +110,11 @@
       <t id="8006">[mp:Signore|fp:Signora],\n\nI sensori perfezionati ora possono seguire gli echi invece di limitarsi a contarli, e il più forte proviene da un Faro di Salto: intatto, alimentato e sordo a ogni nostra chiamata. Nessuna mappa lo riporta e nessun faro afferma di essere il suo gemello.\n\nNon possiamo ancora localizzarlo. I racconti dei mercanti sono la nostra pista migliore, e ci arrivano solo dallo spazio che i Suoi piloti hanno mappato. Continui a esplorare: non appena la sua regione sarà sulla mappa, potremo avviare la ricerca.</t>
       <t id="8011">{1972092452,2201}</t>
       <t id="8012">[mp:Signore|fp:Signora],\n\nAbbiamo visto il Faro di Salto dormiente tornare in vita e ne abbiamo registrato ogni impulso.\n\nLe registrazioni confermano ciò che gli appunti del vecchio progetto lasciavano solo intuire: questi fari non sono semplicemente alimentati, vengono interpellati. Esiste un'interfaccia, una sorta di stretta di mano, e ora possiamo ripeterla. Chi li ha posati comprendeva l'iperspazio meglio di qualsiasi mappa abbia lasciato.\n\nOgni Faro di Salto che costruiremo risponderà alla stessa stretta di mano.</t>
+      <t id="8013">(not used)</t>
       <t id="8014">[mp:Signore|fp:Signora],\n\nAbbiamo visto il Faro di Salto dormiente tornare in vita e ne abbiamo registrato ogni impulso.\n\nLe registrazioni confermano ciò che gli appunti del vecchio progetto lasciavano solo intuire: questi fari non sono semplicemente alimentati, vengono interpellati. Esiste un'interfaccia, una sorta di stretta di mano, e ora possiamo ripeterla. Chi li ha posati comprendeva l'iperspazio meglio di qualsiasi mappa abbia lasciato.\n\nOgni Faro di Salto che costruiremo risponderà alla stessa stretta di mano.</t>
+      <t id="8015">(not used)</t>
+      <t id="8016">(not used)</t>
+      <t id="8017">(not used)</t>
 
       <!-- Section: Construction site options (90100) -->
       <t id="90110">Il lotto assegnato a un nuovo sito. In quattro orientamenti, ogni voce "Costruisci" di un Faro di Salto compare quattro volte, una per ogni rotazione del telaio, e il lotto contiene solo il telaio in quell'orientamento. A qualsiasi angolo, il lotto contiene il telaio comunque sia ruotato nell'Editor di Stazioni; se lì il telaio esce dal suo lotto, viene rimosso. Un lotto può anche essere ingrandito sulla mappa, a pagamento.</t>

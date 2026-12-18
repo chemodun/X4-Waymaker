@@ -86,6 +86,12 @@ What differs from the main mod:
 - **Mails**: they come from the staff of your Research Facility.
 - **Requirements**: **Mod Support APIs**, **Options Helper**, **Print Extension List**, **Lua Log API** and **Gate Manage API** as listed above; no **Superhighway API** and no **Extra UI API**. No DLC changes anything: Kingdom End unlocks nothing here.
 
+![The jump beacon research at the Research Facility: Beacon Interface, Jump Beacon Analysis, Jump Beacon Charging with its five charges, and Jump Beacon Construction](docs/images/swi_research_tree.png)
+
+![Jump Beacon Construction and the wares it takes](docs/images/swi_research_details.png)
+
+![A Jump Beacon Frame site in the station editor, with the resources it needs](docs/images/swi_station_editor.png)
+
 Everything else, the research, the charges, the activation scene, building and connecting, works as described below for jump gates.
 
 ## Save state

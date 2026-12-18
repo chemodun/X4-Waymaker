@@ -21,6 +21,8 @@
       <t id="2007">{1972092452,2001} {20402,5}</t>
       <t id="2008">Sıçrama Fenerlerinin Şarj Edilmesi</t>
       <t id="2009">Bir çift sıçrama fenerinin kendisini uyandıran enerjiyi nasıl aldığı, uykudaki bir çiftin analizinden öğrenildi. Sıçrama feneri şarjlarının kilidini açar.</t>
+      <t id="2011">(not used)</t>
+      <t id="2021">(not used)</t>
       <t id="2101">Sıçrama Feneri İnşası</t>
       <t id="2102">Sıçrama feneri iskeletlerinin inşasına olanak tanır.</t>
       <t id="2201">Fener Arayüzü</t>
@@ -94,6 +96,7 @@
       <t id="5104">Kayıp Fenerlerin Bilgisi</t>
       <t id="5105">Uzun menzil taraması gönder</t>
       <t id="5106">Bilinmeyen uzaya giden yolu bul, şuradan başla</t>
+      <t id="5107">(not used)</t>
 
       <!-- Section: Nividium gems and their production module (6000) -->
 
@@ -107,7 +110,11 @@
       <t id="8006">Efendim,\n\nGeliştirilmiş sensörler artık yankıları yalnızca saymakla kalmayıp izleyebiliyor ve en güçlüsü bir sıçrama fenerinden geliyor: sağlam, enerjili ve gönderdiğimiz her çağrıya sağır. Hiçbir harita onu listelemiyor ve hiçbir fener onun eşi olduğunu iddia etmiyor.\n\nHenüz yerini belirleyemiyoruz. Tüccarların anlattıkları en iyi ipucumuz ve bunlar bize yalnızca pilotlarınızın haritaladığı bölgelerden ulaşıyor. Keşfe devam edin: bölgesi haritaya girer girmez aramaya başlayabiliriz.</t>
       <t id="8011">{1972092452,2201}</t>
       <t id="8012">Efendim,\n\nUykudaki sıçrama fenerinin canlandığını gördük ve her darbesini kaydettik.\n\nKayıtlar, eski projenin notlarının yalnızca ima ettiğini doğruluyor: bu fenerler yalnızca enerjili değil, aynı zamanda adreslenebilir. Bir arayüz, bir tür el sıkışma var ve artık onu tekrarlayabiliyoruz. Onları yerleştirenler hiperuzayı geride bıraktıkları her haritadan daha iyi anlamış olmalı.\n\nİnşa edeceğimiz her sıçrama feneri aynı el sıkışmaya yanıt verecek.</t>
+      <t id="8013">(not used)</t>
       <t id="8014">Efendim,\n\nUykudaki sıçrama fenerinin canlandığını gördük ve her darbesini kaydettik.\n\nKayıtlar, eski projenin notlarının yalnızca ima ettiğini doğruluyor: bu fenerler yalnızca enerjili değil, aynı zamanda adreslenebilir. Bir arayüz, bir tür el sıkışma var ve artık onu tekrarlayabiliyoruz. Onları yerleştirenler hiperuzayı geride bıraktıkları her haritadan daha iyi anlamış olmalı.\n\nİnşa edeceğimiz her sıçrama feneri aynı el sıkışmaya yanıt verecek.</t>
+      <t id="8015">(not used)</t>
+      <t id="8016">(not used)</t>
+      <t id="8017">(not used)</t>
 
       <!-- Section: Construction site options (90100) -->
       <t id="90110">Yeni bir inşaat alanına verilen arazi. "Dört yönde" seçildiğinde bir Sıçrama Fenerinin her inşa seçeneği, iskeletin her dönüşü için bir kez olmak üzere dört kez görünür ve arazi iskeleti yalnızca o yönde kapsar. "Her açıda" seçildiğinde arazi, istasyon editöründe nasıl döndürülürse döndürülsün iskeleti kapsar. Orada arazisinin dışına taşan bir iskelet kaldırılır. Arazi ayrıca haritada ücret karşılığında genişletilebilir.</t>

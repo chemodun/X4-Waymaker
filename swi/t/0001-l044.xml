@@ -21,6 +21,8 @@
       <t id="2007">{1972092452,2001} {20402,5}</t>
       <t id="2008">Jump Beacon Charging</t>
       <t id="2009">How a pair of jump beacons takes the energy that wakes it, learned from the analysis of a dormant pair. Opens the jump beacon charges.</t>
+      <t id="2011">(not used)</t>
+      <t id="2021">(not used)</t>
       <t id="2101">Jump Beacon Construction</t>
       <t id="2102">Allows the construction of jump beacon frames.</t>
       <t id="2201">Beacon Interface</t>
@@ -94,6 +96,7 @@
       <t id="5104">Knowledge of the Lost Beacons</t>
       <t id="5105">Send a long range scan</t>
       <t id="5106">Find the way into unknown space from</t>
+      <t id="5107">(not used)</t>
 
       <!-- Section: Nividium gems and their production module (6000) -->
 
@@ -107,7 +110,11 @@
       <t id="8006">[mp:Sir|fp:Ma'am],\n\nThe refined sensors can now follow the echoes instead of merely counting them, and the strongest one comes from a jump beacon: intact, powered, and deaf to every call we send. No chart lists it, and no beacon anywhere claims to be its partner.\n\nWe cannot place it yet. Traders' tales are our best lead, and they reach us only from space your pilots have charted. Keep exploring: as soon as its region is on the map, we can start the search.</t>
       <t id="8011">{1972092452,2201}</t>
       <t id="8012">[mp:Sir|fp:Ma'am],\n\nWe watched the dormant jump beacon come alive and recorded every pulse of it.\n\nThe recordings confirm what the old project's notes only hinted at: these beacons are not merely powered, they are addressed. There is an interface, a kind of handshake, and now we can repeat it. Whoever set them understood hyperspace better than any chart they left behind.\n\nEvery jump beacon we build will answer the same handshake.</t>
+      <t id="8013">(not used)</t>
       <t id="8014">[mp:Sir|fp:Ma'am],\n\nWe watched the dormant jump beacon come alive and recorded every pulse of it.\n\nThe recordings confirm what the old project's notes only hinted at: these beacons are not merely powered, they are addressed. There is an interface, a kind of handshake, and now we can repeat it. Whoever set them understood hyperspace better than any chart they left behind.\n\nEvery jump beacon we build will answer the same handshake.</t>
+      <t id="8015">(not used)</t>
+      <t id="8016">(not used)</t>
+      <t id="8017">(not used)</t>
 
       <!-- Section: Construction site options (90100) -->
       <t id="90110">The plot a new site gets. In four facings, every Build entry of a jump beacon comes four times, one per turn of the frame, and the plot just holds the frame in that facing. At any angle, the plot holds the frame however it is turned in the station editor. A frame that leaves its plot there is removed. A plot can also be enlarged on the map, at a price.</t>

@@ -21,6 +21,8 @@
       <t id="2007">{1972092452,2001} {20402,5}</t>
       <t id="2008">Sprungmarkenaufladung</t>
       <t id="2009">Erkenntnisse darüber, wie ein Sprungmarkenpaar die Energie aufnimmt, die es erweckt, gewonnen aus der Analyse eines ruhenden Paares. Schaltet die Sprungmarkenladungen frei.</t>
+      <t id="2011">(not used)</t>
+      <t id="2021">(not used)</t>
       <t id="2101">Sprungmarkenbau</t>
       <t id="2102">Erlaubt den Bau von Sprungmarkenrahmen.</t>
       <t id="2201">Marken-Interface</t>
@@ -94,6 +96,7 @@
       <t id="5104">Wissen der verlorenen Marken</t>
       <t id="5105">Sende einen Langstreckenscan</t>
       <t id="5106">Finde den Weg in unbekannten Raum ab</t>
+      <t id="5107">(not used)</t>
 
       <!-- Section: Nividium gems and their production module (6000) -->
 
@@ -107,7 +110,11 @@
       <t id="8006">[mp:Sehr geehrter Herr|fp:Sehr geehrte Frau],\n\nDie verfeinerten Sensoren können den Echos jetzt folgen, statt sie nur zu zählen, und das stärkste stammt von einer Sprungmarke: unversehrt, mit Energie versorgt und taub für jeden unserer Rufe. Keine Karte verzeichnet sie, und keine Marke gibt sich als ihr Gegenstück zu erkennen.\n\nWir können sie noch nicht orten. Die Erzählungen der Händler sind unsere beste Spur, und sie erreichen uns nur aus dem Raum, den Ihre Piloten kartiert haben. Erkunden Sie weiter: Sobald ihre Region auf der Karte ist, können wir die Suche beginnen.</t>
       <t id="8011">{1972092452,2201}</t>
       <t id="8012">[mp:Sehr geehrter Herr|fp:Sehr geehrte Frau],\n\nWir haben gesehen, wie die ruhende Sprungmarke zum Leben erwachte, und jeden ihrer Impulse aufgezeichnet.\n\nDie Aufzeichnungen bestätigen, was die Notizen des alten Projekts nur andeuteten: Diese Marken werden nicht bloß mit Energie versorgt, sie werden angesprochen. Es gibt ein Interface, eine Art Handschlag, und jetzt können wir ihn wiederholen. Wer sie gesetzt hat, verstand den Hyperraum besser als jede Karte, die er hinterlassen hat.\n\nJede Sprungmarke, die wir bauen, wird auf denselben Handschlag antworten.</t>
+      <t id="8013">(not used)</t>
       <t id="8014">[mp:Sehr geehrter Herr|fp:Sehr geehrte Frau],\n\nWir haben gesehen, wie die ruhende Sprungmarke zum Leben erwachte, und jeden ihrer Impulse aufgezeichnet.\n\nDie Aufzeichnungen bestätigen, was die Notizen des alten Projekts nur andeuteten: Diese Marken werden nicht bloß mit Energie versorgt, sie werden angesprochen. Es gibt ein Interface, eine Art Handschlag, und jetzt können wir ihn wiederholen. Wer sie gesetzt hat, verstand den Hyperraum besser als jede Karte, die er hinterlassen hat.\n\nJede Sprungmarke, die wir bauen, wird auf denselben Handschlag antworten.</t>
+      <t id="8015">(not used)</t>
+      <t id="8016">(not used)</t>
+      <t id="8017">(not used)</t>
 
       <!-- Section: Construction site options (90100) -->
       <t id="90110">Der Bauplatz, den eine neue Baustelle erhält. In vier Ausrichtungen erscheint jeder Eintrag „Bauen“ einer Sprungmarke viermal, einmal pro Drehung des Rahmens, und der Bauplatz fasst genau den Rahmen in dieser Ausrichtung. In beliebigem Winkel fasst der Bauplatz den Rahmen, wie auch immer du ihn im Stations-Editor drehst. Ein Rahmen, der dort seinen Bauplatz verlässt, wird entfernt. Ein Bauplatz kann gegen Gebühr auch auf der Karte vergrößert werden.</t>

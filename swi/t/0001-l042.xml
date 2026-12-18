@@ -21,6 +21,8 @@
       <t id="2007">{1972092452,2001} {20402,5}</t>
       <t id="2008">Nabíjení skokových majáků</t>
       <t id="2009">Poznatky z analýzy spícího páru: jak pár skokových majáků přijímá energii, která jej probouzí. Zpřístupňuje náboje skokových majáků.</t>
+      <t id="2011">(not used)</t>
+      <t id="2021">(not used)</t>
       <t id="2101">Stavba skokových majáků</t>
       <t id="2102">Umožňuje stavbu rámů skokových majáků.</t>
       <t id="2201">Rozhraní majáků</t>
@@ -94,6 +96,7 @@
       <t id="5104">Vědění ztracených majáků</t>
       <t id="5105">Vyšlete sken dlouhého dosahu</t>
       <t id="5106">Najděte cestu do neznámého prostoru ze sektoru</t>
+      <t id="5107">(not used)</t>
 
       <!-- Section: Nividium gems and their production module (6000) -->
 
@@ -107,7 +110,11 @@
       <t id="8006">[mp:Vážený pane|fp:Vážená paní],\n\nZdokonalené senzory teď dokážou ozvěny sledovat, ne jen počítat, a ta nejsilnější přichází ze skokového majáku: neporušeného, napájeného a hluchého ke každému našemu volání. Žádná mapa ho neuvádí a žádný maják se k němu nehlásí jako jeho protějšek.\n\nZatím ho nedokážeme umístit. Vyprávění obchodníků jsou naší nejlepší stopou a dostávají se k nám jen z prostoru, který vaši piloti zmapovali. Pokračujte v průzkumu: jakmile bude jeho oblast na mapě, můžeme zahájit pátrání.</t>
       <t id="8011">{1972092452,2201}</t>
       <t id="8012">[mp:Vážený pane|fp:Vážená paní],\n\nViděli jsme, jak spící skokový maják ožil, a zaznamenali jsme každý jeho puls.\n\nZáznamy potvrzují, co poznámky starého projektu jen naznačovaly: tyto majáky nejsou jen napájeny, jsou i oslovovány. Existuje rozhraní, jakési podání ruky, a teď ho dokážeme zopakovat. Ti, kdo je rozmístili, rozuměli hyperprostoru lépe než kterákoli mapa, kterou po sobě zanechali.\n\nKaždý skokový maják, který postavíme, odpoví na stejné podání ruky.</t>
+      <t id="8013">(not used)</t>
       <t id="8014">[mp:Vážený pane|fp:Vážená paní],\n\nViděli jsme, jak spící skokový maják ožil, a zaznamenali jsme každý jeho puls.\n\nZáznamy potvrzují, co poznámky starého projektu jen naznačovaly: tyto majáky nejsou jen napájeny, jsou i oslovovány. Existuje rozhraní, jakési podání ruky, a teď ho dokážeme zopakovat. Ti, kdo je rozmístili, rozuměli hyperprostoru lépe než kterákoli mapa, kterou po sobě zanechali.\n\nKaždý skokový maják, který postavíme, odpoví na stejné podání ruky.</t>
+      <t id="8015">(not used)</t>
+      <t id="8016">(not used)</t>
+      <t id="8017">(not used)</t>
 
       <!-- Section: Construction site options (90100) -->
       <t id="90110">Parcela, kterou dostane nové staveniště. Ve čtyřech natočeních se každá položka „Stavět“ skokového majáku objeví čtyřikrát, jednou pro každé otočení rámu, a parcela pojme přesně rám v tomto natočení. V libovolném úhlu pojme parcela rám, ať jej v editoru stanice otočíte jakkoli. Rám, který tam svou parcelu opustí, bude odstraněn. Parcelu lze také za poplatek zvětšit na mapě.</t>

@@ -21,6 +21,8 @@
       <t id="2007">{1972092452,2001} {20402,5}</t>
       <t id="2008">Recharge des balises de saut</t>
       <t id="2009">Comment une paire de balises de saut reçoit l'énergie qui la réveille, appris de l'analyse d'une paire dormante. Débloque les charges de balise de saut.</t>
+      <t id="2011">(not used)</t>
+      <t id="2021">(not used)</t>
       <t id="2101">Construction de balises de saut</t>
       <t id="2102">Vous permet de construire des ossatures de balise de saut.</t>
       <t id="2201">Interface des balises</t>
@@ -94,6 +96,7 @@
       <t id="5104">Savoir des balises perdues</t>
       <t id="5105">Envoyer un scan à longue portée</t>
       <t id="5106">Trouver le chemin vers l'espace inconnu depuis</t>
+      <t id="5107">(not used)</t>
 
       <!-- Section: Nividium gems and their production module (6000) -->
 
@@ -107,7 +110,11 @@
       <t id="8006">[mp:Monsieur|fp:Madame],\n\nLes capteurs affinés peuvent désormais suivre les échos au lieu de seulement les compter, et le plus fort provient d'une balise de saut : intacte, alimentée et sourde à tous nos appels. Aucune carte ne la répertorie, et aucune balise ne prétend être sa jumelle.\n\nNous ne pouvons pas encore la localiser. Les récits des marchands sont notre meilleure piste, et ils ne nous parviennent que de l'espace que vos pilotes ont cartographié. Continuez d'explorer : dès que sa région figurera sur la carte, nous pourrons lancer la recherche.</t>
       <t id="8011">{1972092452,2201}</t>
       <t id="8012">[mp:Monsieur|fp:Madame],\n\nNous avons vu la balise de saut dormante reprendre vie et nous en avons enregistré chaque impulsion.\n\nLes enregistrements confirment ce que les notes de l'ancien projet laissaient seulement entrevoir : ces balises ne sont pas seulement alimentées, on s'adresse à elles. Il existe une interface, une sorte de poignée de main, et nous pouvons désormais la reproduire. Ceux qui les ont posées comprenaient l'hyperespace mieux que n'importe laquelle des cartes qu'ils ont laissées.\n\nToute balise de saut que nous construirons répondra à la même poignée de main.</t>
+      <t id="8013">(not used)</t>
       <t id="8014">[mp:Monsieur|fp:Madame],\n\nNous avons vu la balise de saut dormante reprendre vie et nous en avons enregistré chaque impulsion.\n\nLes enregistrements confirment ce que les notes de l'ancien projet laissaient seulement entrevoir : ces balises ne sont pas seulement alimentées, on s'adresse à elles. Il existe une interface, une sorte de poignée de main, et nous pouvons désormais la reproduire. Ceux qui les ont posées comprenaient l'hyperespace mieux que n'importe laquelle des cartes qu'ils ont laissées.\n\nToute balise de saut que nous construirons répondra à la même poignée de main.</t>
+      <t id="8015">(not used)</t>
+      <t id="8016">(not used)</t>
+      <t id="8017">(not used)</t>
 
       <!-- Section: Construction site options (90100) -->
       <t id="90110">Le terrain attribué à un nouveau site. En quatre orientations, chaque entrée « Construire » d'une balise de saut apparaît quatre fois, une par rotation de l'ossature, et le terrain contient juste l'ossature dans cette orientation. À tout angle, le terrain contient l'ossature quelle que soit sa rotation dans l'éditeur de stations ; si elle y sort de son terrain, elle est retirée. Un terrain peut aussi être agrandi sur la carte, moyennant finance.</t>

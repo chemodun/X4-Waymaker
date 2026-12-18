@@ -21,6 +21,8 @@
       <t id="2007">{1972092452,2001} {20402,5}</t>
       <t id="2008">Carregamento de Faróis de Salto</t>
       <t id="2009">Como um par de Faróis de Salto recebe a energia que o desperta, aprendido com a análise de um par adormecido. Desbloqueia as cargas de Farol de Salto.</t>
+      <t id="2011">(not used)</t>
+      <t id="2021">(not used)</t>
       <t id="2101">Construção de Faróis de Salto</t>
       <t id="2102">Permite a construção de estruturas de Farol de Salto.</t>
       <t id="2201">Interface de Faróis</t>
@@ -94,6 +96,7 @@
       <t id="5104">Conhecimento dos Faróis Perdidos</t>
       <t id="5105">Envie uma varredura de longo alcance</t>
       <t id="5106">Encontre o caminho para o espaço desconhecido a partir de</t>
+      <t id="5107">(not used)</t>
 
       <!-- Section: Nividium gems and their production module (6000) -->
 
@@ -107,7 +110,11 @@
       <t id="8006">[mp:Senhor|fp:Senhora],\n\nOs sensores aperfeiçoados agora conseguem seguir os ecos em vez de apenas contá-los, e o mais forte vem de um Farol de Salto: intacto, energizado e surdo a todos os nossos chamados. Nenhum mapa o registra, e nenhum farol afirma ser seu par.\n\nAinda não conseguimos localizá-lo. As histórias dos comerciantes são nossa melhor pista, e elas só nos chegam do espaço que seus pilotos mapearam. Continue explorando: assim que a região dele estiver no mapa, poderemos iniciar a busca.</t>
       <t id="8011">{1972092452,2201}</t>
       <t id="8012">[mp:Senhor|fp:Senhora],\n\nVimos o Farol de Salto adormecido voltar à vida e registramos cada um de seus pulsos.\n\nAs gravações confirmam o que as notas do antigo projeto apenas sugeriam: esses faróis não estão apenas energizados, eles são endereçáveis. Existe uma interface, uma espécie de aperto de mão, e agora podemos repeti-lo. Quem os instalou entendia o hiperespaço melhor do que qualquer mapa que tenha deixado.\n\nTodo Farol de Salto que construirmos responderá ao mesmo aperto de mão.</t>
+      <t id="8013">(not used)</t>
       <t id="8014">[mp:Senhor|fp:Senhora],\n\nVimos o Farol de Salto adormecido voltar à vida e registramos cada um de seus pulsos.\n\nAs gravações confirmam o que as notas do antigo projeto apenas sugeriam: esses faróis não estão apenas energizados, eles são endereçáveis. Existe uma interface, uma espécie de aperto de mão, e agora podemos repeti-lo. Quem os instalou entendia o hiperespaço melhor do que qualquer mapa que tenha deixado.\n\nTodo Farol de Salto que construirmos responderá ao mesmo aperto de mão.</t>
+      <t id="8015">(not used)</t>
+      <t id="8016">(not used)</t>
+      <t id="8017">(not used)</t>
 
       <!-- Section: Construction site options (90100) -->
       <t id="90110">O terreno que um novo local recebe. Em quatro orientações, cada entrada "Construir" de um Farol de Salto aparece quatro vezes, uma por giro da estrutura, e o terreno contém apenas a estrutura nessa orientação. Em qualquer ângulo, o terreno contém a estrutura como quer que ela esteja girada no editor de estações; se ali a estrutura sair do seu terreno, ela é removida. Um terreno também pode ser ampliado no mapa, mediante pagamento.</t>
