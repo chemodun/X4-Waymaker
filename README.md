@@ -70,6 +70,24 @@ Or you can do it via the Nexus Mods - [Waymaker](https://www.nexusmods.com/x4fou
 
 On Nexus Mods a second file, **waymaker_wo_shw**, holds the same mod without the requirement for **Superhighway API**, and so for **Extra UI API**. Without Superhighway API installed, the **Dormant Superhighway** mission never starts and no superhighway frame is offered; everything else works the same. Both files install into the same `waymaker` folder: use one of them. If Superhighway API is installed later, the superhighway part switches on.
 
+### For SW Interworlds
+
+On Nexus Mods a further file, **waymaker_swi**, holds **Waymaker for SWI**: the mod for the **SW Interworlds** total conversion, version **0.91** or higher, on X4 **8.00**.
+
+- Available on Nexus Mods: [X4 Star Wars Interworlds (SWI)](https://www.nexusmods.com/x4foundations/mods/349)
+
+It installs into the same `waymaker` folder as the other files: use one of them.
+
+What differs from the main mod:
+
+- **Jump beacons only**: one mission, **Dormant Jump Beacons**, leads to a dormant pair of SWI's jump beacons, and waking the pair opens the construction of your own. There are no accelerators, superhighways or Terran models.
+- **Start**: the mission starts once your **Research Facility**, the headquarters SWI hands over, can research and **Teleportation Range III** is researched.
+- **Frames**: built from **Rhydonium Cores**, SWI's refined rhydonium, in place of Nividium Gems. SWI's factories make them, and SWI's own refinery module, a blueprint several of its factions sell, lets you make them too; there is no gem production module.
+- **Mails**: they come from the staff of your Research Facility.
+- **Requirements**: **Mod Support APIs**, **Options Helper**, **Print Extension List**, **Lua Log API** and **Gate Manage API** as listed above; no **Superhighway API** and no **Extra UI API**. No DLC changes anything: Kingdom End unlocks nothing here.
+
+Everything else, the research, the charges, the activation scene, building and connecting, works as described below for jump gates.
+
 ## Save state
 
 **No** (removing the extension does not break saves). A save made with it loads without it:
@@ -207,6 +225,7 @@ An options page is available via the `Extension Options` menu:
 
 - [EGOSOFT](https://www.egosoft.com) - for the X series.
 - [SirNukes](https://next.nexusmods.com/profile/sirnukes?gameId=2659) - for the Mod Support APIs that power the UI hooks.
+- [Star Wars Interworlds Team](https://sites.google.com/view/swinterworlds/Home) - for the `Star Wars Interworlds` mod, whose jump beacons the SWI build uses.
 
 ## Changelog
 
