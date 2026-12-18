@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<index>
+  <entry name="wm_site_base_macro" value="extensions\waymaker\assets\structures\waymaker\macros\wm_site_base_macro" />
+  <entry name="wm_frames_base_macro" value="extensions\waymaker\assets\structures\waymaker\macros\wm_frames_base_macro" />
+  <entry name="wm_frame_gate_macro" value="extensions\waymaker\assets\structures\waymaker\macros\wm_frames" />
+  <entry name="wm_rig_gate_macro" value="extensions\waymaker\assets\structures\waymaker\macros\wm_rig_gate_macro" />
+</index>

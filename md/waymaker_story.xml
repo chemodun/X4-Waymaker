@@ -5,6 +5,7 @@
     <library name="Ensure_Story" purpose="include_actions">
       <actions>
         <include_actions ref="md.Waymaker_Build.Ensure_State" />
+        <include_actions ref="md.Waymaker_Profile.Read" />
         <do_if value="not $st.$story?">
           <set_value name="$st.$story" exact="table[
             $root     = false,
@@ -228,10 +229,12 @@
       </actions>
     </library>
 
-    <!-- in: $mailTitle, $mailText; an inbox message from Boso Ta -->
+    <!-- in: $mailTitle, $mailText; an inbox message from the profile's sender -->
     <library name="Mail" purpose="include_actions">
       <actions>
-        <write_incoming_message source="{30201, 2}" title="$mailTitle" text="$mailText" highpriority="true" />
+        <include_actions ref="md.Waymaker_Profile.Sender" />
+        <write_incoming_message source="$mailSender" title="$mailTitle" text="$mailText" highpriority="true" />
+        <remove_value name="$mailSender" />
         <include_actions ref="md.Waymaker.ReadDebugChances" />
         <debug_text text="'Waymaker: inbox message: %s'.[$mailTitle]" chance="$debugChance" />
         <include_actions ref="md.Waymaker.ClearDebugChances" />
@@ -310,7 +313,7 @@
           <set_value name="$request" exact="table[
             $command  = 'build_gate',
             $sector   = $placeSpot.$sector,
-            $macroId  = if $type == 'gate' then 'props_gates_anc_gate_anim_macro' else 'props_gates_orb_accelerator_02_macro',
+            $macroId  = $macroOfKind.{'$' + $type},
             $offset   = $spotOffset,
             $rotation = table[$yaw = 0.0, $pitch = 0.0, $roll = 0.0],
             $callback = md.Waymaker_Build.Gma_Result,
@@ -334,18 +337,16 @@
         <include_actions ref="Ensure_Story" />
         <!-- a request still queued is sent now -->
         <include_actions ref="md.Waymaker_Build.Gma_Next" />
-        <set_value name="$boronState" exact="@md.Setup_DLC_Boron.Boron_Gates_Open_KingdomEnd.state" />
-        <!-- `$boronState?` is true for a null, so the cue is asked as vanilla asks a DLC -->
-        <set_value name="$hasBoron" exact="@md.Setup_DLC_Boron.Boron_Gates_Open_KingdomEnd.exists == true" />
+        <include_actions ref="md.Waymaker_Profile.Start_State" />
         <include_actions ref="Recover_Branches" />
         <set_value name="$waitFor" exact="''" />
         <!-- nothing starts before the HQ can research and the player can teleport far -->
-        <do_if value="md.X4Ep1_Mentor_Subscriptions.UnlockResearch.state != cuestate.complete">
+        <do_if value="not $researchReady">
           <set_value name="$waitFor" exact="'research at the headquarters'" />
         </do_if>
         <do_elseif value="not ware.research_teleportation_range_03.research.unlocked">
           <set_value name="$waitFor" exact="ware.research_teleportation_range_03.name" />
-          <!-- Boso Ta writes a few minutes after the laboratory opened -->
+          <!-- the first mail comes a few minutes after the laboratory opened -->
           <do_if value="not $story.$root and not $story.$waitMail?">
             <do_if value="not $story.$mailDueAt?">
               <set_value name="$story.$mailDueAt" min="player.age + 3min" max="player.age + 7min" />
@@ -427,7 +428,9 @@
             </do_if>
             <!-- one start per run, in no fixed order -->
             <set_value name="$startedNow" exact="false" />
-            <do_for_each name="$monitorType" in="if [true, false].random then ['accelerator', 'shw'] else ['shw', 'accelerator']">
+            <set_value name="$sideOrder" exact="$profile.$sideTypes.clone" />
+            <shuffle_list list="$sideOrder" />
+            <do_for_each name="$monitorType" in="$sideOrder">
               <do_if value="not $startedNow">
                 <set_value name="$startType" exact="$monitorType" />
                 <set_value name="$wasNone" exact="$story.$branches.{'$' + $monitorType}.$state == 'none'" />
@@ -437,7 +440,7 @@
             </do_for_each>
             <!-- the other search keeps its distance -->
             <do_if value="$startedNow">
-              <do_for_each name="$monitorType" in="['accelerator', 'shw']">
+              <do_for_each name="$monitorType" in="$profile.$sideTypes">
                 <do_if value="$story.$branches.{'$' + $monitorType}.$state == 'none' and $story.$branches.{'$' + $monitorType}.$dueAt? and $story.$branches.{'$' + $monitorType}.$dueAt lt player.age + 5min">
                   <set_value name="$story.$branches.{'$' + $monitorType}.$dueAt" min="player.age + 5min" max="player.age + 10min" />
                 </do_if>
@@ -459,13 +462,15 @@
         <remove_value name="$waitFor" />
         <remove_value name="$boronState" />
         <remove_value name="$hasBoron" />
+        <remove_value name="$researchReady" />
+        <remove_value name="$sideOrder" />
       </actions>
     </library>
 
     <!-- The accelerator and the superhighway search each open 10 to 30 minutes after the root, at least 5 minutes apart -->
     <library name="Schedule_Branches" purpose="include_actions">
       <actions>
-        <do_for_each name="$scheduleType" in="['accelerator', 'shw']">
+        <do_for_each name="$scheduleType" in="$profile.$sideTypes">
           <set_value name="$scheduled" exact="$story.$branches.{'$' + $scheduleType}" />
           <do_if value="$scheduled.$state == 'none' and not $scheduled.$dueAt? and ($hasShw or $scheduleType != 'shw')">
             <set_value name="$otherDue" exact="@$story.$branches.{if $scheduleType == 'shw' then '$accelerator' else '$shw'}.$dueAt" />
@@ -533,7 +538,7 @@
     <!-- A failed branch starts over, three times at most -->
     <library name="Recover_Branches" purpose="include_actions">
       <actions>
-        <do_for_each name="$recoverType" in="['gate', 'accelerator', 'shw']">
+        <do_for_each name="$recoverType" in="$profile.$types">
           <set_value name="$recovered" exact="$story.$branches.{'$' + $recoverType}" />
           <set_value name="$recoverTries" exact="if $recovered.$tries? then $recovered.$tries else 0" />
           <do_if value="$recovered.$state == 'failed' and $recoverTries lt 3">
@@ -579,7 +584,7 @@
     <!-- A quest whose dormant end is gone cannot be finished -->
     <library name="Check_Branches" purpose="include_actions">
       <actions>
-        <do_for_each name="$checkType" in="['gate', 'accelerator', 'shw']">
+        <do_for_each name="$checkType" in="$profile.$types">
           <set_value name="$checked" exact="$story.$branches.{'$' + $checkType}" />
           <!-- an end exists from its finding on -->
           <set_value name="$needA" exact="['scan_a', 'locate_b', 'search_b', 'scan_b', 'analysis', 'experiment'].indexof.{$checked.$state} gt 0" />
@@ -828,18 +833,18 @@
             <include_actions ref="md.Waymaker_Build.Prune_Ends" />
             <include_actions ref="Run_Monitor" />
             <include_actions ref="Check_Branches" />
-            <do_if value="player.blueprints.{ware.module_wm_prod_nividiumgems}.any.exists">
-              <add_encyclopedia_entry type="wares" item="ware.nividiumgems.id" />
+            <do_if value="$profile.$gemsModule and player.blueprints.{ware.{$profile.$gemsModule}}.any.exists">
+              <add_encyclopedia_entry type="wares" item="$profile.$gemsWare" />
             </do_if>
             <!-- charges shown before their charging research existed -->
-            <do_for_each name="$chargeType" in="['gate', 'accelerator', 'shw']">
+            <do_for_each name="$chargeType" in="$profile.$types">
               <do_if value="ware.{'research_wm_analysis_' + $chargeType}.research.unlocked and not ware.{'research_wm_charging_' + $chargeType}.research.unlocked">
                 <include_actions ref="md.Waymaker_Build.Show_Charges" />
               </do_if>
             </do_for_each>
             <!-- further models of a DLC added after the base research -->
             <include_actions ref="md.Waymaker.ReadDebugChances" />
-            <do_for_each name="$modelType" in="['gate', 'accelerator', 'shw']">
+            <do_for_each name="$modelType" in="$profile.$types">
               <do_if value="ware.{'research_wm_build_' + $modelType}.research.unlocked">
                 <include_actions ref="md.Waymaker_Build.Show_Models" />
               </do_if>
@@ -969,7 +974,7 @@
               <include_actions ref="md.Waymaker.ReadDebugChances" />
               <debug_text text="'Waymaker: branch %s, the mission waits until %s is known'.[$type, $branch.$spotA.$sector.debugname]" chance="$debugChance" />
               <include_actions ref="md.Waymaker.ClearDebugChances" />
-              <!-- the gate search opens the story: its silent wait gets a word from Boso Ta -->
+              <!-- the gate search opens the story: its silent wait gets a mail -->
               <do_if value="$type == 'gate'">
                 <set_value name="$mailTitle" exact="{1972092452, 8005}" />
                 <set_value name="$mailText" exact="{1972092452, 8006}" />
@@ -1241,7 +1246,8 @@
             <check_any>
               <check_all>
                 <event_player_research_unlocked />
-                <check_value value="event.param == ware.{'research_wm_analysis_' + $type}" />
+                <!-- a build without this type has no such ware -->
+                <check_value value="event.param == @ware.{'research_wm_analysis_' + $type}" />
               </check_all>
               <!-- the analysis was already known when the data came in -->
               <check_all>

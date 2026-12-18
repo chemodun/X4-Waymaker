@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Waymaker for SWI - Turkish text, page 1972092452 -->
+<diff>
+  <add sel="/language">
+    <page id="1972092452" title="Waymaker" descr="" voice="no">
+      <t id="1">Waymaker</t>
+      <t id="2">Uykudaki sıçrama fenerlerini bul, nasıl çalıştıklarını araştır, sonra kendi fenerlerini inşa edip etkinleştir.</t>
+
+      <!-- Section: Frame modules (1000) -->
+      <t id="1000">Sıçrama Feneri</t>
+      <t id="1001">Sıçrama Feneri İskeleti</t>
+      <t id="1002">Bir sıçrama fenerinin iskeleti. İnşa edildiğinde kullanımdışı bir sıçrama fenerine dönüşür. Yalnızca aynı modeldeki bir sıçrama feneriyle bağlanır.</t>
+
+      <!-- Section: Research (2000) -->
+      <t id="2001">Sıçrama Feneri Şarjı</t>
+      <t id="2002">Bir çift sıçrama fenerini etkinleştiren enerjiyi depolar. Aynı anda beş şarj tutulabilir, harcanan bir şarj yeniden araştırılabilir.</t>
+      <t id="2003">{1972092452,2001} {20402,1}</t>
+      <t id="2004">{1972092452,2001} {20402,2}</t>
+      <t id="2005">{1972092452,2001} {20402,3}</t>
+      <t id="2006">{1972092452,2001} {20402,4}</t>
+      <t id="2007">{1972092452,2001} {20402,5}</t>
+      <t id="2008">Sıçrama Fenerlerinin Şarj Edilmesi</t>
+      <t id="2009">Bir çift sıçrama fenerinin kendisini uyandıran enerjiyi nasıl aldığı, uykudaki bir çiftin analizinden öğrenildi. Sıçrama feneri şarjlarının kilidini açar.</t>
+      <t id="2101">Sıçrama Feneri İnşası</t>
+      <t id="2102">Sıçrama feneri iskeletlerinin inşasına olanak tanır.</t>
+      <t id="2201">Fener Arayüzü</t>
+      <t id="2202">Uzun zaman önce haritalardan silinmiş uykudaki sıçrama fenerlerine nasıl seslenildiği ve nasıl uyandırıldıkları. Yeniden canlanan ilk uykudaki çiftin kayıtlarından öğrenildi.</t>
+      <t id="2301">Sıçrama Feneri Analizi</t>
+      <t id="2302">Uykudaki bir çift sıçrama fenerinden okunan verileri değerlendirir. Çift hâlâ şarjını taşıyor: analiz, onun nasıl uyandırılacağını gösterir.</t>
+
+      <!-- Section: Map actions (3000) -->
+      <t id="3001">İnşaat alanı yerleştir: %s</t>
+      <t id="3002">Bağlantı için seç</t>
+      <t id="3003">%s ile bağla, şarjlar: %s</t>
+      <t id="3004">%s ile bağlantıyı etkinleştir</t>
+      <t id="3005">Bağlantıyı devre dışı bırak</t>
+      <t id="3006">Sök</t>
+      <t id="3008">Seçimi kaldır</t>
+      <t id="3009">Depolanmış bir şarj gerekiyor: %s. Genel Merkezinde bir tane araştır.</t>
+      <t id="3010">Bağlantıyı etkinleştir</t>
+      <t id="3011">Seçili uca bağla, şarjlar: %s</t>
+      <t id="3012">Bağlanamaz: farklı sistem</t>
+      <t id="3013">Bir süperotoyol, aynı sistem \(küme\) içindeki bir giriş ile bir çıkışı birbirine bağlar.</t>
+      <t id="3014">Sistem kontrolü için sektörü seç</t>
+      <t id="3015">Sistem kontrolü için seçimi kaldır</t>
+      <t id="3016">%s ile aynı sistemde</t>
+      <t id="3017">%s ile aynı sistemde değil</t>
+      <t id="3018">Bozuk inşaat alanını kaldır</t>
+      <t id="3019">İnşaat alanını kaldır: %s</t>
+      <t id="3020">İnşaat Deposunda zaten mal bulunuyor.</t>
+      <t id="3021">Bağlanamaz: farklı model</t>
+      <t id="3022">Bir bağlantı için aynı tür ve modelde iki uç gerekir.</t>
+      <t id="3023">Bağlanamaz: aynı tür uçlar</t>
+      <t id="3024">Kendiliğinden yönlenir: uç, bağlandığında süperotoyolu boyunca hizalanır.</t>
+
+      <!-- Section: Station editor (3100) -->
+      <t id="3101">Kaydedilmiş bir plan buraya yüklenemez: bu inşaat alanı yalnızca kendi iskeletini kabul eder.</t>
+
+      <!-- Section: Notifications (4000) -->
+      <t id="4001">%s yerleştirildi.</t>
+      <t id="4002">Şarj depolandı: %s. Mevcut: %s.</t>
+      <t id="4003">Bağlantı etkinleştirildi: %s ve %s.</t>
+      <t id="4004">Etkinleştirme başarısız. Şarj iade edildi.</t>
+      <t id="4005">Bağlantı devre dışı bırakıldı: %s ve %s.</t>
+      <t id="4006">%s söküldü.</t>
+      <t id="4007">Kullanılmayan malların bedeli iade edildi: %s Cr.</t>
+      <t id="4009">%s yerleştirilemedi.</t>
+      <t id="4011">Arayüzde atılım. Kayıp fenerlerin el sıkışması çözüldü.</t>
+      <t id="4012">Veriler kurtarıldı. Diğer uç şurada: %s.</t>
+      <t id="4013">Tüm veriler kurtarıldı. %s araştırmaya hazır.</t>
+      <t id="4014">Uykudaki bağlantı canlandı. %s araştırmaya hazır.</t>
+      <t id="4015">%s araştırmaya hazır.</t>
+      <t id="4016">Yön belirlendi. Yankı şuradan geliyor: %s.</t>
+      <t id="4017">Arama alanı %s km'ye daraltıldı.</t>
+      <t id="4018">Okuma yok. Tarama, arama alanının dışına gönderildi.</t>
+      <t id="4019">Temas: %s.</t>
+      <t id="4020">%s bağlantısı etkinleştirildi: %s.</t>
+      <t id="4021">%s bağlantısı devre dışı bırakıldı: %s.</t>
+      <t id="4022">Burada %s için yer yok: çevresinde %s km boş alan gerekiyor.</t>
+      <t id="4023">Deney düzenekleri kuruldu: %s ve %s.</t>
+      <t id="4024">Veriler kurtarıldı. Diğer uç bilinmeyen uzayda. En yakın bilinen sektöre git: %s. Yolu oradan bul.</t>
+      <t id="4025">Uykudaki bağlantı hâlâ şarjını taşıyor. Onu yerinde etkinleştir.</t>
+      <t id="4026">Etkinleştirme başarısız.</t>
+      <t id="4027">%s yerleştirilemedi. Malların bedeli iade edildi: %s Cr.</t>
+      <t id="4028">%s sökülemedi.</t>
+      <t id="4029">Bağlantı devre dışı bırakılamadı.</t>
+
+      <!-- Section: Missions (5000) -->
+      <t id="5001">Uykudaki Sıçrama Fenerleri</t>
+      <t id="5002">%s üzerinden geçen tüccarlar, hiçbir sinyale yanıt vermeyen, hiçbir yere çıkmayan bir sıçrama fenerinden bahsediyor. Pilotlar ondan kaçıyor, haritalar onu yok sayıyor, nereye açıldığını kimse bilmiyor. Taramalarımız en güçlü yankının orada olduğunu gösteriyor ve fener kayıp eşini hâlâ hatırlıyor gibi.\n\nSistemin herhangi bir sektöründen uzun menzil taraması göndererek yön bul: rehber yalnızca birini gösterir, yankı başkasından gelebilir. Aramayı her taramayla daralt, sonra veri depolarını tarama modunda oku.</t>
+      <t id="5101">Uykudaki yapı</t>
+      <t id="5102">Veri deposu okunuyor</t>
+      <t id="5103">Bağlantıyı etkinleştir</t>
+      <t id="5104">Kayıp Fenerlerin Bilgisi</t>
+      <t id="5105">Uzun menzil taraması gönder</t>
+      <t id="5106">Bilinmeyen uzaya giden yolu bul, şuradan başla</t>
+
+      <!-- Section: Nividium gems and their production module (6000) -->
+
+      <!-- Section: Experiment site (7000) -->
+      <t id="7001">Deney Düzeneği</t>
+
+      <!-- Section: Inbox messages (8000) -->
+      <t id="8001">Uykudaki Fenerler</t>
+      <t id="8002">Efendim,\n\nLaboratuvarımız yeniden çalışmaya başladığından beri, hiper sıçrama projesinin geride bıraktığı uzun menzilli sensörler açıklayamadığımız bir şey döndürüp duruyor: hiçbir sinyale yanıt vermeyen, hiçbir haritanın hiper şerit göstermediği yerlerde sessizce duran sıçrama fenerlerinden gelen zayıf yankılar.\n\nHer biri hâlâ incecik bir enerji taşıyor, sanki doğru çağrıyı bekliyormuş gibi. Ulaşabildiğimiz hiçbir arşiv onları kimin yerleştirdiğini ya da neden sustuklarını söylemiyor.\n\nEkipman henüz onları izleyemiyor. Araştırmamız ilerledikçe onu geliştirmeye devam edeceğiz ve er ya da geç bu yankılardan biri kendini ele verecek.</t>
+      <t id="8005">İlk Yankı</t>
+      <t id="8006">Efendim,\n\nGeliştirilmiş sensörler artık yankıları yalnızca saymakla kalmayıp izleyebiliyor ve en güçlüsü bir sıçrama fenerinden geliyor: sağlam, enerjili ve gönderdiğimiz her çağrıya sağır. Hiçbir harita onu listelemiyor ve hiçbir fener onun eşi olduğunu iddia etmiyor.\n\nHenüz yerini belirleyemiyoruz. Tüccarların anlattıkları en iyi ipucumuz ve bunlar bize yalnızca pilotlarınızın haritaladığı bölgelerden ulaşıyor. Keşfe devam edin: bölgesi haritaya girer girmez aramaya başlayabiliriz.</t>
+      <t id="8011">{1972092452,2201}</t>
+      <t id="8012">Efendim,\n\nUykudaki sıçrama fenerinin canlandığını gördük ve her darbesini kaydettik.\n\nKayıtlar, eski projenin notlarının yalnızca ima ettiğini doğruluyor: bu fenerler yalnızca enerjili değil, aynı zamanda adreslenebilir. Bir arayüz, bir tür el sıkışma var ve artık onu tekrarlayabiliyoruz. Onları yerleştirenler hiperuzayı geride bıraktıkları her haritadan daha iyi anlamış olmalı.\n\nİnşa edeceğimiz her sıçrama feneri aynı el sıkışmaya yanıt verecek.</t>
+      <t id="8014">Efendim,\n\nUykudaki sıçrama fenerinin canlandığını gördük ve her darbesini kaydettik.\n\nKayıtlar, eski projenin notlarının yalnızca ima ettiğini doğruluyor: bu fenerler yalnızca enerjili değil, aynı zamanda adreslenebilir. Bir arayüz, bir tür el sıkışma var ve artık onu tekrarlayabiliyoruz. Onları yerleştirenler hiperuzayı geride bıraktıkları her haritadan daha iyi anlamış olmalı.\n\nİnşa edeceğimiz her sıçrama feneri aynı el sıkışmaya yanıt verecek.</t>
+
+      <!-- Section: Construction site options (90100) -->
+      <t id="90110">Yeni bir inşaat alanına verilen arazi. "Dört yönde" seçildiğinde bir Sıçrama Fenerinin her inşa seçeneği, iskeletin her dönüşü için bir kez olmak üzere dört kez görünür ve arazi iskeleti yalnızca o yönde kapsar. "Her açıda" seçildiğinde arazi, istasyon editöründe nasıl döndürülürse döndürülsün iskeleti kapsar. Orada arazisinin dışına taşan bir iskelet kaldırılır. Arazi ayrıca haritada ücret karşılığında genişletilebilir.</t>
+      <t id="90113">İskelet her açıda döner</t>
+      <t id="90114">Yalnızca iskelet, dört yönde</t>
+
+      <!-- Section: Options (90200) -->
+      <t id="90200">Sahneler</t>
+      <t id="90201">Etkinleştirme sahnesini oynat</t>
+
+      <!-- Section: Debug (90900) -->
+      <t id="90900">Hata Ayıklama</t>
+      <t id="90910">Hata Ayıklama Seviyesi</t>
+      <t id="90911">Yok</t>
+      <t id="90912">Hata Ayıklama</t>
+      <t id="90913">İzleme</t>
+    </page>
+  </add>
+</diff>

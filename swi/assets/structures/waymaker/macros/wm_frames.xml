@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<macros>
+  <macro name="wm_frame_gate_macro" class="connectionmodule">
+    <component ref="wm_frame_gate" />
+    <properties>
+      <identification name="{1972092452,1001}" shortname="{1972092452,1001}" makerrace="argon" description="{1972092452,1002}" />
+      <build>
+        <sets>
+          <set ref="waymaker_frames" />
+        </sets>
+      </build>
+      <hull max="1000000" />
+    </properties>
+  </macro>
+</macros>

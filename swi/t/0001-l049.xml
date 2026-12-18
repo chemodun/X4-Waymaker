@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Waymaker for SWI - German text, page 1972092452 -->
+<diff>
+  <add sel="/language">
+    <page id="1972092452" title="Waymaker" descr="" voice="no">
+      <t id="1">Waymaker</t>
+      <t id="2">Finde ruhende Sprungmarken, erforsche ihre Funktionsweise, dann baue und aktiviere deine eigenen.</t>
+
+      <!-- Section: Frame modules (1000) -->
+      <t id="1000">Sprungmarke</t>
+      <t id="1001">Sprungmarkenrahmen</t>
+      <t id="1002">Der Rahmen einer Sprungmarke. Nach der Fertigstellung wird er zu einer inaktiven Sprungmarke. Er lässt sich nur mit einer Sprungmarke desselben Modells verbinden.</t>
+
+      <!-- Section: Research (2000) -->
+      <t id="2001">Sprungmarkenladung</t>
+      <t id="2002">Speichert die Energie, die ein Sprungmarkenpaar aktiviert. Bis zu fünf Ladungen können gleichzeitig vorgehalten werden, eine verbrauchte Ladung kann erneut erforscht werden.</t>
+      <t id="2003">{1972092452,2001} {20402,1}</t>
+      <t id="2004">{1972092452,2001} {20402,2}</t>
+      <t id="2005">{1972092452,2001} {20402,3}</t>
+      <t id="2006">{1972092452,2001} {20402,4}</t>
+      <t id="2007">{1972092452,2001} {20402,5}</t>
+      <t id="2008">Sprungmarkenaufladung</t>
+      <t id="2009">Erkenntnisse darüber, wie ein Sprungmarkenpaar die Energie aufnimmt, die es erweckt, gewonnen aus der Analyse eines ruhenden Paares. Schaltet die Sprungmarkenladungen frei.</t>
+      <t id="2101">Sprungmarkenbau</t>
+      <t id="2102">Erlaubt den Bau von Sprungmarkenrahmen.</t>
+      <t id="2201">Marken-Interface</t>
+      <t id="2202">Wie ruhende Sprungmarken, längst von den Karten verschwunden, angesprochen und erweckt werden. Gewonnen aus den Aufzeichnungen des ersten ruhenden Paares, das wieder zum Leben erwachte.</t>
+      <t id="2301">Sprungmarkenanalyse</t>
+      <t id="2302">Wertet die Daten aus, die von einem ruhenden Sprungmarkenpaar ausgelesen wurden. Das Paar hält noch seine Ladung: Die Analyse zeigt, wie es sich erwecken lässt.</t>
+
+      <!-- Section: Map actions (3000) -->
+      <t id="3001">Baustelle platzieren: %s</t>
+      <t id="3002">Für Verbindung auswählen</t>
+      <t id="3003">Mit %s verbinden, Ladungen: %s</t>
+      <t id="3004">Verbindung zu %s aktivieren</t>
+      <t id="3005">Verbindung abschalten</t>
+      <t id="3006">Zerlegen</t>
+      <t id="3008">Abwählen</t>
+      <t id="3009">Benötigt eine gespeicherte %s. Erforsche eine in deinem Hauptquartier.</t>
+      <t id="3010">Verbindung aktivieren</t>
+      <t id="3011">Mit ausgewähltem Ende verbinden, Ladungen: %s</t>
+      <t id="3012">Nicht verbindbar: anderes System</t>
+      <t id="3013">Ein Superhighway verbindet eine Einfahrt und eine Ausfahrt im selben System \(Cluster\).</t>
+      <t id="3014">Sektor für Systemprüfung auswählen</t>
+      <t id="3015">Sektor für Systemprüfung abwählen</t>
+      <t id="3016">Gleiches System wie %s</t>
+      <t id="3017">Anderes System als %s</t>
+      <t id="3018">Defekte Baustelle entfernen</t>
+      <t id="3019">Baustelle entfernen: %s</t>
+      <t id="3020">Ihr Baulager enthält bereits Waren.</t>
+      <t id="3021">Nicht verbindbar: anderes Modell</t>
+      <t id="3022">Eine Verbindung benötigt zwei Enden desselben Typs und Modells.</t>
+      <t id="3023">Nicht verbindbar: zwei gleiche Enden</t>
+      <t id="3024">Selbstausrichtend: Das Ende richtet sich beim Verbinden an seinem Superhighway aus.</t>
+
+      <!-- Section: Station editor (3100) -->
+      <t id="3101">Ein gespeicherter Plan kann hier nicht geladen werden: Diese Baustelle nimmt nur ihren Rahmen auf.</t>
+
+      <!-- Section: Notifications (4000) -->
+      <t id="4001">%s ist errichtet.</t>
+      <t id="4002">Ladung gespeichert: %s. Verfügbar: %s.</t>
+      <t id="4003">Verbindung aktiviert: %s und %s.</t>
+      <t id="4004">Aktivierung fehlgeschlagen. Die Ladung wurde zurückgegeben.</t>
+      <t id="4005">Verbindung abgeschaltet: %s und %s.</t>
+      <t id="4006">%s zerlegt.</t>
+      <t id="4007">Ungenutzte Waren erstattet: %s Cr.</t>
+      <t id="4009">%s konnte nicht errichtet werden.</t>
+      <t id="4011">Durchbruch beim Marken-Interface. Der Handschlag der verlorenen Marken ist entschlüsselt.</t>
+      <t id="4012">Daten geborgen. Das andere Ende liegt in %s.</t>
+      <t id="4013">Alle Daten geborgen. %s kann erforscht werden.</t>
+      <t id="4014">Die ruhende Verbindung ist erwacht. %s kann erforscht werden.</t>
+      <t id="4015">%s kann erforscht werden.</t>
+      <t id="4016">Peilung erfasst. Das Echo kommt aus %s.</t>
+      <t id="4017">Der Suchbereich ist auf %s km eingegrenzt.</t>
+      <t id="4018">Kein Messwert. Der Scan wurde außerhalb des Suchbereichs gesendet.</t>
+      <t id="4019">Kontakt: %s.</t>
+      <t id="4020">%s-Verbindung in %s aktiviert.</t>
+      <t id="4021">%s-Verbindung in %s abgeschaltet.</t>
+      <t id="4022">Kein Platz für %s: Benötigt %s km freien Raum ringsum.</t>
+      <t id="4023">Versuchsanlagen errichtet bei %s und %s.</t>
+      <t id="4024">Daten geborgen. Das andere Ende liegt in unbekanntem Raum. Fliege nach %s, dem nächsten bekannten Sektor, und finde von dort den weiteren Weg.</t>
+      <t id="4025">Die ruhende Verbindung hält noch ihre Ladung. Aktiviere sie vor Ort.</t>
+      <t id="4026">Aktivierung fehlgeschlagen.</t>
+      <t id="4027">%s konnte nicht errichtet werden. Die Waren wurden erstattet: %s Cr.</t>
+      <t id="4028">%s konnte nicht zerlegt werden.</t>
+      <t id="4029">Die Verbindung konnte nicht abgeschaltet werden.</t>
+
+      <!-- Section: Missions (5000) -->
+      <t id="5001">Ruhende Sprungmarken</t>
+      <t id="5002">Händler in %s erzählen von einer Sprungmarke, die auf kein Signal reagiert und ins Nichts führt. Piloten meiden sie, Karten ignorieren sie, niemand weiß, wohin sie einst führte. Unsere Scans verorten dort das stärkste Echo, und die Marke scheint sich an ihr verlorenes Gegenstück zu erinnern.\n\nPeile per Langstreckenscan aus einem Sektor des Systems: Das Leitsystem markiert nur einen, das Echo kann aus einem anderen kommen. Grenze die Suche Scan für Scan ein, dann lies die Datenspeicher im Scanmodus aus.</t>
+      <t id="5101">Ruhende Struktur</t>
+      <t id="5102">Auslesen des Datenspeichers</t>
+      <t id="5103">Aktiviere die Verbindung</t>
+      <t id="5104">Wissen der verlorenen Marken</t>
+      <t id="5105">Sende einen Langstreckenscan</t>
+      <t id="5106">Finde den Weg in unbekannten Raum ab</t>
+
+      <!-- Section: Nividium gems and their production module (6000) -->
+
+      <!-- Section: Experiment site (7000) -->
+      <t id="7001">Versuchsanlage</t>
+
+      <!-- Section: Inbox messages (8000) -->
+      <t id="8001">Ruhende Marken</t>
+      <t id="8002">[mp:Sehr geehrter Herr|fp:Sehr geehrte Frau],\n\nSeit unser Labor wieder in Betrieb ist, liefern uns die Langstreckensensoren, die das Hypersprung-Projekt zurückgelassen hat, ständig etwas, das wir nicht erklären können: schwache Echos von Sprungmarken, die auf kein Signal antworten und still liegen, wo keine Karte eine Hyperraumroute zeigt.\n\nJede von ihnen hält noch ein Rinnsal an Energie, als warte sie auf den richtigen Ruf. Kein Archiv, das wir erreichen, sagt, wer sie gesetzt hat oder warum sie verstummt sind.\n\nDie Ausrüstung kann ihnen noch nicht folgen. Wir werden sie im Lauf unserer Forschung weiter verfeinern, und früher oder später wird sich eines dieser Echos verraten.</t>
+      <t id="8005">Erstes Echo</t>
+      <t id="8006">[mp:Sehr geehrter Herr|fp:Sehr geehrte Frau],\n\nDie verfeinerten Sensoren können den Echos jetzt folgen, statt sie nur zu zählen, und das stärkste stammt von einer Sprungmarke: unversehrt, mit Energie versorgt und taub für jeden unserer Rufe. Keine Karte verzeichnet sie, und keine Marke gibt sich als ihr Gegenstück zu erkennen.\n\nWir können sie noch nicht orten. Die Erzählungen der Händler sind unsere beste Spur, und sie erreichen uns nur aus dem Raum, den Ihre Piloten kartiert haben. Erkunden Sie weiter: Sobald ihre Region auf der Karte ist, können wir die Suche beginnen.</t>
+      <t id="8011">{1972092452,2201}</t>
+      <t id="8012">[mp:Sehr geehrter Herr|fp:Sehr geehrte Frau],\n\nWir haben gesehen, wie die ruhende Sprungmarke zum Leben erwachte, und jeden ihrer Impulse aufgezeichnet.\n\nDie Aufzeichnungen bestätigen, was die Notizen des alten Projekts nur andeuteten: Diese Marken werden nicht bloß mit Energie versorgt, sie werden angesprochen. Es gibt ein Interface, eine Art Handschlag, und jetzt können wir ihn wiederholen. Wer sie gesetzt hat, verstand den Hyperraum besser als jede Karte, die er hinterlassen hat.\n\nJede Sprungmarke, die wir bauen, wird auf denselben Handschlag antworten.</t>
+      <t id="8014">[mp:Sehr geehrter Herr|fp:Sehr geehrte Frau],\n\nWir haben gesehen, wie die ruhende Sprungmarke zum Leben erwachte, und jeden ihrer Impulse aufgezeichnet.\n\nDie Aufzeichnungen bestätigen, was die Notizen des alten Projekts nur andeuteten: Diese Marken werden nicht bloß mit Energie versorgt, sie werden angesprochen. Es gibt ein Interface, eine Art Handschlag, und jetzt können wir ihn wiederholen. Wer sie gesetzt hat, verstand den Hyperraum besser als jede Karte, die er hinterlassen hat.\n\nJede Sprungmarke, die wir bauen, wird auf denselben Handschlag antworten.</t>
+
+      <!-- Section: Construction site options (90100) -->
+      <t id="90110">Der Bauplatz, den eine neue Baustelle erhält. In vier Ausrichtungen erscheint jeder Eintrag „Bauen“ einer Sprungmarke viermal, einmal pro Drehung des Rahmens, und der Bauplatz fasst genau den Rahmen in dieser Ausrichtung. In beliebigem Winkel fasst der Bauplatz den Rahmen, wie auch immer du ihn im Stations-Editor drehst. Ein Rahmen, der dort seinen Bauplatz verlässt, wird entfernt. Ein Bauplatz kann gegen Gebühr auch auf der Karte vergrößert werden.</t>
+      <t id="90113">Rahmen in beliebigem Winkel drehbar</t>
+      <t id="90114">Nur Rahmen, in vier Ausrichtungen</t>
+
+      <!-- Section: Options (90200) -->
+      <t id="90200">Zwischensequenzen</t>
+      <t id="90201">Zwischensequenz der Aktivierung abspielen</t>
+
+      <!-- Section: Debug (90900) -->
+      <t id="90900">Debug</t>
+      <t id="90910">Debug-Stufe</t>
+      <t id="90911">Keine</t>
+      <t id="90912">Debug</t>
+      <t id="90913">Ablaufverfolgung</t>
+    </page>
+  </add>
+</diff>

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Waymaker for SWI - Spanish text, page 1972092452 -->
+<diff>
+  <add sel="/language">
+    <page id="1972092452" title="Waymaker" descr="" voice="no">
+      <t id="1">Waymaker</t>
+      <t id="2">Encuentra Balizas de Salto inactivas, investiga cómo funcionan y luego construye y activa las tuyas.</t>
+
+      <!-- Section: Frame modules (1000) -->
+      <t id="1000">Baliza de Salto</t>
+      <t id="1001">Armazón de Baliza de Salto</t>
+      <t id="1002">El armazón de una Baliza de Salto. Una vez construido, se convierte en una Baliza de Salto sin activar. Solo se conecta con una Baliza de Salto del mismo modelo.</t>
+
+      <!-- Section: Research (2000) -->
+      <t id="2001">Carga de Baliza de Salto</t>
+      <t id="2002">Almacena la energía que activa un par de Balizas de Salto. Se pueden tener cinco cargas a la vez; una carga gastada se puede volver a investigar.</t>
+      <t id="2003">{1972092452,2001} {20402,1}</t>
+      <t id="2004">{1972092452,2001} {20402,2}</t>
+      <t id="2005">{1972092452,2001} {20402,3}</t>
+      <t id="2006">{1972092452,2001} {20402,4}</t>
+      <t id="2007">{1972092452,2001} {20402,5}</t>
+      <t id="2008">Energización de Balizas de Salto</t>
+      <t id="2009">Cómo un par de Balizas de Salto recibe la energía que lo despierta, aprendido del análisis de un par inactivo. Desbloquea las cargas de Baliza de Salto.</t>
+      <t id="2101">Construcción de Balizas de Salto</t>
+      <t id="2102">Permite la construcción de armazones de Baliza de Salto.</t>
+      <t id="2201">Interfaz de Balizas</t>
+      <t id="2202">Cómo se interpela y se despierta a las Balizas de Salto inactivas, perdidas de los mapas hace mucho tiempo. Aprendido de las grabaciones del primer par inactivo que volvió a la vida.</t>
+      <t id="2301">Análisis de Balizas de Salto</t>
+      <t id="2302">Evalúa los datos leídos de un par de Balizas de Salto inactivo. El par aún conserva su carga: el análisis muestra cómo despertarlo.</t>
+
+      <!-- Section: Map actions (3000) -->
+      <t id="3001">Colocar zona de construcción: %s</t>
+      <t id="3002">Seleccionar para conexión</t>
+      <t id="3003">Conectar con %s, cargas: %s</t>
+      <t id="3004">Activar conexión con %s</t>
+      <t id="3005">Desactivar conexión</t>
+      <t id="3006">Desmantelar</t>
+      <t id="3008">Anular selección</t>
+      <t id="3009">Requiere una %s almacenada. Investiga una en tu Cuartel General.</t>
+      <t id="3010">Activar conexión</t>
+      <t id="3011">Conectar con el extremo seleccionado, cargas: %s</t>
+      <t id="3012">Imposible conectar: otro sistema</t>
+      <t id="3013">Un Super Puente Hiperespacial conecta una entrada y una salida del mismo sistema \(cluster\).</t>
+      <t id="3014">Seleccionar para comparar sistema</t>
+      <t id="3015">Anular la comparación de sistema</t>
+      <t id="3016">Mismo sistema que %s</t>
+      <t id="3017">Fuera del sistema de %s</t>
+      <t id="3018">Eliminar zona de construcción fallida</t>
+      <t id="3019">Eliminar zona de construcción: %s</t>
+      <t id="3020">Su Almacenamiento de Construcción ya contiene mercancías.</t>
+      <t id="3021">Imposible conectar: otro modelo</t>
+      <t id="3022">Una conexión necesita dos extremos del mismo tipo y modelo.</t>
+      <t id="3023">Imposible conectar: extremos iguales</t>
+      <t id="3024">Orientación automática: el extremo se alinea con su Super Puente Hiperespacial al conectarse.</t>
+
+      <!-- Section: Station editor (3100) -->
+      <t id="3101">Aquí no se puede cargar un plan guardado: esta zona de construcción solo admite su armazón.</t>
+
+      <!-- Section: Notifications (4000) -->
+      <t id="4001">%s está en posición.</t>
+      <t id="4002">Carga almacenada: %s. Disponibles: %s.</t>
+      <t id="4003">Conexión activada: %s y %s.</t>
+      <t id="4004">Activación fallida. Se ha devuelto la carga.</t>
+      <t id="4005">Conexión desactivada: %s y %s.</t>
+      <t id="4006">Se ha desmantelado %s.</t>
+      <t id="4007">Reembolso por mercancías no usadas: %s Cr.</t>
+      <t id="4009">No se pudo colocar %s.</t>
+      <t id="4011">Avance en la interfaz. Se ha comprendido el apretón de manos de las balizas perdidas.</t>
+      <t id="4012">Datos recuperados. El otro extremo está en %s.</t>
+      <t id="4013">Todos los datos recuperados. Investigación disponible: %s.</t>
+      <t id="4014">La conexión inactiva ha despertado. Investigación disponible: %s.</t>
+      <t id="4015">Investigación disponible: %s.</t>
+      <t id="4016">Rumbo fijado. El eco procede de %s.</t>
+      <t id="4017">El área de búsqueda se reduce a %s km.</t>
+      <t id="4018">Sin lectura. El escaneo se envió fuera del área de búsqueda.</t>
+      <t id="4019">Contacto: %s.</t>
+      <t id="4020">Conexión de %s activada en %s.</t>
+      <t id="4021">Conexión de %s desactivada en %s.</t>
+      <t id="4022">No hay sitio para %s aquí: necesita %s km de espacio libre a su alrededor.</t>
+      <t id="4023">Plataformas de experimentos instaladas en %s y %s.</t>
+      <t id="4024">Datos recuperados. El otro extremo está en un espacio desconocido. Dirígete a %s, el sector conocido más cercano, y busca el camino desde allí.</t>
+      <t id="4025">La conexión inactiva aún conserva su carga. Actívala en el lugar.</t>
+      <t id="4026">Activación fallida.</t>
+      <t id="4027">No se pudo colocar %s. Se han reembolsado sus mercancías: %s Cr.</t>
+      <t id="4028">No se pudo desmantelar %s.</t>
+      <t id="4029">No se pudo desactivar la conexión.</t>
+
+      <!-- Section: Missions (5000) -->
+      <t id="5001">Balizas de Salto inactivas</t>
+      <t id="5002">Los comerciantes que cruzan %s hablan de una Baliza de Salto que no responde a señales ni lleva a ningún lado. Los pilotos la evitan, los mapas la ignoran y nadie sabe adónde llevaba. Nuestros escaneos sitúan allí el eco más fuerte, y la baliza parece recordar a su pareja perdida.\n\nEnvía un escaneo de largo alcance desde cualquier sector del sistema para fijar rumbo: la guía marca solo uno y el eco puede venir de otro. Acota la búsqueda escaneo a escaneo y lee los almacenes de datos en modo de escaneo.</t>
+      <t id="5101">Estructura inactiva</t>
+      <t id="5102">Leyendo el almacén de datos</t>
+      <t id="5103">Activa la conexión</t>
+      <t id="5104">Conocimiento de las Balizas Perdidas</t>
+      <t id="5105">Envía un escaneo de largo alcance</t>
+      <t id="5106">Busca el camino hacia el espacio desconocido desde</t>
+
+      <!-- Section: Nividium gems and their production module (6000) -->
+
+      <!-- Section: Experiment site (7000) -->
+      <t id="7001">Plataforma de Experimentos</t>
+
+      <!-- Section: Inbox messages (8000) -->
+      <t id="8001">Balizas inactivas</t>
+      <t id="8002">[mp:Señor|fp:Señora],\n\nDesde que nuestro laboratorio volvió a funcionar, los sensores de largo alcance que dejó el proyecto de hipersalto no dejan de devolvernos algo que no sabemos explicar: ecos débiles de Balizas de Salto que no responden a ninguna señal, en silencio donde ningún mapa muestra una ruta hiperespacial.\n\nCada una conserva todavía un hilo de energía, como si esperara la llamada adecuada. Ningún archivo a nuestro alcance dice quién las colocó ni por qué enmudecieron.\n\nEl equipo aún no puede seguirlas. Seguiremos afinándolo a medida que avance nuestra investigación, y tarde o temprano uno de esos ecos se delatará.</t>
+      <t id="8005">Primer eco</t>
+      <t id="8006">[mp:Señor|fp:Señora],\n\nLos sensores afinados ya pueden seguir los ecos en lugar de solo contarlos, y el más fuerte procede de una Baliza de Salto: intacta, con energía y sorda a todas nuestras llamadas. Ningún mapa la registra y ninguna baliza afirma ser su pareja.\n\nTodavía no podemos situarla. Las historias de los comerciantes son nuestra mejor pista, y solo nos llegan del espacio que sus pilotos han cartografiado. Siga explorando: en cuanto su región aparezca en el mapa, podremos empezar la búsqueda.</t>
+      <t id="8011">{1972092452,2201}</t>
+      <t id="8012">[mp:Señor|fp:Señora],\n\nHemos visto la Baliza de Salto inactiva volver a la vida y hemos registrado cada uno de sus pulsos.\n\nLas grabaciones confirman lo que las notas del antiguo proyecto solo insinuaban: estas balizas no solo tienen energía, sino que se las puede interpelar. Existe una interfaz, una especie de apretón de manos, y ahora podemos repetirlo. Quienes las colocaron entendían el hiperespacio mejor que cualquier mapa que dejaran.\n\nToda Baliza de Salto que construyamos responderá al mismo apretón de manos.</t>
+      <t id="8014">[mp:Señor|fp:Señora],\n\nHemos visto la Baliza de Salto inactiva volver a la vida y hemos registrado cada uno de sus pulsos.\n\nLas grabaciones confirman lo que las notas del antiguo proyecto solo insinuaban: estas balizas no solo tienen energía, sino que se las puede interpelar. Existe una interfaz, una especie de apretón de manos, y ahora podemos repetirlo. Quienes las colocaron entendían el hiperespacio mejor que cualquier mapa que dejaran.\n\nToda Baliza de Salto que construyamos responderá al mismo apretón de manos.</t>
+
+      <!-- Section: Construction site options (90100) -->
+      <t id="90110">La parcela que recibe una nueva zona. En cuatro orientaciones, cada entrada "Construir" de una Baliza de Salto aparece cuatro veces, una por cada giro del armazón, y la parcela solo contiene el armazón en esa orientación. En cualquier ángulo, la parcela contiene el armazón sea cual sea su giro en el Editor de Estación; si allí el armazón se sale de su parcela, se elimina. Una parcela también puede ampliarse en el mapa, pagando su precio.</t>
+      <t id="90113">El armazón gira en cualquier ángulo</t>
+      <t id="90114">Solo armazón, en cuatro orientaciones</t>
+
+      <!-- Section: Options (90200) -->
+      <t id="90200">Escenas</t>
+      <t id="90201">Reproducir la escena de activación</t>
+
+      <!-- Section: Debug (90900) -->
+      <t id="90900">Depuración</t>
+      <t id="90910">Nivel de depuración</t>
+      <t id="90911">Ninguno</t>
+      <t id="90912">Depuración</t>
+      <t id="90913">Rastreo</t>
+    </page>
+  </add>
+</diff>

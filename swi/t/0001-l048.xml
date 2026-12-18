@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Waymaker for SWI - Polish text, page 1972092452 -->
+<diff>
+  <add sel="/language">
+    <page id="1972092452" title="Waymaker" descr="" voice="no">
+      <t id="1">Waymaker</t>
+      <t id="2">Odnajdź uśpione latarnie skokowe, zbadaj, jak działają, a potem zbuduj i aktywuj własne.</t>
+
+      <!-- Section: Frame modules (1000) -->
+      <t id="1000">Latarnia skokowa</t>
+      <t id="1001">Rama latarni skokowej</t>
+      <t id="1002">Rama latarni skokowej. Po ukończeniu budowy staje się nieaktywną latarnią skokową. Łączy się tylko z latarnią skokową tego samego modelu.</t>
+
+      <!-- Section: Research (2000) -->
+      <t id="2001">Ładunek latarni skokowej</t>
+      <t id="2002">Magazynuje energię, która aktywuje jedną parę latarni skokowych. Jednocześnie można przechowywać pięć ładunków, a zużyty ładunek można zbadać ponownie.</t>
+      <t id="2003">{1972092452,2001} {20402,1}</t>
+      <t id="2004">{1972092452,2001} {20402,2}</t>
+      <t id="2005">{1972092452,2001} {20402,3}</t>
+      <t id="2006">{1972092452,2001} {20402,4}</t>
+      <t id="2007">{1972092452,2001} {20402,5}</t>
+      <t id="2008">Ładowanie latarni skokowych</t>
+      <t id="2009">Wiedza o tym, jak para latarni skokowych przyjmuje energię, która ją budzi, zdobyta dzięki analizie uśpionej pary. Odblokowuje ładunki latarni skokowych.</t>
+      <t id="2101">Budowa latarni skokowych</t>
+      <t id="2102">Pozwala budować ramy latarni skokowych.</t>
+      <t id="2201">Interfejs latarni</t>
+      <t id="2202">Jak adresuje się i budzi uśpione latarnie skokowe, dawno zaginione na mapach. Wiedza zdobyta z zapisów pierwszej uśpionej pary, która ożyła.</t>
+      <t id="2301">Analiza latarni skokowych</t>
+      <t id="2302">Analizuje dane odczytane z uśpionej pary latarni skokowych. Para wciąż przechowuje swój ładunek: analiza pokazuje, jak ją obudzić.</t>
+
+      <!-- Section: Map actions (3000) -->
+      <t id="3001">Umieść miejsce budowy: %s</t>
+      <t id="3002">Wybierz do połączenia</t>
+      <t id="3003">Połącz z %s, ładunki: %s</t>
+      <t id="3004">Aktywuj połączenie z %s</t>
+      <t id="3005">Wyłącz połączenie</t>
+      <t id="3006">Zdemontuj</t>
+      <t id="3008">Odznacz</t>
+      <t id="3009">Wymaga zmagazynowanego ładunku: %s. Zbadaj go w kwaterze głównej.</t>
+      <t id="3010">Aktywuj połączenie</t>
+      <t id="3011">Połącz z wybranym końcem, ładunki: %s</t>
+      <t id="3012">Nie można połączyć: inny system</t>
+      <t id="3013">Superautostrada łączy wjazd i zjazd w tym samym systemie \(klastrze\).</t>
+      <t id="3014">Wybierz sektor do sprawdzenia systemu</t>
+      <t id="3015">Odznacz sektor do sprawdzenia systemu</t>
+      <t id="3016">Ten sam system co %s</t>
+      <t id="3017">Inny system niż %s</t>
+      <t id="3018">Usuń wadliwe miejsce budowy</t>
+      <t id="3019">Usuń miejsce budowy: %s</t>
+      <t id="3020">Jego magazyn budowlany zawiera już towary.</t>
+      <t id="3021">Nie można połączyć: inny model</t>
+      <t id="3022">Połączenie wymaga dwóch końców tego samego typu i modelu.</t>
+      <t id="3023">Nie można połączyć: ten sam typ końca</t>
+      <t id="3024">Automatyczna orientacja: po połączeniu koniec ustawia się wzdłuż swojej superautostrady.</t>
+
+      <!-- Section: Station editor (3100) -->
+      <t id="3101">Nie można tu wczytać zapisanego planu: to miejsce budowy przyjmuje tylko swoją ramę.</t>
+
+      <!-- Section: Notifications (4000) -->
+      <t id="4001">Obiekt %s został ustawiony.</t>
+      <t id="4002">Zmagazynowano ładunek: %s. Dostępne: %s.</t>
+      <t id="4003">Aktywowano połączenie: %s i %s.</t>
+      <t id="4004">Aktywacja nie powiodła się. Ładunek został zwrócony.</t>
+      <t id="4005">Wyłączono połączenie: %s i %s.</t>
+      <t id="4006">Zdemontowano: %s.</t>
+      <t id="4007">Zwrot za niewykorzystane towary: %s Kr.</t>
+      <t id="4009">Nie udało się ustawić obiektu %s.</t>
+      <t id="4011">Przełom w interfejsie. Uścisk dłoni zaginionych latarni został zrozumiany.</t>
+      <t id="4012">Odzyskano dane. Drugi koniec znajduje się w sektorze %s.</t>
+      <t id="4013">Odzyskano wszystkie dane. Można rozpocząć badanie: %s.</t>
+      <t id="4014">Uśpione połączenie ożyło. Można rozpocząć badanie: %s.</t>
+      <t id="4015">Można rozpocząć badanie: %s.</t>
+      <t id="4016">Namiar ustalony. Echo dochodzi z sektora %s.</t>
+      <t id="4017">Obszar wyszukiwania zawężono do %s km.</t>
+      <t id="4018">Brak odczytu. Skan wysłano poza obszarem wyszukiwania.</t>
+      <t id="4019">Kontakt: %s.</t>
+      <t id="4020">%s: aktywowano połączenie w sektorze %s.</t>
+      <t id="4021">%s: wyłączono połączenie w sektorze %s.</t>
+      <t id="4022">Brak tu miejsca dla obiektu %s: potrzebuje %s km wolnej przestrzeni wokół.</t>
+      <t id="4023">Rozstawiono stanowiska eksperymentalne: %s i %s.</t>
+      <t id="4024">Odzyskano dane. Drugi koniec leży w nieznanej przestrzeni. Udaj się do sektora %s, najbliższego znanego, i stamtąd znajdź dalszą drogę.</t>
+      <t id="4025">Uśpione połączenie wciąż przechowuje swój ładunek. Aktywuj je na miejscu.</t>
+      <t id="4026">Aktywacja nie powiodła się.</t>
+      <t id="4027">Nie udało się ustawić obiektu %s. Zwrot za towary: %s Kr.</t>
+      <t id="4028">Nie udało się zdemontować obiektu %s.</t>
+      <t id="4029">Nie udało się wyłączyć połączenia.</t>
+
+      <!-- Section: Missions (5000) -->
+      <t id="5001">Uśpione latarnie skokowe</t>
+      <t id="5002">Handlarze przelatujący przez %s mówią o latarni skokowej głuchej na każdy sygnał, prowadzącej donikąd. Piloci jej unikają, mapy ją pomijają, nikt nie wie, dokąd kiedyś wiodła. Nasze skany umieszczają tam najsilniejsze echo, a latarnia zdaje się pamiętać utraconą partnerkę.\n\nUstal namiar skanem dalekiego zasięgu z dowolnego sektora systemu: naprowadzanie wskazuje tylko jeden, a echo może dochodzić z innego. Zawężaj obszar skan po skanie, potem odczytaj skrytki danych w trybie skanowania.</t>
+      <t id="5101">Uśpiona struktura</t>
+      <t id="5102">Odczyt skrytki danych</t>
+      <t id="5103">Aktywuj połączenie</t>
+      <t id="5104">Wiedza o zaginionych latarniach</t>
+      <t id="5105">Wyślij skan dalekiego zasięgu</t>
+      <t id="5106">Znajdź drogę w nieznaną przestrzeń z sektora</t>
+
+      <!-- Section: Nividium gems and their production module (6000) -->
+
+      <!-- Section: Experiment site (7000) -->
+      <t id="7001">Stanowisko eksperymentalne</t>
+
+      <!-- Section: Inbox messages (8000) -->
+      <t id="8001">Uśpione latarnie</t>
+      <t id="8002">[mp:Szanowny Panie|fp:Szanowna Pani],\n\nOd kiedy nasze laboratorium znów działa, czujniki dalekiego zasięgu pozostawione przez projekt hiperskoku wciąż zwracają coś, czego nie umiemy wyjaśnić: słabe echa latarni skokowych, które nie odpowiadają na żaden sygnał i milczą tam, gdzie żadna mapa nie pokazuje szlaku nadprzestrzennego.\n\nKażda z nich wciąż ma odrobinę energii, jakby czekała na właściwe wezwanie. Żadne dostępne nam archiwum nie mówi, kto je rozmieścił ani dlaczego zamilkły.\n\nSprzęt nie potrafi ich jeszcze śledzić. Będziemy go udoskonalać w miarę postępów badań i prędzej czy później któreś z tych ech się zdradzi.</t>
+      <t id="8005">Pierwsze echo</t>
+      <t id="8006">[mp:Szanowny Panie|fp:Szanowna Pani],\n\nUdoskonalone czujniki potrafią teraz śledzić echa, a nie tylko je liczyć, a najsilniejsze z nich pochodzi z latarni skokowej: nienaruszonej, zasilanej i głuchej na każde nasze wezwanie. Żadna mapa jej nie wymienia i żadna latarnia nie podaje się za jej partnerkę.\n\nNie potrafimy jej jeszcze zlokalizować. Opowieści handlarzy są naszym najlepszym tropem, a docierają do nas tylko z przestrzeni, którą zbadali [mp:Pana|fp:Pani] piloci. Prosimy dalej prowadzić eksplorację: gdy tylko jej region znajdzie się na mapie, możemy rozpocząć poszukiwania.</t>
+      <t id="8011">{1972092452,2201}</t>
+      <t id="8012">[mp:Szanowny Panie|fp:Szanowna Pani],\n\nWidzieliśmy, jak uśpiona latarnia skokowa budzi się do życia, i zapisaliśmy każdy jej impuls.\n\nZapisy potwierdzają to, co notatki dawnego projektu jedynie sugerowały: te latarnie nie są jedynie zasilane, one są adresowane. Istnieje interfejs, rodzaj uścisku dłoni, i teraz potrafimy go powtórzyć. Ci, którzy je rozmieścili, rozumieli nadprzestrzeń lepiej niż jakakolwiek mapa, którą po sobie zostawili.\n\nKażda latarnia skokowa, którą zbudujemy, odpowie na ten sam uścisk dłoni.</t>
+      <t id="8014">[mp:Szanowny Panie|fp:Szanowna Pani],\n\nWidzieliśmy, jak uśpiona latarnia skokowa budzi się do życia, i zapisaliśmy każdy jej impuls.\n\nZapisy potwierdzają to, co notatki dawnego projektu jedynie sugerowały: te latarnie nie są jedynie zasilane, one są adresowane. Istnieje interfejs, rodzaj uścisku dłoni, i teraz potrafimy go powtórzyć. Ci, którzy je rozmieścili, rozumieli nadprzestrzeń lepiej niż jakakolwiek mapa, którą po sobie zostawili.\n\nKażda latarnia skokowa, którą zbudujemy, odpowie na ten sam uścisk dłoni.</t>
+
+      <!-- Section: Construction site options (90100) -->
+      <t id="90110">Działka, którą otrzymuje nowe miejsce budowy. W czterech kierunkach każda pozycja „Budowa” latarni skokowej pojawia się cztery razy, po jednej na każdy obrót ramy, a działka mieści dokładnie ramę w tym kierunku. Pod dowolnym kątem działka mieści ramę, jakkolwiek obrócisz ją w edytorze stacji. Rama, która opuści tam swoją działkę, zostanie usunięta. Działkę można też powiększyć na mapie, za opłatą.</t>
+      <t id="90113">Rama obraca się pod dowolnym kątem</t>
+      <t id="90114">Tylko rama, w czterech kierunkach</t>
+
+      <!-- Section: Options (90200) -->
+      <t id="90200">Przerywniki filmowe</t>
+      <t id="90201">Odtwórz przerywnik aktywacji</t>
+
+      <!-- Section: Debug (90900) -->
+      <t id="90900">Debugowanie</t>
+      <t id="90910">Poziom debugowania</t>
+      <t id="90911">Brak</t>
+      <t id="90912">Debugowanie</t>
+      <t id="90913">Ślad</t>
+    </page>
+  </add>
+</diff>

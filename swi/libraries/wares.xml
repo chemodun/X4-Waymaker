@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <add sel="/wares">
+    <ware id="module_wm_frame_gate" name="{1972092452,1001}" description="{1972092452,1002}" transport="container" volume="1" tags="module">
+      <price min="1" average="1" max="1" />
+      <production time="240" amount="1" method="default" name="{20206,101}">
+        <primary>
+          <ware ware="advancedelectronics" amount="15000" />
+          <ware ware="claytronics" amount="44000" />
+          <ware ware="energycells" amount="200000" />
+          <ware ware="fieldcoils" amount="30000" />
+          <ware ware="hullparts" amount="185000" />
+          <ware ware="rhydoniumcell" amount="400" />
+        </primary>
+      </production>
+      <component ref="wm_frame_gate_macro" />
+    </ware>
+    <ware id="research_wm_root" name="{1972092452,2201}" description="{1972092452,2202}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="10" />
+    </ware>
+    <ware id="research_wm_analysis_gate" name="{1972092452,2301}" description="{1972092452,2302}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="600">
+        <primary>
+          <ware ware="advancedelectronics" amount="15000" />
+          <ware ware="energycells" amount="15000" />
+          <ware ware="fieldcoils" amount="15000" />
+          <ware ware="nividium" amount="2400" />
+          <ware ware="superfluidcoolant" amount="9000" />
+        </primary>
+      </research>
+    </ware>
+    <ware id="research_wm_build_gate" name="{1972092452,2101}" description="{1972092452,2102}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="600">
+        <primary>
+          <ware ware="advancedelectronics" amount="25000" />
+          <ware ware="energycells" amount="25000" />
+          <ware ware="fieldcoils" amount="25000" />
+          <ware ware="nividium" amount="4000" />
+          <ware ware="superfluidcoolant" amount="15000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_analysis_gate" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_charging_gate" name="{1972092452,2008}" description="{1972092452,2009}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="10" />
+    </ware>
+    <ware id="research_wm_charge_gate_1" name="{1972092452,2003}" description="{1972092452,2002}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="300">
+        <primary>
+          <ware ware="antimatterconverters" amount="2000" />
+          <ware ware="energycells" amount="100000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_charging_gate" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_charge_gate_2" name="{1972092452,2004}" description="{1972092452,2002}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="300">
+        <primary>
+          <ware ware="antimatterconverters" amount="2000" />
+          <ware ware="energycells" amount="100000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_charging_gate" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_charge_gate_3" name="{1972092452,2005}" description="{1972092452,2002}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="300">
+        <primary>
+          <ware ware="antimatterconverters" amount="2000" />
+          <ware ware="energycells" amount="100000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_charging_gate" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_charge_gate_4" name="{1972092452,2006}" description="{1972092452,2002}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="300">
+        <primary>
+          <ware ware="antimatterconverters" amount="2000" />
+          <ware ware="energycells" amount="100000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_charging_gate" />
+        </research>
+      </research>
+    </ware>
+    <ware id="research_wm_charge_gate_5" name="{1972092452,2007}" description="{1972092452,2002}" transport="research" volume="1" tags="research" sortorder="901">
+      <price min="1" average="1" max="1" />
+      <research time="300">
+        <primary>
+          <ware ware="antimatterconverters" amount="2000" />
+          <ware ware="energycells" amount="100000" />
+        </primary>
+        <research>
+          <ware ware="research_wm_charging_gate" />
+        </research>
+      </research>
+    </ware>
+  </add>
+</diff>

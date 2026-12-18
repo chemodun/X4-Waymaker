@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="Waymaker_Profile" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+  <!-- SW Interworlds build: jump gates only, SWI's gate model, Rhydonium Cores bought or refined in SWI's own module -->
+  <cues>
+    <!-- out: $profile and the kind lookups -->
+    <library name="Read" purpose="include_actions">
+      <actions>
+        <set_value name="$profile" exact="table[
+          $types      = ['gate'],
+          $sideTypes  = [],
+          $gemsWare   = null,
+          $gemsModule = null,
+        ]" />
+        <set_value name="$kinds" exact="['gate']" />
+        <set_value name="$typeOfKind" exact="table[$gate = 'gate']" />
+        <set_value name="$macroOfKind" exact="table[$gate = 'props_gates_anc_gate_macro']" />
+        <set_value name="$researchOfKind" exact="table[$gate = 'research_wm_build_gate']" />
+        <!-- the kind's short name on page 1972092452, for menu labels -->
+        <set_value name="$labelOfKind" exact="table[$gate = 1000]" />
+      </actions>
+    </library>
+
+    <!-- out: $mailSender, who signs the inbox messages -->
+    <library name="Sender" purpose="include_actions">
+      <actions>
+        <!-- SWI's name of the player's headquarters; SWI removes Boso Ta's story -->
+        <set_value name="$mailSender" exact="{20102, 2021}" />
+      </actions>
+    </library>
+
+    <!-- out: $researchReady (the headquarters can research), $hasBoron, $boronState (no Boron story in SWI's galaxy) -->
+    <library name="Start_State" purpose="include_actions">
+      <actions>
+        <!-- SWI hands over its headquarters and sets vanilla's flag without signalling vanilla's research cue -->
+        <set_value name="$researchReady" exact="player.entity.$x4ep1_hq_research_unlocked? and @md.SWI_HQ_Discovery.Start.$HQ.isoperational" />
+        <set_value name="$boronState" exact="null" />
+        <set_value name="$hasBoron" exact="false" />
+      </actions>
+    </library>
+  </cues>
+</mdscript>

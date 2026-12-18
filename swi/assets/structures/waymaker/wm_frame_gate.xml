@@ -1,0 +1,288 @@
+<?xml version="1.0"?>
+<components>
+	<component name="wm_frame_gate" class="connectionmodule">
+		<source geometry="extensions\starwarsmod_m1\assets\props\gates\props_anc_gate_01_data"/>
+		<layers>
+			<layer>
+				<waypoints/>
+				<lights>
+					<omni name="XU Omni01" shadow="0" r="109" g="202" b="255" range="3000" shadowrange="3000" lighteffect="1" trigger="1" intensity="1" specularintensity="1">
+						<lightanimations/>
+						<offset/>
+					</omni>
+					<omni name="XU Omni002" shadow="0" r="109" g="202" b="255" range="200" shadowrange="200" lighteffect="1" trigger="1" intensity="3" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="0" y="-1694.089" z="438.232"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni003" shadow="0" r="109" g="202" b="255" range="200" shadowrange="200" lighteffect="1" trigger="1" intensity="3" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="0" y="-1694.089" z="236.926"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni004" shadow="0" r="109" g="202" b="255" range="200" shadowrange="200" lighteffect="1" trigger="1" intensity="3" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="0" y="-1694.089" z="-432.8821"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni005" shadow="0" r="109" g="202" b="255" range="200" shadowrange="200" lighteffect="1" trigger="1" intensity="3" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="0" y="-1694.089" z="-231.5761"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni006" shadow="0" r="109" g="202" b="255" range="200" shadowrange="200" lighteffect="1" trigger="1" intensity="3" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="0" y="1688.985" z="-432.8821"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni007" shadow="0" r="109" g="202" b="255" range="200" shadowrange="200" lighteffect="1" trigger="1" intensity="2" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="0" y="1688.985" z="-231.5761"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni008" shadow="0" r="109" g="202" b="255" range="200" shadowrange="200" lighteffect="1" trigger="1" intensity="2" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="0" y="1688.985" z="438.232"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni009" shadow="0" r="109" g="202" b="255" range="200" shadowrange="200" lighteffect="1" trigger="1" intensity="2" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="0" y="1688.985" z="236.926"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni010" shadow="0" r="109" g="202" b="255" range="100" shadowrange="100" lighteffect="1" trigger="1" intensity="2" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="1903.55" y="2.243813" z="851.4976"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni011" shadow="0" r="109" g="202" b="255" range="100" shadowrange="100" lighteffect="1" trigger="1" intensity="2" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="1903.55" y="2.243813" z="123.9395"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni012" shadow="0" r="109" g="202" b="255" range="100" shadowrange="100" lighteffect="1" trigger="1" intensity="2" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="1903.55" y="2.243813" z="-830.171"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni013" shadow="0" r="109" g="202" b="255" range="100" shadowrange="100" lighteffect="1" trigger="1" intensity="2" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="1903.55" y="2.243813" z="-102.6129"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni014" shadow="0" r="109" g="202" b="255" range="100" shadowrange="100" lighteffect="1" trigger="1" intensity="2" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="-1903.762" y="2.243813" z="-830.171"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni015" shadow="0" r="109" g="202" b="255" range="100" shadowrange="100" lighteffect="1" trigger="1" intensity="2" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="-1903.762" y="2.243813" z="-102.6129"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni016" shadow="0" r="109" g="202" b="255" range="100" shadowrange="100" lighteffect="1" trigger="1" intensity="2" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="-1903.762" y="2.243813" z="123.9395"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni017" shadow="0" r="109" g="202" b="255" range="100" shadowrange="100" lighteffect="1" trigger="1" intensity="2" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="-1903.762" y="2.243813" z="851.4976"/>
+						</offset>
+					</omni>
+
+					<omni name="XU Omni018" shadow="0" r="109" g="202" b="255" range="300" shadowrange="300" lighteffect="1" trigger="1" intensity="1" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="-1722.86" y="437.013" z="-0.000013"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni019" shadow="0" r="109" g="202" b="255" range="300" shadowrange="300" lighteffect="1" trigger="1" intensity="1" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="-1722.86" y="233.693" z="-0.000013"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni020" shadow="0" r="109" g="202" b="255" range="300" shadowrange="300" lighteffect="1" trigger="1" intensity="1" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="-1722.86" y="-234.377" z="-0.000013"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni021" shadow="0" r="109" g="202" b="255" range="300" shadowrange="300" lighteffect="1" trigger="1" intensity="1" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="-1722.86" y="-437.167" z="-0.000013"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni018" shadow="0" r="109" g="202" b="255" range="300" shadowrange="300" lighteffect="1" trigger="1" intensity="1" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="1722.86" y="437.013" z="-0.000013"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni019" shadow="0" r="109" g="202" b="255" range="300" shadowrange="300" lighteffect="1" trigger="1" intensity="1" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="1722.86" y="233.693" z="-0.000013"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni020" shadow="0" r="109" g="202" b="255" range="300" shadowrange="300" lighteffect="1" trigger="1" intensity="1" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="1722.86" y="-234.377" z="-0.000013"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni021" shadow="0" r="109" g="202" b="255" range="300" shadowrange="300" lighteffect="1" trigger="1" intensity="1" specularintensity="1">
+						<lightanimations/>
+						<offset>
+							<position x="1722.86" y="-437.167" z="-0.000013"/>
+						</offset>
+					</omni>
+
+					<omni name="XU Omni098" shadow="0" r="63" g="103" b="235" range="500" shadowrange="500" lighteffect="1" lenseffect="light_pos_green" trigger="1" intensity="0" specularintensity="1">
+						<animations>
+							<animation name="mode_active" start="20" end="130"/>
+							<!-- <animation name="mode_deactivating" start="130" end="150"/> -->
+						</animations>
+						<lightanimations>
+							<lightanimation name="intensity" controller="linear_float">
+								<key frame="0" value="0"/>
+								<key frame="20" value="0"/>
+								<key frame="25" value="0"/>
+								<key frame="26" value="2.5"/>
+								<key frame="28" value="0"/>
+								<key frame="130" value="0"/>
+							</lightanimation>
+						</lightanimations>
+						<offset>
+							<position x="2199.32" y="564.19" z="0"/>
+							<quaternion qx="0.7071068" qy="-0" qz="-0" qw="-0.7071068"/>
+						</offset>
+					</omni>
+					<omni name="XU Omni099" shadow="0" r="63" g="103" b="235" range="500" shadowrange="500" lighteffect="1" lenseffect="light_pos_green" trigger="1" intensity="0" specularintensity="1">
+						<animations>
+							<!-- <animation name="mode_inactive" start="1" end="1"/>
+							<animation name="mode_activating" start="1" end="20"/> -->
+							<animation name="mode_active" start="20" end="130"/>
+							<!-- <animation name="mode_deactivating" start="130" end="150"/> -->
+						</animations> 
+						<lightanimations>
+							<lightanimation name="intensity" controller="linear_float">
+								<key frame="0" value="0"/>
+								<key frame="20" value="0"/>
+								<key frame="25" value="0"/>
+								<key frame="26" value="2.5"/>
+								<key frame="28" value="0"/>
+								<key frame="130" value="0"/>
+							</lightanimation>
+						</lightanimations>
+						<offset>
+							<position x="-2199.32" y="564.19" z="0"/>
+							<quaternion qx="0.7071068" qy="-0" qz="-0" qw="-0.7071068"/>
+						</offset>
+					</omni>
+
+				</lights>
+			</layer>
+		</layers>
+		<connections>
+			<connection name="position" tags="position" value="1"/>
+			<connection name="container" tags="contents" value="0" />
+			<connection name="space" tags="connectionmodule" />
+			<connection name="Connection06" tags="part  ">
+				<offset/>
+				<parts>
+					<part name="part_main" wreck="part_main_wreck">
+						<lods>
+							<lod index="0">
+								<materials>
+									<material id="1" ref="generic.generic_p1_hulltexture"/>
+									<material id="2" ref="argon.arg_engine_trim"/>
+									<material id="3" ref="generic.generic_p1_fx"/>
+								</materials>
+							</lod>
+							<lod index="1">
+								<materials>
+									<material id="1" ref="generic.generic_p1_hulltexture"/>
+									<material id="2" ref="argon.arg_engine_trim"/>
+									<material id="3" ref="generic.generic_p1_fx"/>
+								</materials>
+							</lod>
+							<lod index="2">
+								<materials>
+									<material id="1" ref="generic.generic_p1_hulltexture"/>
+									<material id="2" ref="argon.arg_engine_trim"/>
+									<material id="3" ref="generic.generic_p1_fx"/>
+								</materials>
+							</lod>
+							<lod index="3">
+								<materials>
+									<material id="1" ref="generic.generic_p1_hulltexture"/>
+									<material id="2" ref="argon.arg_engine_trim"/>
+									<material id="3" ref="generic.generic_p1_fx"/>
+								</materials>
+							</lod>
+						</lods>
+						<size>
+							<max x="2013.804" y="1902.792" z="1088.8563"/>
+							<center x="0" y="0" z="0"/>
+						</size>
+					</part>
+				</parts>
+			</connection>
+			<connection name="Connection08" tags="part detail_m nocollision forceoutline  ">
+				<offset/>
+				<parts>
+					<part name="detail_m_main">
+						<lods>
+							<lod index="0">
+								<materials>
+									<material id="1" ref="generic.generic_p1_hulltexture"/>
+								</materials>
+							</lod>
+						</lods>
+						<size>
+							<max x="2010.862" y="1830.699" z="1088.135"/>
+							<center x="0" y="0" z="0"/>
+						</size>
+					</part>
+				</parts>
+			</connection>
+			<connection name="Connection09" tags="part nocollision detail_xl ">
+				<offset/>
+				<parts>
+					<part name="fx_lights">
+						<lods>
+							<lod index="0">
+								<materials>
+									<material id="1" ref="p1effects.p1_gate_poslight_01"/>
+								</materials>
+							</lod>
+						</lods>
+						<size>
+							<max x="1709.84" y="216.2482" z="1921.161"/>
+							<center x="0" y="0" z="0"/>
+						</size>
+					</part>
+				</parts>
+			</connection>
+		</connections>
+	</component>
+</components>

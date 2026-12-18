@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Waymaker for SWI - Italian text, page 1972092452 -->
+<diff>
+  <add sel="/language">
+    <page id="1972092452" title="Waymaker" descr="" voice="no">
+      <t id="1">Waymaker</t>
+      <t id="2">Trova Fari di Salto dormienti, studia come funzionano, poi costruisci e attiva i tuoi.</t>
+
+      <!-- Section: Frame modules (1000) -->
+      <t id="1000">Faro di Salto</t>
+      <t id="1001">Telaio del Faro di Salto</t>
+      <t id="1002">Il telaio di un Faro di Salto. Una volta costruito, diventa un Faro di Salto inattivo. Si connette solo con un Faro di Salto dello stesso modello.</t>
+
+      <!-- Section: Research (2000) -->
+      <t id="2001">Carica del Faro di Salto</t>
+      <t id="2002">Immagazzina l'energia che attiva una coppia di Fari di Salto. Si possono conservare cinque cariche alla volta, una carica consumata può essere ricercata di nuovo.</t>
+      <t id="2003">{1972092452,2001} {20402,1}</t>
+      <t id="2004">{1972092452,2001} {20402,2}</t>
+      <t id="2005">{1972092452,2001} {20402,3}</t>
+      <t id="2006">{1972092452,2001} {20402,4}</t>
+      <t id="2007">{1972092452,2001} {20402,5}</t>
+      <t id="2008">Ricarica dei Fari di Salto</t>
+      <t id="2009">Come una coppia di Fari di Salto assorbe l'energia che la risveglia, appreso dall'analisi di una coppia dormiente. Sblocca le cariche dei Fari di Salto.</t>
+      <t id="2101">Costruzione di Fari di Salto</t>
+      <t id="2102">Permette la costruzione di telai per Fari di Salto.</t>
+      <t id="2201">Interfaccia dei Fari</t>
+      <t id="2202">Come i Fari di Salto dormienti, scomparsi dalle mappe da tempo, vengono interpellati e risvegliati. Appreso dalle registrazioni della prima coppia dormiente tornata in vita.</t>
+      <t id="2301">Analisi dei Fari di Salto</t>
+      <t id="2302">Valuta i dati letti da una coppia di Fari di Salto dormienti. La coppia conserva ancora la sua carica: l'analisi mostra come risvegliarla.</t>
+
+      <!-- Section: Map actions (3000) -->
+      <t id="3001">Posiziona un sito di costruzione: %s</t>
+      <t id="3002">Seleziona per la connessione</t>
+      <t id="3003">Connetti a %s, cariche: %s</t>
+      <t id="3004">Attiva la connessione con %s</t>
+      <t id="3005">Disattiva la connessione</t>
+      <t id="3006">Smantella</t>
+      <t id="3008">Deseleziona</t>
+      <t id="3009">Richiede una %s immagazzinata. Ricercane una presso il tuo Quartier Generale.</t>
+      <t id="3010">Attiva la connessione</t>
+      <t id="3011">Connetti all'estremità selezionata, cariche: %s</t>
+      <t id="3012">Non collegabile: altro sistema</t>
+      <t id="3013">Una Super Ipervia collega un ingresso e un'uscita nello stesso sistema \(cluster\).</t>
+      <t id="3014">Seleziona per confrontare il sistema</t>
+      <t id="3015">Deseleziona il settore di confronto</t>
+      <t id="3016">Stesso sistema di %s</t>
+      <t id="3017">Fuori dal sistema di %s</t>
+      <t id="3018">Rimuovi sito di costruzione guasto</t>
+      <t id="3019">Rimuovi sito di costruzione: %s</t>
+      <t id="3020">Il suo Magazzino di Costruzione contiene già delle merci.</t>
+      <t id="3021">Non collegabile: altro modello</t>
+      <t id="3022">Una connessione richiede due estremità dello stesso tipo e modello.</t>
+      <t id="3023">Non collegabile: estremità uguali</t>
+      <t id="3024">Orientamento automatico: l'estremità si allinea alla sua Super Ipervia quando viene collegata.</t>
+
+      <!-- Section: Station editor (3100) -->
+      <t id="3101">Qui non è possibile caricare un piano salvato: questo sito di costruzione accetta solo il suo telaio.</t>
+
+      <!-- Section: Notifications (4000) -->
+      <t id="4001">%s è in posizione.</t>
+      <t id="4002">Carica immagazzinata: %s. Disponibili: %s.</t>
+      <t id="4003">Connessione attivata: %s e %s.</t>
+      <t id="4004">Attivazione fallita. La carica è stata restituita.</t>
+      <t id="4005">Connessione disattivata: %s e %s.</t>
+      <t id="4006">%s: smantellamento completato.</t>
+      <t id="4007">Merci inutilizzate rimborsate: %s Cr.</t>
+      <t id="4009">Impossibile posizionare %s.</t>
+      <t id="4011">Svolta sull'interfaccia. La stretta di mano dei fari perduti è stata compresa.</t>
+      <t id="4012">Dati recuperati. L'altra estremità si trova in %s.</t>
+      <t id="4013">Tutti i dati recuperati. Ricerca disponibile: %s.</t>
+      <t id="4014">La connessione dormiente si è risvegliata. Ricerca disponibile: %s.</t>
+      <t id="4015">Ricerca disponibile: %s.</t>
+      <t id="4016">Rilevamento effettuato. L'eco proviene da %s.</t>
+      <t id="4017">L'area di ricerca si restringe a %s km.</t>
+      <t id="4018">Nessuna lettura. La scansione è stata inviata fuori dall'area di ricerca.</t>
+      <t id="4019">Contatto: %s.</t>
+      <t id="4020">%s: connessione attivata in %s.</t>
+      <t id="4021">%s: connessione disattivata in %s.</t>
+      <t id="4022">Non c'è spazio qui per %s: servono %s km di spazio libero intorno.</t>
+      <t id="4023">Piattaforme sperimentali installate: %s e %s.</t>
+      <t id="4024">Dati recuperati. L'altra estremità si trova nello spazio sconosciuto. Dirigiti verso %s, il settore conosciuto più vicino, e trova la strada da lì.</t>
+      <t id="4025">La connessione dormiente conserva ancora la sua carica. Attivala sul posto.</t>
+      <t id="4026">Attivazione fallita.</t>
+      <t id="4027">Impossibile posizionare %s. Le sue merci sono state rimborsate: %s Cr.</t>
+      <t id="4028">Impossibile smantellare %s.</t>
+      <t id="4029">Impossibile disattivare la connessione.</t>
+
+      <!-- Section: Missions (5000) -->
+      <t id="5001">Fari di Salto Dormienti</t>
+      <t id="5002">I mercanti di passaggio in %s parlano di un Faro di Salto muto che non porta da nessuna parte. I piloti lo evitano, le mappe lo ignorano, nessuno sa dove conducesse. Le nostre scansioni vi collocano l'eco più forte, e il faro sembra ricordare il suo gemello perduto.\n\nInvia una scansione a lungo raggio da un settore di quel sistema per un rilevamento: la guida ne segna uno solo, l'eco può venire da un altro. Restringi l'area scansione dopo scansione, poi leggi le cache dati in modalità scansione.</t>
+      <t id="5101">Struttura dormiente</t>
+      <t id="5102">Lettura della cache dati</t>
+      <t id="5103">Attiva la connessione</t>
+      <t id="5104">Conoscenza dei Fari Perduti</t>
+      <t id="5105">Invia una scansione a lungo raggio</t>
+      <t id="5106">Trova la via verso lo spazio sconosciuto da</t>
+
+      <!-- Section: Nividium gems and their production module (6000) -->
+
+      <!-- Section: Experiment site (7000) -->
+      <t id="7001">Piattaforma Sperimentale</t>
+
+      <!-- Section: Inbox messages (8000) -->
+      <t id="8001">Fari dormienti</t>
+      <t id="8002">[mp:Signore|fp:Signora],\n\nDa quando il nostro laboratorio è tornato operativo, i sensori a lungo raggio lasciati dal progetto di ipersalto continuano a restituirci qualcosa che non sappiamo spiegare: deboli echi di Fari di Salto che non rispondono ad alcun segnale, silenziosi dove nessuna mappa mostra una rotta iperspaziale.\n\nOgnuno di essi conserva ancora un filo di energia, come se aspettasse la chiamata giusta. Nessun archivio alla nostra portata dice chi li abbia posati, né perché si siano zittiti.\n\nL'apparecchiatura non riesce ancora a seguirli. Continueremo a perfezionarla man mano che la ricerca procede, e prima o poi uno di questi echi si tradirà.</t>
+      <t id="8005">Prima eco</t>
+      <t id="8006">[mp:Signore|fp:Signora],\n\nI sensori perfezionati ora possono seguire gli echi invece di limitarsi a contarli, e il più forte proviene da un Faro di Salto: intatto, alimentato e sordo a ogni nostra chiamata. Nessuna mappa lo riporta e nessun faro afferma di essere il suo gemello.\n\nNon possiamo ancora localizzarlo. I racconti dei mercanti sono la nostra pista migliore, e ci arrivano solo dallo spazio che i Suoi piloti hanno mappato. Continui a esplorare: non appena la sua regione sarà sulla mappa, potremo avviare la ricerca.</t>
+      <t id="8011">{1972092452,2201}</t>
+      <t id="8012">[mp:Signore|fp:Signora],\n\nAbbiamo visto il Faro di Salto dormiente tornare in vita e ne abbiamo registrato ogni impulso.\n\nLe registrazioni confermano ciò che gli appunti del vecchio progetto lasciavano solo intuire: questi fari non sono semplicemente alimentati, vengono interpellati. Esiste un'interfaccia, una sorta di stretta di mano, e ora possiamo ripeterla. Chi li ha posati comprendeva l'iperspazio meglio di qualsiasi mappa abbia lasciato.\n\nOgni Faro di Salto che costruiremo risponderà alla stessa stretta di mano.</t>
+      <t id="8014">[mp:Signore|fp:Signora],\n\nAbbiamo visto il Faro di Salto dormiente tornare in vita e ne abbiamo registrato ogni impulso.\n\nLe registrazioni confermano ciò che gli appunti del vecchio progetto lasciavano solo intuire: questi fari non sono semplicemente alimentati, vengono interpellati. Esiste un'interfaccia, una sorta di stretta di mano, e ora possiamo ripeterla. Chi li ha posati comprendeva l'iperspazio meglio di qualsiasi mappa abbia lasciato.\n\nOgni Faro di Salto che costruiremo risponderà alla stessa stretta di mano.</t>
+
+      <!-- Section: Construction site options (90100) -->
+      <t id="90110">Il lotto assegnato a un nuovo sito. In quattro orientamenti, ogni voce "Costruisci" di un Faro di Salto compare quattro volte, una per ogni rotazione del telaio, e il lotto contiene solo il telaio in quell'orientamento. A qualsiasi angolo, il lotto contiene il telaio comunque sia ruotato nell'Editor di Stazioni; se lì il telaio esce dal suo lotto, viene rimosso. Un lotto può anche essere ingrandito sulla mappa, a pagamento.</t>
+      <t id="90113">Il telaio ruota a qualsiasi angolo</t>
+      <t id="90114">Solo il telaio, quattro orientamenti</t>
+
+      <!-- Section: Options (90200) -->
+      <t id="90200">Scene</t>
+      <t id="90201">Riproduci la scena di attivazione</t>
+
+      <!-- Section: Debug (90900) -->
+      <t id="90900">Debug</t>
+      <t id="90910">Livello di debug</t>
+      <t id="90911">Nessuno</t>
+      <t id="90912">Debug</t>
+      <t id="90913">Traccia</t>
+    </page>
+  </add>
+</diff>

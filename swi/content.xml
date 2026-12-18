@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<content
+  id="ws_3852325099"
+  name="Waymaker for SWI"
+  author="Chem O`Dun"
+  version="100"
+  date="2026-12-14"
+  lastupdate="1797252726"
+  save="false"
+  sync="false"
+  enabled="true"
+  description="Find a dormant pair of jump beacons, research how they work, then build and activate your own. For SW Interworlds.">
+  <dependency version="800"></dependency>
+  <dependency id="SW Interworlds" optional="false" name="SW Interworlds" version="91"></dependency>
+  <dependency id="ws_2042901274" optional="false" name="SirNukes Mod Support APIs" version="195"></dependency>
+  <dependency id="ws_3715253556" optional="false" name="Options Helper" version="110"></dependency>
+  <dependency id="ws_3770927339" optional="false" name="Print Extension List" version="100"></dependency>
+  <dependency id="ws_3823580916" optional="false" name="Lua Log API" version="100"></dependency>
+  <dependency id="ws_3588643062" optional="false" name="Gate Manage API" version="103"></dependency>
+</content>

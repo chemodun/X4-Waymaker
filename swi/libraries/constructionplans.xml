@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <add sel="/plans">
+    <plan id="wm_site_gate" name="{1972092452,1001}">
+      <entry index="1" macro="wm_frame_gate_macro">
+        <offset />
+      </entry>
+    </plan>
+    <plan id="wm_site_gate_r90" name="{1972092452,1001}">
+      <entry index="1" macro="wm_frame_gate_macro">
+        <offset>
+          <rotation yaw="90" />
+        </offset>
+      </entry>
+    </plan>
+    <plan id="wm_site_gate_r180" name="{1972092452,1001}">
+      <entry index="1" macro="wm_frame_gate_macro">
+        <offset>
+          <rotation yaw="180" />
+        </offset>
+      </entry>
+    </plan>
+    <plan id="wm_site_gate_rm90" name="{1972092452,1001}">
+      <entry index="1" macro="wm_frame_gate_macro">
+        <offset>
+          <rotation yaw="-90" />
+        </offset>
+      </entry>
+    </plan>
+  </add>
+</diff>

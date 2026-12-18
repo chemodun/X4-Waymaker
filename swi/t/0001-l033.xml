@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Waymaker for SWI - French text, page 1972092452 -->
+<diff>
+  <add sel="/language">
+    <page id="1972092452" title="Waymaker" descr="" voice="no">
+      <t id="1">Waymaker</t>
+      <t id="2">Trouvez des balises de saut dormantes, étudiez leur fonctionnement, puis construisez et activez les vôtres.</t>
+
+      <!-- Section: Frame modules (1000) -->
+      <t id="1000">Balise de saut</t>
+      <t id="1001">Ossature de balise de saut</t>
+      <t id="1002">L'ossature d'une balise de saut. Une fois construite, elle devient une balise de saut inactive. Elle ne se connecte qu'à une balise de saut du même modèle.</t>
+
+      <!-- Section: Research (2000) -->
+      <t id="2001">Charge de balise de saut</t>
+      <t id="2002">Stocke l'énergie qui active une paire de balises de saut. Cinq charges peuvent être conservées à la fois, une charge dépensée peut être recherchée à nouveau.</t>
+      <t id="2003">{1972092452,2001} {20402,1}</t>
+      <t id="2004">{1972092452,2001} {20402,2}</t>
+      <t id="2005">{1972092452,2001} {20402,3}</t>
+      <t id="2006">{1972092452,2001} {20402,4}</t>
+      <t id="2007">{1972092452,2001} {20402,5}</t>
+      <t id="2008">Recharge des balises de saut</t>
+      <t id="2009">Comment une paire de balises de saut reçoit l'énergie qui la réveille, appris de l'analyse d'une paire dormante. Débloque les charges de balise de saut.</t>
+      <t id="2101">Construction de balises de saut</t>
+      <t id="2102">Vous permet de construire des ossatures de balise de saut.</t>
+      <t id="2201">Interface des balises</t>
+      <t id="2202">Comment on s'adresse aux balises de saut dormantes, perdues des cartes depuis longtemps, et comment on les réveille. Appris des enregistrements de la première paire dormante revenue à la vie.</t>
+      <t id="2301">Analyse des balises de saut</t>
+      <t id="2302">Évalue les données lues sur une paire de balises de saut dormantes. La paire conserve encore sa charge : l'analyse montre comment la réveiller.</t>
+
+      <!-- Section: Map actions (3000) -->
+      <t id="3001">Placer un site de construction : %s</t>
+      <t id="3002">Sélectionner pour la connexion</t>
+      <t id="3003">Connecter à %s, charges : %s</t>
+      <t id="3004">Activer la connexion avec %s</t>
+      <t id="3005">Désactiver la connexion</t>
+      <t id="3006">Démanteler</t>
+      <t id="3008">Désélectionner</t>
+      <t id="3009">Nécessite une %s en réserve. Recherchez-en une à votre quartier général.</t>
+      <t id="3010">Activer la connexion</t>
+      <t id="3011">Connecter à l'extrémité sélectionnée, charges : %s</t>
+      <t id="3012">Connexion impossible : autre système</t>
+      <t id="3013">Une super-autoroute relie une entrée et une sortie situées dans le même système \(cluster\).</t>
+      <t id="3014">Sélectionner pour comparer le système</t>
+      <t id="3015">Désélectionner le secteur comparé</t>
+      <t id="3016">Même système que %s</t>
+      <t id="3017">Hors du système de %s</t>
+      <t id="3018">Supprimer le site de construction défaillant</t>
+      <t id="3019">Supprimer le site de construction : %s</t>
+      <t id="3020">Son stockage de construction contient déjà des marchandises.</t>
+      <t id="3021">Connexion impossible : autre modèle</t>
+      <t id="3022">Une connexion nécessite deux extrémités de même type et de même modèle.</t>
+      <t id="3023">Connexion impossible : même extrémité</t>
+      <t id="3024">Orientation automatique : l'extrémité s'aligne sur sa super-autoroute une fois connectée.</t>
+
+      <!-- Section: Station editor (3100) -->
+      <t id="3101">Impossible de charger un plan enregistré ici : ce site de construction n'accepte que son ossature.</t>
+
+      <!-- Section: Notifications (4000) -->
+      <t id="4001">%s est en place.</t>
+      <t id="4002">Charge stockée : %s. Disponibles : %s.</t>
+      <t id="4003">Connexion activée : %s et %s.</t>
+      <t id="4004">Échec de l'activation. La charge a été restituée.</t>
+      <t id="4005">Connexion désactivée : %s et %s.</t>
+      <t id="4006">%s : démantèlement terminé.</t>
+      <t id="4007">Marchandises inutilisées remboursées : %s Cr.</t>
+      <t id="4009">Mise en place de %s impossible.</t>
+      <t id="4011">Percée sur l'interface. La poignée de main des balises perdues est comprise.</t>
+      <t id="4012">Données récupérées. L'autre extrémité se trouve dans %s.</t>
+      <t id="4013">Toutes les données sont récupérées. Recherche disponible : %s.</t>
+      <t id="4014">La connexion dormante s'est réveillée. Recherche disponible : %s.</t>
+      <t id="4015">Recherche disponible : %s.</t>
+      <t id="4016">Relèvement effectué. L'écho provient de %s.</t>
+      <t id="4017">La zone de recherche est réduite à %s km.</t>
+      <t id="4018">Aucun relevé. Le scan a été envoyé hors de la zone de recherche.</t>
+      <t id="4019">Contact : %s.</t>
+      <t id="4020">%s : connexion activée dans %s.</t>
+      <t id="4021">%s : connexion désactivée dans %s.</t>
+      <t id="4022">Pas de place ici pour %s : il faut %s km d'espace libre autour.</t>
+      <t id="4023">Plates-formes expérimentales installées : %s et %s.</t>
+      <t id="4024">Données récupérées. L'autre extrémité se trouve dans un espace inconnu. Rendez-vous à %s, le secteur connu le plus proche, et cherchez la suite du chemin à partir de là.</t>
+      <t id="4025">La connexion dormante conserve encore sa charge. Activez-la sur place.</t>
+      <t id="4026">Échec de l'activation.</t>
+      <t id="4027">Mise en place de %s impossible. Ses marchandises ont été remboursées : %s Cr.</t>
+      <t id="4028">%s : démantèlement impossible.</t>
+      <t id="4029">La connexion n'a pas pu être désactivée.</t>
+
+      <!-- Section: Missions (5000) -->
+      <t id="5001">Balises de saut dormantes</t>
+      <t id="5002">Les marchands de passage dans %s parlent d'une balise de saut muette qui ne mène nulle part. Les pilotes l'évitent, les cartes l'ignorent, nul ne sait où elle menait. Nos scans y placent l'écho le plus fort, et la balise semble se souvenir de sa jumelle perdue.\n\nEnvoyez un scan à longue portée depuis un secteur de ce système pour un relèvement : le guidage n'en marque qu'un, l'écho peut venir d'un autre. Resserrez la zone scan après scan, puis lisez les caches de données en mode scanner.</t>
+      <t id="5101">Structure dormante</t>
+      <t id="5102">Lecture du cache de données</t>
+      <t id="5103">Activer la connexion</t>
+      <t id="5104">Savoir des balises perdues</t>
+      <t id="5105">Envoyer un scan à longue portée</t>
+      <t id="5106">Trouver le chemin vers l'espace inconnu depuis</t>
+
+      <!-- Section: Nividium gems and their production module (6000) -->
+
+      <!-- Section: Experiment site (7000) -->
+      <t id="7001">Plate-forme expérimentale</t>
+
+      <!-- Section: Inbox messages (8000) -->
+      <t id="8001">Balises dormantes</t>
+      <t id="8002">[mp:Monsieur|fp:Madame],\n\nDepuis que notre laboratoire est de nouveau en service, les capteurs à longue portée laissés par le projet d'hypersaut nous renvoient sans cesse quelque chose que nous ne savons pas expliquer : de faibles échos de balises de saut qui ne répondent à aucun signal, silencieuses là où aucune carte n'indique de route hyperspatiale.\n\nChacune d'elles garde encore un filet d'énergie, comme si elle attendait le bon appel. Aucune archive à notre portée ne dit qui les a posées, ni pourquoi elles se sont tues.\n\nL'équipement ne parvient pas encore à les suivre. Nous continuerons à l'affiner au fil de nos recherches, et tôt ou tard l'un de ces échos se trahira.</t>
+      <t id="8005">Premier écho</t>
+      <t id="8006">[mp:Monsieur|fp:Madame],\n\nLes capteurs affinés peuvent désormais suivre les échos au lieu de seulement les compter, et le plus fort provient d'une balise de saut : intacte, alimentée et sourde à tous nos appels. Aucune carte ne la répertorie, et aucune balise ne prétend être sa jumelle.\n\nNous ne pouvons pas encore la localiser. Les récits des marchands sont notre meilleure piste, et ils ne nous parviennent que de l'espace que vos pilotes ont cartographié. Continuez d'explorer : dès que sa région figurera sur la carte, nous pourrons lancer la recherche.</t>
+      <t id="8011">{1972092452,2201}</t>
+      <t id="8012">[mp:Monsieur|fp:Madame],\n\nNous avons vu la balise de saut dormante reprendre vie et nous en avons enregistré chaque impulsion.\n\nLes enregistrements confirment ce que les notes de l'ancien projet laissaient seulement entrevoir : ces balises ne sont pas seulement alimentées, on s'adresse à elles. Il existe une interface, une sorte de poignée de main, et nous pouvons désormais la reproduire. Ceux qui les ont posées comprenaient l'hyperespace mieux que n'importe laquelle des cartes qu'ils ont laissées.\n\nToute balise de saut que nous construirons répondra à la même poignée de main.</t>
+      <t id="8014">[mp:Monsieur|fp:Madame],\n\nNous avons vu la balise de saut dormante reprendre vie et nous en avons enregistré chaque impulsion.\n\nLes enregistrements confirment ce que les notes de l'ancien projet laissaient seulement entrevoir : ces balises ne sont pas seulement alimentées, on s'adresse à elles. Il existe une interface, une sorte de poignée de main, et nous pouvons désormais la reproduire. Ceux qui les ont posées comprenaient l'hyperespace mieux que n'importe laquelle des cartes qu'ils ont laissées.\n\nToute balise de saut que nous construirons répondra à la même poignée de main.</t>
+
+      <!-- Section: Construction site options (90100) -->
+      <t id="90110">Le terrain attribué à un nouveau site. En quatre orientations, chaque entrée « Construire » d'une balise de saut apparaît quatre fois, une par rotation de l'ossature, et le terrain contient juste l'ossature dans cette orientation. À tout angle, le terrain contient l'ossature quelle que soit sa rotation dans l'éditeur de stations ; si elle y sort de son terrain, elle est retirée. Un terrain peut aussi être agrandi sur la carte, moyennant finance.</t>
+      <t id="90113">Ossature orientable à tout angle</t>
+      <t id="90114">Ossature seule, en quatre orientations</t>
+
+      <!-- Section: Options (90200) -->
+      <t id="90200">Cinématiques</t>
+      <t id="90201">Jouer la cinématique d'activation</t>
+
+      <!-- Section: Debug (90900) -->
+      <t id="90900">Débogage</t>
+      <t id="90910">Niveau de débogage</t>
+      <t id="90911">Aucun</t>
+      <t id="90912">Débogage</t>
+      <t id="90913">Trace</t>
+    </page>
+  </add>
+</diff>

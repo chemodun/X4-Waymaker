@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Waymaker for SWI - Portuguese text, page 1972092452 -->
+<diff>
+  <add sel="/language">
+    <page id="1972092452" title="Waymaker" descr="" voice="no">
+      <t id="1">Waymaker</t>
+      <t id="2">Encontre Faróis de Salto adormecidos, pesquise como funcionam e depois construa e ative os seus.</t>
+
+      <!-- Section: Frame modules (1000) -->
+      <t id="1000">Farol de Salto</t>
+      <t id="1001">Estrutura de Farol de Salto</t>
+      <t id="1002">A estrutura de um Farol de Salto. Depois de construída, ela se torna um Farol de Salto inativo. Só se conecta a um Farol de Salto do mesmo modelo.</t>
+
+      <!-- Section: Research (2000) -->
+      <t id="2001">Carga de Farol de Salto</t>
+      <t id="2002">Armazena a energia que ativa um par de Faróis de Salto. É possível manter cinco cargas ao mesmo tempo; uma carga gasta pode ser pesquisada novamente.</t>
+      <t id="2003">{1972092452,2001} {20402,1}</t>
+      <t id="2004">{1972092452,2001} {20402,2}</t>
+      <t id="2005">{1972092452,2001} {20402,3}</t>
+      <t id="2006">{1972092452,2001} {20402,4}</t>
+      <t id="2007">{1972092452,2001} {20402,5}</t>
+      <t id="2008">Carregamento de Faróis de Salto</t>
+      <t id="2009">Como um par de Faróis de Salto recebe a energia que o desperta, aprendido com a análise de um par adormecido. Desbloqueia as cargas de Farol de Salto.</t>
+      <t id="2101">Construção de Faróis de Salto</t>
+      <t id="2102">Permite a construção de estruturas de Farol de Salto.</t>
+      <t id="2201">Interface de Faróis</t>
+      <t id="2202">Como os Faróis de Salto adormecidos, perdidos dos mapas há muito tempo, são endereçados e despertados. Aprendido com as gravações do primeiro par adormecido que voltou à vida.</t>
+      <t id="2301">Análise de Faróis de Salto</t>
+      <t id="2302">Avalia os dados lidos de um par de Faróis de Salto adormecido. O par ainda guarda sua carga: a análise mostra como despertá-lo.</t>
+
+      <!-- Section: Map actions (3000) -->
+      <t id="3001">Posicionar local de construção: %s</t>
+      <t id="3002">Selecionar para conexão</t>
+      <t id="3003">Conectar a %s, cargas: %s</t>
+      <t id="3004">Ativar conexão com %s</t>
+      <t id="3005">Desativar conexão</t>
+      <t id="3006">Desmontar</t>
+      <t id="3008">Desselecionar</t>
+      <t id="3009">Requer uma %s armazenada. Pesquise uma no seu Quartel General.</t>
+      <t id="3010">Ativar conexão</t>
+      <t id="3011">Conectar à ponta selecionada, cargas: %s</t>
+      <t id="3012">Impossível conectar: outro sistema</t>
+      <t id="3013">Uma Supervia liga uma entrada e uma saída no mesmo sistema \(agrupamento\).</t>
+      <t id="3014">Selecionar para comparar sistema</t>
+      <t id="3015">Desselecionar setor de comparação</t>
+      <t id="3016">Mesmo sistema que %s</t>
+      <t id="3017">Fora do sistema de %s</t>
+      <t id="3018">Remover local de construção com falha</t>
+      <t id="3019">Remover local de construção: %s</t>
+      <t id="3020">O Armazenamento de Construção já contém produtos.</t>
+      <t id="3021">Impossível conectar: outro modelo</t>
+      <t id="3022">Uma conexão precisa de duas pontas do mesmo tipo e modelo.</t>
+      <t id="3023">Impossível conectar: pontas iguais</t>
+      <t id="3024">Orientação automática: a ponta se alinha à sua Supervia ao ser conectada.</t>
+
+      <!-- Section: Station editor (3100) -->
+      <t id="3101">Não é possível abrir um plano salvo aqui: este local de construção aceita apenas a sua estrutura.</t>
+
+      <!-- Section: Notifications (4000) -->
+      <t id="4001">%s está em posição.</t>
+      <t id="4002">Carga armazenada: %s. Disponíveis: %s.</t>
+      <t id="4003">Conexão ativada: %s e %s.</t>
+      <t id="4004">Falha na ativação. A carga foi devolvida.</t>
+      <t id="4005">Conexão desativada: %s e %s.</t>
+      <t id="4006">Desmontagem concluída: %s.</t>
+      <t id="4007">Reembolso por produtos não usados: %s Cr.</t>
+      <t id="4009">Não foi possível posicionar %s.</t>
+      <t id="4011">Avanço na interface. O aperto de mão dos faróis perdidos foi compreendido.</t>
+      <t id="4012">Dados recuperados. A outra ponta fica em %s.</t>
+      <t id="4013">Todos os dados recuperados. Pesquisa disponível: %s.</t>
+      <t id="4014">A conexão adormecida despertou. Pesquisa disponível: %s.</t>
+      <t id="4015">Pesquisa disponível: %s.</t>
+      <t id="4016">Direção obtida. O eco vem de %s.</t>
+      <t id="4017">A área de busca foi reduzida para %s km.</t>
+      <t id="4018">Sem leitura. A varredura foi enviada fora da área de busca.</t>
+      <t id="4019">Contato: %s.</t>
+      <t id="4020">Conexão de %s ativada em %s.</t>
+      <t id="4021">Conexão de %s desativada em %s.</t>
+      <t id="4022">Sem espaço para %s aqui: são necessários %s km de espaço livre ao redor.</t>
+      <t id="4023">Plataformas de experimento montadas em %s e %s.</t>
+      <t id="4024">Dados recuperados. A outra ponta fica em espaço desconhecido. Siga para %s, o setor conhecido mais próximo, e encontre o caminho a partir de lá.</t>
+      <t id="4025">A conexão adormecida ainda guarda sua carga. Ative-a no local.</t>
+      <t id="4026">Falha na ativação.</t>
+      <t id="4027">Não foi possível posicionar %s. Os produtos foram reembolsados: %s Cr.</t>
+      <t id="4028">Não foi possível desmontar %s.</t>
+      <t id="4029">Não foi possível desativar a conexão.</t>
+
+      <!-- Section: Missions (5000) -->
+      <t id="5001">Faróis de Salto adormecidos</t>
+      <t id="5002">Comerciantes que passam por %s falam de um Farol de Salto que não responde a sinais nem leva a lugar algum. Os pilotos o evitam, os mapas o ignoram e ninguém sabe aonde levava. Nossas varreduras situam ali o eco mais forte, e o farol parece se lembrar do seu par perdido.\n\nEnvie uma varredura de longo alcance de qualquer setor do sistema para achar a direção: a orientação marca só um, e o eco pode vir de outro. Restrinja a busca a cada varredura e leia os caches de dados no modo de varredura.</t>
+      <t id="5101">Estrutura adormecida</t>
+      <t id="5102">Lendo o cache de dados</t>
+      <t id="5103">Ative a conexão</t>
+      <t id="5104">Conhecimento dos Faróis Perdidos</t>
+      <t id="5105">Envie uma varredura de longo alcance</t>
+      <t id="5106">Encontre o caminho para o espaço desconhecido a partir de</t>
+
+      <!-- Section: Nividium gems and their production module (6000) -->
+
+      <!-- Section: Experiment site (7000) -->
+      <t id="7001">Plataforma de Experimento</t>
+
+      <!-- Section: Inbox messages (8000) -->
+      <t id="8001">Faróis adormecidos</t>
+      <t id="8002">[mp:Senhor|fp:Senhora],\n\nDesde que nosso laboratório voltou a funcionar, os sensores de longo alcance deixados pelo projeto de hipersalto continuam nos devolvendo algo que não sabemos explicar: ecos fracos de Faróis de Salto que não respondem a nenhum sinal, em silêncio onde nenhum mapa mostra uma rota hiperespacial.\n\nCada um deles ainda guarda um fio de energia, como se esperasse o chamado certo. Nenhum arquivo ao nosso alcance diz quem os instalou, nem por que se calaram.\n\nO equipamento ainda não consegue segui-los. Continuaremos a aperfeiçoá-lo à medida que a pesquisa avança, e cedo ou tarde um desses ecos vai se revelar.</t>
+      <t id="8005">Primeiro eco</t>
+      <t id="8006">[mp:Senhor|fp:Senhora],\n\nOs sensores aperfeiçoados agora conseguem seguir os ecos em vez de apenas contá-los, e o mais forte vem de um Farol de Salto: intacto, energizado e surdo a todos os nossos chamados. Nenhum mapa o registra, e nenhum farol afirma ser seu par.\n\nAinda não conseguimos localizá-lo. As histórias dos comerciantes são nossa melhor pista, e elas só nos chegam do espaço que seus pilotos mapearam. Continue explorando: assim que a região dele estiver no mapa, poderemos iniciar a busca.</t>
+      <t id="8011">{1972092452,2201}</t>
+      <t id="8012">[mp:Senhor|fp:Senhora],\n\nVimos o Farol de Salto adormecido voltar à vida e registramos cada um de seus pulsos.\n\nAs gravações confirmam o que as notas do antigo projeto apenas sugeriam: esses faróis não estão apenas energizados, eles são endereçáveis. Existe uma interface, uma espécie de aperto de mão, e agora podemos repeti-lo. Quem os instalou entendia o hiperespaço melhor do que qualquer mapa que tenha deixado.\n\nTodo Farol de Salto que construirmos responderá ao mesmo aperto de mão.</t>
+      <t id="8014">[mp:Senhor|fp:Senhora],\n\nVimos o Farol de Salto adormecido voltar à vida e registramos cada um de seus pulsos.\n\nAs gravações confirmam o que as notas do antigo projeto apenas sugeriam: esses faróis não estão apenas energizados, eles são endereçáveis. Existe uma interface, uma espécie de aperto de mão, e agora podemos repeti-lo. Quem os instalou entendia o hiperespaço melhor do que qualquer mapa que tenha deixado.\n\nTodo Farol de Salto que construirmos responderá ao mesmo aperto de mão.</t>
+
+      <!-- Section: Construction site options (90100) -->
+      <t id="90110">O terreno que um novo local recebe. Em quatro orientações, cada entrada "Construir" de um Farol de Salto aparece quatro vezes, uma por giro da estrutura, e o terreno contém apenas a estrutura nessa orientação. Em qualquer ângulo, o terreno contém a estrutura como quer que ela esteja girada no editor de estações; se ali a estrutura sair do seu terreno, ela é removida. Um terreno também pode ser ampliado no mapa, mediante pagamento.</t>
+      <t id="90113">A estrutura gira em qualquer ângulo</t>
+      <t id="90114">Só a estrutura, em quatro orientações</t>
+
+      <!-- Section: Options (90200) -->
+      <t id="90200">Cenas</t>
+      <t id="90201">Reproduzir a cena de ativação</t>
+
+      <!-- Section: Debug (90900) -->
+      <t id="90900">Depuração</t>
+      <t id="90910">Nível de depuração</t>
+      <t id="90911">Nenhum</t>
+      <t id="90912">Depuração</t>
+      <t id="90913">Rastreamento</t>
+    </page>
+  </add>
+</diff>

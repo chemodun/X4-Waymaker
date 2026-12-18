@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Waymaker for SWI - Czech text, page 1972092452 -->
+<diff>
+  <add sel="/language">
+    <page id="1972092452" title="Waymaker" descr="" voice="no">
+      <t id="1">Waymaker</t>
+      <t id="2">Najděte spící skokové majáky, prozkoumejte, jak fungují, a pak postavte a aktivujte své vlastní.</t>
+
+      <!-- Section: Frame modules (1000) -->
+      <t id="1000">Skokový maják</t>
+      <t id="1001">Rám skokového majáku</t>
+      <t id="1002">Rám skokového majáku. Po dokončení stavby se z něj stane neaktivní skokový maják. Lze jej spojit pouze se skokovým majákem stejného modelu.</t>
+
+      <!-- Section: Research (2000) -->
+      <t id="2001">Náboj skokového majáku</t>
+      <t id="2002">Uchovává energii, která aktivuje jeden pár skokových majáků. Najednou lze mít uloženo pět nábojů, spotřebovaný náboj lze vyzkoumat znovu.</t>
+      <t id="2003">{1972092452,2001} {20402,1}</t>
+      <t id="2004">{1972092452,2001} {20402,2}</t>
+      <t id="2005">{1972092452,2001} {20402,3}</t>
+      <t id="2006">{1972092452,2001} {20402,4}</t>
+      <t id="2007">{1972092452,2001} {20402,5}</t>
+      <t id="2008">Nabíjení skokových majáků</t>
+      <t id="2009">Poznatky z analýzy spícího páru: jak pár skokových majáků přijímá energii, která jej probouzí. Zpřístupňuje náboje skokových majáků.</t>
+      <t id="2101">Stavba skokových majáků</t>
+      <t id="2102">Umožňuje stavbu rámů skokových majáků.</t>
+      <t id="2201">Rozhraní majáků</t>
+      <t id="2202">Jak se oslovují a probouzejí spící skokové majáky, dávno ztracené z map. Poznatky ze záznamů prvního spícího páru, který znovu ožil.</t>
+      <t id="2301">Analýza skokových majáků</t>
+      <t id="2302">Vyhodnocuje data načtená ze spícího páru skokových majáků. Pár si stále drží svůj náboj: analýza ukazuje, jak jej probudit.</t>
+
+      <!-- Section: Map actions (3000) -->
+      <t id="3001">Umístit staveniště: %s</t>
+      <t id="3002">Vybrat pro spojení</t>
+      <t id="3003">Připojit k %s, náboje: %s</t>
+      <t id="3004">Aktivovat spojení s %s</t>
+      <t id="3005">Vypnout spojení</t>
+      <t id="3006">Demontovat</t>
+      <t id="3008">Zrušit výběr</t>
+      <t id="3009">Vyžaduje uložený %s. Vyzkoumejte ho na svém velitelství.</t>
+      <t id="3010">Aktivovat spojení</t>
+      <t id="3011">Připojit k vybranému konci, náboje: %s</t>
+      <t id="3012">Nelze připojit: jiný systém</t>
+      <t id="3013">Superdálnice spojuje vjezd a výjezd ve stejném systému \(shluku\).</t>
+      <t id="3014">Vybrat sektor k porovnání systémů</t>
+      <t id="3015">Odznačit sektor k porovnání systémů</t>
+      <t id="3016">Stejný systém jako %s</t>
+      <t id="3017">Jiný systém než %s</t>
+      <t id="3018">Odstranit vadné staveniště</t>
+      <t id="3019">Odstranit staveniště: %s</t>
+      <t id="3020">Jeho stavební sklad už obsahuje zboží.</t>
+      <t id="3021">Nelze připojit: jiný model</t>
+      <t id="3022">Spojení vyžaduje dva konce stejného typu a modelu.</t>
+      <t id="3023">Nelze připojit: stejný druh konce</t>
+      <t id="3024">Automatické natočení: konec se po připojení natočí podle své superdálnice.</t>
+
+      <!-- Section: Station editor (3100) -->
+      <t id="3101">Uložený projekt sem nelze nahrát: toto staveniště přijme pouze svůj rám.</t>
+
+      <!-- Section: Notifications (4000) -->
+      <t id="4001">%s je na místě.</t>
+      <t id="4002">Náboj uložen: %s. K dispozici: %s.</t>
+      <t id="4003">Spojení aktivováno: %s a %s.</t>
+      <t id="4004">Aktivace selhala. Náboj byl vrácen.</t>
+      <t id="4005">Spojení vypnuto: %s a %s.</t>
+      <t id="4006">Demontováno: %s.</t>
+      <t id="4007">Vráceno za nevyužité zboží: %s Kr.</t>
+      <t id="4009">%s nelze umístit.</t>
+      <t id="4011">Průlom v rozhraní. Podání ruky ztracených majáků je rozluštěno.</t>
+      <t id="4012">Data obnovena. Druhý konec leží v sektoru %s.</t>
+      <t id="4013">Všechna data obnovena. Připraveno k výzkumu: %s.</t>
+      <t id="4014">Spící spojení ožilo. Připraveno k výzkumu: %s.</t>
+      <t id="4015">Připraveno k výzkumu: %s.</t>
+      <t id="4016">Zaměřeno. Ozvěna přichází ze sektoru %s.</t>
+      <t id="4017">Oblast hledání zúžena na %s km.</t>
+      <t id="4018">Žádný signál. Sken byl vyslán mimo oblast hledání.</t>
+      <t id="4019">Kontakt: %s.</t>
+      <t id="4020">%s: spojení v sektoru %s aktivováno.</t>
+      <t id="4021">%s: spojení v sektoru %s vypnuto.</t>
+      <t id="4022">%s se sem nevejde: potřebuje kolem sebe %s km volného prostoru.</t>
+      <t id="4023">Experimentální zařízení připravena: %s a %s.</t>
+      <t id="4024">Data obnovena. Druhý konec leží v neznámém prostoru. Nejbližší známý sektor je %s: leťte tam a odtud najděte cestu dál.</t>
+      <t id="4025">Spící spojení si stále drží svůj náboj. Aktivujte jej na místě.</t>
+      <t id="4026">Aktivace selhala.</t>
+      <t id="4027">%s nelze umístit. Vráceno za zboží: %s Kr.</t>
+      <t id="4028">%s nelze demontovat.</t>
+      <t id="4029">Spojení nelze vypnout.</t>
+
+      <!-- Section: Missions (5000) -->
+      <t id="5001">Spící skokové majáky</t>
+      <t id="5002">Obchodníci proletující systémem %s mluví o skokovém majáku, který nereaguje na žádný signál a nikam nevede. Piloti se mu vyhýbají, mapy ho přehlížejí a nikdo neví, kam kdysi vedl. Naše skeny tam kladou nejsilnější ozvěnu a maják si zřejmě stále pamatuje svůj ztracený protějšek.\n\nVyšlete sken dlouhého dosahu z kteréhokoli sektoru systému a určete směr: navádění označuje jen jeden z nich a ozvěna může jít z jiného. Zužujte hledání sken po skenu, pak přečtěte datové skrýše v režimu skenování.</t>
+      <t id="5101">Spící stavba</t>
+      <t id="5102">Čtení datové skrýše</t>
+      <t id="5103">Aktivujte spojení</t>
+      <t id="5104">Vědění ztracených majáků</t>
+      <t id="5105">Vyšlete sken dlouhého dosahu</t>
+      <t id="5106">Najděte cestu do neznámého prostoru ze sektoru</t>
+
+      <!-- Section: Nividium gems and their production module (6000) -->
+
+      <!-- Section: Experiment site (7000) -->
+      <t id="7001">Experimentální zařízení</t>
+
+      <!-- Section: Inbox messages (8000) -->
+      <t id="8001">Spící majáky</t>
+      <t id="8002">[mp:Vážený pane|fp:Vážená paní],\n\nOd chvíle, kdy naše laboratoř znovu běží, nám dálkové senzory, které tu zanechal projekt hyperskoku, neustále vracejí něco, co neumíme vysvětlit: slabé ozvěny skokových majáků, které neodpovídají na žádný signál a mlčí tam, kde žádná mapa neukazuje hyperprostorovou trasu.\n\nKaždý z nich si stále drží slabý proud energie, jako by čekal na správné zavolání. Žádný archiv, ke kterému máme přístup, neříká, kdo je rozmístil, ani proč umlkly.\n\nVybavení je zatím nedokáže sledovat. Budeme ho dál zdokonalovat, jak bude výzkum pokračovat, a dříve či později se některá z těch ozvěn prozradí.</t>
+      <t id="8005">První ozvěna</t>
+      <t id="8006">[mp:Vážený pane|fp:Vážená paní],\n\nZdokonalené senzory teď dokážou ozvěny sledovat, ne jen počítat, a ta nejsilnější přichází ze skokového majáku: neporušeného, napájeného a hluchého ke každému našemu volání. Žádná mapa ho neuvádí a žádný maják se k němu nehlásí jako jeho protějšek.\n\nZatím ho nedokážeme umístit. Vyprávění obchodníků jsou naší nejlepší stopou a dostávají se k nám jen z prostoru, který vaši piloti zmapovali. Pokračujte v průzkumu: jakmile bude jeho oblast na mapě, můžeme zahájit pátrání.</t>
+      <t id="8011">{1972092452,2201}</t>
+      <t id="8012">[mp:Vážený pane|fp:Vážená paní],\n\nViděli jsme, jak spící skokový maják ožil, a zaznamenali jsme každý jeho puls.\n\nZáznamy potvrzují, co poznámky starého projektu jen naznačovaly: tyto majáky nejsou jen napájeny, jsou i oslovovány. Existuje rozhraní, jakési podání ruky, a teď ho dokážeme zopakovat. Ti, kdo je rozmístili, rozuměli hyperprostoru lépe než kterákoli mapa, kterou po sobě zanechali.\n\nKaždý skokový maják, který postavíme, odpoví na stejné podání ruky.</t>
+      <t id="8014">[mp:Vážený pane|fp:Vážená paní],\n\nViděli jsme, jak spící skokový maják ožil, a zaznamenali jsme každý jeho puls.\n\nZáznamy potvrzují, co poznámky starého projektu jen naznačovaly: tyto majáky nejsou jen napájeny, jsou i oslovovány. Existuje rozhraní, jakési podání ruky, a teď ho dokážeme zopakovat. Ti, kdo je rozmístili, rozuměli hyperprostoru lépe než kterákoli mapa, kterou po sobě zanechali.\n\nKaždý skokový maják, který postavíme, odpoví na stejné podání ruky.</t>
+
+      <!-- Section: Construction site options (90100) -->
+      <t id="90110">Parcela, kterou dostane nové staveniště. Ve čtyřech natočeních se každá položka „Stavět“ skokového majáku objeví čtyřikrát, jednou pro každé otočení rámu, a parcela pojme přesně rám v tomto natočení. V libovolném úhlu pojme parcela rám, ať jej v editoru stanice otočíte jakkoli. Rám, který tam svou parcelu opustí, bude odstraněn. Parcelu lze také za poplatek zvětšit na mapě.</t>
+      <t id="90113">Rám se otáčí v libovolném úhlu</t>
+      <t id="90114">Jen rám, ve čtyřech natočeních</t>
+
+      <!-- Section: Options (90200) -->
+      <t id="90200">Scény</t>
+      <t id="90201">Přehrávat scénu aktivace</t>
+
+      <!-- Section: Debug (90900) -->
+      <t id="90900">Ladění</t>
+      <t id="90910">Úroveň ladění</t>
+      <t id="90911">Žádná</t>
+      <t id="90912">Ladění</t>
+      <t id="90913">Trasování</t>
+    </page>
+  </add>
+</diff>

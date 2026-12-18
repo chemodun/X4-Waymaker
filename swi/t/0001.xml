@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Waymaker for SWI - English text, page 1972092452 -->
+<diff>
+  <add sel="/language">
+    <page id="1972092452" title="Waymaker" descr="" voice="no">
+      <t id="1">Waymaker</t>
+      <t id="2">Find dormant jump beacons, research how they work, then build and activate your own.</t>
+
+      <!-- Section: Frame modules (1000) -->
+      <t id="1000">Jump Beacon</t>
+      <t id="1001">Jump Beacon Frame</t>
+      <t id="1002">The frame of a jump beacon. Once built, it becomes an inactive jump beacon. It connects only with a jump beacon of the same model.</t>
+
+      <!-- Section: Research (2000) -->
+      <t id="2001">Jump Beacon Charge</t>
+      <t id="2002">Stores the energy that activates one pair of jump beacons. Five charges can be held at once, a spent charge can be researched again.</t>
+      <t id="2003">{1972092452,2001} {20402,1}</t>
+      <t id="2004">{1972092452,2001} {20402,2}</t>
+      <t id="2005">{1972092452,2001} {20402,3}</t>
+      <t id="2006">{1972092452,2001} {20402,4}</t>
+      <t id="2007">{1972092452,2001} {20402,5}</t>
+      <t id="2008">Jump Beacon Charging</t>
+      <t id="2009">How a pair of jump beacons takes the energy that wakes it, learned from the analysis of a dormant pair. Opens the jump beacon charges.</t>
+      <t id="2101">Jump Beacon Construction</t>
+      <t id="2102">Allows the construction of jump beacon frames.</t>
+      <t id="2201">Beacon Interface</t>
+      <t id="2202">How dormant jump beacons, lost from the charts long ago, are addressed and woken. Learned from the recordings of the first dormant pair that came alive.</t>
+      <t id="2301">Jump Beacon Analysis</t>
+      <t id="2302">Evaluates the data read from a dormant pair of jump beacons. The pair still holds its charge: the analysis shows how to wake it.</t>
+
+      <!-- Section: Map actions (3000) -->
+      <t id="3001">Place construction site: %s</t>
+      <t id="3002">Select for connection</t>
+      <t id="3003">Connect to %s, charges: %s</t>
+      <t id="3004">Activate connection to %s</t>
+      <t id="3005">Switch off connection</t>
+      <t id="3006">Dismantle</t>
+      <t id="3008">Deselect</t>
+      <t id="3009">Needs a stored %s. Research one at your headquarters.</t>
+      <t id="3010">Activate connection</t>
+      <t id="3011">Connect to selected end, charges: %s</t>
+      <t id="3012">Cannot connect: another system</t>
+      <t id="3013">A superhighway connects an entrance and an exit in the same system \(cluster\).</t>
+      <t id="3014">Select sector for system check</t>
+      <t id="3015">Deselect sector for system check</t>
+      <t id="3016">Same system as %s</t>
+      <t id="3017">Not in the system of %s</t>
+      <t id="3018">Remove broken construction site</t>
+      <t id="3019">Remove construction site: %s</t>
+      <t id="3020">Its build storage already holds wares.</t>
+      <t id="3021">Cannot connect: different model</t>
+      <t id="3022">A connection needs two ends of the same type and model.</t>
+      <t id="3023">Cannot connect: same kind of end</t>
+      <t id="3024">Self-aligning: the end turns along its superhighway when it is connected.</t>
+
+      <!-- Section: Station editor (3100) -->
+      <t id="3101">A saved plan cannot be loaded here: this construction site takes only its frame.</t>
+
+      <!-- Section: Notifications (4000) -->
+      <t id="4001">%s is in place.</t>
+      <t id="4002">Charge stored: %s. Available: %s.</t>
+      <t id="4003">Connection activated: %s and %s.</t>
+      <t id="4004">Activation failed. The charge was returned.</t>
+      <t id="4005">Connection switched off: %s and %s.</t>
+      <t id="4006">%s dismantled.</t>
+      <t id="4007">Unused wares refunded: %s Cr.</t>
+      <t id="4009">%s could not be put in place.</t>
+      <t id="4011">Interface breakthrough. The handshake of the lost beacons is understood.</t>
+      <t id="4012">Data recovered. The other end lies in %s.</t>
+      <t id="4013">All data recovered. %s is ready for research.</t>
+      <t id="4014">The dormant connection is alive. %s is ready for research.</t>
+      <t id="4015">%s is ready for research.</t>
+      <t id="4016">Bearing taken. The echo comes from %s.</t>
+      <t id="4017">The search area is narrowed to %s km.</t>
+      <t id="4018">No reading. The scan was sent outside the search area.</t>
+      <t id="4019">Contact: %s.</t>
+      <t id="4020">%s connection activated in %s.</t>
+      <t id="4021">%s connection switched off in %s.</t>
+      <t id="4022">No room for %s here: it needs %s km of open space around it.</t>
+      <t id="4023">Experiment rigs set up at %s and %s.</t>
+      <t id="4024">Data recovered. The other end lies in unknown space. Head for %s, the nearest known sector, and find the way on from there.</t>
+      <t id="4025">The dormant connection still holds its charge. Activate it on site.</t>
+      <t id="4026">Activation failed.</t>
+      <t id="4027">%s could not be put in place. Its wares were refunded: %s Cr.</t>
+      <t id="4028">%s could not be dismantled.</t>
+      <t id="4029">The connection could not be switched off.</t>
+
+      <!-- Section: Missions (5000) -->
+      <t id="5001">Dormant Jump Beacons</t>
+      <t id="5002">Traders passing through %s speak of a jump beacon that answers no signal and leads nowhere. Pilots avoid it, charts ignore it, and nobody can say where it once led. Our scans place the strongest echo there, and the beacon seems to remember its lost counterpart.\n\nSend a long range scan from any sector of that system to take a bearing: the guidance marks only one of them, and the echo may come from another. Narrow the search scan by scan, then read the data caches in scan mode.</t>
+      <t id="5101">Dormant structure</t>
+      <t id="5102">Reading the data cache</t>
+      <t id="5103">Activate the connection</t>
+      <t id="5104">Knowledge of the Lost Beacons</t>
+      <t id="5105">Send a long range scan</t>
+      <t id="5106">Find the way into unknown space from</t>
+
+      <!-- Section: Nividium gems and their production module (6000) -->
+
+      <!-- Section: Experiment site (7000) -->
+      <t id="7001">Experiment Rig</t>
+
+      <!-- Section: Inbox messages (8000) -->
+      <t id="8001">Dormant Beacons</t>
+      <t id="8002">[mp:Sir|fp:Ma'am],\n\nSince our laboratory came back online, the long range sensors the hyperjump project left behind keep returning something we cannot explain: faint echoes from jump beacons that answer no signal, lying silent where no chart shows a hyperlane.\n\nEach of them still holds a trickle of power, as if it were waiting for the right call. No archive we can reach says who set them, or why they fell silent.\n\nThe equipment cannot follow them yet. We will keep refining it as our research goes on, and sooner or later one of these echoes will give itself away.</t>
+      <t id="8005">First Echo</t>
+      <t id="8006">[mp:Sir|fp:Ma'am],\n\nThe refined sensors can now follow the echoes instead of merely counting them, and the strongest one comes from a jump beacon: intact, powered, and deaf to every call we send. No chart lists it, and no beacon anywhere claims to be its partner.\n\nWe cannot place it yet. Traders' tales are our best lead, and they reach us only from space your pilots have charted. Keep exploring: as soon as its region is on the map, we can start the search.</t>
+      <t id="8011">{1972092452,2201}</t>
+      <t id="8012">[mp:Sir|fp:Ma'am],\n\nWe watched the dormant jump beacon come alive and recorded every pulse of it.\n\nThe recordings confirm what the old project's notes only hinted at: these beacons are not merely powered, they are addressed. There is an interface, a kind of handshake, and now we can repeat it. Whoever set them understood hyperspace better than any chart they left behind.\n\nEvery jump beacon we build will answer the same handshake.</t>
+      <t id="8014">[mp:Sir|fp:Ma'am],\n\nWe watched the dormant jump beacon come alive and recorded every pulse of it.\n\nThe recordings confirm what the old project's notes only hinted at: these beacons are not merely powered, they are addressed. There is an interface, a kind of handshake, and now we can repeat it. Whoever set them understood hyperspace better than any chart they left behind.\n\nEvery jump beacon we build will answer the same handshake.</t>
+
+      <!-- Section: Construction site options (90100) -->
+      <t id="90110">The plot a new site gets. In four facings, every Build entry of a jump beacon comes four times, one per turn of the frame, and the plot just holds the frame in that facing. At any angle, the plot holds the frame however it is turned in the station editor. A frame that leaves its plot there is removed. A plot can also be enlarged on the map, at a price.</t>
+      <t id="90113">Frame turns at any angle</t>
+      <t id="90114">Frame only, in four facings</t>
+
+      <!-- Section: Options (90200) -->
+      <t id="90200">Scenes</t>
+      <t id="90201">Play the activation scene</t>
+
+      <!-- Section: Debug (90900) -->
+      <t id="90900">Debug</t>
+      <t id="90910">Debug Level</t>
+      <t id="90911">None</t>
+      <t id="90912">Debug</t>
+      <t id="90913">Trace</t>
+    </page>
+  </add>
+</diff>

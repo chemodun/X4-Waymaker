@@ -1,0 +1,21 @@
+# SW Interworlds build: jump beacons only, no gems; the files below stay out, the rest of this folder is laid over the main package.
+assets/structures/waymaker/wm_frame_accelerator.xml
+assets/structures/waymaker/wm_frame_accelerator_ter.xml
+assets/structures/waymaker/wm_frame_gate_ter.xml
+assets/structures/waymaker/wm_frame_shw_entrance.xml
+assets/structures/waymaker/wm_frame_shw_exit.xml
+assets/structures/waymaker/wm_prod_nividiumgems.xml
+assets/structures/waymaker/wm_prop_tanks_01.xml
+assets/structures/waymaker/wm_rig_accelerator.xml
+assets/structures/waymaker/wm_rig_shw_entrance.xml
+assets/structures/waymaker/wm_rig_shw_exit.xml
+assets/structures/waymaker/macros/wm_frames_terran.xml
+assets/structures/waymaker/macros/wm_prod_nividiumgems_macro.xml
+assets/structures/waymaker/macros/wm_prop_tanks_01_macro.xml
+assets/structures/waymaker/macros/wm_rig_accelerator_macro.xml
+assets/structures/waymaker/macros/wm_rig_shw_entrance_macro.xml
+assets/structures/waymaker/macros/wm_rig_shw_exit_macro.xml
+cutscenes/waymaker_activation_accelerator.xml
+cutscenes/waymaker_activation_shw.xml
+extensions/
+libraries/icons.xml

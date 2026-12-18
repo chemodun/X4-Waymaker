@@ -22,19 +22,7 @@
         </do_if>
         <!-- superhighways are offered, searched and built only with Superhighway API installed -->
         <set_value name="$hasShw" exact="@md.Superhighway_API.Request != null" />
-        <!-- a kind is one gate model; the wares of a DLC model exist only with its DLC -->
-        <set_value name="$kinds" exact="['gate', 'gate_ter', 'accelerator', 'accelerator_ter', 'shw_entrance', 'shw_exit']" />
-        <set_value name="$typeOfKind" exact="table[$gate = 'gate', $gate_ter = 'gate',
-          $accelerator = 'accelerator', $accelerator_ter = 'accelerator', $shw_entrance = 'shw', $shw_exit = 'shw']" />
-        <set_value name="$macroOfKind" exact="table[$gate = 'props_gates_anc_gate_anim_macro', $gate_ter = 'props_ter_gate_01_macro',
-          $accelerator = 'props_gates_orb_accelerator_02_macro',
-          $accelerator_ter = 'props_ter_accelerator_01_macro',
-          $shw_entrance = 'shw_gate_entrance_placeholder_macro', $shw_exit = 'shw_gate_exit_placeholder_macro']" />
-        <set_value name="$researchOfKind" exact="table[$gate = 'research_wm_build_gate', $gate_ter = 'research_wm_build_gate_ter',
-          $accelerator = 'research_wm_build_accelerator',
-          $accelerator_ter = 'research_wm_build_accelerator_ter', $shw_entrance = 'research_wm_build_shw', $shw_exit = 'research_wm_build_shw']" />
-        <!-- the kind's short name on page 1972092452, for menu labels -->
-        <set_value name="$labelOfKind" exact="table[$gate = 1000, $gate_ter = 1040, $accelerator = 1010, $accelerator_ter = 1070, $shw_entrance = 1020, $shw_exit = 1030]" />
+        <include_actions ref="md.Waymaker_Profile.Read" />
         <!-- frame turns of the rotated plot mode; the suffix names the site's construction plan -->
         <set_value name="$facings" exact="[table[$yaw = 0, $suffix = ''], table[$yaw = 90, $suffix = '_r90'],
           table[$yaw = 180, $suffix = '_r180'], table[$yaw = -90, $suffix = '_rm90']]" />
@@ -475,14 +463,16 @@
       </actions>
     </library>
 
-    <!-- frames need nividium gems and only the player makes them -->
+    <!-- frames need a ware that only the player makes -->
     <library name="Grant_Gems_Blueprint" purpose="include_actions">
       <actions>
-        <add_encyclopedia_entry type="wares" item="ware.nividiumgems.id" />
-        <do_if value="not player.blueprints.{ware.module_wm_prod_nividiumgems}.any.exists">
-          <add_blueprints wares="[ware.module_wm_prod_nividiumgems]" />
-          <set_value name="$note" exact="{1015, 103}.[ware.module_wm_prod_nividiumgems.name]" />
-          <include_actions ref="Notify" />
+        <do_if value="$profile.$gemsModule">
+          <add_encyclopedia_entry type="wares" item="$profile.$gemsWare" />
+          <do_if value="not player.blueprints.{ware.{$profile.$gemsModule}}.any.exists">
+            <add_blueprints wares="[ware.{$profile.$gemsModule}]" />
+            <set_value name="$note" exact="{1015, 103}.[ware.{$profile.$gemsModule}.name]" />
+            <include_actions ref="Notify" />
+          </do_if>
         </do_if>
       </actions>
     </library>
@@ -1430,7 +1420,7 @@
           <actions>
             <include_actions ref="Ensure_State" />
             <set_value name="$ware" exact="event.param" />
-            <do_for_each name="$type" in="['gate', 'accelerator', 'shw']">
+            <do_for_each name="$type" in="$profile.$types">
               <set_value name="$chargeType" exact="$type" />
               <include_actions ref="Count_Charges" />
               <do_if value="$chargeWares.indexof.{$ware}">
