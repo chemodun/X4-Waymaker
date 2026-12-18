@@ -5,12 +5,12 @@
       <price min="1" average="1" max="1" />
       <production time="240" amount="1" method="default" name="{20206,101}">
         <primary>
-          <ware ware="advancedelectronics" amount="15000" />
-          <ware ware="claytronics" amount="44000" />
-          <ware ware="energycells" amount="200000" />
-          <ware ware="fieldcoils" amount="30000" />
-          <ware ware="hullparts" amount="185000" />
-          <ware ware="rhydoniumcell" amount="400" />
+          <ware ware="advancedelectronics" amount="137000" />
+          <ware ware="claytronics" amount="402000" />
+          <ware ware="energycells" amount="1830000" />
+          <ware ware="fieldcoils" amount="274000" />
+          <ware ware="hullparts" amount="1690000" />
+          <ware ware="rhydoniumcell" amount="3660" />
         </primary>
       </production>
       <component ref="wm_frame_gate_macro" />
@@ -23,11 +23,11 @@
       <price min="1" average="1" max="1" />
       <research time="600">
         <primary>
-          <ware ware="advancedelectronics" amount="15000" />
-          <ware ware="energycells" amount="15000" />
-          <ware ware="fieldcoils" amount="15000" />
-          <ware ware="nividium" amount="2400" />
-          <ware ware="superfluidcoolant" amount="9000" />
+          <ware ware="advancedelectronics" amount="45000" />
+          <ware ware="energycells" amount="45000" />
+          <ware ware="fieldcoils" amount="45000" />
+          <ware ware="nividium" amount="7200" />
+          <ware ware="superfluidcoolant" amount="27000" />
         </primary>
       </research>
     </ware>
@@ -35,11 +35,11 @@
       <price min="1" average="1" max="1" />
       <research time="600">
         <primary>
-          <ware ware="advancedelectronics" amount="25000" />
-          <ware ware="energycells" amount="25000" />
-          <ware ware="fieldcoils" amount="25000" />
-          <ware ware="nividium" amount="4000" />
-          <ware ware="superfluidcoolant" amount="15000" />
+          <ware ware="advancedelectronics" amount="75000" />
+          <ware ware="energycells" amount="75000" />
+          <ware ware="fieldcoils" amount="75000" />
+          <ware ware="nividium" amount="12000" />
+          <ware ware="superfluidcoolant" amount="45000" />
         </primary>
         <research>
           <ware ware="research_wm_analysis_gate" />
@@ -54,8 +54,8 @@
       <price min="1" average="1" max="1" />
       <research time="300">
         <primary>
-          <ware ware="antimatterconverters" amount="2000" />
-          <ware ware="energycells" amount="100000" />
+          <ware ware="antimatterconverters" amount="6000" />
+          <ware ware="energycells" amount="300000" />
         </primary>
         <research>
           <ware ware="research_wm_charging_gate" />
@@ -66,8 +66,8 @@
       <price min="1" average="1" max="1" />
       <research time="300">
         <primary>
-          <ware ware="antimatterconverters" amount="2000" />
-          <ware ware="energycells" amount="100000" />
+          <ware ware="antimatterconverters" amount="6000" />
+          <ware ware="energycells" amount="300000" />
         </primary>
         <research>
           <ware ware="research_wm_charging_gate" />
@@ -78,8 +78,8 @@
       <price min="1" average="1" max="1" />
       <research time="300">
         <primary>
-          <ware ware="antimatterconverters" amount="2000" />
-          <ware ware="energycells" amount="100000" />
+          <ware ware="antimatterconverters" amount="6000" />
+          <ware ware="energycells" amount="300000" />
         </primary>
         <research>
           <ware ware="research_wm_charging_gate" />
@@ -90,8 +90,8 @@
       <price min="1" average="1" max="1" />
       <research time="300">
         <primary>
-          <ware ware="antimatterconverters" amount="2000" />
-          <ware ware="energycells" amount="100000" />
+          <ware ware="antimatterconverters" amount="6000" />
+          <ware ware="energycells" amount="300000" />
         </primary>
         <research>
           <ware ware="research_wm_charging_gate" />
@@ -102,8 +102,8 @@
       <price min="1" average="1" max="1" />
       <research time="300">
         <primary>
-          <ware ware="antimatterconverters" amount="2000" />
-          <ware ware="energycells" amount="100000" />
+          <ware ware="antimatterconverters" amount="6000" />
+          <ware ware="energycells" amount="300000" />
         </primary>
         <research>
           <ware ware="research_wm_charging_gate" />
