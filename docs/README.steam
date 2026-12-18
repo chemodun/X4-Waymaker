@@ -90,6 +90,24 @@ Or you can do it via the Nexus Mods - [url=https://www.nexusmods.com/x4foundatio
 
 On Nexus Mods a second file, [b]waymaker_wo_shw[/b], holds the same mod without the requirement for [b]Superhighway API[/b], and so for [b]Extra UI API[/b]. Without Superhighway API installed, the [b]Dormant Superhighway[/b] mission never starts and no superhighway frame is offered; everything else works the same. Both files install into the same [b]waymaker[/b] folder: use one of them. If Superhighway API is installed later, the superhighway part switches on.
 
+[h2]For SW Interworlds[/h2]
+
+On Nexus Mods a further file, [b]waymaker_swi[/b], holds [b]Waymaker for SWI[/b]: the mod for the [b]SW Interworlds[/b] total conversion, version [b]0.91[/b] or higher, on X4 [b]8.00[/b].
+[list]
+[*] Available on Nexus Mods: [url=https://www.nexusmods.com/x4foundations/mods/349]X4 Star Wars Interworlds (SWI)[/url]
+[/list]
+It installs into the same [b]waymaker[/b] folder as the other files: use one of them.
+
+What differs from the main mod:
+[list]
+[*] [b]Jump beacons only[/b]: one mission, [b]Dormant Jump Beacons[/b], leads to a dormant pair of SWI's jump beacons, and waking the pair opens the construction of your own. There are no accelerators, superhighways or Terran models.
+[*] [b]Start[/b]: the mission starts once your [b]Research Facility[/b], the headquarters SWI hands over, can research and [b]Teleportation Range III[/b] is researched.
+[*] [b]Frames[/b]: built from [b]Rhydonium Cores[/b], SWI's refined rhydonium, in place of Nividium Gems. SWI's factories make them, and SWI's own refinery module, a blueprint several of its factions sell, lets you make them too; there is no gem production module.
+[*] [b]Mails[/b]: they come from the staff of your Research Facility.
+[*] [b]Requirements[/b]: [b]Mod Support APIs[/b], [b]Options Helper[/b], [b]Print Extension List[/b], [b]Lua Log API[/b] and [b]Gate Manage API[/b] as listed above; no [b]Superhighway API[/b] and no [b]Extra UI API[/b]. No DLC changes anything: Kingdom End unlocks nothing here.
+[/list]
+Everything else, the research, the charges, the activation scene, building and connecting, works as described below for jump gates.
+
 [h2][b]Save state[/b][/h2]
 
 [b]No[/b] (removing the extension does not break saves). A save made with it loads without it:
@@ -229,6 +247,7 @@ An options page is available via the [b]Extension Options[/b] menu:
 [list]
 [*] [url=https://www.egosoft.com]EGOSOFT[/url] - for the X series.
 [*] [url=https://next.nexusmods.com/profile/sirnukes?gameId=2659]SirNukes[/url] - for the Mod Support APIs that power the UI hooks.
+[*] [url=https://sites.google.com/view/swinterworlds/Home]Star Wars Interworlds Team[/url] - for the [b]Star Wars Interworlds[/b] mod, whose jump beacons the SWI build uses.
 [/list]
 [h2][b]Changelog[/b][/h2]
 
