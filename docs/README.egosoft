@@ -106,6 +106,12 @@ What differs from the main mod:
 [*] [b]Mails[/b]: they come from the staff of your Research Facility.
 [*] [b]Requirements[/b]: [b]Mod Support APIs[/b], [b]Options Helper[/b], [b]Print Extension List[/b], [b]Lua Log API[/b] and [b]Gate Manage API[/b] as listed above; no [b]Superhighway API[/b] and no [b]Extra UI API[/b]. No DLC changes anything: Kingdom End unlocks nothing here.
 [/list]
+[spoiler][img]https://raw.githubusercontent.com/chemodun/X4-Waymaker/refs/heads/main/docs/images/swi_research_tree.png[/img][/spoiler]
+
+[spoiler][img]https://raw.githubusercontent.com/chemodun/X4-Waymaker/refs/heads/main/docs/images/swi_research_details.png[/img][/spoiler]
+
+[spoiler][img]https://raw.githubusercontent.com/chemodun/X4-Waymaker/refs/heads/main/docs/images/swi_station_editor.png[/img][/spoiler]
+
 Everything else, the research, the charges, the activation scene, building and connecting, works as described below for jump gates.
 
 [size=130][u]Save state[/u][/size]
